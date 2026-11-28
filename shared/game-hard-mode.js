@@ -192,10 +192,12 @@ function entryHtml({course:courseKey,lesson,state,unlocked}){course=courseKey;co
 /* ---------- The game Hard Mode ---------- */
 let redraw=null;
 window.addEventListener('a1suite:languagechange',()=>redraw?.());
-function render({course:courseKey,lesson,view,state,save,onBack,onLegacy}){
+// Course overview shortcut: the arcade opens once a finale round has been completed.
+function arcadeUnlocked(courseKey,state,id){const g=state?.lessonWork?.[id]?.hardMode?.games;return supports(courseKey,id)&&!!window.FR_A1_ARCADE?.lessonGames&&!!g&&(!!g.arcadeUnlocked||done(g.attempt)||(Array.isArray(g.history)&&g.history.some(done)));}
+function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=false}){
  course=courseKey;const cfg=C(),id=Number(lesson.id),mode=cfg.mode();
  const hard=((state.lessonWork||={})[id]||={}).hardMode||={},p=hard.games||={history:[]};p.history||=[];p.arcade||={best:{},stars:{}};
- let a=p.attempt,root=null,playing=null,run=0,timer=null,error='',notice='',storageError='',arcadeView=null,stopGame=null,memoryDismiss=null,resize=null;
+ let a=p.attempt,root=null,playing=null,run=0,timer=null,error='',notice='',storageError='',arcadeView=arcade?'hub':null,stopGame=null,memoryDismiss=null,resize=null;
  // Saved attempts: a string game not yet checked that still pairs pieces of the cloze text gets the lesson's own pairs.
  (a?.content?.tasks||[]).forEach((q,i)=>{if(q.type!=='match'||!q.gaps?.length||a.checked?.[i])return;const fresh=stringGame(courseKey,id);if(!fresh)return;Object.assign(q,fresh);a.answers[i]=fresh.labels.map(()=>'');a.orders[i]=shuffle(fresh.answers);});
  if(a?.content?.tasks&&a.phase==='running'){
@@ -371,6 +373,6 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy}){
  function draw(){if(arcadeView&&arcadeOpen())return arcade();if(!a)return intro();if(a.phase==='running')return scene();return summary();}
  redraw=()=>{if(root?.isConnected&&!stopGame)draw();};
  draw();}
-window.A1_GAME_HARD={supports,build,entryHtml,render,numberFr,numberDe,timeFr,timeDe,sentencesOf,STRINGS};
+window.A1_GAME_HARD={supports,arcadeUnlocked,build,entryHtml,render,numberFr,numberDe,timeFr,timeDe,sentencesOf,STRINGS};
 })();
 

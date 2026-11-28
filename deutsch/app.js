@@ -1849,12 +1849,13 @@ function renderHome(){
 }
 
 function renderLearn(){
-  view.innerHTML=`<section class="card hero"><span class="pill">${lessons.length} LEÇONS · EXERCICES + BILAN</span><h2 style="margin-top:12px">Cours d’allemand A1</h2><p class="muted">Ce cours prépare les situations et les formats du Goethe-Zertifikat A1 : écouter, lire, écrire et parler. ${DE_A1_ASSESSMENTS.passedCount(state)} / ${lessons.length} bilans effectués.</p><div class="progress"><div style="width:${lessonPct()}%"></div></div></section><div class="list">${lessons.map(l=>`<button class="lesson ${state.doneLessons.includes(l.id)?'done':''} ${window.DE_A1_HARD_MODE.achievementClass(window.DE_A1_HARD_MODE.achievement(state,l.id))}" data-lesson="${l.id}"><div><span class="num">${l.id}</span><strong>${esc(l.title)}</strong></div>${window.DE_A1_HARD_MODE.achievement(state,l.id)?window.DE_A1_HARD_MODE.achievementBadge(window.DE_A1_HARD_MODE.achievement(state,l.id)):''}<p class="lesson-goal-preview">${A1LessonGuide.goal(l.id,esc)}</p><div class="lesson-meta lesson-progress-meta">${A1LessonFlow.listProgress(l,state,'fr')}</div></button>`).join('')}</div>`;
+  view.innerHTML=`<section class="card hero"><span class="pill">${lessons.length} LEÇONS · EXERCICES + BILAN</span><h2 style="margin-top:12px">Cours d’allemand A1</h2><p class="muted">Ce cours prépare les situations et les formats du Goethe-Zertifikat A1 : écouter, lire, écrire et parler. ${DE_A1_ASSESSMENTS.passedCount(state)} / ${lessons.length} bilans effectués.</p><div class="progress"><div style="width:${lessonPct()}%"></div></div></section><div class="list">${lessons.map(l=>`<div class="lesson-entry"><button class="lesson ${state.doneLessons.includes(l.id)?'done':''} ${window.DE_A1_HARD_MODE.achievementClass(window.DE_A1_HARD_MODE.achievement(state,l.id))}" data-lesson="${l.id}"><div><span class="num">${l.id}</span><strong>${esc(l.title)}</strong></div>${window.DE_A1_HARD_MODE.achievement(state,l.id)?window.DE_A1_HARD_MODE.achievementBadge(window.DE_A1_HARD_MODE.achievement(state,l.id)):''}<p class="lesson-goal-preview">${A1LessonGuide.goal(l.id,esc)}</p><div class="lesson-meta lesson-progress-meta">${A1LessonFlow.listProgress(l,state,'fr')}</div></button>${!window.A1LessonShortcuts?'':A1LessonShortcuts.html(l,state,{course:'de',ui:'fr',grammarCheck:false})}</div>`).join('')}</div>`;
   document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(+b.dataset.lesson));
+  window.A1LessonShortcuts?.wire(view,(id,startAt)=>renderLesson(id,startAt));
 }
 
 
-function renderLesson(id){
+function renderLesson(id,startAt=null){
   stopHomeMotion();
   const l=lessons.find(x=>x.id===id),original=window.A1_COURSE_CONTENT.find(x=>x.id===id),app=DE_A1_APPLICATIONS[id];
   const c={...original,transfer:{...original.transfer,writing:app.writingTask||original.transfer.writing}};
@@ -1862,7 +1863,7 @@ function renderLesson(id){
   const hints=app.hints.length?app.hints:units.flatMap(u=>[...u.rows,...(u.extra||[])]).slice(-6).map(([de,fr])=>[de.replace(/\|/g,''),fr]);
   A1LessonFlow.render({
     renderVocabulary:()=>renderVocab(id,()=>renderLesson(id)),vocabularyLabel:A1Vocabulary.label('de','lessonLink'),
-    lesson:l,content:c,view,state,save,lessonCount:lessons.length,targetLang:'de',uiLang:'fr',resume:true,
+    lesson:l,content:c,view,state,save,lessonCount:lessons.length,targetLang:'de',uiLang:'fr',resume:true,startAt,
     goalsHtml:A1LessonGuide.goals(id,'fr',esc),grammarHtml:DE_A1_STUDY.grammarHtml(l,lessonGrammarReferenceHtml(id),speakBtn),
     dialogueHtml:A1LessonGuide.parts(id,'fr',esc,speakBtn).dialogue,pronunciationHtml:DE_A1_PRONUNCIATION.render(c),
     model:app.speakModel,writingModel:app.writeModel,fullModel:true,writingHints:hints,writingFields:app.fields,minWords:app.minWords,

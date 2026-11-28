@@ -165,12 +165,13 @@ function renderLearn(){
       <div class="progress"><div style="width:${lessonPct()}%"></div></div>
     </section>
     <div class="list">
-      ${lessons.map(l=>`<button class="lesson ${state.doneLessons.includes(l.id)?'done':''} ${window.FR_A1_HARD_MODE.achievementClass(window.FR_A1_HARD_MODE.achievement(state,l.id))}" data-lesson="${l.id}">
+      ${lessons.map(l=>`<div class="lesson-entry"><button class="lesson ${state.doneLessons.includes(l.id)?'done':''} ${window.FR_A1_HARD_MODE.achievementClass(window.FR_A1_HARD_MODE.achievement(state,l.id))}" data-lesson="${l.id}">
         <div><span class="num">${l.id}</span><strong>${esc(l.title)}</strong></div>${window.FR_A1_HARD_MODE.achievement(state,l.id)?window.FR_A1_HARD_MODE.achievementBadge(window.FR_A1_HARD_MODE.achievement(state,l.id)):''}
         <div class="lesson-meta lesson-progress-meta">${A1LessonFlow.listProgress(l,state,'de')}</div>
-      </button>`).join('')}
+      </button>${l.status==='planned'||!window.A1LessonShortcuts?'':A1LessonShortcuts.html(l,state,{course:'fr',ui:'de',grammarCheck:l.id===1&&!!window.FR_A1_LESSON1})}</div>`).join('')}
     </div>`;
   document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(+b.dataset.lesson));
+  window.A1LessonShortcuts?.wire(view,(id,startAt)=>renderLesson(id,startAt));
 }
 
 const LESSON_APPLICATIONS=D.applications||{};
@@ -188,7 +189,7 @@ function renderPlannedLesson(l){
   document.getElementById('backPlanned').onclick=renderLearn;
 }
 
-function renderLesson(id){
+function renderLesson(id,startAt=null){
   const planned=lessons.find(x=>x.id===id);if(planned?.status==='planned')return renderPlannedLesson(planned);
   stopHomeMotion();
   const l=lessons.find(x=>x.id===id),c=l,app=LESSON_APPLICATIONS[id]||{};
@@ -198,10 +199,10 @@ function renderLesson(id){
   const dialogueHtml=`<details><summary><strong>Alltagsdialog</strong></summary>${l.dialogue.map((line,i)=>`<div class="phrase-row"><div><small aria-label="Person ${i%2?'B':'A'}">${i%2?'B':'A'}</small><strong>${esc(line)}</strong></div>${speakBtn(line)}</div>`).join('')}</details>`;
   A1LessonFlow.render({
     renderVocabulary:()=>renderVocab(id,()=>renderLesson(id)),vocabularyLabel:A1Vocabulary.label('fr','lessonLink'),
-    lesson:l,content:c,view,state,save,resume:true,lessonCount:lessons.length,targetLang:'fr',uiLang:'de',
+    lesson:l,content:c,view,state,save,resume:true,startAt,lessonCount:lessons.length,targetLang:'fr',uiLang:'de',
     goalsHtml,grammarHtml,masteryHtml,masteryCount:FR_A1_MASTERY.testCount(id),dialogueHtml,pronunciationHtml:A1Pronunciation.render(c,'fr','de'),
     renderMastery:({onBack,onResult})=>FR_A1_MASTERY.renderLessonTest({lesson:l,view,state,save,onBack,speak,onResult}),
-    renderHardMode:({onBack})=>FR_A1_HARD_MODE.render({lesson:l,view,state,save,onBack}),
+    renderHardMode:({onBack,arcade})=>FR_A1_HARD_MODE.render({lesson:l,view,state,save,onBack,arcade}),
     renderGrammarCheck:false?({onBack})=>FR_A1_LESSON1.renderGrammarCheck({view,state,save,onBack,speak}):null,
     model:app.speakModel,writingModel:app.writeModel,placeholder:app.placeholder,writingHints:app.writingHints||LESSON_WRITING_HINTS[id],writingHelpText:app.writingHelpText,fullModel:true,recorderHtml:id=>recorderHtml(id,true),
     repeatHint:'Höre die Beispiele an und sprich sie laut nach.',speak,speakBtn,wireSpeakButtons,playFeedbackAudio:t=>playCorrectAudio(t,true),renderLesson,renderLearn

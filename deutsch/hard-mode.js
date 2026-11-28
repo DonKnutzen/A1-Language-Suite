@@ -137,7 +137,7 @@
     function update(){host.innerHTML=entryHtml(lesson,state)+(onQuiz?quizEntryHtml(lesson,state):'');host.querySelector('[data-hard-start]').onclick=onStart;const quiz=host.querySelector('[data-quiz-entry]');if(quiz)quiz.onclick=onQuiz;}
     redrawEntry=()=>{if(host.isConnected)update();};update();
   }
-  function render({lesson,view,state,save,onBack,legacy=false}){
+  function render({lesson,view,state,save,onBack,legacy=false,arcade=false}){
     const latestData=window.DE_A1_HARD_CONTENT[lesson.id];
     if(!latestData)return onBack();
     if(!unlocked(state,lesson.id)){
@@ -146,7 +146,7 @@
     }
     if(!legacy&&window.A1_GAME_HARD?.supports('de',lesson.id)){
       redraw=null;checkDetached=null;
-      return window.A1_GAME_HARD.render({course:'de',lesson,view,state,save,onBack,onLegacy:()=>render({lesson,view,state,save,onBack,legacy:true})});
+      return window.A1_GAME_HARD.render({course:'de',lesson,view,state,save,onBack,arcade,onLegacy:()=>render({lesson,view,state,save,onBack,legacy:true})});
     }
     const work=(state.lessonWork||={})[lesson.id]||={};
     const progress=work.hardMode||={};
