@@ -156,6 +156,7 @@ applyTheme();
       learner:'Name',
       language:'Sprache',
       progress:'Fortschritt',
+      courses:'Kurse & Fortschritt',
       noLeaderboard:'Noch keine Fortschritte in der Bestenliste.',
       leaderboardError:'Bestenliste konnte gerade nicht geladen werden.',
       localLeaderboard:'Die Bestenliste ist verfügbar, sobald dieses Profil mit der Cloud verbunden ist.',
@@ -192,6 +193,7 @@ applyTheme();
       learner:'Nom',
       language:'Langue',
       progress:'Progression',
+      courses:'Cours et progression',
       noLeaderboard:'Aucune progression dans le classement pour le moment.',
       leaderboardError:"Impossible de charger le classement pour le moment.",
       localLeaderboard:'Le classement sera disponible une fois ce profil connecté au cloud.',
@@ -228,6 +230,7 @@ applyTheme();
       learner:'Ad',
       language:'Dil',
       progress:'İlerleme',
+      courses:'Kurslar ve ilerleme',
       noLeaderboard:'Liderlik tablosunda henüz ilerleme yok.',
       leaderboardError:'Liderlik tablosu şu anda yüklenemedi.',
       localLeaderboard:'Liderlik tablosu, bu profil buluta bağlandıktan sonra kullanılabilir.',
@@ -266,6 +269,7 @@ applyTheme();
   "learner": "Name",
   "language": "Language",
   "progress": "Progress",
+  "courses": "Courses & progress",
   "noLeaderboard": "No progress on the leaderboard yet.",
   "leaderboardError": "The leaderboard could not be loaded right now.",
   "localLeaderboard": "The leaderboard becomes available once this profile is connected to the cloud.",
@@ -868,6 +872,51 @@ applyTheme();
     });
   }
 
+  const LEADERBOARD_COURSES={
+    de:{flag:'🇩🇪',title:'Deutsch A1',level:'A1'},
+    fr:{flag:'🇫🇷',title:'Français A1',level:'A1'},
+    'fr-a2':{flag:'🇫🇷',title:'Français A2',level:'A2'},
+    el:{flag:'🇬🇷',title:'Ελληνικά A1',level:'A1'},
+    en:{flag:'🇬🇧',title:'English A1',level:'A1'},
+    'en-b1':{flag:'🇬🇧',title:'English B1',level:'B1'},
+    'en-fr':{flag:'🇬🇧',title:'English A1 · Français',level:'A1'},
+    'en-b1-fr':{flag:'🇬🇧',title:'English B1 · Français',level:'B1'},
+    es:{flag:'🇪🇸',title:'Español A1',level:'A1'},
+    'de-tr':{flag:'🇩🇪',title:'Deutsch A1 · Türkçe',level:'A1'},
+    'de-c1-tr':{flag:'🇩🇪',title:'Deutsch C1 · Türkçe',level:'C1'}
+  };
+  const LEADERBOARD_ORDER=Object.keys(LEADERBOARD_COURSES);
+
+  // All of the signed-in learner's course percentages, read from their own
+  // private storage: the de row, the fr row and its _suiteCourses slots.
+  async function ownLeaderboardCourses(){
+    const p=getCurrent();
+    const [fr,de]=await Promise.all([rawCloudGet('fr'),rawCloudGet('de')]);
+    if(!sameProfile(p))throw new Error('Profile changed');
+    const out=new Map(),add=(code,percent,updatedAt)=>{
+      if(courseCode(code)!==code)return;
+      out.set(code,{course:code,percent:clampPercent(percent),updatedAt:updatedAt||''});
+    };
+    if(de)add('de',de.percent,de.updated_at);
+    if(fr){
+      const data=fr.progress_data||{},slots=data._suiteCourses||{};
+      if(Object.keys(data).some(k=>k!=='_suiteCourses'&&k!=='_sync')||fr.percent)add('fr',fr.percent,fr.updated_at);
+      for(const [code,slot] of Object.entries(slots))if(slot&&typeof slot==='object')add(code,slot.percent,fr.updated_at);
+    }
+    return [...out.values()];
+  }
+
+  // Publish every course of this learner, not only the open one, so courses
+  // finished on another page or device appear for everybody. Databases that
+  // still restrict leaderboard_entries.course reject extra courses (23514);
+  // shared/supabase.sql lifts that restriction.
+  async function syncAllLeaderboardEntries(own){
+    const p=getCurrent();
+    await Promise.all(own.map(x=>restUpsert('leaderboard_entries','user_id,course',{
+      user_id:p.userId,course:x.course,percent:x.percent,updated_at:x.updatedAt||new Date().toISOString()
+    }).catch(()=>{})));
+  }
+
   async function getLeaderboard(){
     const p = getCurrent();
     if(!cloudConfigured || !p || p.mode !== 'cloud') return [];
@@ -881,21 +930,40 @@ applyTheme();
       await syncLeaderboard(META.course,pagePercent());
     }
 
+    let own=[];
+    try{own=await ownLeaderboardCourses();await syncAllLeaderboardEntries(own);}
+    catch(error){if(!sameProfile(p))throw error;}
+
     const [entries, profiles] = await Promise.all([
-      restGet('leaderboard_entries?select=user_id,course,percent,updated_at&percent=gt.0&order=percent.desc,updated_at.asc&limit=200'),
+      restGet('leaderboard_entries?select=user_id,course,percent,updated_at&percent=gt.0&order=percent.desc,updated_at.asc&limit=1000'),
       restGet('profiles?select=id,username&limit=1000')
     ]);
 
     const names = new Map(profiles.map(x => [x.id, x.username]));
-    return entries
-      .map(x => ({
-        userId:x.user_id,
-        username:names.get(x.user_id) || '—',
-        course:x.course,
-        percent:clampPercent(x.percent),
-        updatedAt:x.updated_at
-      }))
-      .sort((a,b) => b.percent - a.percent || String(a.updatedAt).localeCompare(String(b.updatedAt)));
+    const learners=new Map();
+    const learner=id=>{
+      if(!learners.has(id))learners.set(id,{userId:id,username:names.get(id)||'—',courses:new Map()});
+      return learners.get(id);
+    };
+    for(const x of entries){
+      const code=courseCode(x.course);
+      if(!code||x.user_id===p.userId&&own.length)continue;
+      learner(x.user_id).courses.set(code,{course:code,percent:clampPercent(x.percent),updatedAt:x.updated_at||''});
+    }
+    // The learner's own private data is authoritative for their own row.
+    for(const x of own)if(x.percent>0)learner(p.userId).courses.set(x.course,x);
+
+    return [...learners.values()].map(l=>{
+      const courses=[...l.courses.values()].filter(c=>c.percent>0)
+        .sort((a,b)=>b.percent-a.percent||LEADERBOARD_ORDER.indexOf(a.course)-LEADERBOARD_ORDER.indexOf(b.course));
+      const total=courses.reduce((sum,c)=>sum+c.percent,0);
+      const updatedAt=courses.map(c=>String(c.updatedAt)).sort().pop()||'';
+      return {userId:l.userId,username:l.username,courses,total,
+        // Backwards-compatible fields: the learner's strongest course.
+        course:courses[0]?.course,percent:courses[0]?.percent||0,updatedAt};
+    }).filter(l=>l.courses.length)
+      .sort((a,b)=>b.total-a.total||b.courses.length-a.courses.length||
+        String(a.updatedAt).localeCompare(String(b.updatedAt))||String(a.username).localeCompare(String(b.username)));
   }
 
   async function logout(){
@@ -940,6 +1008,10 @@ applyTheme();
       .leaderboard-me{background:#eff6ff}
       .leaderboard-empty{padding:14px 0;color:#64748b;font-size:13px}
       .leaderboard-flag{font-size:20px}
+      .leaderboard-courses{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+      .leaderboard-course{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 6px;border:1px solid #e2e8f0;border-radius:999px;background:#f8fafc;white-space:nowrap}
+      .leaderboard-course .leaderboard-flag{font-size:17px;line-height:1}
+      .leaderboard-level{font-size:11px;font-weight:900;color:#475569;letter-spacing:.02em}
             .theme-toggle{
         width:42px;
         height:42px;
@@ -1005,6 +1077,15 @@ applyTheme();
         color:#94a3b8;
       }
 
+      html.dark-mode .leaderboard-course{
+        background:#172033;
+        border-color:#334155;
+      }
+
+      html.dark-mode .leaderboard-level{
+        color:#cbd5e1;
+      }
+
       html.dark-mode .leaderboard-me{
         background:#172554;
       }
@@ -1042,31 +1123,25 @@ applyTheme();
         return;
       }
 
-      let lastPct = null;
+      let lastTotal = null;
       let lastRank = 0;
       const body = rows.map((row,i) => {
-        const rank = row.percent === lastPct ? lastRank : i + 1;
-        lastPct = row.percent;
+        const rank = row.total === lastTotal ? lastRank : i + 1;
+        lastTotal = row.total;
         lastRank = rank;
-        const courseMeta = {
-          de:{flag:'🇩🇪',title:'Deutsch'},
-          fr:{flag:'🇫🇷',title:'Français'},
-          'fr-a2':{flag:'🇫🇷',title:'Français A2'},
-          el:{flag:'🇬🇷',title:'Ελληνικά A1'},
-          en:{flag:'🇬🇧',title:'English A1'},
-          'en-b1':{flag:'🇬🇧',title:'English B1'},
-          'en-fr':{flag:'🇬🇧',title:'English A1 · Français'},
-          'en-b1-fr':{flag:'🇬🇧',title:'English B1 · Français'},
-          es:{flag:'🇪🇸',title:'Español'},
-          'de-tr':{flag:'🇩🇪',title:'Deutsch A1 · Türkçe'},
-          'de-c1-tr':{flag:'🇩🇪',title:'Deutsch C1 · Türkçe'}
-        }[row.course] || {flag:'🌐',title:row.course};
+        const chips = row.courses.map(c => {
+          const meta = LEADERBOARD_COURSES[c.course] || {flag:'🌐',title:c.course,level:''};
+          return `<span class="leaderboard-course" title="${escapeHtml(meta.title)}: ${c.percent}%">
+            <span class="leaderboard-flag" aria-hidden="true">${meta.flag}</span>
+            <span class="leaderboard-level">${escapeHtml(meta.level)}</span>
+            <strong>${c.percent}%</strong>
+          </span>`;
+        }).join('');
         const mine = row.userId === current.userId ? ' leaderboard-me' : '';
         return `<tr class="${mine}">
           <td><strong>${rank}</strong></td>
           <td>${escapeHtml(row.username)}</td>
-          <td><span class="leaderboard-flag" title="${escapeHtml(courseMeta.title)}">${courseMeta.flag}</span></td>
-          <td><strong>${row.percent}%</strong></td>
+          <td><div class="leaderboard-courses">${chips}</div></td>
         </tr>`;
       }).join('');
 
@@ -1076,8 +1151,7 @@ applyTheme();
             <tr>
               <th>${tr('rank',lang)}</th>
               <th>${tr('learner',lang)}</th>
-              <th>${tr('language',lang)}</th>
-              <th>${tr('progress',lang)}</th>
+              <th>${tr('courses',lang)}</th>
             </tr>
           </thead>
           <tbody>${body}</tbody>

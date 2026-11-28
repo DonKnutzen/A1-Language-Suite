@@ -3,7 +3,7 @@ window.DE_A1_STUDY_CONTENT = {
   "1": [
     {
       "title": "Se présenter",
-      "rule": "Dans une déclaration, le verbe conjugué est en deuxième position (2e élément de la phrase, pas forcément le 2e mot). **heißen** donne le nom, **kommen aus** l’origine, **wohnen in** la ville et **sprechen** la langue. Après ich : heiße, komme, wohne, spreche. Le nom des langues prend une majuscule.",
+      "rule": "Le verbe conjugué est en **2e position**. Avec ich, il finit en **-e** : **heiße** (nom), **komme aus** (origine), **wohne in** (ville), **spreche** (langue). Les langues prennent une majuscule : Deutsch.",
       "rows": [
         [
           "Ich |heiße| Claire.",
@@ -134,7 +134,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Poser les premières questions",
-      "rule": "Les mots interrogatifs : **wie** = comment, **woher** = d’où, **wo** = où, **welche** = quel(le)s. Ordre : **mot interrogatif + verbe + Sie** (Wie heißen Sie ?). Avec **Sie** (vous de politesse), le verbe a la forme en -en : heißen, kommen, wohnen, sprechen. Seule exception : sein → **Sie sind**.",
+      "rule": "**Wie** (comment) / **Woher** (d’où) / **Wo** (où) **+ verbe + Sie ?** Avec **Sie**, le verbe finit en **-en** : heißen, kommen. Exception : **Sie sind**.",
       "rows": [
         [
           "Wie |heißen| Sie?",

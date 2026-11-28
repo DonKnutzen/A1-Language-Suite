@@ -229,7 +229,10 @@
     root.querySelectorAll('.lesson-topic-detail').forEach(el=>el.remove());
     if(lesson.id===1){
       const regular=[...root.querySelectorAll('details.grammar-detail')].find(d=>d.querySelector('summary')?.textContent==='Verbes réguliers au présent');
-      regular?.querySelector('.grammar-detail-body')?.insertAdjacentHTML('afterbegin','<p>Enlève <strong>-en</strong> pour trouver le radical : wohnen → wohn-. Avec <strong>arbeiten</strong> (radical arbeit-), ajoute un <strong>e</strong> devant -st et -t pour faciliter la prononciation : du arbeitest, er arbeitet, ihr arbeitet.</p>');
+      const body=regular?.querySelector('.grammar-detail-body');
+      // One sentence gives stem and endings; the separate endings line would repeat it.
+      [...(body?.querySelectorAll(':scope>p')||[])].filter(p=>p.textContent.startsWith('Terminaisons')).forEach(p=>p.remove());
+      body?.insertAdjacentHTML('afterbegin','<p>Radical + terminaison : wohnen → <strong>wohn-</strong> + <strong>-e, -st, -t, -en, -t, -en</strong>. Avec <strong>arbeiten</strong> (radical arbeit-), ajoute un <strong>e</strong> : du arbeitest, er arbeitet.</p>');
     }
     if(lesson.id===5){
       const possessives=[...root.querySelectorAll('details.grammar-detail')].find(d=>d.querySelector('summary')?.textContent==='Possessifs utiles');
@@ -264,5 +267,13 @@
     const result=document.createElement('div');result.innerHTML=holder.innerHTML+root.innerHTML;responsiveTables(result);
     return `<div class="lesson-deepening">${result.innerHTML}</div>`;
   }
-  window.DE_A1_STUDY={configure,content,unitTasks,lessonExercises,assessmentTasks,refreshSession,grammarHtml,ruleHtml,studyExamples,compactPage};
+  // Lesson 1 shows its six topics on three pages: two related topics share a page and its practice.
+  const pageGroups={
+    1:[
+      {title:'Se présenter et poser des questions',parts:[{index:0,label:'Dire qui on est'},{index:1,label:'Poser des questions'}]},
+      {title:'Pronoms et verbe sein',parts:[{index:2,label:'Les pronoms'},{index:3,label:'Le verbe sein'}]},
+      {title:'Le présent des verbes',parts:[{index:4,label:'Verbes réguliers'},{index:5,label:'heißen et sprechen'}]}
+    ]
+  };
+  window.DE_A1_STUDY={pageGroups,configure,content,unitTasks,lessonExercises,assessmentTasks,refreshSession,grammarHtml,ruleHtml,studyExamples,compactPage};
 })();

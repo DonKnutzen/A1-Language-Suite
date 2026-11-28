@@ -118,3 +118,47 @@ select
 from auth.users
 on conflict (id) do update
 set username = excluded.username;
+
+-- 4) Leaderboard for every course (A1, A2, B1, C1 …), not only de/fr.
+-- Older databases restrict leaderboard_entries.course to 'de'/'fr', so A2 and
+-- other courses were silently rejected (SQLSTATE 23514). Replace any such
+-- course CHECK with a format check that accepts every course code of the app.
+do $$
+declare c record;
+begin
+  for c in
+    select con.conname
+    from pg_constraint con
+    where con.conrelid = 'public.leaderboard_entries'::regclass
+      and con.contype = 'c'
+      and pg_get_constraintdef(con.oid) ilike '%course%'
+  loop
+    execute format('alter table public.leaderboard_entries drop constraint %I', c.conname);
+  end loop;
+end $$;
+
+alter table public.leaderboard_entries
+  add constraint leaderboard_entries_course_format_check
+  check (course ~ '^[a-z]{2}(-[a-z0-9]{2,3}){0,2}$' and course <> 'a1-daily-streak');
+
+-- Backfill: publish progress already stored for every course, including the
+-- additional courses kept in the fr row's _suiteCourses slots (e.g. fr-a2).
+insert into public.leaderboard_entries(user_id, course, percent, updated_at)
+select cp.user_id, cp.course, greatest(0, least(100, cp.percent)), cp.updated_at
+from public.course_progress cp
+where cp.course in ('de', 'fr')
+union all
+select cp.user_id, slot.key,
+  greatest(0, least(100, (slot.value->>'percent')::int)), cp.updated_at
+from public.course_progress cp
+cross join lateral jsonb_each(
+  case when jsonb_typeof(cp.progress_data->'_suiteCourses') = 'object'
+    then cp.progress_data->'_suiteCourses' else '{}'::jsonb end
+) as slot
+where cp.course = 'fr'
+  and slot.key ~ '^[a-z]{2}(-[a-z0-9]{2,3}){0,2}$'
+  and slot.key <> 'a1-daily-streak'
+  and coalesce(slot.value->>'percent', '') ~ '^[0-9]+$'
+on conflict (user_id, course) do update
+set percent = excluded.percent,
+    updated_at = greatest(public.leaderboard_entries.updated_at, excluded.updated_at);

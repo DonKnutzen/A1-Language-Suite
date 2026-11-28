@@ -163,6 +163,22 @@
 #lessonGrammarPage.deepening-tidy .deepening-block dl{padding:0;border:0;border-radius:0;background:none}
 /* The one practice block closes the page */
 #lessonGrammarPage.deepening-tidy>.deepening-practice{margin-top:var(--tidy-gap);padding-top:18px;border-top:1px solid var(--line)}
+/* Lesson 1: two related topics share one page; each keeps a small sub-heading, the notes stay compact */
+#lessonGrammarPage.deepening-tidy .grammar-subtopic{display:grid;gap:12px;margin:0}
+#lessonGrammarPage.deepening-tidy .grammar-subtopic-title{font-size:.98rem}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-rule-blocks>p,
+#lessonGrammarPage.deepening-tidy .grammar-merged .grammar-detail-body p{font-size:.95rem;line-height:1.55}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes{gap:10px;padding:10px 14px}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .lesson-foundation-rule{gap:2px}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .lesson-foundation-rule h4{font-size:.9rem}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .lesson-foundation-rule p{font-size:.88rem;line-height:1.5}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .lesson-foundation-example{padding:6px 0;border-top:0}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .tidy-example-text strong{font-size:.92rem}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .tidy-example-text span{font-size:.84rem}
+#lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .tidy-audio{width:32px;min-width:32px;height:32px;min-height:32px}
+/* The notes label stays a small caption even inside an explanation body */
+#lessonGrammarPage.deepening-tidy .grammar-detail-body h4.deepening-notes-title{font-size:.72rem;letter-spacing:.07em}
+#lessonGrammarPage.deepening-tidy .grammar-detail-body h4.deepening-notes-title::before{display:none}
 
 /* "Mots utiles": folded by default, opened with one tap; same quiet label as the other sub-headings */
 #lessonGrammarPage.deepening-tidy details.deepening-words{padding:0;margin:var(--tidy-gap) 0 0;border-top:1px solid var(--line)}
