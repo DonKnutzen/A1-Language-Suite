@@ -36,7 +36,7 @@ test('all 24 lessons have independent, valid exercise contracts and sufficient w
     for(const q of qs){assert(q.context||l.contexts.some(c=>c[0]===q.q),`${l.id}: missing context`);assert(q.answer);assert(q.audio);if(q.o){assert.equal(q.o.length,3);assert.equal(new Set(q.o).size,3);assert(q.o.includes(q.answer));}}
     for(const q of w.EN_A1_MASTERY.practiceTasks(l).slice(0,10)){const original=l.quiz.find(x=>x.q===q.q);assert.deepEqual([...q.o].sort(),[...original.o].sort());}
     const check=w.EN_A1_MASTERY.makeLessonTest(l);assert.equal(check.length,16);assert(check.filter(q=>q.type==='gap').length>=6);for(const q of check)assert(!practice.has(JSON.stringify([q.q,q.answer,q.context])),`${l.id}: drill repeated in check: ${q.q}`);
-    const hard=w.EN_A1_HARD_CONTENT[l.id];assert.equal(hard.gaps.length,8);assert.equal(hard.listening.length,2);assert.equal(hard.listening.flatMap(b=>b.questions).length,8);assert(w.EN_A1_HARD_MODE.words(hard.writing.model)>=hard.writing.minWords);
+    const hard=w.EN_A1_HARD_CONTENT[l.id];assert.equal(hard.gaps.length,8);assert.equal(hard.listening.length,2);assert.equal(hard.listening.flatMap(b=>b.questions).length,6);assert(w.EN_A1_HARD_MODE.words(hard.writing.model)>=hard.writing.minWords);
     for(const g of hard.gaps)assert(w.EN_A1_HARD_MODE.matches(g.answers[0],g.answers,g));
     assert(!/\{(?!\{)/.test(hard.text.replace(/\{\{\d+\}\}/g,'')));
     assert.notEqual(hard.listening[0].text,hard.listening[1].text);assert.notEqual(hard.listening[0].text,w.A1_COMPREHENSION_CONTENT[l.id].turns.map(t=>t.text).join(' '));
@@ -146,7 +146,7 @@ test('all 24 Hard Mode attempts can be submitted, self-assessed, reviewed and re
     click('[data-hard-page="2"]');input('#hardWriting',data.writing.model);click('#hardSubmit');click('#hardConfirmSubmit');
     assert(view.querySelector('#hardWriting').readOnly);assert(view.querySelector('.hard-transcript'));
     view.querySelectorAll('[data-hard-rating]').forEach(el=>{el.value='2';el.dispatchEvent(new w.Event('change'));});click('#hardComplete');
-    const p=s.lessonWork[id].hardMode;assert(p.passedAt);assert.equal(p.attempt.result.correct,16);assert(w.EN_A1_HARD_MODE.goldResult(p.attempt));
+    const p=s.lessonWork[id].hardMode;assert(p.passedAt);assert.equal(p.attempt.result.correct,14);assert(w.EN_A1_HARD_MODE.goldResult(p.attempt));
     click('#hardReview');click('[data-hard-page="1"]');assert.equal(view.querySelectorAll('.hard-transcript').length,2);
     click('[data-hard-page="2"]');click('#hardResult');click('#hardRetry');click('#hardNew');
     assert.equal(p.history.length,1);assert.equal(p.attempt.text,'');assert(!view.querySelector('.hard-transcript'));

@@ -34,6 +34,8 @@
     foundations.en[l.id]={words:l.vocabulary};
     for(const [en,de]of l.vocabulary)vocabulary.push({en,de,enLessons:[l.id],deLessons:[]});
   }
+  // Hard Mode listening: at most three questions per recording. The previous version stays available for saved attempts and still counts as passed.
+  {const versions=window.EN_A1_HARD_VERSIONS||={};for(const [id,d] of Object.entries(hard)){if(!d.listening.some(b=>b.questions.length>3))continue;const v=d.version;(versions[v]||={})[id]=JSON.parse(JSON.stringify(d));for(const b of d.listening)b.questions=b.questions.slice(0,3);d.compatibleVersions=[...new Set([...(d.compatibleVersions||[]),v])];d.version=v+1;}}
   window.EN_A1_DATA={lessons};
   window.EN_A1_MASTERY_SPECS=specs;
   window.EN_A1_HARD_CONTENT=hard;
