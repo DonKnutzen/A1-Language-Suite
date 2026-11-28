@@ -9,7 +9,7 @@ test('24 complete B1 lessons have distinct practice, transfer, independent liste
   assert.equal(l.topics.length,2);assert.equal(l.phrases.length,6);assert(l.vocabulary.length>=20);
   const drills=new Set();for(const t of l.topics){assert(t.rule.length>300);assert.equal(t.practice.length,6);assert.equal(t.transfer.length,4);for(const q of [...t.practice,...t.transfer]){assert.equal(new Set(q.o).size,3);assert(q.o.includes(q.answer));assert(q.context);assert(q.prompt.includes('___'));}for(const q of t.practice)drills.add(q.prompt);}
   const check=w.EN_A1_MASTERY.makeLessonTest(l);assert.equal(check.length,11);assert.equal(check.filter(q=>q.type==='gap').length,8);for(const q of check)assert(!drills.has(q.prompt));
-  const h=w.EN_A1_HARD_CONTENT[l.id];assert.equal(h.gaps.length,8);assert.equal(h.listening.length,2);assert.equal(h.listening.flatMap(b=>b.questions).length,8);
+  const h=w.EN_A1_HARD_CONTENT[l.id];assert.equal(h.gaps.length,8);assert.equal(h.listening.length,2);assert.equal(h.listening.flatMap(b=>b.questions).length,6);
   assert.equal(new Set([w.A1_COMPREHENSION_CONTENT[l.id].turns.map(t=>t.text).join(' '),...h.listening.map(b=>b.text)]).size,3);
   assert(w.EN_A1_HARD_MODE.words(h.writing.model)>=100);assert.equal(h.writing.targetWords,100);
   for(const q of h.gaps)assert(w.EN_A1_HARD_MODE.matches(q.answers[0],q.answers,q));
@@ -50,7 +50,7 @@ test('all hard modes submit, preserve history and grade each section without rou
   h.listening.flatMap(b=>b.questions).forEach((q,i)=>{if(q.options)[...view.querySelectorAll(`[data-hard-listen="${i}"]`)].find(e=>e.value===q.answers[0]).click();else input(`[data-hard-listen="${i}"]`,q.answers[0]);});
   click('[data-hard-page="2"]');input('#hardWriting',h.writing.model);click('#hardSubmit');click('#hardConfirmSubmit');assert(view.querySelector('#hardWriting').readOnly);
   view.querySelectorAll('[data-hard-rating]').forEach(e=>{e.value='2';e.dispatchEvent(new w.Event('change'));});click('#hardComplete');
-  const p=s.lessonWork[l.id].hardMode;assert.equal(p.attempt.result.correct,16);assert(p.attempt.result.passed);assert(w.EN_A1_HARD_MODE.goldResult(p.attempt));
+  const p=s.lessonWork[l.id].hardMode;assert.equal(p.attempt.result.correct,14);assert(p.attempt.result.passed);assert(w.EN_A1_HARD_MODE.goldResult(p.attempt));
   const a=JSON.parse(JSON.stringify(p.attempt));a.gaps[0]='wrong';a.gaps[1]='wrong';assert(!w.EN_A1_HARD_MODE.passed(h,a),'75% in cloze must fail despite high total');
   click('#hardRetry');click('#hardNew');assert.equal(p.history.length,1);
  }

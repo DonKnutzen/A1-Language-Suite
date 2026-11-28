@@ -144,6 +144,8 @@
   hard[23].version=2;hard[23].compatibleVersions=[1];
   hard[8].version=2;hard[8].compatibleVersions=[1];
   hard[19].version=2;hard[19].compatibleVersions=[1];
+  // Hard Mode listening: at most three questions per recording. The previous version stays available for saved attempts and still counts as passed.
+  {const versions=window.EN_A1_HARD_VERSIONS||={};for(const [id,d] of Object.entries(hard)){if(!d.listening.some(b=>b.questions.length>3))continue;const v=d.version;(versions[v]||={})[id]=JSON.parse(JSON.stringify(d));for(const b of d.listening)b.questions=b.questions.slice(0,3);d.compatibleVersions=[...new Set([...(d.compatibleVersions||[]),v])];d.version=v+1;}}
   window.EN_A1_DATA={lessons};window.EN_A1_MASTERY_SPECS=specs;window.EN_A1_HARD_CONTENT=hard;
   window.EN_A1_HARD_AUDIO={turns:(_id,data,i)=>data.listening[i].turns};
   window.A1_COMPREHENSION_CONTENT=comprehension;window.EN_A1_READING=reading;

@@ -65,12 +65,14 @@ scenes.splice(0,scenes.length,
  {title:['Memory','Memory'],ids:[0]},
  {title:['Mit Linien verbinden','Connect with lines'],ids:[4,11]},
  {title:['Sätze zusammenbauen','Build sentences'],ids:[1,3,13]},
- {title:['Verbformen anwenden und Fehler reparieren','Use verb forms and repair mistakes'],ids:[2,10,5,12,15,14]},
+ {title:['Verbformen anwenden und Fehler reparieren','Use verb forms and repair mistakes'],ids:[2,10,5,12]},
  {title:['Hörtexte · Zwei Gespräche','Recordings · Two conversations'],ids:[6,7,8,9],blocks:[0,1]}
 );
 // Gap sheets share one menu entry while retaining stable task ids.
 function gapScenes(list,items){const ids=list.flatMap(s=>s.ids).filter(i=>gameOf(items[i].type).key==='text');let inserted=false;return list.flatMap(s=>{const other=s.ids.filter(i=>!ids.includes(i)),gaps=s.ids.some(i=>ids.includes(i));const out=other.length?[{...s,ids:other}]:[];if(gaps&&!inserted){inserted=true;for(let n=0;n<ids.length;n+=2)out.push({title:['Zauber-Lücken','Magic gaps'],ids:ids.slice(n,n+2)});}return out;});}
 function sections(list,items){const out=[];list.forEach((s,page)=>{const key=gameOf(items[s.ids[0]].type).key;let group=key==='text'?out.find(g=>g.key==='text'):null;if(!group){group={...s,key,ids:[],sheets:[],page};out.push(group);}group.ids.push(...s.ids);group.sheets.push(page);});return out;}
+// Magic gaps: at most four (two sheets with two gaps), so the two free-sentence tasks (14, 15) leave the finale.
+const GAP_LIMIT_TASKS=14;tasks.splice(GAP_LIMIT_TASKS);
 scenes.splice(0,scenes.length,...gapScenes(scenes,tasks));
 const total=tasks.length,done=a=>[2,3,4].includes(a?.version)&&a.phase==='reviewed'&&!!a.completedAt;
 let redraw=null,detached=null,resizeMatches=null;
@@ -85,8 +87,13 @@ function render({lesson,view,state,save,onBack,onPrevious}){
  if(a){const content=a.content||(a.version===2?{tasks:legacyTasks,scenes:legacyScenes}:null);if(content){tasks=content.tasks;scenes=content.scenes;total=tasks.length;}}
  const persist=(complete=false)=>{try{save(complete);storageError='';}catch{storageError=t('Speichern fehlgeschlagen. Lass diese Seite offen.','Saving failed. Keep this page open.');}const el=root?.querySelector('#pilotSave');if(el)el.textContent=storageError||t('Zwischenstand gespeichert','Progress saved');};
  if(a&&a.version<4&&a.phase==='running'){a.content||={tasks,scenes};p.history.push(JSON.parse(JSON.stringify(a)));delete p.attempt;a=null;tasks=window.FR_A1_HARD_PILOT.tasks;scenes=window.FR_A1_HARD_PILOT.scenes;total=tasks.length;persist();}
+ // Drafts from before the four-gap limit drop the two free-sentence tasks unless one was already checked.
+ if(a?.version===4&&a.phase==='running'&&tasks.length===16&&!a.checked?.[14]&&!a.checked?.[15]){const focus=scenes[a.page]?.ids.find(i=>i<GAP_LIMIT_TASKS);
+  tasks=tasks.slice(0,GAP_LIMIT_TASKS);for(const key of ['answers','checked','solved','firstCorrect','firstAnswers','hints','openHints','orders'])if(Array.isArray(a[key]))a[key]=a[key].slice(0,GAP_LIMIT_TASKS);
+  if(a.memory)for(const k of Object.keys(a.memory))if(Number(k)>=GAP_LIMIT_TASKS)delete a.memory[k];a.retryIds=(a.retryIds||[]).filter(i=>i<GAP_LIMIT_TASKS);
+  scenes=scenes.map(s=>({...s,ids:s.ids.filter(i=>i<GAP_LIMIT_TASKS)})).filter(s=>s.ids.length);total=tasks.length;a.page=Math.max(0,scenes.findIndex(s=>s.ids.includes(focus??0)));a.content={tasks,scenes};persist();}
  if(a?.version===4&&a.phase==='running'&&tasks[0]?.type==='memory'&&!tasks[0].memoryMode&&!a.checked[0]){a.previousMemory={task:tasks[0],game:a.memory?.[0],answer:a.answers[0]};tasks=tasks.map((q,i)=>i===0?memoryTask(true):q);a.content={tasks,scenes};a.memory||={};delete a.memory[0];a.answers[0]=[];persist();}
- if(a?.version===4&&a.phase==='running'&&a.groupedPages!==3){scenes=window.FR_A1_HARD_PILOT.scenes;a.page=Math.max(0,scenes.findIndex(s=>s.ids.some(i=>!a.solved[i])));a.content={tasks,scenes};a.groupedPages=3;persist();}
+ if(a?.version===4&&a.phase==='running'&&a.groupedPages!==3){if(tasks.length===window.FR_A1_HARD_PILOT.tasks.length)scenes=window.FR_A1_HARD_PILOT.scenes;a.page=Math.max(0,scenes.findIndex(s=>s.ids.some(i=>!a.solved[i])));a.content={tasks,scenes};a.groupedPages=3;persist();}
  if(a?.version===4&&a.phase==='running'&&tasks[11]?.type==='match'&&!tasks[11].matchMode&&!a.checked[11]){a.previousMatching={task:tasks[11],answer:a.answers[11],order:a.orders[11]};tasks=tasks.map((q,i)=>i===11?window.FR_A1_HARD_PILOT.tasks[11]:q);a.content={tasks,scenes};a.answers[11]=tasks[11].answers.map(()=>'');a.orders[11]=shuffle(tasks[11].answers);persist();}
  if(a){const anchor=scenes[a.page]?.ids[0];scenes=gapScenes(scenes,tasks);a.page=Math.max(0,scenes.findIndex(s=>s.ids.includes(anchor)));a.content={tasks,scenes};}
  function gapPager(){const sheets=sections(scenes,tasks).find(s=>s.key==='text')?.sheets||[],n=sheets.indexOf(a.page);if(n<0)return '';return `<div class="challenge-actions game-gap-pages" aria-label="${t('Zauber-Lücken: Seiten','Magic gaps: pages')}"><button type="button" class="secondary-btn" data-pilot-goto="${sheets[n-1]}" ${n===0?'disabled':''}>← ${t('Zurück','Back')}</button><span role="status">${t('Seite','Page')} ${n+1}/${sheets.length}</span><button type="button" class="secondary-btn" data-pilot-goto="${sheets[n+1]}" ${n===sheets.length-1?'disabled':''}>${t('Weiter','Next')} →</button></div>`;}

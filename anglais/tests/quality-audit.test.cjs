@@ -4,7 +4,7 @@ const {build,source}=require('./helpers/build-vocabulary.cjs');
 const {plan,lexical,display}=build();
 
 test('every English source segment is covered and vocabulary precedes its assessed use in all 24 lessons',()=>{
- assert.equal(output.corpus.length,4558);assert.deepEqual(output.unknown,[]);
+ assert.equal(output.corpus.length,4414);assert.deepEqual(output.unknown,[]);
  for(const [form,lemma]of [['ones','one'],['uses','use'],['card','card'],['it','it']])assert.deepEqual(analyse(form).found,[lemma]);
  const known=new Set();
  for(const l of lessons){
@@ -39,7 +39,7 @@ test('the early course avoids later there-is/are, possession-have and past-be in
   if(l.id<9)assert(!/\bthere (?:is|are)\b/i.test(s),l.id);
   if(l.id<21)assert(!/\b(?:was|were|wasn't|weren't)\b/i.test(s),l.id);
  }
- assert(plan[17].hard.includes('snow'));assert(!plan[18].stages.listen.includes('snow'));assert(plan[19].taught['grammar:0'].includes('snow'),'optional exposure must not replace normal teaching');
+ assert(!plan[18].stages.listen.includes('snow'));assert(plan[19].taught['grammar:0'].includes('snow'),'optional exposure must not replace normal teaching');
 });
 test('invented spelling distractors are absent and some/any actually contrasts the two forms',()=>{
  const bad=/\b(?:biger|expensiver|expensivest|gooder|badder|goodest|baddest|runing|writeing|makeing|cleanning|sendding|lookking|goed|haved|eated|drinked|buyed|studyed|liveed|studys|watchs|washs|teachs|finishs|childs|womans|mans|tomatos)\b/;
