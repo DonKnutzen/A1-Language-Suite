@@ -44,3 +44,11 @@ Die Reparatur verwendet die vorhandenen Tabellen und eigenen SELECT-/INSERT-/UPD
 Der unveränderte Ausgangsstand `2f5257e` hat im vollständigen Testlauf 22 bestehende Fehler (585 Tests, 563 erfolgreich). Diese betreffen unter anderem Inhalts- und alte Versionsprüfungen und sind von der Sync-Reparatur getrennt zu beurteilen.
 
 Der aktuelle reparierte Stand hat 600 Tests: 578 erfolgreich und dieselben 22 bestehenden Fehler, ohne neu hinzugekommene Fehler. Die gezielte Prüfung oben besteht vollständig (37 Tests). `node tools/verify-cloud-release.cjs` vergleicht nach der Veröffentlichung die ausgelieferten Profil-, Kurs- und Cache-Dateien mit dem lokal geprüften Quellcode.
+
+## Bestenliste mit mehreren Kursen
+
+Die Bestenliste zeigt eine Zeile pro Person und darin je Kurs eine Plakette mit Flagge, Niveau und Prozent (z. B. 🇫🇷 A1 100 % · 🇫🇷 A2 13 %). Sortiert wird nach der Summe aller Kursprozente. Beim Öffnen der Bestenliste veröffentlicht die App alle eigenen Kurse aus der eigenen Cloud-Zeile (inklusive `_suiteCourses`), nicht nur den gerade geöffneten Kurs. Die eigene Zeile wird immer direkt aus den eigenen Cloud-Daten gebildet.
+
+Die produktive Tabelle `leaderboard_entries` hat – wie `course_progress` – vermutlich nur `de`/`fr` erlaubt; Einträge wie `fr-a2` wurden dabei mit SQLSTATE 23514 still verworfen. Abschnitt 4 in `shared/supabase.sql` ersetzt diese Beschränkung durch eine Formatprüfung für alle Kurskennungen und überträgt bereits gespeicherte Fortschritte aller Kurse einmalig in die Bestenliste. Ohne diese Migration sieht jede Person ihre eigenen weiteren Kurse, andere sehen aber nur `de`/`fr`.
+
+Test: `node --test tests/leaderboard.test.cjs`
