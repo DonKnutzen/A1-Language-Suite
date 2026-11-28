@@ -31,10 +31,9 @@
   function decorate({root,practice,lesson,state,save,speak,onUpdate,onStart}){
     if(!practice)return;
     const panel=document.createElement('div');panel.className='lesson-grammar-practice deepening-practice';root.querySelector('#lessonGrammarPage').append(panel);
-    const current=bucket(state,lesson.id,practice.key),checks=window.DE_A1_PAGE_CHECKS;
-    const unitOf=()=>Object.values(window.DE_A1_STUDY.content).flat().find(u=>u.key===practice.key);
-    practice.drillTasks||=practice.tasks;
-    const closingTasks=()=>{const unit=unitOf();return withoutDuplicates(checks?[...Object.values(checks.inline(lesson.id,practice.key)||{}).flat(),...checks.closing(lesson.id,practice.key,unit?window.DE_A1_STUDY.unitTasks(unit):practice.drillTasks)]:practice.tasks);};
+    const current=bucket(state,lesson.id,practice.key);
+    const unitOf=()=>!practice.parts&&unitFor(practice.key);
+    const closingTasks=()=>pageTasks(lesson.id,practice);
     practice.tasks=closingTasks();
     function intro(){
       panel.innerHTML=`<div class="between"><strong>À toi de pratiquer</strong><small>${current.done?'✓ Terminé':(current.session?.ex?.length||practice.tasks.length)+' exercices'}</small></div><button class="soft-btn exercise-start-btn ${current.done?'is-completed':''}" id="topicPracticeStart">${current.done?'Refaire les exercices':current.session?'Continuer les exercices':'Commencer les exercices'}</button><div class="grammar-drill-stage"></div>`;
@@ -51,6 +50,24 @@
       };
     }
     intro();
+  }
+  const unitFor=key=>Object.values(window.DE_A1_STUDY.content).flat().find(u=>u.key===key);
+  // Tasks of one topic page: its former short checks, then a varied selection from the topic pool.
+  // A page that joins several topics takes turns between them, so every topic keeps its questions.
+  function pageTasks(lessonId,practice){
+    if(practice.parts){
+      const lists=practice.parts.map(part=>pageTasks(lessonId,part)),mixed=[];
+      for(let i=0;lists.some(list=>i<list.length);i++)for(const list of lists)if(i<list.length)mixed.push(list[i]);
+      return withoutDuplicates(mixed).slice(0,practice.cap||14);
+    }
+    const checks=window.DE_A1_PAGE_CHECKS,unit=unitFor(practice.key);practice.drillTasks||=practice.tasks;
+    return withoutDuplicates(checks?[...Object.values(checks.inline(lessonId,practice.key)||{}).flat(),...checks.closing(lessonId,practice.key,unit?window.DE_A1_STUDY.unitTasks(unit):practice.drillTasks)]:practice.tasks);
+  }
+  // One practice for a page that joins several topics. It is done once it is passed, or once every
+  // joined topic was already done before the pages were combined.
+  function mergedPractice(page,parts){
+    parts=parts.filter(Boolean);if(!parts.length)return null;if(parts.length===1)return parts[0];
+    return {key:parts.map(part=>part.key).join(' + '),title:page.title,parts,tasks:[]};
   }
   // The former short checks and the topic pool sometimes hold the very same task (same sentence,
   // same answer); one practice asks it only once.
@@ -131,5 +148,5 @@
     }
     menu();
   }
-  window.DE_A1_ASSESSMENTS={spreadAnswers,withoutDuplicates,configure,topicPractice,decorate,practiceState,makeLessonTest,testCount,best,attempted,passedCount,completePassedLessons,introHtml,renderLessonTest,grammarCheckTasks,grammarCheckTried,grammarCheckBest,renderGrammarCheck,courseModuleTasks,renderCourseMenu};
+  window.DE_A1_ASSESSMENTS={spreadAnswers,withoutDuplicates,configure,topicPractice,mergedPractice,pageTasks,decorate,practiceState,makeLessonTest,testCount,best,attempted,passedCount,completePassedLessons,introHtml,renderLessonTest,grammarCheckTasks,grammarCheckTried,grammarCheckBest,renderGrammarCheck,courseModuleTasks,renderCourseMenu};
 })();

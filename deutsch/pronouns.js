@@ -22,7 +22,7 @@
   function guide(speakBtn=()=> ''){
     return `<aside class="pronoun-guide"><strong>sie ou Sie ?</strong><div class="pronoun-examples">${[
       ['sie ist','elle est'],['sie sind','ils / elles sont'],['Sie sind','vous êtes · politesse']
-    ].map(([de,fr])=>`<div class="pronoun-example"><span><strong>${de}</strong> — ${fr}</span>${speakBtn(de)}</div>`).join('')}</div><p><strong>En début de phrase, les trois s’écrivent Sie.</strong> Le verbe et le contexte donnent le sens. Le <strong>Sie de politesse</strong> garde toujours sa majuscule et désigne une ou plusieurs personnes. <strong>ihr</strong> = vous, entre proches (plusieurs personnes).</p></aside>`;
+    ].map(([de,fr])=>`<div class="pronoun-example"><span><strong>${de}</strong> — ${fr}</span>${speakBtn(de)}</div>`).join('')}</div><p>En début de phrase, les trois s’écrivent <strong>Sie</strong> : le verbe et le contexte donnent le sens. <strong>ihr</strong> = vous, entre proches.</p></aside>`;
   }
   window.DE_A1_PRONOUNS={role,hint,guide};
 })();

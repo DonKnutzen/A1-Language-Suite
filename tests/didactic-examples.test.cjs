@@ -29,7 +29,7 @@ test('beginner German grammar has meaningful instructions, close sein contrasts 
  const sein=w.DE_A1_GRAMMAR_DRILLS.topics['sein – conjugaison'].tasks;assert(sein.filter(q=>q.o[q.a]==='sind').every(q=>q.o.includes('seid')));assert(sein.filter(q=>q.o[q.a]==='seid').every(q=>q.o.includes('sind')));
  const names=w.DE_A1_GRAMMAR_DRILLS.topics['heißen et sprechen – conjugaison'].tasks;assert(names.some(q=>q.audio==='Wir heißen Anna und Paul.'));assert(names.some(q=>q.audio==='Sie heißen Weber.'&&q.pronounRole==='formal'));
  assert(w.DE_A1_GRAMMAR_DRILLS.topics['Pronoms personnels'].tasks.every(q=>!q.q.includes('correspond à Vous')));
- f.render(f.lessons[0]);f.view.querySelector('[data-lesson-step="grammar"]').click();assert(!f.view.querySelector('#lessonGrammarPage').textContent.includes('radical arbeit-'));f.view.querySelector('[data-grammar-progress="4"]').click();assert(f.view.querySelector('#lessonGrammarPage').textContent.includes('radical arbeit-'));f.dom.window.close();
+ f.render(f.lessons[0]);f.view.querySelector('[data-lesson-step="grammar"]').click();assert(!f.view.querySelector('#lessonGrammarPage').textContent.includes('radical arbeit-'));f.view.querySelector('[data-grammar-progress="2"]').click();assert(f.view.querySelector('#lessonGrammarPage').textContent.includes('radical arbeit-'));f.dom.window.close();
 });
 test('German possessives cover plural possessions and distinguish his and her using meaningful contexts',()=>{
  const f=fixture('deutsch'),tasks=f.w.DE_A1_GRAMMAR_DRILLS.topics['Possessifs utiles'].tasks;
