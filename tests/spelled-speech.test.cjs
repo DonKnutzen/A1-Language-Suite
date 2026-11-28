@@ -20,3 +20,17 @@ test('spelled names are read as letter names, never with hyphens or "la lettre"'
  assert.equal(spoken.at(-1),'Est-ce que vous venez ? Il y a-t-il emme, a ?');
  dom.window.close();
 });
+test('single alphabet buttons speak only the letter name; V and W use unambiguous German spellings',()=>{
+ const {dom,w}=fixture();
+ for(const p of ['deutsch/pronunciation.js'])w.eval(fs.readFileSync(p,'utf8'));
+ const root=w.document.createElement('div');
+ root.innerHTML=w.DE_A1_PRONUNCIATION.render({id:2,pronunciation:{focus:'Alphabet'}});
+ const de=[...root.querySelectorAll('[data-pron-word]')].map(b=>decodeURIComponent(b.dataset.pronWord));
+ assert.ok(de.length>26);
+ for(const t of de)assert.doesNotMatch(t,/Buchstabe|lettre|\bVau\b|^We$/i);
+ assert.ok(de.includes('fau')&&de.includes('weh'));
+ assert.equal(w.A1Pronunciation.spellParts('VW','de').join(','),'fau,weh');
+ root.innerHTML=w.A1Pronunciation.render({id:2},'fr','de');
+ for(const b of root.querySelectorAll('.alphabet-letter'))assert.doesNotMatch(decodeURIComponent(b.dataset.pronWord),/lettre/i);
+ dom.window.close();
+});

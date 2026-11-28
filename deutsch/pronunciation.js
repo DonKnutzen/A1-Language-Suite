@@ -5,7 +5,7 @@
     let html=A1Pronunciation.render(content,'de','fr');
     if(content.id!==2)return html;
     html=html.replace('pronunciation-panel"','pronunciation-panel pronunciation-alphabet"');
-    const alphabet=`<div class="alphabet-grid">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(letter=>`<button type="button" class="alphabet-letter" data-pron-word="${encodeURIComponent('Der Buchstabe '+letter+'.')}" data-pron-lang="de" aria-label="Écouter ${letter}"><strong>${letter}</strong></button>`).join('')}</div>`;
+    const alphabet=`<div class="alphabet-grid">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(letter=>`<button type="button" class="alphabet-letter" data-pron-word="${encodeURIComponent(A1Pronunciation.deLetterAudio(letter))}" data-pron-lang="de" aria-label="Écouter ${letter}"><strong>${letter}</strong></button>`).join('')}</div>`;
     const ownName='<div class="pronunciation-name"><label for="spellName">Ton nom</label><input class="text-input" id="spellName" value="Martin" maxlength="40" autocomplete="off"><button class="soft-btn" id="spellOwnName">🔊 Écouter mon nom épelé</button><div id="spellFeedback" class="muted" role="status"></div></div>';
     return html.replace('<h4>',alphabet+'<h4>').replace('</details>',ownName+'</details>');
   }
