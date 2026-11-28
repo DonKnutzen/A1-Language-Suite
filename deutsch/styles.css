@@ -1077,3 +1077,8 @@ html.dark-mode .primary-btn.lesson-finale-btn{background:linear-gradient(110deg,
   .lesson-grammar-position{gap:8px;margin-bottom:12px}
   .lesson-grammar-segment{height:44px}
 }
+/* Extra words of the lesson: folded right under the listening quiz, above the full word list */
+.lesson-step-content .lesson-vocabulary-preparation.is-collapsed{margin:18px 0 0;padding-top:12px}
+.lesson-step-content .lesson-vocabulary-preparation.is-collapsed+.lesson-extra-vocabulary{margin-top:12px;padding-top:12px}
+.lesson-step-content .lesson-vocabulary-preparation.is-collapsed>summary{min-height:32px}
+.lesson-step-content .lesson-vocabulary-preparation.is-collapsed[open]>summary{margin-bottom:8px}

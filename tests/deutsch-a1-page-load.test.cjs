@@ -55,7 +55,8 @@ test('every German deepening topic is one open page that ends in one practice bl
    if(!(exercises>=8&&exercises<=LIMITS.exercises))problems.push(`${where}: ${exercises} exercises`);
    const m=measure(page,w);
    if(m.words>LIMITS.words)problems.push(`${where}: ${m.words} words before the practice (max ${LIMITS.words})`);
-   if(m.tables>LIMITS.tables)problems.push(`${where}: ${m.tables} tables`);
+   // Lesson 1 joins two topics per page; each keeps its own table.
+   if(m.tables>(page.querySelector('.grammar-merged')?2:LIMITS.tables))problems.push(`${where}: ${m.tables} tables`);
    if(m.examples>LIMITS.examples)problems.push(`${where}: ${m.examples} example rows`);
    const notes=page.querySelectorAll('.deepening-notes');if(notes.length>1)problems.push(`${where}: ${notes.length} note groups`);
    const next=view.querySelector('#nextGrammarTopic');if(!next)break;next.click();

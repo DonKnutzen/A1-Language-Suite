@@ -54,7 +54,7 @@ for(const course of ['francais','deutsch']){
    assert.equal(!!primer,definition.intro.length>0);if(primer){assert(!primer.closest('details'));assert(primer.compareDocumentPosition(quiz)&w.Node.DOCUMENT_POSITION_FOLLOWING);assert(primer.textContent.split(/\s+/).length<170);assert(!primer.querySelector('dl,table'));}
    const glossary=view.querySelector('details.lesson-extra-vocabulary');if(glossary){assert(!glossary.open);assert(glossary.querySelector('dl'));assert(!glossary.querySelector('.lesson-foundation-rule'));assert(quiz.compareDocumentPosition(glossary)&w.Node.DOCUMENT_POSITION_FOLLOWING);glossary.querySelector('summary').click();assert(glossary.open);}
    const count=holder.querySelectorAll('details.grammar-detail').length;
-   view.querySelector('[data-lesson-step="grammar"]').click();const buttons=[...view.querySelectorAll('[data-grammar-progress]')];assert.equal(buttons.length,count+(course==='francais'&&l.id===1?1:0));
+   view.querySelector('[data-lesson-step="grammar"]').click();const buttons=[...view.querySelectorAll('[data-grammar-progress]')];const joined=(w.DE_A1_STUDY?.pageGroups?.[l.id]||[]).reduce((n,g)=>n+g.parts.length-1,0);assert.equal(buttons.length,count-joined+(course==='francais'&&l.id===1?1:0));
    const seen=new Set();
    for(let i=0;i<buttons.length;i++){
     view.querySelector(`[data-grammar-progress="${i}"]`).click();assert(!view.querySelector('details.lesson-foundations'));assert(!view.querySelector('.lesson-foundations.is-intro'));

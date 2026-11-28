@@ -1461,7 +1461,7 @@
         "Poser les premières questions": [
           {
             "title": "Répondre avec oui ou non",
-            "rule": "Dans une question sans mot interrogatif, le verbe vient avant le sujet. Nein signifie non. Pour rendre la réponse négative, utilise nicht; sa place dépend ici de ce que tu nies.",
+            "rule": "Sans mot interrogatif, le verbe vient en premier. Nein = non ; nicht = ne … pas.",
             "examples": [
               [
                 "Wohnen Sie in Paris? — Nein, ich wohne nicht in Paris.",
@@ -1471,7 +1471,7 @@
           },
           {
             "title": "Vous : Sie ou Ihnen ?",
-            "rule": "Sie est la forme de politesse. Dans la formule Wie geht es Ihnen?, Ihnen désigne aussi la personne à qui tu parles : c’est le pronom au datif, pas un possessif. Apprends cette question comme un bloc; la traduction française ne montre pas ce changement.",
+            "rule": "Dans Wie geht es Ihnen?, Ihnen = vous (politesse). Apprends cette question comme un bloc.",
             "examples": [
               [
                 "Wie geht es Ihnen? — Gut, danke.",
@@ -1483,7 +1483,7 @@
         "sein": [
           {
             "title": "Être à la maison",
-            "rule": "Zu Hause (aussi zuhause) indique le lieu où l’on est : à la maison. Apprends les deux mots ensemble.",
+            "rule": "Zu Hause = à la maison (le lieu où l’on est).",
             "examples": [
               [
                 "Ich bin zu Hause.",
@@ -1493,7 +1493,7 @@
           },
           {
             "title": "Dire son âge",
-            "rule": "Pour l’âge, l’allemand utilise sein, pas haben : Ich bin … Jahre alt. Le français utilise avoir. Le nombre change, mais le modèle reste le même.",
+            "rule": "L’âge se dit avec sein (pas avoir) : Ich bin … Jahre alt.",
             "examples": [
               [
                 "Ich bin dreißig Jahre alt.",
@@ -2822,11 +2822,13 @@
     const hint=en?'This list is for reference and orientation. You will learn the words step by step through the examples and exercises in this lesson. You do not need to memorise them in advance.':course==='fr'?'Diese Liste dient zur Orientierung und zum Nachschlagen. Du lernst die Wörter im Verlauf der Lektion Schritt für Schritt anhand von Beispielen und Übungen. Du musst sie nicht vorab auswendig lernen.':'Cette liste sert de repère et de référence. Tu apprendras les mots progressivement, avec les exemples et les exercices de la leçon. Tu n’as pas besoin de les mémoriser à l’avance.';
     return `<details class="lesson-extra-vocabulary" data-foundation-words="${course}-${Number(id)}" data-i18n-ignore><summary>${title}</summary><p class="muted">${hint}</p>${vocabularyRows(course,regular)}</details>`;
   }
-  function preparationHtml(course,id,stage){
+  function preparationHtml(course,id,stage,{collapsed=false}={}){
     const plan=window.A1LessonVocabularyPlan?.[course]?.[id];
     const targets=stage==='hard'?plan?.hard:plan?.stages[stage];if(!targets?.length)return '';
     const bank=vocabularyBank(course),en=course==='fr'&&window.A1Profile?.getUiLang()==='en';
     const title=en?(stage==='hard'?'Additional words for the finale':'Words for this activity'):course==='fr'?(stage==='hard'?'Zusätzliche Wörter für das Finale':'Weitere Vokabeln für die Übung'):(stage==='hard'?'Mots supplémentaires pour la finale':'Mots supplémentaires de cette leçon');
+    // Folded under the listening quiz: the words stay one tap away without lengthening the page.
+    if(collapsed)return `<details class="lesson-extra-vocabulary lesson-vocabulary-preparation is-collapsed" data-vocabulary-stage="${esc(stage)}" data-i18n-ignore><summary>${title}</summary>${vocabularyRows(course,bank,targets)}</details>`;
     return `<section class="lesson-extra-vocabulary lesson-vocabulary-preparation" data-vocabulary-stage="${esc(stage)}" data-i18n-ignore><h4>${title}</h4>${vocabularyRows(course,bank,targets)}</section>`;
   }
   function hardInstructionsHtml(course,data){

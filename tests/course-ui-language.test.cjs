@@ -20,7 +20,7 @@ test('all 24 German lessons keep vocabulary, audio labels, grammar and Hard Mode
   f.render(l);noEnglish(view);
   const list=view.querySelector('[data-foundation-words]');assert(list?.textContent.includes('Liste de mots de la leçon'));
   for(const b of view.querySelectorAll('[data-vocabulary-audio]'))assert(b.getAttribute('aria-label').startsWith('Écouter en allemand'));
-  const prep=view.querySelector('[data-vocabulary-stage="listen"]');if(prep)assert(prep.querySelector('h4').textContent==='Mots supplémentaires de cette leçon');
+  const prep=view.querySelector('[data-vocabulary-stage="listen"]');if(prep)assert(prep.querySelector('h4,summary').textContent==='Mots supplémentaires de cette leçon');
   view.querySelector('[data-lesson-step="grammar"]').click();
   for(const b of [...view.querySelectorAll('[data-grammar-progress]')]){b.click();noEnglish(view);}
   const host=w.document.createElement('div');host.innerHTML=w.A1LessonFoundations.preparationHtml('de',l.id,'hard');noEnglish(host);

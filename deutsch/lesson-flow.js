@@ -88,7 +88,30 @@
       const index=l.id===2?0:grammarPages.length-1;
       grammarPages[index].html+=`<div class="lesson-pronunciation-bonus">${pronunciation}</div>`;
     }
-    const grammarPractices=grammarPages.map(page=>DE_A1_ASSESSMENTS.topicPractice(page));
+    // Lesson 1 opens with three calm pages instead of six: related topics share one page and one practice.
+    const pageGroups=window.DE_A1_STUDY?.pageGroups?.[l.id];
+    if(pageGroups)grammarPages.splice(0,grammarPages.length,...mergePages(grammarPages,pageGroups));
+    const grammarPractices=grammarPages.map(page=>page.parts?DE_A1_ASSESSMENTS.mergedPractice(page,page.parts.map(part=>DE_A1_ASSESSMENTS.topicPractice(part))):DE_A1_ASSESSMENTS.topicPractice(page));
+    function mergePages(pages,groups){
+      const used=new Set(groups.flatMap(group=>group.parts.map(part=>part.index)));
+      const merged=groups.map(group=>{
+        const parts=group.parts.filter(part=>pages[part.index]);if(!parts.length)return null;
+        const holder=document.createElement('div'),notes=[];let notesHost=null;
+        const sections=parts.map(part=>{
+          const page=pages[part.index];
+          holder.innerHTML=window.A1LessonFoundations?.enhance('de',l.id,page.title,page.html)||page.html;
+          // All "good to know" notes of the page are gathered once, after the explanations.
+          holder.querySelectorAll('.lesson-foundations.is-topic').forEach(el=>{notesHost||=el.cloneNode(false);notes.push(...el.querySelectorAll(':scope>.lesson-foundation-rule'));el.remove();});
+          const detail=holder.querySelector('details.grammar-detail'),body=detail?.querySelector(':scope>.grammar-detail-body');
+          const inner=body?body.innerHTML:detail?.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,'')||'';
+          const rest=[...holder.children].filter(el=>el!==detail).map(el=>el.outerHTML).join('');
+          return `<section class="grammar-subtopic"><h4 class="grammar-subtopic-title">${esc(part.label)}</h4>${inner}${rest}</section>`;
+        }).join('');
+        if(notesHost)notesHost.append(...notes);const noteHtml=notesHost?.outerHTML||'';
+        return {title:group.title,html:`<details class="grammar-detail grammar-merged"><summary>${esc(group.title)}</summary><div class="grammar-detail-body">${sections}${noteHtml}</div></details>`,parts:parts.map(part=>pages[part.index])};
+      }).filter(Boolean);
+      return [...merged,...pages.filter((_,i)=>!used.has(i))];
+    }
     function remember(mode='overview'){
       p.resume={step:activeStep,grammarIndex,audioPage,mode,topicTitle:activeStep==='grammar'?grammarPages[grammarIndex]?.title:null,practiceKey:activeStep==='grammar'?grammarPracticeKey(grammarIndex)||null:null};
       state.lastLessonId=l.id;save();
@@ -97,7 +120,9 @@
     function grammarPracticeKey(i){return grammarPractices[i]?.key;}
     function grammarTopicDone(i){
       const key=grammarPracticeKey(i);
-      return key?state.lessonGrammarPractice?.[l.id]?.[key]?.done===true:Array.isArray(p.grammarReadPages)&&p.grammarReadPages.includes(i);
+      const done=k=>state.lessonGrammarPractice?.[l.id]?.[k]?.done===true;
+      if(key&&grammarPractices[i].parts&&grammarPractices[i].parts.every(part=>done(part.key)))return true;
+      return key?done(key):Array.isArray(p.grammarReadPages)&&p.grammarReadPages.includes(i);
     }
     function markGrammarRead(){
       if(grammarPracticeKey(grammarIndex)||grammarTopicDone(grammarIndex))return;
@@ -232,7 +257,7 @@
       const heardSet=new Set(p.heardPhrases);
       const corePhrases=`<section class="lesson-core-phrases"><div class="between"><h3>${esc(L.audioExamples)}</h3><small class="lesson-audio-page">${heardCount()} / ${l.phrases.length} écoutés</small></div><button type="button" class="soft-btn lesson-audio-all" id="playAllPhrases">▶ Tout écouter</button><div class="lesson-audio-rows" id="lessonAudioRows">${l.phrases.map(([target,native],i)=>{return `<div class="phrase-row lesson-core-phrase ${heardSet.has(target)?'is-heard':''}" data-core-row="${i}"><div><strong>${esc(target)}</strong><small>${esc(native)}</small></div>${opts.speakBtn(target).replace('<button ',`<button data-core-phrase-index="${i}" `)}</div>`;}).join('')}</div>${audioPageCount>1?`<div class="lesson-audio-pager"><button type="button" class="primary-btn lesson-audio-switch" id="switchAudioPage" aria-controls="lessonAudioRows"></button></div>`:''}</section>`;
       let body='';
-      if(activeStep==='listen')body=`${opts.goalsHtml||opts.introHtml||''}<section class="card lesson-step-content">${corePhrases}${window.A1LessonFoundations?.render('de',l.id)||''}${window.A1LessonFoundations?.preparationHtml('de',l.id,'listen')||''}<div class="lesson-listening-practice">${p.quizDone?`<p class="muted">Meilleur résultat : ${best()} %</p>`:''}${!p.quizDone?'<small class="exercise-entry-hint">10 questions rapides</small>':''}<button class="primary-btn exercise-start-btn ${p.quizDone?'is-completed':''}" id="startQuiz">${p.quizDone?`<span class="exercise-completed-mark" aria-hidden="true">✓</span><span class="exercise-entry-copy"><span>10 questions terminées</span><small>Refaire les exercices ↻</small></span>`:p.session?'Continuer le quiz':'Commencer le quiz'}</button></div>${window.A1LessonFoundations?.vocabularyHtml('de',l.id,l.phrases)||''}</section>`;
+      if(activeStep==='listen')body=`${opts.goalsHtml||opts.introHtml||''}<section class="card lesson-step-content">${corePhrases}${window.A1LessonFoundations?.render('de',l.id)||''}<div class="lesson-listening-practice">${p.quizDone?`<p class="muted">Meilleur résultat : ${best()} %</p>`:''}${!p.quizDone?'<small class="exercise-entry-hint">10 questions rapides</small>':''}<button class="primary-btn exercise-start-btn ${p.quizDone?'is-completed':''}" id="startQuiz">${p.quizDone?`<span class="exercise-completed-mark" aria-hidden="true">✓</span><span class="exercise-entry-copy"><span>10 questions terminées</span><small>Refaire les exercices ↻</small></span>`:p.session?'Continuer le quiz':'Commencer le quiz'}</button></div>${window.A1LessonFoundations?.preparationHtml('de',l.id,'listen',{collapsed:true})||''}${window.A1LessonFoundations?.vocabularyHtml('de',l.id,l.phrases)||''}</section>`;
       if(activeStep==='grammar')body=`<section class="card lesson-step-content"><div class="lesson-grammar-position"><nav class="lesson-grammar-progress" aria-label="Progression en grammaire">${grammarPages.map((page,i)=>`<button type="button" class="lesson-grammar-segment ${i===grammarIndex?'active':''} ${grammarTopicDone(i)?'done':''}" data-grammar-progress="${i}" aria-controls="lessonGrammarPage" aria-label="${esc(page.title)}${grammarTopicDone(i)?' · terminé':''}${i===grammarIndex?' · actuel':''}" ${i===grammarIndex?'aria-current="step"':''}><span class="lesson-topic-number" aria-hidden="true">${grammarTopicDone(i)?'✓':''}</span></button>`).join('')}</nav><small aria-label="Thème ${grammarIndex+1} / ${grammarPages.length}">${grammarIndex+1} / ${grammarPages.length}</small></div><div id="lessonGrammarPage">${window.A1LessonFoundations?.enhance('de',l.id,grammarPages[grammarIndex].title,grammarPages[grammarIndex].html,grammarIndex)||grammarPages[grammarIndex].html}</div></section>`;
       if(activeStep==='grammar-check')body=`<section class="card lesson-step-content"><h3>Test final</h3><p class="muted">${DE_A1_ASSESSMENTS.grammarCheckTasks().length} questions sur les pronoms et le présent : sein, kommen, wohnen, arbeiten, heißen et sprechen.</p>${DE_A1_ASSESSMENTS.grammarCheckTried(state)?`<p class="muted">Meilleur résultat : ${DE_A1_ASSESSMENTS.grammarCheckBest(state)} %</p>`:''}<button class="primary-btn exercise-start-btn ${DE_A1_ASSESSMENTS.grammarCheckTried(state)?'is-completed':''}" id="startGrammarCheck">${DE_A1_ASSESSMENTS.grammarCheckTasks().length} questions · Commencer</button></section>`;
       if(activeStep==='check')body=`<section class="card lesson-step-content">${opts.masteryHtml||''}<button class="primary-btn lesson-finale-btn ${masteryAttempted()?'is-completed':''}" id="startMasteryOverview" ${!checkReady()?'disabled':''}>${masteryAttempted()?'Refaire le bilan':'Commencer le bilan'}</button>${!checkReady()?`<p class="muted">Termine les exercices de vocabulaire et la compréhension orale pour commencer le bilan.</p>`:''}${complete()?`<div class="spacer"></div><button class="secondary-btn" id="nextLessonFromCheck">${esc(l.id<opts.lessonCount?L.next:L.all)}</button>`:''}</section>`;
@@ -377,6 +402,10 @@
     const position=opts.resume?resumePosition(l,state):{step:'listen'};
     activeStep=steps.some(([id])=>id===position.step)||['speak','write'].includes(position.step)?position.step:position.step==='grammar-check'?'comprehension':'listen';
     grammarIndex=Number.isInteger(position.grammarIndex)?Math.max(0,Math.min(grammarPages.length-1,position.grammarIndex)):0;
+    if(position.topicTitle&&grammarPages[grammarIndex]?.title!==position.topicTitle){
+      const holder=grammarPages.findIndex(page=>page.title===position.topicTitle||page.parts?.some(part=>part.title===position.topicTitle));
+      if(holder>=0)grammarIndex=holder;
+    }
     audioPage=Number.isInteger(position.audioPage)?Math.max(0,Math.min(audioPageCount-1,position.audioPage)):0;
     if(position.nextIncomplete&&activeStep==='grammar'){
       const first=grammarPages.findIndex((_,i)=>!grammarTopicDone(i));
