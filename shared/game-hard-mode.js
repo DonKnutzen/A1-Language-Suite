@@ -17,7 +17,8 @@ const en=()=>window.A1Profile?.getUiLang?.()==='en';
 // Interface text: German for the French course, French for the German course, English when chosen.
 const T=(de,english,fr)=>en()?english:C().ui==='fr'?fr:de;
 const LEARN=new Set(['memory','numbers','spell','clock']);
-const MAX_MAGIC_GAPS=6,MAX_PLAYS=3;
+// Magic gaps: two sheets with two gaps each. Radio quiz: at most three questions per recording.
+const MAX_MAGIC_GAPS=4,MAX_RADIO_QUESTIONS=3,MAX_PLAYS=3;
 // Radio quiz without typing: numbers and times use an on-screen keypad (no phone keyboard), everything else answer cards.
 const keypadKind=q=>q.type!=='listen-text'?null:q.policy?.format==='time'?'time':['number','phone'].includes(q.policy?.format)||q.answers.every(x=>/^\d+$/.test(String(x).trim()))?'digits':null;
 const GAMES={
@@ -172,12 +173,12 @@ function build(courseKey,id){course=courseKey;const data=COURSES[courseKey].cont
  // String game: six pairs from the lesson's own category (see STRINGS); the test's gaps all stay in the other games.
  const strings=stringGame(courseKey,id);if(strings){pages.push({key:'match',ids:[tasks.length]});tasks.push(strings);}
  if(orderIds.length)pages.push({key:'order',ids:orderIds});
- // Magic gaps: at most MAX_MAGIC_GAPS of the remaining gaps (3 sheets with 2 gaps), each in its own sentence.
+ // Magic gaps: at most MAX_MAGIC_GAPS of the remaining gaps (2 sheets with 2 gaps), each in its own sentence.
  const open=data.gaps.map((_,n)=>n).filter(n=>!used.has(n)&&sentences.some(x=>gapIds(x).includes(n))),picked=new Set(shuffle(open).slice(0,MAX_MAGIC_GAPS));
  const textIds=[];data.gaps.forEach((g,n)=>{if(!picked.has(n))return;const s=sentences.find(x=>gapIds(x).includes(n));if(!s)return;textIds.push(tasks.length);tasks.push({type:'text',sentence:fill(s,data,n),hint:g.hint||'',answers:g.answers,policy:{strictAccents:!!g.strictAccents},gaps:[n],title:['Lücke füllen','Fill the gap','Complète le trou'],skills:[g.hint].filter(Boolean)});});
  for(let k=0;k<textIds.length;k+=2)pages.push({key:'text',ids:textIds.slice(k,k+2)});
  // Radio quiz: all recordings on one page.
- const listenIds=[];(data.listening||[]).forEach((block,b)=>block.questions.forEach(q=>{listenIds.push(tasks.length);tasks.push(q.options?{type:'choice',block:b,q:q.q,options:q.options,answers:q.answers,title:[q.q],skills:q.skills||[]}:{type:'listen-text',block:b,q:q.q,answers:q.answers,policy:{format:q.format,strictAccents:!!q.strictAccents},title:[q.q],skills:q.skills||[]});}));
+ const listenIds=[];(data.listening||[]).forEach((block,b)=>block.questions.slice(0,MAX_RADIO_QUESTIONS).forEach(q=>{listenIds.push(tasks.length);tasks.push(q.options?{type:'choice',block:b,q:q.q,options:q.options,answers:q.answers,title:[q.q],skills:q.skills||[]}:{type:'listen-text',block:b,q:q.q,answers:q.answers,policy:{format:q.format,strictAccents:!!q.strictAccents},title:[q.q],skills:q.skills||[]});}));
  if(listenIds.length)pages.push({key:'listening',ids:listenIds,blocks:(data.listening||[]).map((_,b)=>b)});
  return {tasks,pages,version:data.version};}
 
@@ -200,7 +201,9 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy}){
  if(a?.content?.tasks&&a.phase==='running'){
   const T0=a.content.tasks,textIdx=T0.map((q,i)=>q.type==='text'?i:-1).filter(i=>i>=0),kept=textIdx.filter(i=>a.checked?.[i]);
   for(const i of textIdx)if(!a.checked?.[i]&&kept.length<MAX_MAGIC_GAPS)kept.push(i);
-  const drop=textIdx.filter(i=>!kept.includes(i)).sort((x,y)=>y-x);
+  // Unchecked radio questions beyond the third of a recording leave older drafts as well.
+  const asked={},extra=T0.map((q,i)=>{if(q.block===undefined)return -1;const n=asked[q.block]=(asked[q.block]??-1)+1;return n>=MAX_RADIO_QUESTIONS&&!a.checked?.[i]?i:-1;}).filter(i=>i>=0);
+  const drop=[...textIdx.filter(i=>!kept.includes(i)),...extra].sort((x,y)=>y-x);
   for(const k of drop){for(const key of ['answers','checked','solved','firstCorrect','hints','orders'])a[key]?.splice(k,1);T0.splice(k,1);
    const game={};for(const [g,v] of Object.entries(a.game||{}))if(Number(g)!==k)game[Number(g)>k?Number(g)-1:g]=v;a.game=game;
    a.retryIds=(a.retryIds||[]).filter(i=>i!==k).map(i=>i>k?i-1:i);
