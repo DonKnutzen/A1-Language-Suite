@@ -3,7 +3,7 @@ window.DE_A1_STUDY_CONTENT = {
   "1": [
     {
       "title": "Se présenter",
-      "rule": "Dans une déclaration, le verbe conjugué occupe le deuxième groupe, pas forcément le deuxième mot. **heißen** donne le nom, **kommen aus** l’origine, **wohnen in** la ville et **sprechen** la langue. Après ich : heiße, komme, wohne, spreche. Le nom des langues prend une majuscule.",
+      "rule": "Dans une déclaration, le verbe conjugué est en deuxième position (2e élément de la phrase, pas forcément le 2e mot). **heißen** donne le nom, **kommen aus** l’origine, **wohnen in** la ville et **sprechen** la langue. Après ich : heiße, komme, wohne, spreche. Le nom des langues prend une majuscule.",
       "rows": [
         [
           "Ich |heiße| Claire.",
@@ -134,7 +134,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Poser les premières questions",
-      "rule": "Avec un mot interrogatif : **Wie / Woher / Wo + verbe + Sie**. Avec **Sie**, le verbe a généralement la forme en -en (heißen, kommen) ; **Sie sind** est une exception.",
+      "rule": "Les mots interrogatifs : **wie** = comment, **woher** = d’où, **wo** = où, **welche** = quel(le)s. Ordre : **mot interrogatif + verbe + Sie** (Wie heißen Sie ?). Avec **Sie** (vous de politesse), le verbe a la forme en -en : heißen, kommen, wohnen, sprechen. Seule exception : sein → **Sie sind**.",
       "rows": [
         [
           "Wie |heißen| Sie?",
@@ -458,7 +458,7 @@ window.DE_A1_STUDY_CONTENT = {
   "3": [
     {
       "title": "Construire les nombres",
-      "rule": "De 13 à 19 : unité + **zehn**, avec sechzehn et siebzehn. À partir de 21 : **unité + und + dizaine**, en un seul mot : 31 = einunddreißig. Pour un téléphone, annonce les chiffres un par un.",
+      "rule": "De 13 à 19 : unité + **zehn** (dreizehn = 13). Attention : **sechzehn** (pas sechszehn) et **siebzehn** (pas siebenzehn) raccourcissent l’unité. À partir de 21 : **unité + und + dizaine**, en un seul mot : 31 = einunddreißig. Pour un téléphone, annonce les chiffres un par un.",
       "rows": [
         [
           "|dreizehn|",
@@ -1381,7 +1381,7 @@ window.DE_A1_STUDY_CONTENT = {
   "7": [
     {
       "title": "Prix et quantités",
-      "rule": "Pour un prix : **Wie viel kostet … ?**, ou **kosten** avec un sujet pluriel. En magasin, 19,95 Euro peut se lire neunzehn Euro fünfundneunzig. La virgule sépare euros et centimes. Pour une liste : quantité + produit + prix.",
+      "rule": "Pour un prix : **Wie viel kostet … ?** (une chose) ; pour plusieurs choses : **Wie viel kosten die Äpfel?** En magasin, 19,95 Euro peut se lire neunzehn Euro fünfundneunzig. La virgule sépare euros et centimes. Pour une liste : quantité + produit + prix.",
       "rows": [
         [
           "Das kostet |zwanzig| Euro.",
@@ -1751,7 +1751,7 @@ window.DE_A1_STUDY_CONTENT = {
   "9": [
     {
       "title": "Expliquer un chemin",
-      "rule": "Avec Sie, la consigne commence par **Gehen Sie / Nehmen Sie**. Geradeaus = tout droit ; links = à gauche ; rechts = à droite. **zuerst**, puis **dann** mettent les étapes dans l’ordre. zum Bahnhof = à la gare, zur Post = à la poste.",
+      "rule": "Avec Sie, la consigne commence par **Gehen Sie / Nehmen Sie**. Geradeaus = tout droit ; links = à gauche ; rechts = à droite. **zuerst** (= d’abord), puis **dann** (= ensuite) mettent les étapes dans l’ordre. zum Bahnhof = à la gare, zur Post = à la poste.",
       "rows": [
         [
           "Gehen Sie |geradeaus|.",
@@ -2109,7 +2109,7 @@ window.DE_A1_STUDY_CONTENT = {
   "11": [
     {
       "title": "Parler du cours",
-      "rule": "**seit + présent** décrit ce qui a commencé avant et continue : Ich lerne seit sechs Monaten Deutsch. **seit** = depuis ; **vor** = il y a, pour un moment passé. Le cours peut être **am Vormittag**, **am Nachmittag** ou **am Abend**. Wie lange? demande la durée.",
+      "rule": "**seit + présent** décrit ce qui a commencé avant et continue : Ich lerne seit sechs Monaten Deutsch. **seit** = depuis ; **vor** = il y a, pour un moment passé : vor zwei Jahren = il y a deux ans. Le cours peut être **am Vormittag**, **am Nachmittag** ou **am Abend**. Wie lange? demande la durée.",
       "rows": [
         [
           "Der Kurs ist am |Vormittag|.",
@@ -2676,7 +2676,7 @@ window.DE_A1_STUDY_CONTENT = {
   "14": [
     {
       "title": "Décrire des symptômes",
-      "rule": "Avec les symptômes : **Ich habe + nom**. Avec un état : **Ich bin krank / müde**. Depuis hier = **seit gestern**, depuis deux jours = seit zwei Tagen. Pour la durée : Seit wann? ou Wie lange?",
+      "rule": "Avec les symptômes : **Ich habe + nom**. Avec un état : **Ich bin krank / müde** (= je suis malade / fatigué·e). Depuis hier = **seit gestern**, depuis deux jours = seit zwei Tagen. Pour la durée : Seit wann? ou Wie lange?",
       "rows": [
         [
           "Ich habe |Fieber|.",
@@ -2938,7 +2938,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Répondre à une invitation",
-      "rule": "Remercie : **Vielen Dank für die Einladung**. Accepte : Ich komme gern ; ou refuse : Leider kann ich nicht kommen. Pour expliquer : **Ich muss arbeiten**. Avec mitbringen, **mit** reste à la fin : Ich bringe einen Kuchen mit.",
+      "rule": "Remercie : **Vielen Dank für die Einladung**. Accepte : Ich komme gern ; ou refuse : Leider kann ich nicht kommen (**leider** = malheureusement). Pour expliquer : **Ich muss arbeiten**. Avec mitbringen, **mit** reste à la fin : Ich bringe einen Kuchen mit.",
       "rows": [
         [
           "Ich bringe einen |Kuchen| mit.",
@@ -3421,7 +3421,7 @@ window.DE_A1_STUDY_CONTENT = {
   "18": [
     {
       "title": "Comprendre les consignes",
-      "rule": "Repère d’abord **l’action demandée** : lesen, hören, schreiben, ankreuzen. Avec Sie, la consigne commence par le verbe conjugué. **Kreuzen Sie … an** vient de ankreuzen : le préfixe se place à la fin.",
+      "rule": "Repère d’abord **l’action demandée** : lesen (lire), hören (écouter), schreiben (écrire), ankreuzen (cocher). Avec Sie, la consigne commence par le verbe conjugué. **Kreuzen Sie … an** vient de ankreuzen : le préfixe se place à la fin.",
       "rows": [
         [
           "|Lesen| Sie den Text.",
@@ -3514,7 +3514,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Décrire une méthode simple",
-      "rule": "**zuerst** = d’abord ; **dann** = ensuite. Après ces mots, le verbe conjugué précède ich. Pour un message court : **environ trente mots**, **les trois points demandés**, **salutation et formule de fin**. Il s’agit de préparer les formats du PDF, pas de promettre une note officielle.",
+      "rule": "**zuerst** = d’abord ; **dann** = ensuite. Après ces mots, le verbe conjugué précède ich. Pour un message court : **environ trente mots**, **les trois points demandés**, **salutation et formule de fin**. Ces exercices préparent au format de l’examen Start Deutsch 1 ; ils ne donnent pas de note officielle.",
       "rows": [
         [
           "Zuerst |lese| ich die Aufgabe.",
@@ -3648,7 +3648,7 @@ window.DE_A1_STUDY_CONTENT = {
   "19": [
     {
       "title": "Nommer les douleurs",
-      "rule": "Au singulier : **… tut weh** ; au pluriel : **… tun weh**. Le possessif dépend aussi du genre : Mein Kopf tut weh, Meine Hand tut weh, Meine Beine tun weh. Le sujet est la partie du corps. Autre possibilité : Ich habe Kopfschmerzen. Depuis hier se dit seit gestern.",
+      "rule": "**wehtun** = faire mal. Au singulier : **… tut weh** ; au pluriel : **… tun weh**. Le possessif dépend aussi du genre : Mein Kopf tut weh, Meine Hand tut weh, Meine Beine tun weh. Le sujet est la partie du corps. Autre possibilité : Ich habe Kopfschmerzen. Depuis hier se dit seit gestern.",
       "rows": [
         [
           "Mein Kopf |tut| weh.",
@@ -3864,7 +3864,7 @@ window.DE_A1_STUDY_CONTENT = {
   "20": [
     {
       "title": "Décrire la météo",
-      "rule": "**Es ist …** décrit un état : kalt, warm, sonnig, windig. Pour une action : Es regnet / Es schneit. Après Heute ou Morgen, le verbe reste en deuxième position : Heute ist es kalt.",
+      "rule": "**Es ist …** décrit un état : kalt (froid), warm (chaud), sonnig (ensoleillé), windig (venteux). Pour une action : Es regnet (il pleut) / Es schneit (il neige). Après Heute ou Morgen, le verbe reste en deuxième position : Heute ist es kalt.",
       "rows": [
         [
           "Heute ist es |kalt|.",
@@ -4404,7 +4404,7 @@ window.DE_A1_STUDY_CONTENT = {
   "23": [
     {
       "title": "À la poste et au guichet",
-      "rule": "**Ich brauche …** demande un objet ou un document. Briefmarke = timbre ; Formular = formulaire ; Ausweis = pièce d’identité. Pour demander où : **Wo bekomme ich … ?**. Pour signer : Wo muss ich unterschreiben?",
+      "rule": "**Ich brauche …** demande un objet ou un document. Briefmarke = timbre ; Formular = formulaire ; Ausweis = pièce d’identité. Pour demander où : **Wo bekomme ich … ?** (**bekommen** = obtenir, recevoir ; ce n’est pas « devenir »). Pour signer : Wo muss ich unterschreiben?",
       "rows": [
         [
           "Ich brauche eine |Briefmarke|.",
@@ -4587,7 +4587,7 @@ window.DE_A1_STUDY_CONTENT = {
   "24": [
     {
       "title": "Répondre et se faire comprendre",
-      "rule": "Pour te présenter, reprends **nom + origine + ville + langue**. Pose ensuite une question avec Wie, Wo ou Woher. Si tu ne comprends pas : Können Sie das bitte wiederholen? **und** ajoute une information, **aber** marque une opposition.",
+      "rule": "Pour te présenter, reprends **nom + origine + ville + langue**. Pose ensuite une question avec Wie (comment), Wo (où) ou Woher (d’où). Si tu ne comprends pas : Können Sie das bitte wiederholen? Pour relier deux idées : **und** (= et) ajoute une information, **aber** (= mais) marque une opposition.",
       "rows": [
         [
           "Wie |heißen| Sie?",
@@ -4720,7 +4720,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Préparer un message complet",
-      "rule": "Pour le format du PDF, écris **environ trente mots** en répondant aux **trois points**. Ajoute une salutation et une formule de fin. Le modèle répond à une invitation : remercie, donne un jour et une heure, puis pose une question.",
+      "rule": "Comme à l’examen Start Deutsch 1, écris **environ trente mots** en répondant aux **trois points**. Ajoute une salutation et une formule de fin. Le modèle répond à une invitation : remercie, donne un jour et une heure, puis pose une question.",
       "rows": [
         [
           "Ich komme am |Samstag| um sechs Uhr.",

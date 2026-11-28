@@ -121,7 +121,13 @@
 #lessonGrammarPage.deepening-tidy .study-matrix th,#lessonGrammarPage.deepening-tidy .study-matrix td{padding:8px 6px}
 #lessonGrammarPage.deepening-tidy .study-matrix .say-word{padding:4px 7px;gap:4px;font-size:.92rem}
 #lessonGrammarPage.deepening-tidy .study-matrix .say-word .tidy-speaker{width:11px;height:11px}
-@media(max-width:420px){#lessonGrammarPage.deepening-tidy .study-matrix .say-word .tidy-speaker{display:none}#lessonGrammarPage.deepening-tidy .study-matrix .say-word{padding:4px 6px}}
+/* Narrow phones: keep the speaker visible (it signals that the form can be played) and put it under the word, so long forms like "arbeitest" still fit */
+@media(max-width:420px){
+  #lessonGrammarPage.deepening-tidy .study-matrix th,#lessonGrammarPage.deepening-tidy .study-matrix td{padding:6px 2px}
+  #lessonGrammarPage.deepening-tidy .study-matrix thead th{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:.74rem}
+  #lessonGrammarPage.deepening-tidy .study-matrix .say-word{flex-direction:column;justify-content:center;gap:1px;width:100%;max-width:100%;padding:4px 2px;font-size:.86rem;text-align:center}
+  #lessonGrammarPage.deepening-tidy .study-matrix .say-word .tidy-speaker{display:block;width:11px;height:11px}
+}
 #lessonGrammarPage.deepening-tidy .lesson-pronunciation-bonus,#lessonGrammarPage.deepening-tidy .grammar-detail+.grammar-detail{margin-top:var(--tidy-gap)}
 #lessonGrammarPage.deepening-tidy .tidy-speaker{flex:none}
 #lessonGrammarPage.deepening-tidy .study-number-table .say-word{width:100%;justify-content:space-between}
@@ -157,3 +163,10 @@
 #lessonGrammarPage.deepening-tidy .deepening-block dl{padding:0;border:0;border-radius:0;background:none}
 /* The one practice block closes the page */
 #lessonGrammarPage.deepening-tidy>.deepening-practice{margin-top:var(--tidy-gap);padding-top:18px;border-top:1px solid var(--line)}
+
+/* "Mots utiles": folded by default, opened with one tap; same quiet label as the other sub-headings */
+#lessonGrammarPage.deepening-tidy details.deepening-words{padding:0;margin:var(--tidy-gap) 0 0;border-top:1px solid var(--line)}
+#lessonGrammarPage.deepening-tidy details.deepening-words>summary{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:10px 0;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;list-style:none}
+#lessonGrammarPage.deepening-tidy details.deepening-words>summary::-webkit-details-marker{display:none}
+#lessonGrammarPage.deepening-tidy details.deepening-words>summary::after{content:'▸';margin-left:auto;font-size:1rem;transition:transform .15s}
+#lessonGrammarPage.deepening-tidy details.deepening-words[open]>summary::after{transform:rotate(90deg)}
