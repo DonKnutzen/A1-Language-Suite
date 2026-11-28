@@ -43,7 +43,7 @@ test('every German deepening topic is one open page that ends in one practice bl
   for(let topic=1;;topic++){
    const page=view.querySelector('#lessonGrammarPage');w.DE_A1_DEEPENING_TIDY.tidy(page);
    const where=`L${id} T${topic}`;pages++;lessons.add(id);
-   if(page.querySelector('details'))problems.push(`${where}: folded block`);
+   if(page.querySelector('details:not(.deepening-words)'))problems.push(`${where}: folded block`);
    if(page.querySelector('.page-check'))problems.push(`${where}: short check inside the page`);
    if(page.querySelector('[hidden]:not(.exercise-start-btn)')||view.querySelector('#nextGrammarPart,#previousGrammarPart'))problems.push(`${where}: hidden sub-page`);
    if(page.querySelector('.deepening-reference'))problems.push(`${where}: reference box`);

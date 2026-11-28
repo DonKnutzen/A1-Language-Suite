@@ -56,7 +56,9 @@
       }
       section.querySelector(':scope>summary,:scope>h4')?.remove();
       section.querySelectorAll(':scope>p').forEach(p=>p.remove());
-      const block=openBlock(section,'Mots utiles');
+      // Extra words are a reference, not the lesson itself: folded by default so the
+      // page stays calm; the summary shows how many words are inside.
+      const block=foldBlock(section,'Mots utiles',section.querySelectorAll('dl>div').length);
       // The words stay right above the exercises that use them.
       if(practice)practice.before(block);
     }
@@ -68,6 +70,14 @@
       notes.classList.add('deepening-notes');
       notes.insertAdjacentHTML('afterbegin','<h4 class="deepening-notes-title">Bon à savoir</h4>');
     }
+  }
+  // The word list as a closed fold-out (same classes and attributes).
+  function foldBlock(node,title,count){
+    const details=document.createElement('details');
+    for(const {name,value} of node.attributes)details.setAttribute(name,value);
+    details.classList.add('deepening-block','deepening-words');
+    const summary=document.createElement('summary');summary.textContent=count?`${title} (${count})`:title;
+    details.append(summary,...node.childNodes);node.replaceWith(details);return details;
   }
   // A titled, always open block in place of a fold-out (same classes and attributes).
   function openBlock(node,title){

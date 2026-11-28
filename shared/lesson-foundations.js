@@ -1668,7 +1668,7 @@
           },
           {
             "title": "Une proposition de rencontre",
-            "rule": "Treffen est ici employé avec uns pour parler d’une rencontre ensemble. Ich möchte dich treffen est une autre phrase utile pour proposer de voir quelqu’un.",
+            "rule": "sich treffen = se retrouver ; avec wir, on dit wir treffen uns (uns = nous, comme « nous nous retrouvons »). Ich möchte dich treffen est une autre phrase utile pour proposer de voir quelqu’un.",
             "examples": [
               [
                 "Wir treffen uns vor der Bibliothek.",
@@ -2120,7 +2120,7 @@
         "Organiser le week-end": [
           {
             "title": "Proposer une activité",
-            "rule": "Wollen wir … ? sert ici à proposer une activité ensemble. L’autre verbe reste à l’infinitif à la fin; il ne prend pas une terminaison personnelle.",
+            "rule": "Wollen vient de wollen (= vouloir). Wollen wir … ? sert à proposer une activité ensemble, comme « Et si on … ? ». L’autre verbe reste à l’infinitif à la fin; il ne prend pas une terminaison personnelle.",
             "examples": [
               [
                 "Wollen wir zusammen spielen?",
