@@ -35,7 +35,7 @@ test('German introductions do not preteach later verb paradigms; early tasks tes
  const f=fixture('deutsch');load(f);f.render(f.lessons[0]);f.view.querySelector('[data-lesson-step="grammar"]').click();const page=f.view.querySelector('#lessonGrammarPage');for(const text of ['Haben est irrégulier','Les verbes réguliers','Le changement de voyelle','ihr habt'])assert(!page.textContent.includes(text),text);
  const first=f.w.DE_A1_STUDY.unitTasks(f.w.DE_A1_STUDY.content[1][0]);assert(!first.some(q=>/\b(?:Du|Wir|Anna) ___/.test(q.prompt||q.q)));
  const pronouns=f.w.DE_A1_GRAMMAR_DRILLS.topics['Pronoms personnels'].tasks;assert.equal(pronouns.length,10);assert(pronouns.every(q=>q.audio===q.o[q.a]));for(const q of pronouns){const graded={...q,answer:q.o[q.a]};assert(f.w.DE_A1_QUESTIONS.matchesAnswer(graded.answer,graded));for(const wrong of q.o.filter(o=>o!==graded.answer))assert(!f.w.DE_A1_QUESTIONS.matchesAnswer(wrong,graded));}assert(!pronouns.some(q=>/haben|können|helfen|spricht/i.test(q.q)));
- f.view.querySelector('[data-grammar-progress="5"]').click();assert(f.view.textContent.includes('sprichst'));assert(f.view.textContent.includes('spricht'));
+ f.view.querySelector('[data-grammar-progress="2"]').click();assert(f.view.textContent.includes('sprichst'));assert(f.view.textContent.includes('spricht'));
  const checks=f.w.DE_A1_ASSESSMENTS.makeLessonTest(f.lessons[0]);assert(!checks.some(q=>q.answer==='habt'));
  f.render(f.lessons[9]);f.view.querySelector('[data-lesson-step="grammar"]').click();assert(!f.view.textContent.includes('Les terminaisons de arbeiten'));f.view.querySelector('[data-grammar-progress="2"]').click();assert(f.view.textContent.includes('Les terminaisons de arbeiten'));f.dom.window.close();
 });

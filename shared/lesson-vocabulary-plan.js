@@ -2978,29 +2978,23 @@
   "de": {
     "1": {
       "stages": {
-        "listen": [],
-        "grammar:0": [
+        "listen": [
           "am",
           "Deutsch",
           "deutsch / Deutscher / Deutsche",
           "Deutschland",
           "bitte (höflich)",
-          "guten Abend"
-        ],
-        "grammar:1": [],
-        "grammar:2": [],
-        "grammar:3": [
+          "guten Abend",
           "alt",
           "das Jahr",
-          "dreißig"
-        ],
-        "grammar:4": [
-          "heute"
-        ],
-        "grammar:5": [],
-        "comprehension": [
+          "dreißig",
+          "heute",
           "auch"
         ],
+        "grammar:0": [],
+        "grammar:1": [],
+        "grammar:2": [],
+        "comprehension": [],
         "check": []
       },
       "regular": [
@@ -3074,12 +3068,9 @@
         "nur"
       ],
       "titles": {
-        "grammar:0": "Se présenter",
-        "grammar:1": "Poser les premières questions",
-        "grammar:2": "Pronoms personnels",
-        "grammar:3": "sein – conjugaison",
-        "grammar:4": "Verbes réguliers au présent",
-        "grammar:5": "heißen et sprechen – conjugaison"
+        "grammar:0": "Se présenter et poser des questions",
+        "grammar:1": "Pronoms et verbe sein",
+        "grammar:2": "Le présent des verbes"
       }
     },
     "2": {
