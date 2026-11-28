@@ -19,7 +19,7 @@ test('relative clauses accept that as a valid object or subject alternative',()=
 });
 test('revised pronoun task supplies a referent and preserves original hard-mode text',()=>{
   const w=content(),now=w.EN_A1_HARD_CONTENT[19],old=w.EN_A1_HARD_VERSIONS[1][19];
-  assert.equal(now.version,2);assert.equal(old.version,1);
+  assert.equal(now.version,3);assert.equal(old.version,1);assert.equal(w.EN_A1_HARD_VERSIONS[2][19].listening[0].questions.length,4);assert(now.listening.every(b=>b.questions.length===3));
   assert(now.text.includes('The light is still on.'));
   assert(!old.text.includes('The light is still on.'));
   assert.deepEqual(JSON.parse(JSON.stringify(now.gaps)),JSON.parse(JSON.stringify(old.gaps)));
