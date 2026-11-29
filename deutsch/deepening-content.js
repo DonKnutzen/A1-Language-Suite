@@ -134,7 +134,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Poser les premières questions",
-      "rule": "**Wie** (comment) / **Woher** (d’où) / **Wo** (où) **+ verbe + Sie ?** Avec **Sie**, le verbe finit en **-en** : heißen, kommen. Exception : **Sie sind**.",
+      "rule": "**Wie** (comment) / **Woher** (d’où) / **Wo** (où) **+ verbe + Sie ?** Avec **Sie**, le verbe finit en **-en** : heißen, kommen. Exception : avec **sein** (être), on dit **Sie sind**.",
       "rows": [
         [
           "Wie |heißen| Sie?",

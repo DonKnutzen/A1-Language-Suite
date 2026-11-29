@@ -19,7 +19,7 @@ Woher ___ Sie?|sind|seid|bist|D’où êtes-vous ?|Avec Sie, sein donne sind : c
 >!Que demande Woher ?|l’origine|le lieu où l’on habite|le nom||Woher demande d’où l’on vient. Wo demande le lieu où l’on habite, Wie le nom.
 @H0
 =Habitez-vous à Paris ?|Wohnen Sie in Paris?|Wohnen in Paris Sie?|Wo wohnen Sie in Paris?||Sans mot interrogatif, le verbe vient en premier, avant Sie. Wo pose une autre question : où exactement.
->Nein, ich wohne ___ in Paris.|nicht|kein|nein|Non, je n’habite pas à Paris.|Nicht nie ici le lieu où l’on habite. Nein répond seulement non, et kein va devant un nom sans article.
+>Nein, ich wohne ___ in Paris.|nicht|kein|nein|Non, je n’habite pas à Paris.|Nicht rend la phrase négative (ne … pas). Nein répond seulement « non », et kein va devant un nom sans article.
 @H1
 Wie geht es ___?|Ihnen|Sie|Ihr|Comment allez-vous ?|La formule fixe utilise Ihnen. Sie et Ihr ne vont pas dans cette question.
 >?Quelle réponse convient à « Wie geht es Ihnen? » ?|Gut, danke.|Ich heiße Anna.|Aus Berlin.||Wie geht es Ihnen? demande comment on va. Les autres réponses donnent le nom ou l’origine.

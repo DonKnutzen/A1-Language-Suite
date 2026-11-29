@@ -242,7 +242,7 @@
       const body=regular?.querySelector('.grammar-detail-body');
       // One sentence gives stem and endings; the separate endings line would repeat it.
       [...(body?.querySelectorAll(':scope>p')||[])].filter(p=>p.textContent.startsWith('Terminaisons')).forEach(p=>p.remove());
-      body?.insertAdjacentHTML('afterbegin','<p>Radical + terminaison : wohnen → <strong>wohn-</strong> + <strong>-e, -st, -t, -en, -t, -en</strong>. Avec <strong>arbeiten</strong> (radical arbeit-), ajoute un <strong>e</strong> : du arbeitest, er arbeitet.</p>');
+      body?.insertAdjacentHTML('afterbegin','<p>Radical + terminaison : wohnen → <strong>wohn-</strong> + <strong>-e, -st, -t, -en, -t, -en</strong>. Avec <strong>arbeiten</strong> (radical arbeit-, qui finit par t), ajoute un <strong>e</strong> avant -st et -t pour pouvoir prononcer la terminaison : du arbeitest, er arbeitet, ihr arbeitet.</p>');
     }
     if(lesson.id===5){
       const possessives=[...root.querySelectorAll('details.grammar-detail')].find(d=>d.querySelector('summary')?.textContent==='Possessifs utiles');

@@ -1461,7 +1461,7 @@
         "Poser les premières questions": [
           {
             "title": "Répondre avec oui ou non",
-            "rule": "Sans mot interrogatif, le verbe vient en premier. Nein = non ; nicht = ne … pas.",
+            "rule": "Sans mot interrogatif (wie, wo, woher), le verbe vient en premier. On répond Ja (oui) ou Nein (non) ; nicht = ne … pas.",
             "examples": [
               [
                 "Wohnen Sie in Paris? — Nein, ich wohne nicht in Paris.",
@@ -1493,7 +1493,7 @@
           },
           {
             "title": "Dire son âge",
-            "rule": "L’âge se dit avec sein (pas avoir) : Ich bin … Jahre alt.",
+            "rule": "L’âge se dit avec sein (être), pas avec haben (avoir) : Ich bin … Jahre alt (mot à mot « je suis … ans vieux »).",
             "examples": [
               [
                 "Ich bin dreißig Jahre alt.",
