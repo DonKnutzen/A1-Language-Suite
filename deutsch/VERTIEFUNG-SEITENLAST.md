@@ -15,7 +15,7 @@ Diese Fassung ersetzt zwei frühere Aufbauten:
 4. Beispiele: Zeilen ohne Kasten, ab 640 px zweispaltig
 5. **„Bon à savoir“**: alle Hinweise des Themas (`lesson-foundations`) in einem ruhigen Streifen mit Akzentkante
 6. Aussprache, wenn vorhanden
-7. **„Mots utiles“**: die Übungswörter, direkt über der Übung
+7. **„Mots utiles“**: die Übungswörter, direkt über der Übung – offen, aber platzsparend (enge Spalten, kleine Schrift) mit dem Hinweis „vocabulaire en plus pour l’exercice · N mots“
 8. **Ein Übungsblock** „À toi de pratiquer“ mit einem Knopf
 
 Für den Aufbau gilt:

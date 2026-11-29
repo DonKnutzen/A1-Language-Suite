@@ -56,9 +56,8 @@
       }
       section.querySelector(':scope>summary,:scope>h4')?.remove();
       section.querySelectorAll(':scope>p').forEach(p=>p.remove());
-      // Extra words are a reference, not the lesson itself: folded by default so the
-      // page stays calm; the summary shows how many words are inside.
-      const block=foldBlock(section,'Mots utiles',section.querySelectorAll('dl>div').length);
+      // Extra words stay open but compact; a short note says they are extra words for the exercise.
+      const block=wordsBlock(section,section.querySelectorAll('dl>div').length);
       // The words stay right above the exercises that use them.
       if(practice)practice.before(block);
     }
@@ -71,13 +70,15 @@
       notes.insertAdjacentHTML('afterbegin','<h4 class="deepening-notes-title">Bon à savoir</h4>');
     }
   }
-  // The word list as a closed fold-out (same classes and attributes).
-  function foldBlock(node,title,count){
-    const details=document.createElement('details');
-    for(const {name,value} of node.attributes)details.setAttribute(name,value);
-    details.classList.add('deepening-block','deepening-words');
-    const summary=document.createElement('summary');summary.textContent=count?`${title} (${count})`:title;
-    details.append(summary,...node.childNodes);node.replaceWith(details);return details;
+  // The word list as an open, compact block (same classes and attributes).
+  function wordsBlock(node,count){
+    const section=document.createElement('section');
+    for(const {name,value} of node.attributes)section.setAttribute(name,value);
+    section.classList.add('deepening-block','deepening-words');
+    const heading=document.createElement('h4');heading.textContent='Mots utiles';
+    const note=document.createElement('span');note.className='deepening-words-note';
+    note.textContent=`vocabulaire en plus pour l’exercice${count?` · ${count} mot${count>1?'s':''}`:''}`;
+    heading.append(note);section.append(heading,...node.childNodes);node.replaceWith(section);return section;
   }
   // A titled, always open block in place of a fold-out (same classes and attributes).
   function openBlock(node,title){

@@ -180,9 +180,11 @@
 #lessonGrammarPage.deepening-tidy .grammar-detail-body h4.deepening-notes-title{font-size:.72rem;letter-spacing:.07em}
 #lessonGrammarPage.deepening-tidy .grammar-detail-body h4.deepening-notes-title::before{display:none}
 
-/* "Mots utiles": folded by default, opened with one tap; same quiet label as the other sub-headings */
-#lessonGrammarPage.deepening-tidy details.deepening-words{padding:0;margin:var(--tidy-gap) 0 0;border-top:1px solid var(--line)}
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:10px 0;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;list-style:none}
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary::-webkit-details-marker{display:none}
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary::after{content:'▸';margin-left:auto;font-size:1rem;transition:transform .15s}
-#lessonGrammarPage.deepening-tidy details.deepening-words[open]>summary::after{transform:rotate(90deg)}
+/* "Mots utiles": always open, but compact: small label with a note, words in tight columns */
+#lessonGrammarPage.deepening-tidy section.deepening-words{gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+#lessonGrammarPage.deepening-tidy .deepening-words>h4{flex-wrap:wrap;gap:4px 8px}
+#lessonGrammarPage.deepening-tidy .deepening-words-note{font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;font-style:italic;color:var(--muted)}
+#lessonGrammarPage.deepening-tidy .deepening-words dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:0 20px;margin:0}
+#lessonGrammarPage.deepening-tidy .deepening-words dl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;padding:2px 0;border:0}
+#lessonGrammarPage.deepening-tidy .deepening-words dt{font-size:.88rem;font-weight:650;line-height:1.4}
+#lessonGrammarPage.deepening-tidy .deepening-words dd{margin:0;font-size:.82rem;line-height:1.4;color:var(--muted)}
