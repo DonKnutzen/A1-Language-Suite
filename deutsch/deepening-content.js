@@ -1192,7 +1192,7 @@ window.DE_A1_STUDY_CONTENT = {
   "6": [
     {
       "title": "Commander un repas",
-      "rule": "**Ich hätte gern …** et **Ich möchte …** sont deux demandes polies. Le produit est l’objet direct, à l’accusatif. Au masculin : **ein Kaffee → einen Kaffee**; avec l’article défini : **der Kaffee → den Kaffee**. Au féminin et au neutre : **eine Suppe**, **ein Wasser**. Apprends le produit avec son article.",
+      "rule": "**Ich hätte gern …** (mot à mot « j’aurais volontiers ») et **Ich möchte …** signifient tous les deux « je voudrais » : ce sont deux demandes polies. Le produit est l’objet direct, à l’accusatif. Au masculin : **ein Kaffee → einen Kaffee**; avec l’article défini : **der Kaffee → den Kaffee**. Au féminin et au neutre : **eine Suppe**, **ein Wasser**. Apprends le produit avec son article.",
       "rows": [
         [
           "Ich hätte gern |einen| Kaffee.",

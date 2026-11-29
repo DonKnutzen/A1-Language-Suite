@@ -1756,15 +1756,15 @@
         "Commander un repas": [
           {
             "title": "Une demande pour plusieurs personnes",
-            "rule": "Les demandes polies changent avec la personne. Ces formes sont ici des blocs pour commander; tu n’as pas besoin de former le conditionnel de tous les verbes.",
+            "rule": "Les deux formes changent avec la personne. Hätte s’emploie avec gern : wir hätten gern … Apprends ces formes comme des blocs pour commander ; tu n’as pas besoin de former le conditionnel d’autres verbes.",
             "examples": [
               [
                 "ich hätte · du hättest · er/sie hätte",
-                "je voudrais · tu voudrais · il/elle voudrait"
+                "(+ gern) je voudrais · tu voudrais · il/elle voudrait"
               ],
               [
                 "wir hätten · ihr hättet · sie/Sie hätten",
-                "nous voudrions · vous voudriez (proches) · ils/elles voudraient / vous voudriez (politesse)"
+                "(+ gern) nous voudrions · vous voudriez (à plusieurs, familier) · ils/elles voudraient / vous voudriez (politesse)"
               ],
               [
                 "ich möchte · du möchtest · er/sie möchte",
@@ -1772,7 +1772,7 @@
               ],
               [
                 "wir möchten · ihr möchtet · sie/Sie möchten",
-                "nous voudrions · vous voudriez (proches) · ils/elles voudraient / vous voudriez (politesse)"
+                "nous voudrions · vous voudriez (à plusieurs, familier) · ils/elles voudraient / vous voudriez (politesse)"
               ],
               [
                 "Wir hätten gern zwei Kaffees.",
