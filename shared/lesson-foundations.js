@@ -2571,7 +2571,7 @@
         "Proposer une sortie": [
           {
             "title": "Ins pour une destination",
-            "rule": "Ins est la contraction de in das. Avec gehen, ces expressions indiquent le lieu où tu vas; apprends-les avec le nom neutre correspondant.",
+            "rule": "Ins est la contraction de in das. Avec gehen, ins Kino, ins Museum ou ins Konzert indiquent le lieu où tu vas ; apprends-les avec le nom neutre correspondant.",
             "examples": [
               [
                 "ins Kino · ins Museum · ins Konzert",
