@@ -1941,7 +1941,7 @@ window.DE_A1_STUDY_CONTENT = {
   "10": [
     {
       "title": "Métier et horaires",
-      "rule": "**Ich arbeite als …** donne le métier, **in …** le lieu de travail. Avec sein, le métier est généralement sans article : Ich bin Lehrer. **von … bis … Uhr** indique le début et la fin des horaires.",
+      "rule": "**Ich arbeite als …** donne le métier, **in …** le lieu de travail. Avec sein, le métier est généralement sans article : Ich bin Lehrer (je suis professeur). **von … bis … Uhr** indique le début et la fin des horaires.",
       "rows": [
         [
           "Ich arbeite im |Büro|.",
@@ -2022,7 +2022,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Prévenir au travail",
-      "rule": "**Ich komme später** annonce un retard ; précise quand tu arrives. Pour prévenir poliment : Guten Morgen + information + excuse + prénom. **heute frei haben** signifie être en congé aujourd’hui. Le verbe reste en deuxième position après Heute.",
+      "rule": "**Ich komme später** annonce un retard ; précise quand tu arrives. Pour prévenir poliment : Guten Morgen + information + excuse + prénom. **heute frei haben** signifie être en congé aujourd’hui. Après Heute, le verbe reste en deuxième position : Heute komme ich später (aujourd’hui, j’arrive plus tard).",
       "rows": [
         [
           "Ich komme |heute| später.",

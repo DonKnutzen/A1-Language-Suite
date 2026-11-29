@@ -1986,7 +1986,7 @@
         "Prévenir au travail": [
           {
             "title": "Demander de prévenir un collègue",
-            "rule": "Avec Sie, la demande polie commence par le verbe. Cette phrase peut être reprise comme un bloc quand tu annonces un retard.",
+            "rule": "Dans une demande polie avec Sie, le verbe vient avant Sie ; bitte peut se placer devant : Bitte informieren Sie … Reprends cette phrase comme un bloc quand tu annonces un retard.",
             "examples": [
               [
                 "Bitte informieren Sie meinen Kollegen.",
@@ -1996,7 +1996,7 @@
           },
           {
             "title": "Meinen Kollegen : deux changements",
-            "rule": "Dans informieren Sie meinen Kollegen, la personne prévenue est l’objet direct. Mein devient meinen à l’accusatif masculin. Comme Name, le nom masculin Kollege prend aussi -n : der Kollege → den Kollegen. Retiens ici le groupe entier.",
+            "rule": "Dans informieren Sie meinen Kollegen, la personne prévenue est l’objet direct. Mein devient meinen à l’accusatif masculin. Comme der Name → den Namen (leçon 2), le nom masculin Kollege prend aussi -n : der Kollege → den Kollegen. Retiens ici le groupe entier.",
             "examples": [
               [
                 "Bitte informieren Sie meinen Kollegen.",
@@ -2016,7 +2016,7 @@
               ],
               [
                 "wir arbeiten · ihr arbeitet · sie arbeiten",
-                "nous travaillons · vous travaillez (proches) · ils/elles travaillent"
+                "nous travaillons · vous travaillez (à plusieurs, familier) · ils/elles travaillent"
               ]
             ]
           }
