@@ -3030,7 +3030,7 @@ window.DE_A1_STUDY_CONTENT = {
   "16": [
     {
       "title": "Lire panneaux et restrictions",
-      "rule": "**verboten** = interdit ; **erlaubt** = autorisé. **nur** limite l’accès ou l’usage : nur für Kunden. **nicht** nie l’action, **kein** nie un nom. Cherche d’abord ce qui est permis, interdit ou réservé.",
+      "rule": "**verboten** = interdit ; **erlaubt** = autorisé. **nur** (seulement) limite l’accès ou l’usage : nur für Kunden. **nicht** rend une action négative ; **kein** se met devant un nom (pas de). Cherche d’abord ce qui est permis, interdit ou réservé.",
       "rows": [
         [
           "|Rauchen| ist verboten.",

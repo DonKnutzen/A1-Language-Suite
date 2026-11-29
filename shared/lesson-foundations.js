@@ -2338,7 +2338,7 @@
         "Lire panneaux et restrictions": [
           {
             "title": "Une permission avec dürfen",
-            "rule": "Dürfen signifie avoir le droit de et est irrégulier : ich darf, man darf, mais wir dürfen. Man signifie on et utilise la forme du singulier. Avec nicht, dürfen exprime une interdiction, pas une absence d’obligation.",
+            "rule": "Dürfen signifie avoir le droit de. Au singulier, ü devient a : ich darf, du darfst, man darf ; au pluriel : wir dürfen. Le mot man (on) utilise la forme du singulier. Avec nicht, dürfen exprime une interdiction, pas une absence d’obligation.",
             "examples": [
               [
                 "ich darf · du darfst · er/sie darf",
@@ -2346,7 +2346,7 @@
               ],
               [
                 "wir dürfen · ihr dürft · sie/Sie dürfen",
-                "nous avons le droit · vous avez le droit (proches) · ils/elles ont le droit / vous avez le droit (politesse)"
+                "nous avons le droit · vous avez le droit (à plusieurs, familier) · ils/elles ont le droit / vous avez le droit (politesse)"
               ],
               [
                 "Darf ich fotografieren? Hier darf man nicht fotografieren.",
@@ -2358,7 +2358,7 @@
         "Horaires et annonces": [
           {
             "title": "Fällt … aus : annulation",
-            "rule": "Ausfallen est séparable. Sans modal, aus se place à la fin et fallen devient fällt avec der Zug : a → ä. La phrase signifie que le train est annulé; aus n’est pas ici une indication de provenance.",
+            "rule": "Ausfallen se sépare : aus va à la fin de la phrase (sauf après können ou müssen). Avec der Zug, fallen devient fällt : a → ä, comme fahren → fährt. La phrase signifie que le train est annulé ; aus n’indique pas ici une provenance.",
             "examples": [
               [
                 "Der Zug fällt heute aus.",
