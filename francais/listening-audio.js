@@ -46,7 +46,7 @@
       if(run!==generation||finished)return;
       if(index>=parts.length){finish(false);return;}
       const part=parts[index++],selected=roles?.bySpeaker[part.speaker]||pair[part.gender==='male'?'B':part.gender==='female'?'A':part.speaker]||voice.select('fr-FR');
-      const u=new window.SpeechSynthesisUtterance(part.text);u.lang=selected?.lang||'fr-FR';if(selected)u.voice=selected;u.rate=part.rate;u.pitch=1;u.volume=1;
+      const u=new window.SpeechSynthesisUtterance(part.text);u.lang=selected?.lang||'fr-FR';if(selected)u.voice=selected;u.rate=part.rate;u.pitch=1;u.volume=window.A1Voice?.loudness?.()??1;
       if(lastTurn!==part.turn){lastTurn=part.turn;options.onTurn?.(part.speaker,part.turn);}
       let handled=false;
       u.onend=()=>{if(handled||run!==generation||finished)return;handled=true;if(index>=parts.length)finish(false);else timer=window.setTimeout(()=>{timer=null;next();},part.pause);};
