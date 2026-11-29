@@ -65,6 +65,16 @@
     withoutListeningRepeats(root,listening);
     // The leftover reference list repeats writing hints; the page ends with its practice.
     root.querySelectorAll('.deepening-reference').forEach(el=>el.remove());
+    // A single-rule topic gets the same titled card as the sub-topics of lesson 1, so every
+    // page reads as: rule card(s) → "Bon à savoir" card → words → practice.
+    for(const body of root.querySelectorAll('.grammar-detail-body')){
+      if(body.querySelector(':scope>.grammar-subtopic'))continue;
+      const parts=[...body.children].filter(el=>!el.matches('.lesson-foundations'));
+      if(!parts.length)continue;
+      const card=document.createElement('section');card.className='grammar-subtopic deepening-rule-card';
+      card.innerHTML='<h4 class="grammar-subtopic-title">La règle</h4>';
+      parts[0].before(card);card.append(...parts);
+    }
     for(const notes of root.querySelectorAll('.lesson-foundations')){
       if(!notes.querySelector('.lesson-foundation-rule')||notes.querySelector(':scope>.deepening-notes-title'))continue;
       notes.classList.add('deepening-notes');
