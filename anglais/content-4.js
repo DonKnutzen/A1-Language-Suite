@@ -14,7 +14,7 @@ This is the biggest bag.|C’est le plus grand sac.|C’est le plus petit sac.|C
 It is the best day.|C’est le meilleur jour.|C’est un meilleur jour.|C’est le pire jour.
 This is the most expensive hotel.|C’est l’hôtel le plus cher.|Cet hôtel est plus cher.|C’est l’hôtel le moins cher.
 I like summer best.|C’est l’été que je préfère.|C’est l’hiver que je préfère.|Je n’aime pas l’été.`,
-    [topic('La météo avec it, les choses avec there','Pour la météo, on utilise it : It is cold / sunny / windy. Le français dit « il fait froid » ; l’anglais dit « it is cold », avec be et pas avec make.\n\nPour une météo en cours, on met is + -ing : It is raining.\n\nThere is/are dit ce qui existe : There are clouds.\n\nIn summer et in winter s’emploient sans the quand tu parles de la saison en général.',
+    [topic('La météo avec it, les choses avec there','La météo se dit avec **it is** (le français dit « il fait ») : `It is cold.` `It is sunny.`\n• Météo en ce moment : **is + -ing** – `It is raining.`\n• Ce qui existe : **there is / there are** – `There are clouds.`\n• Saisons sans the : `in summer`, `in winter`',
       `It is cloudy.|C’est nuageux.
 It is raining now.|Il pleut en ce moment.
 There are clouds in the sky.|Il y a des nuages dans le ciel. Sky = ciel.`,
@@ -34,7 +34,7 @@ It ___ raining now.|is|does|are|Il pleut en ce moment.
 It is warm ___ spring.|in|on|at|Au printemps, il fait doux.
 It is ___ outside.|wet|a wet|wets|Dehors, c’est mouillé.
 What is the weather ___?|like|likes|liking|Quel temps fait-il ?`),
-    topic('Superlatifs : the smallest et the best','Pour dire qu’une chose est la plus petite ou la plus grande d’un groupe, on utilise the + -est : the smallest = le plus petit.\n\nLes règles d’orthographe sont les mêmes que pour le comparatif : big → biggest, happy → happiest.\n\nAdjectifs plus longs : the most expensive.\n\nGood → the best ; bad → the worst.\n\nPour comparer deux choses : -er + than ; pour la première place d’un groupe : -est.',
+    topic('Superlatifs : the smallest et the best','Le premier d’un groupe : **the + -est** – `the smallest` = le plus petit.\n• Même orthographe que le comparatif : `big → the biggest`, `happy → the happiest`\n• Adjectifs longs : **the most** – `the most expensive`\n• Irréguliers : **good → the best**, **bad → the worst**\n\nDeux choses : -er + than. Tout un groupe : the -est.',
       `small → smaller → the smallest|petit → plus petit → le plus petit
 expensive → more expensive → the most expensive|cher → plus cher → le plus cher
 good → better → the best|bon → meilleur → le meilleur`,
@@ -75,7 +75,7 @@ You must wait here.|Tu dois attendre ici.|Tu n’as pas le droit d’attendre ic
 You mustn't eat here.|Tu n’as pas le droit de manger ici.|Tu n’es pas obligé de manger ici.|Tu dois manger ici.
 He hasn't got a phone.|Il n’a pas de téléphone.|Il n’utilise pas de téléphone.|Il n’a pas besoin de téléphone.
 Can I have an appointment?|Je peux avoir un rendez-vous ?|J’ai un rendez-vous ?|Je peux annuler le rendez-vous ?`,
-    [topic('Have got et has got','Have got veut dire avoir et est très fréquent en anglais britannique : I have got / I’ve got ; she has got / she’s got.\n\nQuestions : Have you got …? / Has she got …?\n\nNégation : haven’t got / hasn’t got.\n\nN’utilise pas do avec got.\n\nShe’s got veut dire she has got ; she’s ill veut dire she is ill.\n\nAttention : « avoir froid » se dit be cold (I am cold), mais « avoir un rhume » se dit have got a cold.',
+    [topic('Have got et has got','**have got** = avoir – très fréquent en anglais britannique.\n• `I have got / I\'ve got` – `she has got / she\'s got`\n• Question : **Have you got …? / Has she got …?**\n• Négation : **haven\'t got / hasn\'t got** – sans do\n\nAttention : « avoir froid » = **be cold** (`I am cold`), mais « avoir un rhume » = **have got a cold**.',
       `I've got a headache.|J’ai mal à la tête.
 Has she got a cold?|Elle a un rhume ?
 He hasn't got a phone.|Il n’a pas de téléphone.`,
@@ -95,7 +95,7 @@ My parents ___ got a car.|have|has|are|Mes parents ont une voiture.
 I ___ got a cold.|haven't|hasn't|don't|Je n’ai pas de rhume.
 Have they got a phone? Yes, they ___.|have|do|are|Oui, ils ont un téléphone.
 Our son ___ got any medicine.|hasn't|haven't|doesn't|Notre fils n’a pas de médicament.`),
-    topic('Must et mustn’t','Must + forme de base exprime une obligation : devoir.\n\nMustn’t exprime une interdiction : ne pas avoir le droit de. Attention, ça ne veut pas dire « ne pas être obligé ».\n\nLa forme est la même pour toutes les personnes, sans -s et sans to.\n\nIci, tu t’entraînes avec des règles de la maison et des consignes, pas avec des instructions médicales.\n\nPour une consigne, tu peux aussi utiliser une forme de base avec please.',
+    topic('Must et mustn’t','**must** + forme de base = obligation (devoir) : `You must wait here.`\n**mustn\'t** + forme de base = interdiction : `You mustn\'t eat here.`\n• Même forme pour toutes les personnes, sans -s et sans to\n\nAttention : mustn\'t ne veut **pas** dire « ne pas être obligé ».',
       `You must wait here.|Tu dois attendre ici.
 You mustn't eat here.|Tu n’as pas le droit de manger ici.
 Please sit here.|Assieds-toi ici, s’il te plaît.`,
@@ -136,7 +136,7 @@ There was a café.|Il y avait un café.|Il y a un café.|Il y avait deux cafés.
 There were two rooms.|Il y avait deux chambres.|Il y a deux chambres.|Il y avait une chambre.
 I was born in Germany.|Je suis né en Allemagne.|J’habite en Allemagne.|Hier, j’étais en Allemagne.
 They were tired last night.|Hier soir, ils étaient fatigués.|Ce soir, ils sont fatigués.|Hier soir, nous étions fatigués.`,
-    [topic('Be au passé','I/he/she/it utilisent was.\n\nYou/we/they utilisent were.\n\nNégation : wasn’t / weren’t.\n\nDans les questions, was/were se place devant le sujet : Were you here? Pas besoin d’autre auxiliaire.\n\nYesterday = hier, last week = la semaine dernière, two days ago = il y a deux jours. Attention à l’ordre : ago vient après la durée.\n\nBorn s’emploie avec be : I was born in Berlin = je suis né à Berlin.',
+    [topic('Be au passé','Be au passé : **was** et **were**.\n• **I / he / she / it was** – `I was at home.`\n• **you / we / they were** – `We were in London.`\n• Négation : **wasn\'t / weren\'t**\n• Question : `Were you here?` – sans autre auxiliaire\n\nTemps : **yesterday**, **last week**, **two days ago** (ago après la durée).\nNaissance avec be : `I was born in Berlin.`',
       `I was tired yesterday.|Hier, j’étais fatigué.
 They were at home.|Ils étaient à la maison.
 Was she in London?|Elle était à Londres ?`,
@@ -156,7 +156,7 @@ Where ___ your parents last week?|were|was|is|Où étaient tes parents la semain
 ___ the weather cold?|Was|Were|Is|Il faisait froid ?
 They ___ here two days ago.|were|was|are|Ils étaient ici il y a deux jours.
 Were you tired? No, I ___.|wasn't|weren't|isn't|Non, je n’étais pas fatigué.`),
-    topic('There was et there were','There was + singulier et there were + pluriel veulent dire « il y avait ».\n\nQuestions : Was there …? / Were there …?\n\nNégation : There wasn’t … / There weren’t … .\n\nAvec un nom indénombrable, on met was : There was some water.\n\nCes formes décrivent une situation passée.\n\nLa possession avec un nom se forme avec ’s : my sister’s house = la maison de ma sœur. L’ordre est inversé par rapport au français.',
+    topic('There was et there were','**There was / there were** = il y avait.\n• Singulier et indénombrable : **there was** – `There was some water.`\n• Pluriel : **there were** – `There were two rooms.`\n• Question : **Was there …? / Were there …?**\n• Négation : **There wasn\'t … / There weren\'t …**\n\nPossession avec **\'s** (ordre inversé) : `my sister\'s house` = la maison de ma sœur.',
       `There was a café near the hotel.|Il y avait un café près de l’hôtel.
 There were two bedrooms.|Il y avait deux chambres.
 Was there a kitchen?|Il y avait une cuisine ?`,
@@ -197,7 +197,7 @@ I didn't watch television.|Je n’ai pas regardé la télévision.|Je ne regarde
 What did you do yesterday?|Qu’est-ce que tu as fait hier ?|Qu’est-ce que tu fais aujourd’hui ?|Où étais-tu hier ?
 We ate fish and drank water.|Nous avons mangé du poisson et bu de l’eau.|Nous mangeons du poisson et buvons de l’eau.|Nous avons mangé de la viande et bu de l’eau.
 She called her brother.|Elle a appelé son frère.|Son frère l’a appelée.|Elle est en train d’appeler son frère.`,
-    [topic('Prétérit : phrases affirmatives','Le prétérit (past simple) correspond souvent au passé composé français : I worked = j’ai travaillé.\n\nLes verbes réguliers prennent -ed : work → worked.\n\nAprès un e final, seulement -d : live → lived.\n\nConsonne + y devient -ied : study → studied.\n\nAprès une voyelle, le y reste : stay → stayed.\n\nEn anglais britannique, on écrit travel → travelled.\n\nIl faut apprendre les formes irrégulières fréquentes : go → went, have → had, eat → ate, drink → drank, see → saw, buy → bought.\n\nDans les phrases affirmatives, la forme du prétérit est la même pour toutes les personnes.',
+    [topic('Prétérit : phrases affirmatives','Le **prétérit** correspond souvent au passé composé : `I worked` = j’ai travaillé. Même forme pour toutes les personnes.\n• Réguliers : **-ed** – `work → worked`, `live → lived`\n• Consonne + y → **-ied** – `study → studied` ; voyelle + y : `stay → stayed`\n• Irréguliers fréquents : **go → went**, **have → had**, **eat → ate**, **drink → drank**, **see → saw**, **buy → bought**',
       `I worked. She worked.|J’ai travaillé. Elle a travaillé.
 We went to London.|Nous sommes allés à Londres.
 He bought a phone.|Il a acheté un téléphone.`,
@@ -217,7 +217,7 @@ My parents ___ to London last week.|went|goes|go|La semaine dernière, mes paren
 I ___ a sandwich yesterday.|ate|eats|eat|Hier, j’ai mangé un sandwich.
 We ___ some milk.|bought|buys|buy|Nous avons acheté du lait.
 He ___ in Berlin last year.|lived|live|lives|L’année dernière, il habitait à Berlin.`),
-    topic('Did et didn’t + forme de base','Dans les questions et les négations, c’est did qui montre le passé.\n\nLe verbe d’action est donc à la forme de base : Did you go? / I didn’t go.\n\nPas de went ni de -ed après did.\n\nRéponses courtes : Yes, I did. / No, I didn’t.\n\nAvec be, on garde was/were sans did.',
+    topic('Did et didn’t + forme de base','Dans les questions et les négations, c’est **did** qui porte le passé.\n• Question : `Did you go?`\n• Négation : `I didn\'t go.`\n• Après did : forme de base – pas ~~Did you went?~~\n• Réponses courtes : `Yes, I did.` / `No, I didn\'t.`\n\nAvec be, pas de did : `Was she at home?`',
       `Did you work yesterday?|Tu as travaillé hier ?
 She didn't go to London.|Elle n’est pas allée à Londres.
 Where did he live?|Où habitait-il ?`,
@@ -258,7 +258,7 @@ Can we meet after work?|On peut se voir après le travail ?|On peut se voir avan
 That sounds good.|Bonne idée.|C’est trop tard.|Ça ne marche pas.
 I can't come on Saturday.|Je ne peux pas venir samedi.|Je ne peux pas venir dimanche.|Je ne veux pas venir samedi.
 See you at half past six.|À six heures et demie.|À cinq heures et demie.|À six heures et quart.`,
-    [topic('Want to et would like to','Devant une action souhaitée, on met want to ou would like to + forme de base : I want to go, I’d like to go.\n\nDevant un nom, pas de to : I want water.\n\nHe/she/it utilise wants ; après would, like ne change pas.\n\nWant et would like expriment un souhait ; ce ne sont pas des formes du futur.',
+    [topic('Want to et would like to','Pour une action souhaitée : **want to / would like to** + forme de base.\n• `I want to go.` – `I\'d like to go.`\n• Devant un nom, pas de to : `I want water.`\n• he/she/it : **wants** ; après would, like ne change pas\n\nCe sont des souhaits, pas des formes du futur.',
       `I want to meet on Friday.|Je veux qu’on se voie vendredi.
 She wants to come.|Elle veut venir.
 I'd like to visit London.|J’aimerais visiter Londres.`,
@@ -278,7 +278,7 @@ They want ___ go to the park.|to|for|at|Ils veulent aller au parc.
 Does your sister ___ to come?|want|wants|wanting|Ta sœur veut venir ?
 We'd like to ___ on Monday.|meet|meets|meeting|Nous aimerions qu’on se voie lundi.
 I ___ want to work tonight.|don't|doesn't|am not|Je ne veux pas travailler ce soir.`),
-    topic('Proposer et réagir','Let’s veut dire let us ; avec la forme de base, il propose de faire quelque chose ensemble, comme l’impératif « allons, faisons » en français.\n\nCan we …? demande si une chose est possible ensemble.\n\nAre you free …? demande si la personne a le temps.\n\nSi tu ne peux pas venir, tu peux ajouter une autre proposition avec but.\n\nMe est la forme complément de I : for me = pour moi. Après une préposition, on ne met pas I.',
+    topic('Proposer et réagir','Proposer :\n• **Let\'s** + forme de base : `Let\'s go to the cinema.` (= allons …)\n• **Can we …?** : `Can we meet on Friday?`\n• **Are you free …?** : `Are you free on Saturday?`\n\nRefuser et proposer autre chose avec **but** : `I can\'t come on Saturday, but Sunday is good.`\nAprès une préposition : **me**, pas I – `for me`.',
       `Let's meet after work.|Retrouvons-nous après le travail.
 Can we meet on Tuesday?|On peut se voir mardi ?
 Friday is good for me.|Vendredi, ça me va.`,
@@ -319,7 +319,7 @@ The room was too small.|La chambre était trop petite.|La chambre est trop petit
 Can you repeat the number?|Vous pouvez répéter le numéro ?|Vous pouvez épeler le nom ?|Vous pouvez changer le numéro ?
 Here is my address.|Voici mon adresse.|Voici mon numéro.|Voilà mon adresse là-bas.
 Please send a confirmation.|Envoyez-moi une confirmation, s’il vous plaît.|Envoyez-moi une facture, s’il vous plaît.|Envoyez-moi un message demain, s’il vous plaît.`,
-    [topic('Réutiliser ce que tu sais : souhaits et informations','Tu combines des structures connues : I’d like + nom ; I’d like to + verbe ; Can you + forme de base ; Have you got …? et Is there …? .\n\nUne chambre simple se dit single room, une chambre double double room.\n\nPour une durée, on met for : for two nights = pour deux nuits.\n\nTu n’apprends pas de nouveau temps ici.',
+    [topic('Réutiliser ce que tu sais : souhaits et informations','Révision des structures connues :\n• **I\'d like** + nom : `I\'d like a single room.`\n• **I\'d like to** + verbe : `I\'d like to book a room.`\n• **Can you** + forme de base : `Can you send a confirmation?`\n• **Have you got …? / Is there …?**\n\n**single room** = chambre simple, **double room** = chambre double. Durée avec **for** : `for two nights`.',
       `I'd like a room for two nights.|Je voudrais une chambre pour deux nuits.
 Can you confirm the price?|Vous pouvez confirmer le prix ?
 Is there a bathroom?|Il y a une salle de bains ?`,
@@ -339,7 +339,7 @@ Our reservation is ___ three nights.|for|on|at|Notre réservation est pour trois
 ___ there two single rooms?|Are|Is|Do|Il y a deux chambres simples ?
 My departure is ___ Monday.|on|in|at|Mon départ est lundi.
 I'd ___ to check the address.|like|likes|to like|Je voudrais vérifier l’adresse.`),
-    topic('Réutiliser ce que tu sais : aujourd’hui et hier','Avant de répondre, vérifie le moment et le type de phrase.\n\nHabitude : présent simple.\n\nEn ce moment : be + -ing.\n\nBe au passé : was/were.\n\nAction passée : prétérit ; après did, de nouveau la forme de base.\n\nLes souhaits polis restent would like.\n\nCette page résume les différences que tu as déjà apprises.\n\nAutres formes irrégulières dans les choix de réponse : take → took, send → sent.\n\nAprès didn’t et did, tu utilises toujours take et send.',
+    topic('Réutiliser ce que tu sais : aujourd’hui et hier','Révision : vérifie d’abord le moment.\n• Habitude : **présent simple** – `I usually work at home.`\n• En ce moment : **am/is/are + -ing** – `I am working now.`\n• Be au passé : **was / were**\n• Action passée : **prétérit** – après **did**, forme de base : `Did you take the bus?`\n• Souhait poli : **would like**\n\nIrréguliers : **take → took**, **send → sent**.',
       `I usually stay here.|D’habitude, je loge ici.
 I am waiting now.|Je suis en train d’attendre.
 I stayed here last week.|La semaine dernière, j’ai logé ici.`,

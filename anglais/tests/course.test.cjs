@@ -216,7 +216,7 @@ test('word teaching is staged, audio is opt-in and the glossary appears only at 
  const f=fixture(),{w,view}=f;const start=f.spoken.length;
  for(const l of w.EN_A1_DATA.lessons){
   const p=w.EN_A1_VOCABULARY.plan[l.id];
-  w.EN_A1_APP.renderLesson(l.id,{step:'listen'});assert(!view.querySelector('#lessonVocabulary'));assert(!view.querySelector('.en-glossary').open);assert(view.querySelector('.en-glossary').textContent.includes('par cœur avant'));
+  w.EN_A1_APP.renderLesson(l.id,{step:'listen'});assert(!view.querySelector('#lessonVocabulary'));assert(!view.querySelector('.en-glossary').open);assert(!view.querySelector('.en-glossary').textContent.includes('par cœur avant'),'no filler note');
   assert.equal(view.querySelectorAll('[data-vocabulary-stage="listen"] .phrase-row').length,p.stages.listen.length);
   for(let i=0;i<2;i++){w.EN_A1_APP.renderLesson(l.id,{step:'grammar',grammarIndex:i});assert.equal(view.querySelectorAll('[data-vocabulary-stage] .phrase-row').length,p.stages['grammar:'+i].length);}
   w.EN_A1_APP.renderLesson(l.id,{step:'comprehension'});assert(!view.querySelector('.en-glossary'));assert(!view.querySelector('[data-vocabulary-stage]'));
@@ -256,16 +256,17 @@ test('extra listening and final listening keep both speaker roles rather than fl
  const f=fixture(),{w,view}=f;let turns;w.A1Voice.speakDialogue=t=>{turns=t;return true;};w.EN_A1_APP.renderTraining();view.querySelector('[data-skill="listening"]').click();view.querySelector('#mixedListen').click();assert.equal(turns.length,2);assert.deepEqual([...new Set(turns.map(t=>t.gender))].sort(),['female','male']);w.EN_A1_APP.renderExam();view.querySelector('#finalMock').click();for(const q of w.EN_A1_APP.state.training.final.session.ex.filter(q=>q.type==='listening'))assert(q.turns.length>=2);f.close();
 });
 
-test('all grammar pages place supplementary words between translated examples and the practice entry',()=>{
+test('all grammar pages show a structured rule, three examples, supplementary words and the practice entry',()=>{
   const f=fixture(),{w,view}=f;
   for(const lesson of w.EN_A1_DATA.lessons)for(let index=0;index<lesson.topics.length;index++){
     w.EN_A1_APP.renderLesson(lesson.id,{step:'grammar',grammarIndex:index});
     const body=view.querySelector('.grammar-detail-body');
-    assert(body.querySelectorAll('.en-rule>p').length>=2,`L${lesson.id} topic ${index}: readable rule paragraphs`);
+    assert(body.querySelector('.en-rule strong')&&body.querySelector('.en-rule .en-ex'),`L${lesson.id} topic ${index}: highlighted rule`);
+    assert(!body.querySelector('.en-more-examples'),'examples are not repeated');
     assert.equal(view.querySelectorAll('[data-vocabulary-stage]').length,w.EN_A1_VOCABULARY.plan[lesson.id].stages['grammar:'+index].length?1:0);
     const vocabulary=body.querySelector('[data-vocabulary-stage]');
     if(vocabulary){
-      assert.equal(vocabulary.previousElementSibling.className,'en-more-examples');
+      assert.equal(vocabulary.previousElementSibling.className,'phrase-row');
       assert.equal(vocabulary.nextElementSibling.dataset.englishPractice,lesson.topics[index].key);
       assert(vocabulary.nextElementSibling.querySelector('[data-grammar-start]'));
     }
