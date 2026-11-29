@@ -41,7 +41,7 @@
       'kein – nominatif et accusatif':'kein rend un nom négatif (« aucun / pas de ») ; sa terminaison dépend du genre du nom et de son rôle (sujet ou objet direct).',
       'Possessifs utiles':'Le possessif change selon le nom qui suit et selon son rôle dans la phrase (sujet ou objet direct).',
       'heißen et sprechen – conjugaison':'Sprechen est irrégulier : e devient i avec du et er/sie/es, pas avec ihr. Après ß, du prend seulement -t : du heißt.',
-      'Ordre des mots':'Le type de phrase détermine la position du verbe conjugué.',
+      'Ordre des mots':'La place du verbe conjugué dépend du type de phrase : 2e position dans une déclaration, 1re position dans une question oui/non, 2e position après un mot interrogatif en W- (wann, wo, wie …).',
       'Verbes séparables':'Dans une proposition principale, le préfixe séparé se place à la fin.'
     },
     'turkisch-deutsch':{

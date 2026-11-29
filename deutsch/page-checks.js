@@ -534,7 +534,7 @@ Ich lerne Deutsch, ___ ich spreche noch nicht gut.|aber|und|oder|J’apprends l�
 #24 Ordre des mots
 @R
 =Demain, je travaille.|Morgen arbeite ich.|Morgen ich arbeite.|Arbeite morgen ich.||Après Morgen, le verbe vient en deuxième position.
-=Quand le film commence-t-il ?|Wann beginnt der Film?|Wann der Film beginnt?|Beginnt wann der Film?||Question W : mot interrogatif, verbe, sujet.
+=Quand le film commence-t-il ?|Wann beginnt der Film?|Wann der Film beginnt?|Beginnt wann der Film?||Question avec mot en W- (wann, wo …) : mot interrogatif, verbe, sujet.
 >=Habites-tu à Berlin ?|Wohnst du in Berlin?|Wohnt du in Berlin?|Wo wohnst du in Berlin?||Question oui/non : le verbe en premier, puis du ; avec du, le verbe prend -st. Wo pose une autre question (où exactement).
 @P
 !Où faire une courte pause dans « Ich heiße Claire und komme aus Lyon » ?|avant und|après Ich|entre komme et aus||Une pause sépare deux informations, ici avant und.

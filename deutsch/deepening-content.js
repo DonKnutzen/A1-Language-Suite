@@ -4720,7 +4720,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Préparer un message complet",
-      "rule": "Comme à l’examen Start Deutsch 1, écris **environ trente mots** en répondant aux **trois points**. Ajoute une salutation et une formule de fin. Le modèle répond à une invitation : remercie, donne un jour et une heure, puis pose une question.",
+      "rule": "Comme à l’examen Start Deutsch 1, écris **environ trente mots** en répondant aux **trois points de la consigne**. Ajoute une salutation et une formule de fin. Le modèle répond à une invitation : remercie, donne un jour et une heure, puis pose une question.",
       "rows": [
         [
           "Ich komme am |Samstag| um sechs Uhr.",
