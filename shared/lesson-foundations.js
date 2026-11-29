@@ -2510,7 +2510,7 @@
         "Choisir ses vêtements": [
           {
             "title": "Conseiller quoi emporter",
-            "rule": "Mitnehmen se sépare. Pour donner une consigne à un proche, utilise Nimm … mit. Eine warme Jacke est ici un groupe prêt à utiliser; la déclinaison complète des adjectifs n’est pas demandée.",
+            "rule": "Mitnehmen se sépare. Pour donner une consigne à une personne que tu tutoies, utilise Nimm … mit. Eine warme Jacke est un groupe prêt à utiliser ; tu n’as pas besoin d’apprendre ici toutes les terminaisons des adjectifs.",
             "examples": [
               [
                 "Nimm einen Regenschirm mit.",

@@ -1007,7 +1007,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ei, ie et mots proches",
-      "explanation": "Compare heiß avec ei et hier avec ie. La différence change le mot. Écoute aussi kalt et garde le t final audible.",
+      "explanation": "Compare heiß (très chaud) avec ei et hier (ici, pas « hier » en français) avec ie. La différence change le mot. Écoute aussi kalt et garde le t final audible.",
       "samples": [
         "heiß",
         "hier",
