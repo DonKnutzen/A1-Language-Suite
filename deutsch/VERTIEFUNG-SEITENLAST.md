@@ -55,3 +55,11 @@ Gemessen pro Seite, bis zum Übungsknopf:
 | Aufgaben in der Übung | 8–16 |
 
 Die meisten Seiten haben 60–180 Wörter. Am längsten sind Themen mit drei Hinweisen, etwa L15 T2 mit 270 Wörtern und L9 T2 mit 257.
+
+## Kartenlayout (2026-11-29)
+
+Jeder Block einer Themenseite ist jetzt eine eigene Karte mit demselben Titelstil (Akzentstrich + fette Überschrift + Trennlinie), wie im Französischkurs:
+
+1. Regelkarte(n): in Lektion 1 die Unterthemen, sonst eine Karte „La règle“ (`compactPage` in `study.js`)
+2. „Bon à savoir“: normale Karte statt Seitenstreifen, Hinweise nummeriert und durch Linien getrennt
+3. Aussprache, „Mots utiles“ und „À toi de pratiquer“: gleiche Karte
