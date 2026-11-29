@@ -1800,7 +1800,7 @@ function speak(text,force=false,rate=.82){if((!audioEnabled&&!force)||!text)retu
 function playCorrectAudio(text,force=false){if((!audioEnabled&&!force)||!text)return;speak(text,true,.80);}
 function speakBtn(text,label='Écouter la prononciation'){return `<button class="speak-btn" data-speak="${esc(text)}" aria-label="${esc(label)}">🔊</button>`;}
 function wireSpeakButtons(){document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(b.dataset.speak,true));}
-function setRoute(route){if(cloudStatePending){state=loadState();cloudStatePending=false;}stopHomeMotion();currentRoute=route;navButtons.forEach(b=>b.classList.toggle('active',b.dataset.route===route)); if(route==='home')renderHome(); if(route==='learn')renderLearn(); if(route==='practice')renderVocab(); if(route==='exam')renderExam(); window.scrollTo({top:0,behavior:'smooth'});}
+function setRoute(route){if(cloudStatePending){state=loadState();cloudStatePending=false;}stopHomeMotion();currentRoute=route;navButtons.forEach(b=>b.classList.toggle('active',b.dataset.route===route)); if(route==='home')renderHome(); if(route==='learn')renderLearn(); if(route==='practice')renderVocab(); if(route==='exam')renderExam(); if(route==='recap')renderRecap(); window.scrollTo({top:0,behavior:'smooth'});}
 
 function skillBar(name,emoji){const p=skillPct(name);const labels={
   Hören:'Écoute',
@@ -1832,6 +1832,10 @@ function renderHome(){
     </section>
     ${A1DailyReview.html(state,{lang:A1Profile.getUiLang()==='en'?'en':'fr',available:completed.length>0||DE_A1_REVIEW.pending(state).length>0,mistakes:DE_A1_REVIEW.pending(state).length})}
     ${A1WritingExam.homeHtml(state,{course:'deutsch-a1',lessons,lang:A1Profile.getUiLang()==='en'?'en':'fr'})}
+    <section class="card recap-entry-card">
+      <div class="between"><div><h2>Gelerntes auf einen Blick</h2><p class="muted">${completed.length} abgeschlossene Lektion${completed.length===1?'':'en'} · Kernsätze zum Wiederholen</p></div></div>
+      <button class="secondary-btn" id="openRecap" ${completed.length?'':'disabled'}>Übersicht öffnen</button>
+    </section>
     <section class="card course-progress-card" data-streak-anchor>
       <h2>Ton arbre</h2>
       <p class="course-progress-caption oak-explanation">Grandit à chaque leçon terminée.</p>
@@ -1840,12 +1844,31 @@ function renderHome(){
     </section>
 `;
   document.getElementById('continueLesson').onclick=()=>renderLesson(next.id);
+  document.getElementById('openRecap')?.addEventListener('click',()=>setRoute('recap'));
   const openReview=initialMode=>{stopHomeMotion();DE_A1_REVIEW.render({view,lessons,state,save,onBack:renderHome,speak,grammarHtml:l=>DE_A1_STUDY.grammarHtml(l,lessonGrammarReferenceHtml(l.id),speakBtn),initialMode});};
   document.getElementById('homeReview')?.addEventListener('click',()=>openReview(completed.length?'mixed':'mistakes'));
   document.getElementById('homeMistakes')?.addEventListener('click',()=>openReview('mistakes'));
   homeOakCleanup=A1LearningOak.mount(view.querySelector('[data-learning-oak]'));
   homeDailyCleanup=A1DailyReview.mount(view.querySelector('[data-daily-review]'),{onDayChange:renderHome});
   A1WritingExam.wireHome(view,{course:'deutsch-a1',state,save,lessons,lang:()=>A1Profile.getUiLang()==='en'?'en':'fr',onBack:renderHome,beforeOpen:stopHomeMotion});
+}
+
+function renderRecap(){
+  stopHomeMotion();
+  const completed=lessons.filter(l=>state.doneLessons.includes(l.id));
+  const body=completed.length
+    ? completed.map(l=>`
+      <details class="card recap-lesson" ${completed.length<=3?'open':''}>
+        <summary><span class="num">${l.id}</span> <strong>${esc(l.title)}</strong></summary>
+        ${l.note?`<p class="muted">${esc(l.note)}</p>`:''}
+        <ul class="recap-phrases">${(l.phrases||[]).map(([de,fr])=>`<li><span class="recap-de">${esc(de)}</span> <span class="recap-fr">${esc(fr)}</span></li>`).join('')}</ul>
+      </details>`).join('')
+    : `<section class="card"><p>Noch keine abgeschlossene Lektion. Sobald du eine Lektion beendest, erscheint sie hier.</p></section>`;
+  view.innerHTML=`
+    <div class="between"><button class="tiny-btn" id="backRecap">← Accueil</button><span class="pill">${completed.length} / ${lessons.length}</span></div>
+    <section class="card hero"><h2 style="margin-top:12px">Gelerntes auf einen Blick</h2><p class="muted">Nur abgeschlossene Lektionen: Kernsätze Deutsch · Français.</p></section>
+    <div class="list">${body}</div>`;
+  document.getElementById('backRecap').onclick=()=>setRoute('home');
 }
 
 function renderLearn(){
