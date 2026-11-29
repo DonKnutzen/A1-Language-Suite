@@ -15,7 +15,7 @@
     return examples.filter((pair,i)=>selected.has(i)||!listening.has(plain(pair[0])));
   }
   function responsiveTables(root){
-    for(const table of root.querySelectorAll('.grammar-table')){
+    for(const table of root.querySelectorAll('.grammar-table:not(.study-pronoun-table)')){
       const headers=[...table.querySelectorAll('thead th')];
       headers.forEach(th=>{
         th.scope='col';
@@ -110,7 +110,8 @@
       const rows=[...list.querySelectorAll(':scope>.phrase-row,:scope>.lesson-foundation-example')];if(!rows.length)continue;
       const repeats=rows.filter(row=>heard.has(text(row)));if(!repeats.length)continue;
       const reference=list.matches('.deepening-background');
-      const body=list.closest('.grammar-detail-body,.lesson-foundation-rule');
+      // On a joined page each card counts for itself: a table in another card does not replace this card's examples.
+      const body=list.closest('.grammar-subtopic,.grammar-detail-body,.lesson-foundation-rule');
       const support=body&&!reference?body.querySelectorAll('.grammar-table,.deepening-vocabulary').length:0;
       const keep=reference||support?0:Math.max(0,Math.min(2,rows.length)-(rows.length-repeats.length));
       repeats.slice(keep).forEach(row=>row.remove());
@@ -237,21 +238,89 @@
     lesson.seriesRepeats=drop;
     return phrases.filter(p=>!drop.has(p[0]));
   }
+  // Audio button in the format of the reference tables (the tidy pass turns the form before it into the play button).
+  const formAudio=text=>`<button type="button" class="grammar-audio-btn" data-grammar-speak="${encodeURIComponent(text)}" aria-label="Écouter la prononciation: ${esc(text)}" title="Écouter la prononciation">🔊</button>`;
+  // Lesson 1: the pronouns are introduced together with their first verb. One table reads each person once,
+  // with its form of sein and the French meaning, instead of a pronoun table followed by a sein table.
+  const PRONOUNS_WITH_SEIN=[['ich','bin','ich bin','je suis'],['du','bist','du bist','tu es'],['er / sie / es','ist','er ist, sie ist, es ist','il / elle est','es : nom neutre (das Kind → es)'],['wir','sind','wir sind','nous sommes'],['ihr','seid','ihr seid','vous êtes','à plusieurs, tutoiement'],['sie / Sie','sind','sie sind','ils / elles sont','Sie : vous êtes (politesse)']];
+  function joinPronounsWithSein(pronouns,sein){
+    const body=pronouns?.querySelector('.grammar-detail-body'),seinBody=sein?.querySelector('.grammar-detail-body');if(!body||!seinBody)return;
+    body.querySelectorAll(':scope>.grammar-table-wrap').forEach(el=>el.remove());
+    seinBody.querySelectorAll(':scope>.grammar-lemma-line,:scope>.grammar-concept-note,:scope>.grammar-table-wrap').forEach(el=>el.remove());
+    const note=body.querySelector(':scope>.grammar-concept-note');
+    if(note)note.innerHTML='Le pronom indique qui fait l’action et détermine la forme du verbe. Le premier verbe, <strong>sein</strong> (être), est irrégulier : apprends chaque forme avec son pronom.';
+    const table=`<div class="grammar-table-wrap"><table class="grammar-table study-pronoun-table"><thead><tr><th scope="col">Pronom</th><th scope="col">sein</th><th scope="col">français</th></tr></thead><tbody>${PRONOUNS_WITH_SEIN.map(([person,form,spoken,fr,note])=>`<tr><th scope="row">${esc(person)}</th><td>${esc(form)} ${formAudio(spoken)}</td><td>${esc(fr)}${note?`<small class="table-translation">${esc(note)}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+    if(note)note.insertAdjacentHTML('afterend',table);else body.insertAdjacentHTML('afterbegin',table);
+    // The table already gives sie ist / sie sind / Sie sind with audio; the note keeps only what the table cannot show.
+    const guide=body.querySelector('.pronoun-guide');
+    if(guide){guide.querySelector('.pronoun-examples')?.remove();const text=guide.querySelector('p');if(text)text.innerHTML='En début de phrase, sie (elle), sie (ils / elles) et Sie (vous) s’écrivent tous <strong>Sie</strong> : la forme du verbe (<strong>ist</strong> ou <strong>sind</strong>) et le contexte donnent le sens.';}
+  }
+  // Lesson 1: one present-tense table for the three verb models of the lesson – wohnen (regular), arbeiten (+e)
+  // and sprechen (e → i). kommen follows wohnen exactly and is named in the rule; heißen differs only in
+  // du heißt and gets one line under the table (a fourth column does not fit a phone screen).
+  const VERB_MEANINGS={wohnen:'habiter',arbeiten:'travailler',sprechen:'parler'};
+  function joinPresentTables(regular,irregular,speakBtn){
+    const body=regular?.querySelector('.grammar-detail-body'),other=irregular?.querySelector('.grammar-detail-body');
+    const table=body?.querySelector('table'),second=other?.querySelector('table');if(!table||!second)return;
+    const drop=[...table.rows[0].cells].findIndex(cell=>cell.textContent.trim()==='kommen'),keep=[...second.rows[0].cells].findIndex(cell=>cell.textContent.trim()==='sprechen');
+    [...table.rows].forEach((tr,i)=>{if(drop>0)tr.cells[drop]?.remove();const cell=second.rows[i]?.cells[keep];if(keep>0&&cell)tr.append(cell);});
+    for(const th of table.rows[0].cells){const meaning=VERB_MEANINGS[th.textContent.trim()];if(meaning)th.insertAdjacentHTML('beforeend',`<small class="verb-meaning">${esc(meaning)}</small>`);}
+    // Meanings now head their column, so the two "Forme de base" boxes and the endings line are not repeated.
+    body.querySelectorAll(':scope>.grammar-lemma-line').forEach(el=>el.remove());
+    [...body.querySelectorAll(':scope>p')].filter(p=>p.textContent.startsWith('Terminaisons')).forEach(p=>p.remove());
+    other.querySelectorAll(':scope>.grammar-lemma-line,:scope>.grammar-table-wrap').forEach(el=>el.remove());
+    body.insertAdjacentHTML('afterbegin','<p>Radical + terminaison : wohnen → <strong>wohn-</strong> + <strong>-e, -st, -t, -en, -t, -en</strong> ; <strong>kommen</strong> (venir) suit le même modèle. Avec <strong>arbeiten</strong> (radical arbeit-, qui finit par t), ajoute un <strong>e</strong> avant -st et -t pour pouvoir prononcer la terminaison : du arbeitest, er arbeitet, ihr arbeitet.</p>');
+    const note=other.querySelector(':scope>.grammar-concept-note'),wrap=body.querySelector(':scope>.grammar-table-wrap');
+    if(note)wrap?.before(note);
+    wrap?.insertAdjacentHTML('afterend',`<div class="phrase-row"><div><strong>heißen : ich heiße · du heißt · er / sie heißt</strong><small>s’appeler : je m’appelle · tu t’appelles · il / elle s’appelle</small></div>${speakBtn('ich heiße, du heißt, er heißt')}</div>`);
+  }
+  // Lesson 10 repeats the present-tense table of lesson 1. The page keeps a one-line reminder; the forms of
+  // arbeiten, which are new for the job topic, stay in "Bon à savoir".
+  function shortRegularReminder(regular){
+    const body=regular?.querySelector('.grammar-detail-body');if(!body)return;
+    body.innerHTML='<p>Rappel de la leçon 1 : un verbe régulier garde son radical et prend <strong>-e, -st, -t, -en, -t, -en</strong> (ich wohne, du wohnst, er wohnt …).</p>';
+  }
+  // Lesson 20 repeats the accusative table of lesson 8; the clothes page keeps the rule as a reminder.
+  function shortAccusativeReminder(accusative){
+    const body=accusative?.querySelector('.grammar-detail-body');if(!body)return;
+    body.innerHTML='<p>Rappel de la leçon 8 : l’objet direct est à l’accusatif. Seul le masculin change : <strong>der → den</strong>, <strong>ein → einen</strong>, <strong>kein → keinen</strong> ; le féminin et le neutre gardent leur forme.</p>';
+  }
+  // Lesson 24: each word-order example appears once, in the table, with its translation under it.
+  const WORD_ORDER={'Déclaration':['verbe en 2e position','Aujourd’hui, je ne travaille pas.'],'Question oui/non':['verbe en 1re position','Venez-vous demain ?'],'Question en W-':['verbe en 2e position','Quand commence le cours ?']};
+  function wordOrderOnce(order){
+    const body=order?.querySelector('.grammar-detail-body');if(!body)return;
+    const note=body.querySelector(':scope>.grammar-concept-note');if(note)note.textContent='La place du verbe conjugué dépend du type de phrase.';
+    for(const tr of body.querySelectorAll('tbody tr')){
+      const [type,example]=tr.cells,entry=WORD_ORDER[type?.textContent.trim()];if(!entry||!example)continue;
+      type.insertAdjacentHTML('beforeend',`<small class="table-translation">${esc(entry[0])}</small>`);example.insertAdjacentHTML('beforeend',`<small class="table-translation">${esc(entry[1])}</small>`);
+    }
+  }
+  // Lesson 5: sie (elle) and sie (ils / elles) have the same possessive forms and share one row; the text
+  // keeps what the table does not show (choosing row and column, ihr / Ihr, sein as possessive).
+  function possessivesOnce(possessives){
+    const body=possessives?.querySelector('.grammar-detail-body');if(!body)return;
+    body.querySelector(':scope>.grammar-concept-note')?.remove();
+    const text=[...body.querySelectorAll(':scope>p')].find(p=>p.textContent.startsWith('Choisis'));
+    if(text)text.innerHTML='Choisis la ligne du possesseur, puis la colonne selon le nom qui suit : genre, nombre et rôle (sujet ou objet direct). <strong>ihr</strong> = son / sa / ses (à elle) ou leur / leurs ; <strong>Ihr</strong> = votre / vos (politesse). <strong>sein</strong> = son / sa (à lui), à ne pas confondre avec le verbe sein (être).';
+    const row=[...body.querySelectorAll('tbody tr')].find(tr=>/^sie \(elle\)/.test(tr.cells[0]?.textContent.trim()));
+    if(row)row.cells[0].innerHTML=`sie ${formAudio('sie')}<small class="table-translation">elle · ils / elles</small>`;
+  }
   function grammarHtml(lesson,references,speakBtn){
     const root=document.createElement('div');root.innerHTML=references;
     // Context notes are already covered by the authored preparation below.
     root.querySelectorAll('.lesson-topic-detail').forEach(el=>el.remove());
+    const detail=title=>[...root.querySelectorAll('details.grammar-detail')].find(d=>d.querySelector('summary')?.textContent===title);
     if(lesson.id===1){
-      const regular=[...root.querySelectorAll('details.grammar-detail')].find(d=>d.querySelector('summary')?.textContent==='Verbes réguliers au présent');
-      const body=regular?.querySelector('.grammar-detail-body');
-      // One sentence gives stem and endings; the separate endings line would repeat it.
-      [...(body?.querySelectorAll(':scope>p')||[])].filter(p=>p.textContent.startsWith('Terminaisons')).forEach(p=>p.remove());
-      body?.insertAdjacentHTML('afterbegin','<p>Radical + terminaison : wohnen → <strong>wohn-</strong> + <strong>-e, -st, -t, -en, -t, -en</strong>. Avec <strong>arbeiten</strong> (radical arbeit-, qui finit par t), ajoute un <strong>e</strong> avant -st et -t pour pouvoir prononcer la terminaison : du arbeitest, er arbeitet, ihr arbeitet.</p>');
+      joinPronounsWithSein(detail('Pronoms personnels'),detail('sein – conjugaison'));
+      joinPresentTables(detail('Verbes réguliers au présent'),detail('heißen et sprechen – conjugaison'),speakBtn);
     }
+    if(lesson.id===10)shortRegularReminder(detail('Verbes réguliers au présent'));
+    if(lesson.id===20)shortAccusativeReminder(detail('Articles à l’accusatif'));
+    if(lesson.id===24)wordOrderOnce(detail('Ordre des mots'));
     if(lesson.id===5){
-      const possessives=[...root.querySelectorAll('details.grammar-detail')].find(d=>d.querySelector('summary')?.textContent==='Possessifs utiles');
-      const table=possessives?.querySelector('tbody');
-      table?.insertAdjacentHTML('beforeend',`<tr><td>sie (ils / elles)</td><td>ihr ${speakBtn('ihr')}</td><td>ihren ${speakBtn('ihren')}</td><td>ihre ${speakBtn('ihre')}</td></tr>`);
+      possessivesOnce(detail('Possessifs utiles'));
+      // The card title names the meaning (haben = avoir); the separate "Forme de base" box would repeat it.
+      detail('haben – conjugaison')?.querySelector('.grammar-lemma-line')?.remove();
     }
     const units=content[lesson.id];
     const prepared=units.map((unit,unitIndex)=>{
@@ -283,18 +352,34 @@
   }
   // Lesson 1 shows its six topics on three pages: two related topics share a page and its practice.
   // Indices are the topic pages in their usual order; a joined page stays where its first topic was.
+  // A part without label continues the card of the part before it (one table, one explanation).
   const pageGroups={
     1:[
       {title:'Se présenter et poser des questions',parts:[{index:0,label:'Dire qui on est'},{index:1,label:'Poser des questions'}]},
-      {title:'Pronoms et verbe sein',parts:[{index:2,label:'Les pronoms'},{index:3,label:'Le verbe sein'}]},
-      {title:'Le présent des verbes',parts:[{index:4,label:'Verbes réguliers'},{index:5,label:'heißen et sprechen'}]}
+      {title:'Pronoms et verbe sein',parts:[{index:2,label:'Les pronoms avec sein (être)'},{index:3}]},
+      {title:'Le présent des verbes',parts:[{index:4,label:'Verbes au présent'},{index:5}]}
     ],
     // Lessons 4 and 5 had four pages, two of them very short: these share one page, so each lesson has three.
     4:[
       {title:'L’heure et les jours',parts:[{index:0,label:'Lire et dire l’heure'},{index:1,label:'Jours de la semaine'}]}
     ],
     5:[
-      {title:'Possessifs et verbe haben',parts:[{index:2,label:'Possessifs utiles'},{index:3,label:'haben – conjugaison'}]}
+      {title:'Possessifs et verbe haben',parts:[{index:2,label:'Possessifs utiles'},{index:3,label:'haben (avoir) – conjugaison'}]}
+    ],
+    // A grammar reference that explains the same structure as a topic page sits on that page, not on its own:
+    // lesson 8 (hat einen Balkon → accusative), 10 (ich arbeite → reminder of lesson 1), 20 (brauchen + accusative,
+    // reminder of lesson 8), 24 (questions → word order). Each of these lessons now has two pages.
+    8:[
+      {title:'Logement et accusatif',parts:[{index:0,label:'Décrire un logement'},{index:2,label:'Articles à l’accusatif'}]}
+    ],
+    10:[
+      {title:'Métier et horaires',parts:[{index:0,label:'La règle'},{index:2}]}
+    ],
+    20:[
+      {title:'Choisir ses vêtements',parts:[{index:1,label:'La règle'},{index:2}]}
+    ],
+    24:[
+      {title:'Questions et ordre des mots',parts:[{index:0,label:'Répondre et se faire comprendre'},{index:2,label:'Ordre des mots'}]}
     ]
   };
   window.DE_A1_STUDY={pageGroups,configure,content,unitTasks,lessonExercises,assessmentTasks,refreshSession,grammarHtml,ruleHtml,studyExamples,compactPage};

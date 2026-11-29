@@ -1722,16 +1722,6 @@
                 "J’habite à Bonn avec ma femme."
               ]
             ]
-          },
-          {
-            "title": "Le possesseur et le nom jouent deux rôles différents",
-            "rule": "Mein indique que la personne ou la chose est à moi; la terminaison dépend du nom et de sa fonction. Mein Vater et meine Mutter signifient mon père et ma mère, quel que soit le genre de la personne qui parle. Après haben, mein Vater devient meinen Vater : le nom est l’objet direct.",
-            "examples": [
-              [
-                "mein Vater · meine Mutter · meine Eltern",
-                "mon père · ma mère · mes parents"
-              ]
-            ]
           }
         ]
       },
@@ -1986,17 +1976,7 @@
         "Prévenir au travail": [
           {
             "title": "Demander de prévenir un collègue",
-            "rule": "Dans une demande polie avec Sie, le verbe vient avant Sie ; bitte peut se placer devant : Bitte informieren Sie … Reprends cette phrase comme un bloc quand tu annonces un retard.",
-            "examples": [
-              [
-                "Bitte informieren Sie meinen Kollegen.",
-                "Veuillez prévenir mon collègue."
-              ]
-            ]
-          },
-          {
-            "title": "Meinen Kollegen : deux changements",
-            "rule": "Dans informieren Sie meinen Kollegen, la personne prévenue est l’objet direct. Mein devient meinen à l’accusatif masculin. Comme der Name → den Namen (leçon 2), le nom masculin Kollege prend aussi -n : der Kollege → den Kollegen. Retiens ici le groupe entier.",
+            "rule": "Dans une demande polie avec Sie, le verbe vient avant Sie ; bitte peut se placer devant. La personne prévenue est l’objet direct : mein devient meinen à l’accusatif masculin et, comme der Name → den Namen (leçon 2), Kollege prend aussi -n : der Kollege → den Kollegen. Reprends la phrase entière comme un bloc quand tu annonces un retard.",
             "examples": [
               [
                 "Bitte informieren Sie meinen Kollegen.",

@@ -27,7 +27,7 @@ test('all authored reductions leave the identical phrase in listening and every 
   }
   assert(reduced>50);f.dom.window.close();
 });
-test('all 55 pages (lesson 1 on three, lessons 4 and 5 on three) keep their keys, exercise words and open explanations, ending in one practice block',()=>{
+test('all 51 pages (lessons 1, 4 and 5 on three; 8, 10, 20 and 24 on two) keep their keys, exercise words and open explanations, ending in one practice block',()=>{
   const f=setup();let total=0;
   for(const lesson of f.lessons){
     f.render(lesson);f.view.querySelector('[data-lesson-step="grammar"]').click();
@@ -40,7 +40,7 @@ test('all 55 pages (lesson 1 on three, lessons 4 and 5 on three) keep their keys
       if(i<2)assert(root.querySelector('#topicPracticeStart'));
     }
   }
-  assert.equal(total,55);assert.equal(f.state.lessonMasteryBest[24],95);f.dom.window.close();
+  assert.equal(total,51);assert.equal(f.state.lessonMasteryBest[24],95);f.dom.window.close();
 });
 test('können keeps six complete forms and six original audio targets without repeating six full sentences',()=>{
   const f=setup(),lesson=f.lessons[1],root=f.w.document.createElement('div');root.innerHTML=f.w.DE_A1_STUDY.grammarHtml(lesson,f.w.refs(2),text=>`<button data-speak="${encodeURIComponent(text)}">Écouter</button>`);

@@ -267,7 +267,7 @@ window.DE_A1_STUDY_CONTENT = {
   "2": [
     {
       "title": "Lettres et signes",
-      "rule": "Écoute l’alphabet, puis essaie ton propre nom. **ä, ö, ü** sont des lettres avec Umlaut ; **ß** se nomme Eszett. Pour préciser une écriture, utilise **mit** (avec) ou **ohne** (sans). Le nom de famille est Familienname, le prénom Vorname.",
+      "rule": "Écoute l’alphabet, puis essaie ton propre nom. Pour préciser une écriture, utilise **mit** (avec) ou **ohne** (sans). Le nom de famille est Familienname, le prénom Vorname.",
       "rows": [
         [
           "mit |Umlaut|",

@@ -3,6 +3,12 @@
   'use strict';
   function render(content){
     let html=A1Pronunciation.render(content,'de','fr');
+    // The generic "listen and repeat" line stood under every note; most notes already say what to repeat.
+    const repeat='<p class="muted">Écoute chaque exemple, puis répète à voix haute.</p>';
+    if(html.includes(repeat)){
+      html=html.replace(repeat,'');
+      if(!/répète/i.test(content.pronunciation?.explanation||''))html=html.replace(/(<p class="muted">[^<]*)<\/p>/,'$1 Écoute chaque exemple, puis répète à voix haute.</p>');
+    }
     if(content.id!==2)return html;
     html=html.replace('pronunciation-panel"','pronunciation-panel pronunciation-alphabet"');
     const alphabet=`<div class="alphabet-grid">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(letter=>`<button type="button" class="alphabet-letter" data-pron-word="${encodeURIComponent(A1Pronunciation.deLetterAudio(letter))}" data-pron-lang="de" aria-label="Écouter ${letter}"><strong>${letter}</strong></button>`).join('')}</div>`;

@@ -58,8 +58,10 @@ for(const course of ['francais','deutsch']){
    const seen=new Set();
    for(let i=0;i<buttons.length;i++){
     view.querySelector(`[data-grammar-progress="${i}"]`).click();assert(!view.querySelector('details.lesson-foundations'));assert(!view.querySelector('.lesson-foundations.is-intro'));
-    const extra=view.querySelector('[data-foundation-topic]');if(!extra)continue;const title=extra.dataset.foundationTopic;assert(!seen.has(title));seen.add(title);additions++;
-    assert.equal(extra.querySelectorAll('.lesson-foundation-rule').length,definition.topics[title].length);
+    const extra=view.querySelector('[data-foundation-topic]');if(!extra)continue;
+    // A page that joins several topics holds all their notes in one block and names each topic.
+    const topic=extra.dataset.foundationTopic,titles=definition.topics[topic]?[topic]:topic.split(' + ');for(const title of titles){assert(!seen.has(title));seen.add(title);}additions++;
+    assert.equal(extra.querySelectorAll('.lesson-foundation-rule').length,titles.reduce((n,title)=>n+definition.topics[title].length,0));
     assert(!extra.querySelector('dl'));const practice=view.querySelector('#lessonGrammarPage .deepening-practice:not(.page-check),#lessonGrammarPage .lesson1-grammar-practice');if(practice)assert(extra.compareDocumentPosition(practice)&w.Node.DOCUMENT_POSITION_FOLLOWING,'explain before practising');
     for(const row of extra.querySelectorAll('.lesson-foundation-example'))assert(row.querySelector('strong[lang]')&&row.querySelector('span'));
    }

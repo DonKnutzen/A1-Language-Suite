@@ -64,7 +64,8 @@
   }
   function pageTasks(lessonId,practice,poolCount){
     if(practice.parts){
-      const free=Math.max(1,PRACTICE_TARGET-practice.parts.reduce((sum,part)=>sum+authoredCount(lessonId,part),0));
+      // Joined topics often bring twelve page questions between them; then no pool task is added on top.
+      const free=Math.max(0,PRACTICE_TARGET-practice.parts.reduce((sum,part)=>sum+authoredCount(lessonId,part),0));
       const share=i=>Math.floor(free/practice.parts.length)+(i<free%practice.parts.length?1:0);
       const lists=practice.parts.map((part,i)=>pageTasks(lessonId,part,share(i))),mixed=[];
       for(let i=0;lists.some(list=>i<list.length);i++)for(const list of lists)if(i<list.length)mixed.push(list[i]);
