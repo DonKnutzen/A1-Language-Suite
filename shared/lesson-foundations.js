@@ -2612,7 +2612,7 @@
           },
           {
             "title": "Le lieu de départ : von zu Hause",
-            "rule": "Von zu Hause signifie depuis la maison. Garde l’expression zu Hause après von. Dans anrufen, an se place à la fin de la phrase.",
+            "rule": "Von zu Hause signifie depuis la maison. Garde l’expression zu Hause après von. Dans anrufen (appeler), an se place à la fin de la phrase.",
             "examples": [
               [
                 "Ich rufe von zu Hause an.",

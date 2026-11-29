@@ -4242,7 +4242,7 @@ window.DE_A1_STUDY_CONTENT = {
   "22": [
     {
       "title": "Laisser un message",
-      "rule": "Au téléphone : **Hallo, hier ist …**. Donne ton nom, ton problème et ta demande. **zurückrufen** se sépare : Ich rufe Sie zurück. Avec können, l’infinitif reste entier à la fin : Können Sie mich zurückrufen?",
+      "rule": "Au téléphone : **Hallo, hier ist …**. Donne ton nom, ton problème et ta demande. **zurückrufen** (rappeler) se sépare : Ich rufe Sie zurück. Avec können, l’infinitif reste entier à la fin : Können Sie mich zurückrufen?",
       "rows": [
         [
           "Bitte rufen Sie mich |heute| zurück.",
@@ -4322,7 +4322,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Écrire un SMS clair",
-      "rule": "Pour un SMS : **salutation + heure + lieu + demande de réponse**. Utilise **dir / du** avec un proche et **Ihnen / Sie** dans un échange formel. Pour faire clarifier : Sprechen Sie bitte langsamer ou Können Sie das wiederholen?",
+      "rule": "Pour un SMS : **salutation + heure + lieu + demande de réponse**. Utilise **dir / du** avec un proche et **Ihnen / Sie** dans un échange formel. Pour faire clarifier : Sprechen Sie bitte langsamer (parlez plus lentement, s’il vous plaît) ou Können Sie das wiederholen? (pouvez-vous répéter ?)",
       "rows": [
         [
           "Ich schicke dir eine |Nachricht|.",
