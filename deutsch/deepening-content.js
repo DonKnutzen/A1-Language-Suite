@@ -3514,7 +3514,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Décrire une méthode simple",
-      "rule": "**zuerst** = d’abord ; **dann** = ensuite. Après ces mots, le verbe conjugué précède ich. Pour un message court : **environ trente mots**, **les trois points demandés**, **salutation et formule de fin**. Ces exercices préparent au format de l’examen Start Deutsch 1 ; ils ne donnent pas de note officielle.",
+      "rule": "**zuerst** = d’abord ; **dann** = ensuite. Après ces mots, le verbe conjugué précède ich. Pour un message court : **environ trente mots**, **les trois points demandés dans la consigne**, **salutation et formule de fin**. Ces exercices préparent au format de l’examen Start Deutsch 1 ; ils ne donnent pas de note officielle.",
       "rows": [
         [
           "Zuerst |lese| ich die Aufgabe.",

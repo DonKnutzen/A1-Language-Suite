@@ -903,7 +903,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Mots importants dans une consigne",
-      "explanation": "Repère d’abord l’action : lesen, hören, schreiben. Écoute ensuite les mots qui indiquent ce qu’il faut produire : Frage, Antwort, Lösung.",
+      "explanation": "Repère d’abord l’action : lesen, hören, schreiben. Écoute ensuite les mots qui indiquent ce qu’il faut produire : Frage (question), Antwort, Lösung (solution).",
       "samples": [
         "Lesen Sie die Aufgabe.",
         "Stellen Sie eine Frage."

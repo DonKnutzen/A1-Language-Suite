@@ -1271,7 +1271,7 @@ const lessons = [
       "Schreiben",
       "Sprechen"
     ],
-    "note": "Travaille le format : écouter l’information demandée, lire la consigne avant le texte, couvrir les trois points à l’écrit et rester compréhensible à l’oral.",
+    "note": "Travaille le format : écouter l’information demandée, lire la consigne avant le texte, couvrir à l’écrit les trois points de la consigne et rester compréhensible à l’oral.",
     "phrases": [
       [
         "Lesen Sie zuerst die Aufgabe.",
