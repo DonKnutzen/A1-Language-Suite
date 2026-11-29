@@ -382,7 +382,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "w et v",
-      "explanation": "w se prononce comme le v français dans Wohnung. Dans viele, v se prononce comme f ; certains emprunts utilisent un autre son. Écoute les mots plutôt que de généraliser.",
+      "explanation": "w se prononce comme le v français dans Wohnung. Dans viele (beaucoup), v se prononce comme f ; certains emprunts utilisent un autre son. Écoute les mots plutôt que de généraliser.",
       "samples": [
         "Wohnung",
         "viele"
@@ -434,7 +434,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "sch et st",
-      "explanation": "sch se prononce comme « ch » français dans Schule. Au début d’un mot, st se prononce souvent « cht », comme dans Straße.",
+      "explanation": "sch se prononce comme « ch » français dans Schule (école). Au début d’un mot, st se prononce souvent « cht », comme dans Straße.",
       "samples": [
         "Straße",
         "Station"
@@ -642,7 +642,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Voyelles longues",
-      "explanation": "Dans fahren, a est long. Dans Nacht, a est bref et ch se prononce au fond de la bouche. Compare les mots en écoutant.",
+      "explanation": "Dans fahren (aller en véhicule), a est long. Dans Nacht, a est bref et ch se prononce au fond de la bouche. Compare les mots en écoutant.",
       "samples": [
         "fahren",
         "Nacht"
@@ -694,7 +694,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "h et voyelles",
-      "explanation": "Au début de haben et Hals, h est un souffle audible. Après une voyelle, comme dans weh (mal), il sert souvent à indiquer une voyelle longue.",
+      "explanation": "Au début de haben et Hals (gorge), h est un souffle audible. Après une voyelle, comme dans weh (mal), il sert souvent à indiquer une voyelle longue.",
       "samples": [
         "haben",
         "weh"

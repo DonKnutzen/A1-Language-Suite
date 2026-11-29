@@ -1911,7 +1911,7 @@
           },
           {
             "title": "Zum et zur : une destination",
-            "rule": "Avec un nom, zu peut indiquer une destination. Zu + dem devient zum (masculin ou neutre), zu + der devient zur (féminin). Zu Hause reste une expression fixe pour le lieu où l’on est.",
+            "rule": "Avec un nom, zu peut indiquer une destination. Zu + dem devient zum (masculin ou neutre), zu + der devient zur (féminin). Zu Hause (à la maison) reste une expression fixe pour le lieu où l’on est.",
             "examples": [
               [
                 "Ich gehe zum Bahnhof.",
@@ -2358,7 +2358,7 @@
         "Horaires et annonces": [
           {
             "title": "Fällt … aus : annulation",
-            "rule": "Ausfallen se sépare : aus va à la fin de la phrase (sauf après können ou müssen). Avec der Zug, fallen devient fällt : a → ä, comme fahren → fährt. La phrase signifie que le train est annulé ; aus n’indique pas ici une provenance.",
+            "rule": "Ausfallen se sépare : aus va à la fin de la phrase (sauf après können ou müssen, « pouvoir » ou « devoir »). Avec der Zug, fallen devient fällt : a → ä, comme fahren (aller en véhicule) → fährt. La phrase signifie que le train est annulé ; aus n’indique pas ici une provenance.",
             "examples": [
               [
                 "Der Zug fällt heute aus.",

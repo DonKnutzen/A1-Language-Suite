@@ -34,7 +34,7 @@
       'sein – conjugaison':'sein est irrégulier : choisis la forme qui correspond à la personne.',
       'haben – conjugaison':'Haben est irrégulier : le b disparaît dans du hast et er/sie/es hat. Les autres personnes gardent hab-.',
       'Articles au nominatif':'Le nominatif sert surtout à marquer le sujet. L’article dépend du genre et du nombre du nom.',
-      'Articles à l’accusatif':'L’accusatif marque souvent l’objet direct, par exemple après haben ou brauchen. Seul le masculin change : der → den, ein → einen, kein → keinen. Le féminin et le neutre gardent leur forme.',
+      'Articles à l’accusatif':'L’accusatif marque souvent l’objet direct, par exemple après haben (avoir) ou brauchen (avoir besoin de). Seul le masculin change : der → den, ein → einen, kein → keinen. Le féminin et le neutre gardent leur forme.',
       'Mots interrogatifs utiles':'Le mot interrogatif indique l’information recherchée et se place au début de la question.',
       'Prépositions de temps':'La préposition dépend du type d’indication de temps : jour, heure, mois ou période.',
       'Modalverben – formes utiles':'Le modal se conjugue selon la personne ; le verbe principal reste à l’infinitif.',

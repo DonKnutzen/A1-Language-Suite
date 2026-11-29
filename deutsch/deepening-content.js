@@ -3,7 +3,7 @@ window.DE_A1_STUDY_CONTENT = {
   "1": [
     {
       "title": "Se présenter",
-      "rule": "Le verbe conjugué est en **2e position**. Avec ich, il finit en **-e** : **heiße** (nom), **komme aus** (origine), **wohne in** (ville), **spreche** (langue). Les langues prennent une majuscule : Deutsch.",
+      "rule": "Le verbe conjugué est en **2e position**. Avec ich, il finit en **-e** : **heiße** (nom), **komme aus** (origine), **wohne in** (ville), **spreche** (langue). Les langues prennent une majuscule : Deutsch (allemand).",
       "rows": [
         [
           "Ich |heiße| Claire.",
@@ -1462,7 +1462,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Trouver un article",
-      "rule": "**Ich suche …** dit ce que tu cherches. Pour une taille : Haben Sie das in Größe …? Pour l’étage : im ersten / zweiten Stock. Pour décider : Ich nehme das ; pour refuser, Nein, danke. **zu teuer / zu klein / zu groß** précisent le problème.",
+      "rule": "**Ich suche …** dit ce que tu cherches. Pour une taille : Haben Sie das in Größe …? Pour l’étage : im ersten / zweiten Stock. Pour décider : Ich nehme das ; pour refuser, Nein, danke (non, merci). **zu teuer / zu klein / zu groß** précisent le problème.",
       "rows": [
         [
           "Das ist zu |teuer|.",
@@ -1844,7 +1844,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Comprendre les transports",
-      "rule": "**mit dem Bus / mit der Bahn** indique le transport. Gleis = voie ; Linie = ligne. **umsteigen** = changer de transport ; **Verspätung** = retard. Les nombres servent à distinguer lignes et voies.",
+      "rule": "**mit dem Bus (en bus) / mit der Bahn (en train)** indique le transport. Gleis = voie ; Linie = ligne. **umsteigen** = changer de transport ; **Verspätung** = retard. Les nombres servent à distinguer lignes et voies.",
       "rows": [
         [
           "Nehmen Sie die Linie |acht|.",
@@ -2022,7 +2022,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Prévenir au travail",
-      "rule": "**Ich komme später** annonce un retard ; précise quand tu arrives. Pour prévenir poliment : Guten Morgen + information + excuse + prénom. **heute frei haben** signifie être en congé aujourd’hui. Après Heute, le verbe reste en deuxième position : Heute komme ich später (aujourd’hui, j’arrive plus tard).",
+      "rule": "**Ich komme später** annonce un retard ; précise quand tu arrives. Pour prévenir poliment : Guten Morgen (bonjour) + information + excuse + prénom. **heute frei haben** signifie être en congé aujourd’hui. Après Heute, le verbe reste en deuxième position : Heute komme ich später (aujourd’hui, j’arrive plus tard).",
       "rows": [
         [
           "Ich komme |heute| später.",
@@ -3864,7 +3864,7 @@ window.DE_A1_STUDY_CONTENT = {
   "20": [
     {
       "title": "Décrire la météo",
-      "rule": "**Es ist …** décrit un état : kalt (froid), warm (chaud), sonnig (ensoleillé), windig (venteux). Pour une action : Es regnet (il pleut) / Es schneit (il neige). Après Heute ou Morgen, le verbe reste en deuxième position : Heute ist es kalt.",
+      "rule": "**Es ist …** décrit un état : kalt (froid), warm (chaud), sonnig (ensoleillé), windig (venteux). Pour une action : Es regnet (il pleut) / Es schneit (il neige). Après Heute ou Morgen (demain), le verbe reste en deuxième position : Heute ist es kalt.",
       "rows": [
         [
           "Heute ist es |kalt|.",
@@ -4053,7 +4053,7 @@ window.DE_A1_STUDY_CONTENT = {
   "21": [
     {
       "title": "Parler de ses goûts",
-      "rule": "**gern** sert aux goûts ; **lieber** sert à comparer. Pour lire : lesen → ich lese, du liest, er/sie liest. Pour écouter : Musik hören. Les noms **das Kino**, **das Museum**, **das Konzert** se mémorisent avec leur article.",
+      "rule": "**gern** sert aux goûts ; **lieber** (plutôt) sert à comparer. Pour lire : lesen → ich lese, du liest, er/sie liest. Pour écouter : Musik hören. Les noms **das Kino**, **das Museum**, **das Konzert** se mémorisent avec leur article.",
       "rows": [
         [
           "Ich gehe gern ins |Kino|.",
@@ -4242,7 +4242,7 @@ window.DE_A1_STUDY_CONTENT = {
   "22": [
     {
       "title": "Laisser un message",
-      "rule": "Au téléphone : **Hallo, hier ist …**. Donne ton nom, ton problème et ta demande. **zurückrufen** (rappeler) se sépare : Ich rufe Sie zurück. Avec können, l’infinitif reste entier à la fin : Können Sie mich zurückrufen?",
+      "rule": "Au téléphone : **Hallo, hier ist …**. Donne ton nom, ton problème et ta demande. **zurückrufen** (rappeler) se sépare : Ich rufe Sie zurück. Avec können (pouvoir), l’infinitif reste entier à la fin : Können Sie mich zurückrufen?",
       "rows": [
         [
           "Bitte rufen Sie mich |heute| zurück.",
