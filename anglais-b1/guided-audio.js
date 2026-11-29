@@ -45,7 +45,7 @@
       lesson.phrases.forEach(([fr,native],index)=>parts.push({text:fr,lang:'en-GB',phrase:index},{...de(native),sourcePhrase:index}));
       parts.push(...readContent(goals));
       if(root){const copy=root.cloneNode(true);copy.querySelectorAll('.lesson-core-phrases').forEach(el=>el.remove());parts.push(...readContent(copy));}
-      parts.push(de('À toi de jouer. Dix questions sur le vocabulaire de cette leçon. Appuie sur Commencer le test de vocabulaire quand tu es prêt.'));
+      parts.push(de('À toi de jouer. Quelques questions courtes sur les exemples audio. Appuie sur Commencer le test de vocabulaire quand tu es prêt.'));
     }else if(step==='grammar'){
       parts.push(...readContent(root));
       parts.push(de('À toi de jouer. Fais les exercices de cette page. Ensuite, tu peux passer à la page suivante et relancer le mode audio.'));

@@ -10,15 +10,21 @@
   function stageHtml(id,stage){
     const words=stage==='hard'?lexicon.plan[id].hard:lexicon.plan[id].stages[stage]||[];
     if(!words.length)return '';
-    return `<aside class="en-stage-vocabulary" data-vocabulary-stage="${esc(stage)}"><h3>${stage==='hard'?'Mots supplémentaires pour la finale':'Mots supplémentaires de cette leçon'}</h3><p class="muted">Écoute la prononciation et découvre le sens. Tu utilises ces mots dans les exemples et les exercices.</p><div class="en-vocabulary-grid">${pairs(wordPairs(words,id))}</div></aside>`;
+    return `<aside class="en-stage-vocabulary" data-vocabulary-stage="${esc(stage)}"><h3>${stage==='hard'?'Mots supplémentaires pour la finale':'Nouveaux mots'}</h3><div class="en-vocabulary-grid">${pairs(wordPairs(words,id))}</div></aside>`;
   }
   function pools(lesson){return lesson.topics.map(t=>({key:t.key,title:t.title,tasks:t.practice}));}
+  // Rule markup: **bold** for key terms, `English example`, ~~typical error~~, lines starting with "• " become a list.
+  const inline=s=>esc(s).replace(/(^|[\s(\/])-(?=\w)/g,'$1\u2011').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<em class="en-ex" lang="en">$1</em>').replace(/~~(.+?)~~/g,'<s class="en-wrong" lang="en">$1</s>');
+  function ruleBlock(block){
+    const lines=block.split('\n'),items=lines.filter(x=>x.startsWith('• ')),text=lines.filter(x=>!x.startsWith('• '));
+    return `${text.length?`<p>${text.map(inline).join('<br>')}</p>`:''}${items.length?`<ul class="en-rule-list">${items.map(x=>`<li>${inline(x.slice(2))}</li>`).join('')}</ul>`:''}`;
+  }
   function ruleHtml(topic){
     const table=topic.formTable;
-    return `<div class="en-rule">${topic.rule.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}${table?`<div class="en-rule-table-wrap"><table class="en-rule-table"><caption>${esc(table.caption)}</caption><thead><tr>${table.headings.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row=>`<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(cell=>`<td lang="en">${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>`;
+    return `<div class="en-rule">${topic.rule.split('\n\n').map(ruleBlock).join('')}${table?`<div class="en-rule-table-wrap"><table class="en-rule-table"><caption>${esc(table.caption)}</caption><thead><tr>${table.headings.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row=>`<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(cell=>`<td lang="en">${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>`;
   }
   function grammarHtml(lesson){
-    return `<div class="lesson-deepening">${lesson.topics.map((t,index)=>`<details class="grammar-detail" data-deepening-key="${t.key}"><summary>${esc(t.title)}</summary><div class="grammar-detail-body">${ruleHtml(t)}${pairs(t.examples)}<details class="en-more-examples"><summary>Autres exemples avec traduction</summary>${pairs(t.rows.slice(0,6).map(([s,a,,,m])=>[s.replace('___',a),m]))}</details>${stageHtml(lesson.id,'grammar:'+index)}<div data-english-practice="${t.key}"></div></div></details>`).join('')}</div>`;
+    return `<div class="lesson-deepening">${lesson.topics.map((t,index)=>`<details class="grammar-detail" data-deepening-key="${t.key}"><summary>${esc(t.title)}</summary><div class="grammar-detail-body">${ruleHtml(t)}<h4 class="en-examples-title">Exemples</h4>${pairs(t.examples)}<div data-english-practice="${t.key}"></div></div></details>`).join('')}</div>`;
   }
   function topicDone(state,id,key){const p=state.lessonWork?.[id]?.deepening?.[key];return p?.done===true||Number(p?.best||0)>=80;}
   function refreshPractice(progress,tasks){
@@ -62,12 +68,12 @@
   }
   const vocabularyHtml=(_course,id)=>{
     const plan=lexicon.plan[id],hard=plan.hardOnly.filter(word=>!plan.regular.includes(word)),words=[...plan.regular,...hard];
-    return `<details class="lesson-vocabulary-list en-glossary"><summary>Vocabulaire de cette leçon · ${words.length} entrées</summary><p class="muted">Cette liste sert de repère et d’aide-mémoire. Tu apprends les nouveaux mots pas à pas pendant la leçon, avec des exemples et des exercices. Tu n’as pas besoin de les apprendre par cœur avant.</p><div class="en-vocabulary-grid">${pairs(wordPairs(plan.regular,id))}</div>${hard.length?`<h4>En plus pour la finale</h4><p class="muted">Tu as besoin de ces mots seulement pour l’exercice bonus facultatif. Tu les découvres avant de commencer.</p>${pairs(wordPairs(hard,id))}`:''}</details>`;
+    return `<details class="lesson-vocabulary-list en-glossary"><summary>Vocabulaire de cette leçon · ${words.length} mots</summary><div class="en-vocabulary-grid">${pairs(wordPairs(plan.regular,id))}</div>${hard.length?`<h4>En plus pour la finale</h4><p class="muted">Tu as besoin de ces mots seulement pour l’exercice bonus facultatif. Tu les découvres avant de commencer.</p>${pairs(wordPairs(hard,id))}`:''}</details>`;
   };
   const preparationHtml=(_course,id,step)=>{
     if(step!=='hard')return '';
     return `${stageHtml(id,'hard')}<p class="muted">Dans Finale &amp; Arcade, tu écris toi-même les réponses en anglais. Pour les nombres, les heures et les codes, le format demandé est indiqué dans la question.</p>`;
   };
   window.EN_A1_DEEPENING={pools,grammarHtml,enrich:grammarHtml,topicDone,decorate,refreshPractice};
-  window.A1LessonFoundations={content:window.EN_A1_FOUNDATIONS,render:(_course,id)=>stageHtml(id,'listen'),enhance:(_course,_id,_title,html)=>html,vocabularyHtml,preparationHtml,hardInstructionsHtml:()=>''};
+  window.A1LessonFoundations={content:window.EN_A1_FOUNDATIONS,render:()=>'',enhance:(_course,_id,_title,html)=>html,vocabularyHtml,preparationHtml,hardInstructionsHtml:()=>''};
 })();
