@@ -28,7 +28,7 @@ Für den Aufbau gilt:
 
 Die Fragen der früheren Kurztests (`@R`, `@H0` … und `@P` in `page-checks.js`) gehen in die eine Übung des Themas ein. Dazu kommen die bisherigen Abschlussfragen (`>`). Es geht keine Frage verloren.
 
-- Eine Übung hat 9–16 Aufgaben.
+- Eine Übung hat 8–12 Aufgaben (Ziel 12, siehe unten).
 - Angefangene Übungen behalten ihre Aufgaben.
 - Der Lernstand (`lessonGrammarPractice`) bleibt erhalten.
 
@@ -52,7 +52,7 @@ Gemessen pro Seite, bis zum Übungsknopf:
 | Wörter | **280** |
 | Tabellen | 1 |
 | Beispielzeilen | 8 |
-| Aufgaben in der Übung | 8–16 |
+| Aufgaben in der Übung | 8–12 |
 
 Die meisten Seiten haben 60–180 Wörter. Am längsten sind Themen mit drei Hinweisen, etwa L15 T2 mit 270 Wörtern und L9 T2 mit 257.
 
@@ -63,3 +63,10 @@ Jeder Block einer Themenseite ist jetzt eine eigene Karte mit demselben Titelsti
 1. Regelkarte(n): in Lektion 1 die Unterthemen, sonst eine Karte „La règle“ (`compactPage` in `study.js`)
 2. „Bon à savoir“: normale Karte statt Seitenstreifen, Hinweise nummeriert und durch Linien getrennt
 3. Aussprache, „Mots utiles“ und „À toi de pratiquer“: gleiche Karte
+
+## Seitenzahl und Übungsmenge (Audit 2026-11-29)
+
+- **Lektion 4 und 5** hatten vier Themenseiten, davon zwei sehr kurze. Wie in Lektion 1 teilen sich zwei Themen jetzt eine Seite (`pageGroups` in `study.js`): L4 „L’heure et les jours“, L5 „Possessifs et verbe haben“. Jede Lektion hat damit höchstens drei Seiten. Eine zusammengelegte Seite steht an der Stelle ihres ersten Themas (`mergePages` in `lesson-flow.js`).
+- **Übungsmenge:** Jeder Übungsblock zielt auf 12 Aufgaben (`PRACTICE_TARGET` in `assessments.js`). Die für die Seite geschriebenen Fragen (frühere Kurztests und Abschlussfragen) bleiben immer vollständig; die Auswahl aus dem allgemeinen Themenpool füllt bis 12 auf, mindestens eine Aufgabe. Nicht ausgewählte Pool-Aufgaben bleiben in der Wiederholung (`review-practice.js`) erhalten.
+- Vorher fielen in Lektion 1 durch die Kappung auf 14 elf seitenspezifische Fragen weg; jetzt sind alle enthalten.
+

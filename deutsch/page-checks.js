@@ -566,9 +566,10 @@ Ich lerne Deutsch, ___ ich spreche noch nicht gut.|aber|und|oder|Jâ€™apprends lâ
     return picked;
   }
   const inline=(lessonId,key)=>pages[lessonId+':'+key]?.inline||null;
-  function closing(lessonId,key,tasks){
+  function closing(lessonId,key,tasks,count){
     // Lesson 1 has six topic pages: a shorter selection keeps the first lesson within one session.
-    return [...varied(tasks.filter(q=>q.type!=='gap'),Number(lessonId)===1?5:8),...(pages[lessonId+':'+key]?.closing||[])];
+    // A given count comes from the topic practice, which keeps every block at about the same length.
+    return [...varied(tasks.filter(q=>q.type!=='gap'),count??(Number(lessonId)===1?5:8)),...(pages[lessonId+':'+key]?.closing||[])];
   }
   window.DE_A1_PAGE_CHECKS={pages,inline,closing,varied};
 })();
