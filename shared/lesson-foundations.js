@@ -2067,13 +2067,13 @@
               ],
               [
                 "wir lesen · ihr lest · sie/Sie lesen",
-                "nous lisons · vous lisez (proches) · ils/elles lisent / vous lisez (politesse)"
+                "nous lisons · vous lisez (à plusieurs, familier) · ils/elles lisent / vous lisez (politesse)"
               ]
             ]
           },
           {
             "title": "Apporter un livre",
-            "rule": "Sans modal, mitbringen se sépare. Après können, l’infinitif reste entier à la fin.",
+            "rule": "Sans verbe comme können, mitbringen se sépare : mit va à la fin. Après können, l’infinitif reste entier à la fin.",
             "examples": [
               [
                 "Ich bringe mein Buch mit.",
