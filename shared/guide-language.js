@@ -103,7 +103,7 @@
       return out.map(p=>({...p,text:clean(p.text)})).filter(p=>/[\p{L}\p{N}]/u.test(p.text));
     }
     function annotate(root){
-      const targetColumns=base==='fr'?/^(Person|Form|Französisch|Beispiel|Verb|Wort|Plural|aller|avoir|habiter|parler|pouvoir|venir|je|tu|nous|vous|il\/elle|ils\/elles)$/i:/^(Personne|Pers\.|forme|Allemand|Exemple|Expression|Dans la phrase|Infinitif|Masc\. \/ neutre|Masc\. acc\.|Fém\. \/ plur\.|masculin|féminin|neutre|pluriel|arbeiten|heißen|kommen|sprechen|wohnen|dürfen|können|möchten|müssen|ich|du|er\/sie\/es|wir|ihr|sie\/Sie)$/i;
+      const targetColumns=base==='fr'?/^(Person|Form|Französisch|Beispiel|Verb|Wort|Plural|aller|avoir|habiter|parler|pouvoir|venir|je|tu|nous|vous|il\/elle|ils\/elles)$/i:/^(Personne|Pers\.|forme|Allemand|Exemple|Expression|Dans la phrase|Infinitif|Masc\. \/ neutre|Masc\. acc\.|Fém\. \/ plur\.|Masc\. sujet \/ neutre|Masc\. objet direct|Fém\. \/ pluriel|masculin|féminin|neutre|pluriel|arbeiten|heißen|kommen|sprechen|wohnen|dürfen|können|möchten|müssen|ich|du|er\/sie\/es|wir|ihr|sie\/Sie)$/i;
       root.querySelectorAll('.phrase-row strong,.lesson1-pronoun-grid b').forEach(n=>n.lang=base);
       root.querySelectorAll('.phrase-row small,.lesson1-pronoun-grid small,.lesson-foundation-example>span').forEach(n=>n.lang=nativeLang);
       root.querySelectorAll('.study-conjugation th,.study-conjugation td,.study-number-table td').forEach(n=>n.lang=base);

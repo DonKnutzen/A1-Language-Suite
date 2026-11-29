@@ -3,7 +3,7 @@ window.DE_A1_STUDY_CONTENT = {
   "1": [
     {
       "title": "Se présenter",
-      "rule": "Le verbe conjugué est en **2e position**. Avec ich, il finit en **-e** : **heiße** (nom), **komme aus** (origine), **wohne in** (ville), **spreche** (langue). Les langues prennent une majuscule : Deutsch.",
+      "rule": "Le verbe conjugué est en **2e position**. Avec ich, il finit en **-e** : **heiße** (nom), **komme aus** (origine), **wohne in** (ville), **spreche** (langue). Les langues prennent une majuscule : Deutsch (allemand).",
       "rows": [
         [
           "Ich |heiße| Claire.",
@@ -134,7 +134,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Poser les premières questions",
-      "rule": "**Wie** (comment) / **Woher** (d’où) / **Wo** (où) **+ verbe + Sie ?** Avec **Sie**, le verbe finit en **-en** : heißen, kommen. Exception : **Sie sind**.",
+      "rule": "**Wie** (comment) / **Woher** (d’où) / **Wo** (où) **+ verbe + Sie ?** Avec **Sie**, le verbe finit en **-en** : heißen, kommen. Exception : avec **sein** (être), on dit **Sie sind**.",
       "rows": [
         [
           "Wie |heißen| Sie?",
@@ -339,7 +339,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Faire épeler et répéter",
-      "rule": "**können** est irrégulier : **sie kann** = elle peut ; **sie können** = ils/elles peuvent ; **Sie können** = vous pouvez, forme de politesse. Dans **Können Sie … ?**, le deuxième verbe reste à l’infinitif à la fin : buchstabieren, wiederholen, sprechen ou schreiben.",
+      "rule": "**können** est irrégulier : **sie kann** = elle peut ; **sie können** = ils/elles peuvent ; **Sie können** = vous pouvez, forme de politesse. Dans **Können Sie … ?**, le deuxième verbe reste à l’infinitif à la fin : buchstabieren (épeler), wiederholen (répéter), sprechen (parler) ou schreiben (écrire).",
       "rows": [
         [
           "Können Sie das bitte |buchstabieren|?",
@@ -458,7 +458,7 @@ window.DE_A1_STUDY_CONTENT = {
   "3": [
     {
       "title": "Construire les nombres",
-      "rule": "De 13 à 19 : unité + **zehn** (dreizehn = 13). Attention : **sechzehn** (pas sechszehn) et **siebzehn** (pas siebenzehn) raccourcissent l’unité. À partir de 21 : **unité + und + dizaine**, en un seul mot : 31 = einunddreißig. Pour un téléphone, annonce les chiffres un par un.",
+      "rule": "De 13 à 19 : unité + **zehn** (dreizehn = 13). Attention : **sechzehn** (pas sechszehn) et **siebzehn** (pas siebenzehn) raccourcissent l’unité, comme **sechzig** (60) et **siebzig** (70). À partir de 21 : **unité + und + dizaine**, en un seul mot : 31 = einunddreißig. **eins** perd son s : 21 = einundzwanzig. Pour un téléphone, annonce les chiffres un par un.",
       "rows": [
         [
           "|dreizehn|",
@@ -660,7 +660,7 @@ window.DE_A1_STUDY_CONTENT = {
   "4": [
     {
       "title": "Lire et dire l’heure",
-      "rule": "**um** indique l’heure d’un rendez-vous. **halb fünf** = 4 h 30 : on vise la prochaine heure. **Viertel nach vier** = 4 h 15 ; **Viertel vor fünf** = 4 h 45. Pour éviter une confusion, utilise aussi l’heure sur 24 heures : sechzehn Uhr dreißig.",
+      "rule": "**um** (à) indique l’heure d’un rendez-vous. **halb fünf** = 4 h 30 : l’allemand compte la demi-heure vers l’heure suivante (« à moitié vers cinq »). **Viertel nach vier** (un quart après quatre) = 4 h 15 ; **Viertel vor fünf** (un quart avant cinq) = 4 h 45. Pour éviter une confusion, utilise aussi l’heure sur 24 heures : sechzehn Uhr dreißig (16 h 30).",
       "rows": [
         [
           "Es ist |halb| fünf.",
@@ -729,7 +729,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Jours de la semaine",
-      "rule": "Les jours prennent une **majuscule**. Pour un jour précis : **am Montag** ; pour une période : **von Montag bis Freitag**. Montag est lundi et Sonntag est dimanche. Dans une question, welcher Tag demande quel jour.",
+      "rule": "Les jours prennent une **majuscule**. Pour un jour précis : **am Montag** (lundi) ; pour une période : **von Montag bis Freitag** (du lundi au vendredi). Montag est lundi et Sonntag est dimanche. Dans une question, welcher Tag demande quel jour.",
       "rows": [
         [
           "|Montag|",
@@ -823,7 +823,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Mois et dates",
-      "rule": "Les mois prennent une **majuscule**. **im April** = en avril ; **am siebzehnten April** = le dix-sept avril. Pour une période : **vom ersten bis zum dritten August**. N’ajoute pas im devant une date avec un jour.",
+      "rule": "Les mois prennent une **majuscule**. **im April** = en avril ; **am siebzehnten April** = le dix-sept avril. Pour une période : **vom ersten bis zum dritten August** (du 1er au 3 août). N’ajoute pas im devant une date avec un jour.",
       "rows": [
         [
           "|Januar|",
@@ -1027,7 +1027,7 @@ window.DE_A1_STUDY_CONTENT = {
   "5": [
     {
       "title": "Présenter sa famille",
-      "rule": "Un possessif se rapporte au nom : **mein Vater / meine Mutter**, **mein Bruder / meine Schwester**. Au pluriel : meine Kinder. Après haben, le masculin devient **einen / meinen** ; le féminin reste eine / meine. Pour l’âge, utilise sein : Sie ist dreißig Jahre alt.",
+      "rule": "La forme du possessif dépend du nom qui suit : **mein Vater / meine Mutter**, **mein Bruder / meine Schwester**. Au pluriel : meine Kinder. Après haben, le masculin devient **einen / meinen** ; le féminin reste eine / meine, le neutre ein / mein. Pour l’âge, utilise sein : Sie ist dreißig Jahre alt (elle a trente ans).",
       "rows": [
         [
           "Das ist |mein| Vater.",
@@ -1107,7 +1107,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Informations personnelles",
-      "rule": "**Familienname** ou Name désigne le nom de famille, **Vorname** le prénom. Familienstand demande l’état civil : ledig, verheiratet, geschieden. Geburtsort est le lieu, Geburtsdatum la date. Lis le petit texte allemand, puis reporte chaque valeur dans le bon champ.",
+      "rule": "**Familienname** ou Name désigne le nom de famille, **Vorname** le prénom. Familienstand demande l’état civil : ledig, verheiratet (marié·e), geschieden (divorcé·e). Geburtsort est le lieu de naissance, Geburtsdatum la date de naissance. Lis le petit texte allemand, puis reporte chaque valeur dans le bon champ.",
       "rows": [
         [
           "|Familienname|",
@@ -1192,7 +1192,7 @@ window.DE_A1_STUDY_CONTENT = {
   "6": [
     {
       "title": "Commander un repas",
-      "rule": "**Ich hätte gern …** et **Ich möchte …** sont deux demandes polies. Le produit est l’objet direct, à l’accusatif. Au masculin : **ein Kaffee → einen Kaffee**; avec l’article défini : **der Kaffee → den Kaffee**. Au féminin et au neutre : **eine Suppe**, **ein Wasser**. Apprends le produit avec son article.",
+      "rule": "**Ich hätte gern …** (mot à mot « j’aurais volontiers ») et **Ich möchte …** signifient tous les deux « je voudrais » : ce sont deux demandes polies. Le produit est l’objet direct, à l’accusatif. Au masculin : **ein Kaffee → einen Kaffee**; avec l’article défini : **der Kaffee → den Kaffee**. Au féminin et au neutre : **eine Suppe**, **ein Wasser**. Apprends le produit avec son article.",
       "rows": [
         [
           "Ich hätte gern |einen| Kaffee.",
@@ -1381,7 +1381,7 @@ window.DE_A1_STUDY_CONTENT = {
   "7": [
     {
       "title": "Prix et quantités",
-      "rule": "Pour un prix : **Wie viel kostet … ?** (une chose) ; pour plusieurs choses : **Wie viel kosten die Äpfel?** En magasin, 19,95 Euro peut se lire neunzehn Euro fünfundneunzig. La virgule sépare euros et centimes. Pour une liste : quantité + produit + prix.",
+      "rule": "Pour un prix : **Wie viel kostet … ?** pour une chose ; pour plusieurs choses, le verbe prend -en : **Wie viel kosten die Äpfel?** (Combien coûtent les pommes ?) En magasin, 19,95 Euro peut se lire neunzehn Euro fünfundneunzig. La virgule sépare euros et centimes. Pour une liste : quantité + produit + prix.",
       "rows": [
         [
           "Das kostet |zwanzig| Euro.",
@@ -1462,7 +1462,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Trouver un article",
-      "rule": "**Ich suche …** dit ce que tu cherches. Pour une taille : Haben Sie das in Größe …? Pour l’étage : im ersten / zweiten Stock. Pour décider : Ich nehme das ; pour refuser, Nein, danke. **zu teuer / zu klein / zu groß** précisent le problème.",
+      "rule": "**Ich suche …** dit ce que tu cherches. Pour une taille : Haben Sie das in Größe …? Pour l’étage : im ersten / zweiten Stock. Pour décider : Ich nehme das ; pour refuser, Nein, danke (non, merci). **zu teuer / zu klein / zu groß** précisent le problème.",
       "rows": [
         [
           "Das ist zu |teuer|.",
@@ -1844,7 +1844,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Comprendre les transports",
-      "rule": "**mit dem Bus / mit der Bahn** indique le transport. Gleis = voie ; Linie = ligne. **umsteigen** = changer de transport ; **Verspätung** = retard. Les nombres servent à distinguer lignes et quais.",
+      "rule": "**mit dem Bus (en bus) / mit der Bahn (en train)** indique le transport. Gleis = voie ; Linie = ligne. **umsteigen** = changer de transport ; **Verspätung** = retard. Les nombres servent à distinguer lignes et voies.",
       "rows": [
         [
           "Nehmen Sie die Linie |acht|.",
@@ -1941,7 +1941,7 @@ window.DE_A1_STUDY_CONTENT = {
   "10": [
     {
       "title": "Métier et horaires",
-      "rule": "**Ich arbeite als …** donne le métier, **in …** le lieu de travail. Avec sein, le métier est généralement sans article : Ich bin Lehrer. **von … bis … Uhr** indique le début et la fin des horaires.",
+      "rule": "**Ich arbeite als …** donne le métier, **in …** le lieu de travail. Avec sein, le métier est généralement sans article : Ich bin Lehrer (je suis professeur). **von … bis … Uhr** indique le début et la fin des horaires.",
       "rows": [
         [
           "Ich arbeite im |Büro|.",
@@ -2022,7 +2022,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Prévenir au travail",
-      "rule": "**Ich komme später** annonce un retard ; précise quand tu arrives. Pour prévenir poliment : Guten Morgen + information + excuse + prénom. **heute frei haben** signifie être en congé aujourd’hui. Le verbe reste en deuxième position après Heute.",
+      "rule": "**Ich komme später** annonce un retard ; précise quand tu arrives. Pour prévenir poliment : Guten Morgen (bonjour) + information + excuse + prénom. **heute frei haben** signifie être en congé aujourd’hui. Après Heute, le verbe reste en deuxième position : Heute komme ich später (aujourd’hui, j’arrive plus tard).",
       "rows": [
         [
           "Ich komme |heute| später.",
@@ -2342,7 +2342,7 @@ window.DE_A1_STUDY_CONTENT = {
   "12": [
     {
       "title": "Dire ce qu’on aime",
-      "rule": "**gern** après le verbe signifie aimer faire l’activité ; **nicht gern** indique le contraire. **lieber** marque une préférence. Pour une activité : Fußball spielen, schwimmen, lesen, ins Kino gehen.",
+      "rule": "**gern** après le verbe signifie aimer faire l’activité ; **nicht gern** indique le contraire. **lieber** marque une préférence. Pour une activité : Fußball spielen, schwimmen, lesen (lire), ins Kino gehen.",
       "rows": [
         [
           "Ich spiele gern |Fußball|.",
@@ -2594,7 +2594,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Départs et arrivées",
-      "rule": "Les verbes **abfahren** et **ankommen** se séparent au présent : Der Zug fährt … **ab** ; er kommt … **an**. Wann demande l’heure. Pour une date : vom … bis zum … . Une heure de départ n’est pas une durée.",
+      "rule": "Les verbes **abfahren** (partir) et **ankommen** (arriver) se séparent au présent : Der Zug fährt … **ab** ; er kommt … **an**. Wann demande l’heure. Pour une date : vom … bis zum … . Une heure de départ n’est pas une durée.",
       "rows": [
         [
           "Der Zug fährt um |acht| Uhr ab.",
@@ -2676,7 +2676,7 @@ window.DE_A1_STUDY_CONTENT = {
   "14": [
     {
       "title": "Décrire des symptômes",
-      "rule": "Avec les symptômes : **Ich habe + nom**. Avec un état : **Ich bin krank / müde** (= je suis malade / fatigué·e). Depuis hier = **seit gestern**, depuis deux jours = seit zwei Tagen. Pour la durée : Seit wann? ou Wie lange?",
+      "rule": "Avec les symptômes : **Ich habe + nom**. Avec un état : **Ich bin krank / müde** (= je suis malade / fatigué·e). Depuis hier = **seit gestern**, depuis deux jours = seit zwei Tagen. Pour la durée : Seit wann? (depuis quand ?) ou Wie lange? (combien de temps ?)",
       "rows": [
         [
           "Ich habe |Fieber|.",
@@ -2938,7 +2938,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Répondre à une invitation",
-      "rule": "Remercie : **Vielen Dank für die Einladung**. Accepte : Ich komme gern ; ou refuse : Leider kann ich nicht kommen (**leider** = malheureusement). Pour expliquer : **Ich muss arbeiten**. Avec mitbringen, **mit** reste à la fin : Ich bringe einen Kuchen mit.",
+      "rule": "Remercie : **Vielen Dank für die Einladung**. Accepte : Ich komme gern (je viens avec plaisir) ; ou refuse : Leider kann ich nicht kommen (**leider** = malheureusement). Pour expliquer : **Ich muss arbeiten**. Avec mitbringen, **mit** reste à la fin : Ich bringe einen Kuchen mit.",
       "rows": [
         [
           "Ich bringe einen |Kuchen| mit.",
@@ -3030,7 +3030,7 @@ window.DE_A1_STUDY_CONTENT = {
   "16": [
     {
       "title": "Lire panneaux et restrictions",
-      "rule": "**verboten** = interdit ; **erlaubt** = autorisé. **nur** limite l’accès ou l’usage : nur für Kunden. **nicht** nie l’action, **kein** nie un nom. Cherche d’abord ce qui est permis, interdit ou réservé.",
+      "rule": "**verboten** = interdit ; **erlaubt** = autorisé. **nur** (seulement) limite l’accès ou l’usage : nur für Kunden. **nicht** rend une action négative ; **kein** se met devant un nom (pas de). Cherche d’abord ce qui est permis, interdit ou réservé.",
       "rows": [
         [
           "|Rauchen| ist verboten.",
@@ -3196,7 +3196,7 @@ window.DE_A1_STUDY_CONTENT = {
   "17": [
     {
       "title": "Formuler une demande",
-      "rule": "**Können Sie mir bitte … geben?** demande un objet. **mir** = à moi ; le verbe geben reste à la fin. Pour une aide : helfen. Pour une permission : **Kann ich … ?**. Conserve Sie ou du pendant l’échange.",
+      "rule": "**Können Sie mir bitte … geben?** demande un objet. **mir** = à moi ; le verbe geben (donner) reste à la fin. Pour une aide : helfen (aider). Pour une permission : **Kann ich … ?**. Conserve Sie ou du pendant l’échange.",
       "rows": [
         [
           "Können Sie mir bitte den |Stift| geben?",
@@ -3514,7 +3514,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Décrire une méthode simple",
-      "rule": "**zuerst** = d’abord ; **dann** = ensuite. Après ces mots, le verbe conjugué précède ich. Pour un message court : **environ trente mots**, **les trois points demandés**, **salutation et formule de fin**. Ces exercices préparent au format de l’examen Start Deutsch 1 ; ils ne donnent pas de note officielle.",
+      "rule": "**zuerst** = d’abord ; **dann** = ensuite. Après ces mots, le verbe conjugué précède ich. Pour un message court : **environ trente mots**, **les trois points demandés dans la consigne**, **salutation et formule de fin**. Ces exercices préparent au format de l’examen Start Deutsch 1 ; ils ne donnent pas de note officielle.",
       "rows": [
         [
           "Zuerst |lese| ich die Aufgabe.",
@@ -3648,7 +3648,7 @@ window.DE_A1_STUDY_CONTENT = {
   "19": [
     {
       "title": "Nommer les douleurs",
-      "rule": "**wehtun** = faire mal. Au singulier : **… tut weh** ; au pluriel : **… tun weh**. Le possessif dépend aussi du genre : Mein Kopf tut weh, Meine Hand tut weh, Meine Beine tun weh. Le sujet est la partie du corps. Autre possibilité : Ich habe Kopfschmerzen. Depuis hier se dit seit gestern.",
+      "rule": "**wehtun** = faire mal. Au singulier : **… tut weh** ; au pluriel : **… tun weh**. Le possessif dépend aussi du genre et du nombre : Mein Kopf tut weh, Meine Hand (main) tut weh, Meine Beine tun weh. Le sujet est la partie du corps. Autre possibilité : Ich habe Kopfschmerzen. Depuis hier se dit seit gestern.",
       "rows": [
         [
           "Mein Kopf |tut| weh.",
@@ -3864,7 +3864,7 @@ window.DE_A1_STUDY_CONTENT = {
   "20": [
     {
       "title": "Décrire la météo",
-      "rule": "**Es ist …** décrit un état : kalt (froid), warm (chaud), sonnig (ensoleillé), windig (venteux). Pour une action : Es regnet (il pleut) / Es schneit (il neige). Après Heute ou Morgen, le verbe reste en deuxième position : Heute ist es kalt.",
+      "rule": "**Es ist …** décrit un état : kalt (froid), warm (chaud), sonnig (ensoleillé), windig (venteux). Pour une action : Es regnet (il pleut) / Es schneit (il neige). Après Heute ou Morgen (demain), le verbe reste en deuxième position : Heute ist es kalt.",
       "rows": [
         [
           "Heute ist es |kalt|.",
@@ -4053,7 +4053,7 @@ window.DE_A1_STUDY_CONTENT = {
   "21": [
     {
       "title": "Parler de ses goûts",
-      "rule": "**gern** sert aux goûts ; **lieber** sert à comparer. Pour lire : lesen → ich lese, du liest, er/sie liest. Pour écouter : Musik hören. Les noms **das Kino**, **das Museum**, **das Konzert** se mémorisent avec leur article.",
+      "rule": "**gern** sert aux goûts ; **lieber** (plutôt) sert à comparer. Pour lire : lesen → ich lese, du liest, er/sie liest. Pour écouter : Musik hören. Les noms **das Kino**, **das Museum**, **das Konzert** se mémorisent avec leur article.",
       "rows": [
         [
           "Ich gehe gern ins |Kino|.",
@@ -4242,7 +4242,7 @@ window.DE_A1_STUDY_CONTENT = {
   "22": [
     {
       "title": "Laisser un message",
-      "rule": "Au téléphone : **Hallo, hier ist …**. Donne ton nom, ton problème et ta demande. **zurückrufen** se sépare : Ich rufe Sie zurück. Avec können, l’infinitif reste entier à la fin : Können Sie mich zurückrufen?",
+      "rule": "Au téléphone : **Hallo, hier ist …**. Donne ton nom, ton problème et ta demande. **zurückrufen** (rappeler) se sépare : Ich rufe Sie zurück. Avec können (pouvoir), l’infinitif reste entier à la fin : Können Sie mich zurückrufen?",
       "rows": [
         [
           "Bitte rufen Sie mich |heute| zurück.",
@@ -4322,7 +4322,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Écrire un SMS clair",
-      "rule": "Pour un SMS : **salutation + heure + lieu + demande de réponse**. Utilise **dir / du** avec un proche et **Ihnen / Sie** dans un échange formel. Pour faire clarifier : Sprechen Sie bitte langsamer ou Können Sie das wiederholen?",
+      "rule": "Pour un SMS : **salutation + heure + lieu + demande de réponse**. Utilise **dir / du** avec un proche et **Ihnen / Sie** dans un échange formel. Pour faire clarifier : Sprechen Sie bitte langsamer (parlez plus lentement, s’il vous plaît) ou Können Sie das wiederholen? (pouvez-vous répéter ?)",
       "rows": [
         [
           "Ich schicke dir eine |Nachricht|.",
@@ -4720,7 +4720,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Préparer un message complet",
-      "rule": "Comme à l’examen Start Deutsch 1, écris **environ trente mots** en répondant aux **trois points**. Ajoute une salutation et une formule de fin. Le modèle répond à une invitation : remercie, donne un jour et une heure, puis pose une question.",
+      "rule": "Comme à l’examen Start Deutsch 1, écris **environ trente mots** en répondant aux **trois points de la consigne**. Ajoute une salutation et une formule de fin. Le modèle répond à une invitation : remercie, donne un jour et une heure, puis pose une question.",
       "rows": [
         [
           "Ich komme am |Samstag| um sechs Uhr.",

@@ -3,7 +3,7 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 // Page load of the German deepening as learners see it (deutsch/VERTIEFUNG-SEITENLAST.md): like the
 // French course, each topic is one open page (rule, table, examples, "Bon à savoir", exercise words)
 // that ends in one practice block. No folds, no short checks in between, no sub-pages.
-const LIMITS={words:280,tables:1,examples:8,exercises:16};
+const LIMITS={words:280,tables:1,examples:8,exercises:12};
 function environment(){
  const dom=new JSDOM('<main id="view"></main>',{url:'https://example.org/deutsch/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
  w.scrollTo=()=>{};w.ResizeObserver=class{observe(){}disconnect(){}};w.Math.random=()=>.99;

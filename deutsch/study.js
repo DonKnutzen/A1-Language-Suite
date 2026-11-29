@@ -63,6 +63,10 @@
       if(practice)practice.before(block);
     }
     withoutListeningRepeats(root,listening);
+    // A topic whose examples are all in its word series (weekdays, months) keeps no empty list, and the
+    // wrapper left behind by the moved word list adds no extra gap to the rule card.
+    const leftover=el=>el.matches('.deepening-examples')||!el.attributes.length&&!el.textContent.trim();
+    root.querySelectorAll('.deepening-examples,.grammar-detail-body div:not([class])').forEach(el=>{if(!el.children.length&&leftover(el))el.remove();});
     // The leftover reference list repeats writing hints; the page ends with its practice.
     root.querySelectorAll('.deepening-reference').forEach(el=>el.remove());
     // A single-rule topic gets the same titled card as the sub-topics of lesson 1, so every
@@ -242,7 +246,7 @@
       const body=regular?.querySelector('.grammar-detail-body');
       // One sentence gives stem and endings; the separate endings line would repeat it.
       [...(body?.querySelectorAll(':scope>p')||[])].filter(p=>p.textContent.startsWith('Terminaisons')).forEach(p=>p.remove());
-      body?.insertAdjacentHTML('afterbegin','<p>Radical + terminaison : wohnen → <strong>wohn-</strong> + <strong>-e, -st, -t, -en, -t, -en</strong>. Avec <strong>arbeiten</strong> (radical arbeit-), ajoute un <strong>e</strong> : du arbeitest, er arbeitet.</p>');
+      body?.insertAdjacentHTML('afterbegin','<p>Radical + terminaison : wohnen → <strong>wohn-</strong> + <strong>-e, -st, -t, -en, -t, -en</strong>. Avec <strong>arbeiten</strong> (radical arbeit-, qui finit par t), ajoute un <strong>e</strong> avant -st et -t pour pouvoir prononcer la terminaison : du arbeitest, er arbeitet, ihr arbeitet.</p>');
     }
     if(lesson.id===5){
       const possessives=[...root.querySelectorAll('details.grammar-detail')].find(d=>d.querySelector('summary')?.textContent==='Possessifs utiles');
@@ -278,11 +282,19 @@
     return `<div class="lesson-deepening">${result.innerHTML}</div>`;
   }
   // Lesson 1 shows its six topics on three pages: two related topics share a page and its practice.
+  // Indices are the topic pages in their usual order; a joined page stays where its first topic was.
   const pageGroups={
     1:[
       {title:'Se présenter et poser des questions',parts:[{index:0,label:'Dire qui on est'},{index:1,label:'Poser des questions'}]},
       {title:'Pronoms et verbe sein',parts:[{index:2,label:'Les pronoms'},{index:3,label:'Le verbe sein'}]},
       {title:'Le présent des verbes',parts:[{index:4,label:'Verbes réguliers'},{index:5,label:'heißen et sprechen'}]}
+    ],
+    // Lessons 4 and 5 had four pages, two of them very short: these share one page, so each lesson has three.
+    4:[
+      {title:'L’heure et les jours',parts:[{index:0,label:'Lire et dire l’heure'},{index:1,label:'Jours de la semaine'}]}
+    ],
+    5:[
+      {title:'Possessifs et verbe haben',parts:[{index:2,label:'Possessifs utiles'},{index:3,label:'haben – conjugaison'}]}
     ]
   };
   window.DE_A1_STUDY={pageGroups,configure,content,unitTasks,lessonExercises,assessmentTasks,refreshSession,grammarHtml,ruleHtml,studyExamples,compactPage};

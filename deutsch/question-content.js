@@ -788,7 +788,7 @@ G|Vielen Dank und viele ___!|Grüße|Merci beaucoup et amitiés !|salutation-fin
   content[7][0].extra.push(['zwei Flaschen Wasser','deux bouteilles d’eau']);
   content[11][1].extra.push(['Können Sie das Wort erklären?','Pouvez-vous expliquer le mot ?'],['Du liest ein Buch.','Tu lis un livre.']);
   content[21][0].extra.push(['Du liest gern.','Tu aimes lire.'],['Anna liest gern.','Anna aime lire.']);
-  content[17][0].rule+=' **mich** (= me, objet direct) s’emploie par exemple dans Können Sie mich zurückrufen? Le sujet ich devient **Kann ich …?**, sans terminaison -st.';
+  content[17][0].rule+=' **mich** (= me, objet direct) s’emploie par exemple dans Können Sie mich zurückrufen? (Pouvez-vous me rappeler ?). Avec ich, können devient **kann**, sans -st : **Kann ich …?** (avec du : Kannst du …?).';
   const contrasts=(id,u,source,rows)=>{content[id][u].contrasts||={};content[id][u].contrasts[source]=rows;};
   for(const [source,alternatives]of [
     ['mit Doppel-s',[['mit Doppel-n','avec deux n'],['mit Doppel-m','avec deux m']]],

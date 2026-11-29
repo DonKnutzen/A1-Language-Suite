@@ -3275,16 +3275,15 @@
     "4": {
       "stages": {
         "listen": [],
-        "grammar:0": [],
-        "grammar:1": [
+        "grammar:0": [
           "der Morgen",
           "gestern"
         ],
-        "grammar:2": [
+        "grammar:1": [
           "der Monat",
           "der zweite / die zweite"
         ],
-        "grammar:3": [
+        "grammar:2": [
           "wann",
           "der Kurs",
           "der Gruß",
@@ -3415,10 +3414,9 @@
         "unser / unsere"
       ],
       "titles": {
-        "grammar:0": "Lire et dire l’heure",
-        "grammar:1": "Jours de la semaine",
-        "grammar:2": "Mois et dates",
-        "grammar:3": "Fixer un rendez-vous"
+        "grammar:0": "L’heure et les jours",
+        "grammar:1": "Mois et dates",
+        "grammar:2": "Fixer un rendez-vous"
       }
     },
     "5": {
@@ -3438,9 +3436,7 @@
           "der Schlüssel",
           "die Tasche",
           "lesen",
-          "suchen"
-        ],
-        "grammar:3": [
+          "suchen",
           "frei",
           "das Datum",
           "die Tochter / das Mädchen"
@@ -3549,8 +3545,7 @@
       "titles": {
         "grammar:0": "Présenter sa famille",
         "grammar:1": "Informations personnelles",
-        "grammar:2": "Possessifs utiles",
-        "grammar:3": "haben – conjugaison"
+        "grammar:2": "Possessifs et verbe haben"
       }
     },
     "6": {

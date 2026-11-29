@@ -34,14 +34,14 @@
       'sein – conjugaison':'sein est irrégulier : choisis la forme qui correspond à la personne.',
       'haben – conjugaison':'Haben est irrégulier : le b disparaît dans du hast et er/sie/es hat. Les autres personnes gardent hab-.',
       'Articles au nominatif':'Le nominatif sert surtout à marquer le sujet. L’article dépend du genre et du nombre du nom.',
-      'Articles à l’accusatif':'L’accusatif marque souvent l’objet direct. Au masculin, l’article change clairement de forme.',
+      'Articles à l’accusatif':'L’accusatif marque souvent l’objet direct, par exemple après haben (avoir) ou brauchen (avoir besoin de). Seul le masculin change : der → den, ein → einen, kein → keinen. Le féminin et le neutre gardent leur forme.',
       'Mots interrogatifs utiles':'Le mot interrogatif indique l’information recherchée et se place au début de la question.',
       'Prépositions de temps':'La préposition dépend du type d’indication de temps : jour, heure, mois ou période.',
       'Modalverben – formes utiles':'Le modal se conjugue selon la personne ; le verbe principal reste à l’infinitif.',
-      'kein – nominatif et accusatif':'kein nie un nom pour exprimer « aucun / pas de » ; sa terminaison dépend du genre et du cas.',
-      'Possessifs utiles':'Le possessif s’adapte au nom qui suit et au cas utilisé.',
+      'kein – nominatif et accusatif':'kein rend un nom négatif (« aucun / pas de ») ; sa terminaison dépend du genre du nom et de son rôle (sujet ou objet direct).',
+      'Possessifs utiles':'Le possessif change selon le nom qui suit et selon son rôle dans la phrase (sujet ou objet direct).',
       'heißen et sprechen – conjugaison':'Sprechen est irrégulier : e devient i avec du et er/sie/es, pas avec ihr. Après ß, du prend seulement -t : du heißt.',
-      'Ordre des mots':'Le type de phrase détermine la position du verbe conjugué.',
+      'Ordre des mots':'La place du verbe conjugué dépend du type de phrase : 2e position dans une déclaration (Heute arbeite ich nicht. = Aujourd’hui, je ne travaille pas.), 1re position dans une question oui/non (Kommen Sie morgen? = Venez-vous demain ?), 2e position après un mot interrogatif en W- comme wann, wo, wie (Wann beginnt der Kurs? = Quand commence le cours ?).',
       'Verbes séparables':'Dans une proposition principale, le préfixe séparé se place à la fin.'
     },
     'turkisch-deutsch':{
