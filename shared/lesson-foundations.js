@@ -1589,7 +1589,7 @@
         "Dates et coordonnées": [
           {
             "title": "Lire un jour dans une date",
-            "rule": "Pour les jours 1–19, ajoute généralement -te au nombre; les exceptions utiles sont erste, dritte et siebte. À partir de 20, ajoute -ste. Après am, la terminaison devient -ten ou -sten. Pour une année 19xx, dis neunzehnhundert puis les deux derniers chiffres.",
+            "rule": "Pour les jours 1–19, ajoute généralement -te au nombre; les exceptions sont erste (1er), dritte (3e), siebte (7e) et achte (8e, avec un seul t). À partir de 20, ajoute -ste. Après am, la terminaison devient -ten ou -sten. Pour une année 19xx, dis neunzehnhundert puis les deux derniers chiffres.",
             "examples": [
               [
                 "der dritte April → am dritten April",
@@ -1607,7 +1607,7 @@
           },
           {
             "title": "Nommer sa date de naissance",
-            "rule": "Dans Ich bin am … geboren, bin … geboren signifie je suis né(e). Apprends cette formule pour ta date de naissance; tu n’as pas à construire une nouvelle conjugaison ici.",
+            "rule": "Dans Ich bin am … geboren, bin … geboren signifie je suis né(e). Apprends la phrase Ich bin am … geboren pour ta date de naissance ; tu n’as pas à construire une nouvelle conjugaison ici.",
             "examples": [
               [
                 "Ich bin am siebzehnten April geboren.",

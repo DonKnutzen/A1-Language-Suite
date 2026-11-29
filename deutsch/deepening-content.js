@@ -458,7 +458,7 @@ window.DE_A1_STUDY_CONTENT = {
   "3": [
     {
       "title": "Construire les nombres",
-      "rule": "De 13 à 19 : unité + **zehn** (dreizehn = 13). Attention : **sechzehn** (pas sechszehn) et **siebzehn** (pas siebenzehn) raccourcissent l’unité. À partir de 21 : **unité + und + dizaine**, en un seul mot : 31 = einunddreißig. Pour un téléphone, annonce les chiffres un par un.",
+      "rule": "De 13 à 19 : unité + **zehn** (dreizehn = 13). Attention : **sechzehn** (pas sechszehn) et **siebzehn** (pas siebenzehn) raccourcissent l’unité, comme **sechzig** (60) et **siebzig** (70). À partir de 21 : **unité + und + dizaine**, en un seul mot : 31 = einunddreißig. **eins** perd son s : 21 = einundzwanzig. Pour un téléphone, annonce les chiffres un par un.",
       "rows": [
         [
           "|dreizehn|",
