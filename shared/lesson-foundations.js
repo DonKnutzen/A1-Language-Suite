@@ -1893,7 +1893,7 @@
         "Expliquer un chemin": [
           {
             "title": "À un proche : Geh ou Nimm",
-            "rule": "Gehen Sie et Nehmen Sie sont des consignes polies. Avec un proche, utilise Geh et Nimm, sans du. Nimm est la forme irrégulière de nehmen pour cette consigne. Pour mitbringen (apporter), mit reste à la fin. Garde la même forme d’adresse pendant l’échange.",
+            "rule": "Gehen Sie et Nehmen Sie sont des consignes polies. Avec une personne que tu tutoies (du), utilise Geh et Nimm, sans le mot du. Nimm est irrégulier : le e de nehmen devient i. Pour mitbringen (apporter), mit reste à la fin. Garde la même forme d’adresse pendant l’échange.",
             "examples": [
               [
                 "Gehen Sie geradeaus. → Geh geradeaus.",
@@ -1935,13 +1935,13 @@
               ],
               [
                 "wir fahren · ihr fahrt · sie/Sie fahren",
-                "nous allons · vous allez (proches) · ils/elles vont / vous allez (politesse)"
+                "nous allons · vous allez (à plusieurs, familier) · ils/elles vont / vous allez (politesse)"
               ]
             ]
           },
           {
             "title": "Le transport avec mit",
-            "rule": "Mit demande le datif : der Bus devient dem Bus; die Bahn devient der Bahn. La préposition ne change pas selon la personne.",
+            "rule": "Après mit, l’article prend la forme du datif : der Bus devient dem Bus ; die Bahn devient der Bahn. La préposition ne change pas selon la personne.",
             "examples": [
               [
                 "Ich fahre mit dem Bus. Ich fahre mit der Bahn.",
