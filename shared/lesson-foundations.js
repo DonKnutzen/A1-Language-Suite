@@ -2467,7 +2467,7 @@
         "Demander une aide médicale": [
           {
             "title": "Diese Tabletten : ces comprimés",
-            "rule": "Diese signifie ici ces : il s’agit d’un démonstratif, pas d’un possessif. Tablette devient Tabletten au pluriel. Dans cette consigne, diese Tabletten est ce qu’il faut prendre; diese garde la même forme au nominatif et à l’accusatif pluriels.",
+            "rule": "Diese signifie ces : ce mot montre une chose précise ; ce n’est pas un possessif. Tablette (comprimé) devient Tabletten au pluriel. Au pluriel, diese ne change pas, que le groupe soit sujet ou objet direct.",
             "examples": [
               [
                 "Nehmen Sie diese Tabletten.",

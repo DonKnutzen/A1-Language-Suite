@@ -3648,7 +3648,7 @@ window.DE_A1_STUDY_CONTENT = {
   "19": [
     {
       "title": "Nommer les douleurs",
-      "rule": "**wehtun** = faire mal. Au singulier : **… tut weh** ; au pluriel : **… tun weh**. Le possessif dépend aussi du genre : Mein Kopf tut weh, Meine Hand tut weh, Meine Beine tun weh. Le sujet est la partie du corps. Autre possibilité : Ich habe Kopfschmerzen. Depuis hier se dit seit gestern.",
+      "rule": "**wehtun** = faire mal. Au singulier : **… tut weh** ; au pluriel : **… tun weh**. Le possessif dépend aussi du genre et du nombre : Mein Kopf tut weh, Meine Hand (main) tut weh, Meine Beine tun weh. Le sujet est la partie du corps. Autre possibilité : Ich habe Kopfschmerzen. Depuis hier se dit seit gestern.",
       "rows": [
         [
           "Mein Kopf |tut| weh.",

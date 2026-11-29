@@ -436,7 +436,7 @@ Meine Füße ___ weh.|tun|tut|tue|J’ai mal aux pieds.|Au pluriel : tun weh.
 >Ich ___ Tabletten gegen Husten.|brauche|braucht|brauchen|J’ai besoin de comprimés contre la toux.|Avec ich : brauche.
 @H0
 Nehmen Sie ___ Tabletten zweimal am Tag.|diese|dieser|dies|Prenez ces comprimés deux fois par jour.|Pluriel : diese Tabletten.
->!Dans « diese Tabletten », diese signifie :|ces|mes|vos||diese est un démonstratif, pas un possessif.
+>!Dans « diese Tabletten », diese signifie :|ces|mes|vos||diese montre une chose précise (ces) ; ce n’est pas un possessif.
 @P
 ?Dans quel mot entends-tu au ?|Bauch|Bein|Buch||Bauch contient au ; Bein contient ei, Buch un u long.
 #20 study-20-0
