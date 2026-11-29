@@ -139,6 +139,8 @@
       return {listen:audioTargets().length>0&&heardCount()===audioTargets().length&&passed(),grammar:grammarPages.every((_,i)=>grammarTopicDone(i)),'grammar-check':hasGrammarCheck&&DE_A1_ASSESSMENTS.grammarCheckTried(state),comprehension:p.comprehension?.done===true,speak:p.speakingDone===true,write:p.writingDone===true,check:masteryPassed()}[key];
     }
     function stepNav(){
+      // Remembered for the course overview, which cannot build the topic pages itself.
+      p.grammarTopics={total:grammarPages.length,done:grammarPages.filter((_,i)=>grammarTopicDone(i)).length};
       return `<div class="lesson-step-context"><strong>${esc(steps.find(([key])=>key===activeStep)?.[1]||optionalTitle)}</strong><small>${['speak','write'].includes(activeStep)?esc(activeStep==='speak'?L.speak:L.write):(steps.findIndex(([key])=>key===activeStep)+1)+' / '+steps.length}</small></div><nav class="lesson-step-nav" aria-label="Étapes de la leçon">${steps.map(([key,label],i)=>`<button type="button" class="lesson-step ${activeStep===key?'active':''} ${stepDone(key)?'done':''}" data-lesson-step="${key}" aria-label="${i+1}. ${esc(label)}${stepDone(key)?' · terminé':''}" title="${esc(label)}" ${activeStep===key?'aria-current="step"':''}><span class="lesson-step-number">${stepDone(key)?'✓':i+1}</span><span class="lesson-step-label">${esc(label)}</span></button>`).join('')}</nav>`;
     }
     function stepHead(){
@@ -399,7 +401,9 @@
       opts.wireSpeakButtons();opts.wirePronunciation?.(view);count();refresh();
       window.scrollTo({top:0,behavior:'instant'});
     }
-    const position=opts.resume?resumePosition(l,state):{step:'listen'};
+    // A shortcut from the course overview names the step to open; 'hard' opens Finale & Arcade from the Bilan page.
+    const shortcut=opts.startAt&&typeof opts.startAt==='object'?opts.startAt:null;
+    const position=shortcut?(shortcut.step==='hard'?{step:'check'}:{...shortcut}):opts.resume?resumePosition(l,state):{step:'listen'};
     activeStep=steps.some(([id])=>id===position.step)||['speak','write'].includes(position.step)?position.step:position.step==='grammar-check'?'comprehension':'listen';
     grammarIndex=Number.isInteger(position.grammarIndex)?Math.max(0,Math.min(grammarPages.length-1,position.grammarIndex)):0;
     if(position.topicTitle&&grammarPages[grammarIndex]?.title!==position.topicTitle){
@@ -424,6 +428,7 @@
         if(key&&state.lessonGrammarPractice?.[l.id]?.[key]?.session)view.querySelector('#topicPracticeStart')?.onclick?.({resume:true});
       }
     }
+    if(shortcut?.step==='hard'&&window.DE_A1_HARD_MODE){remember();window.A1Voice?.cancel();window.DE_A1_HARD_MODE.render({lesson:l,view,state,save,onBack:()=>goStep('check'),arcade:!!shortcut.arcade});}
   }
   window.A1LessonFlow={render,listProgress,resumePosition,continuation};
 })();

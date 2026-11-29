@@ -206,3 +206,22 @@ html .exercise-start-btn:not(.is-completed):focus-visible{outline:3px solid var(
 .lesson-audio-page-summary{padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:8px;font-weight:600;line-height:1.5}
 .lesson-audio-pager{flex-wrap:wrap}
 .lesson-audio-pager .lesson-audio-next{font-size:14px;white-space:normal;background:var(--accent);color:#fff;padding:10px 12px}
+
+/* Course overview shortcuts below each lesson card: open tasks, next task, Finale & Arcade. */
+.list:has(> .lesson-entry){gap:16px}
+.lesson-entry{display:flex;flex-direction:column;gap:6px}
+.lesson-shortcuts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:0 4px 2px}
+.lesson-shortcut-note{font-size:12px;line-height:1.35;color:var(--muted);font-weight:600;min-width:0}
+.lesson-shortcut-actions{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.lesson-shortcut{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:5px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:var(--accent-soft);color:var(--accent-ink);font-size:12px;font-weight:750;line-height:1.2;white-space:nowrap}
+.lesson-shortcut.is-secondary{background:transparent;border-color:var(--line);color:var(--muted)}
+.lesson-shortcut.is-finale{border-color:#d8ae54;background:#fff6dc;color:#7a5410}
+.lesson-shortcut.is-arcade{border-color:#b9a4f5;background:#f2edff;color:#4c2fa3}
+.lesson-shortcut:disabled{opacity:.6;cursor:not-allowed;background:transparent;border-color:var(--line);color:var(--muted)}
+@media(hover:hover){.lesson-shortcut:not(:disabled):hover{filter:brightness(.97);transform:translateY(-1px)}}
+.lesson-shortcut:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html.dark-mode .lesson-shortcut.is-finale{background:#3a2e12;border-color:#a8873c;color:#f8dc93}
+html.dark-mode .lesson-shortcut.is-arcade{background:#2a2148;border-color:#6d58c2;color:#d6caff}
+html.dark-mode .lesson-shortcut:disabled{background:transparent;border-color:#334155;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.lesson-shortcut:hover{transform:none}}
+@media(max-width:430px){.lesson-shortcut-note{flex-basis:100%}.lesson-shortcut-actions{margin-left:0}}
