@@ -1848,7 +1848,7 @@
         "Décrire un logement": [
           {
             "title": "Dire ce qui manque",
-            "rule": "Pour nier un nom sans article défini, utilise kein. La forme change avec le nom et sa fonction : au nominatif masculin, kein Balkon; après hat, keinen Balkon. Au féminin, utilise keine; au neutre, kein.",
+            "rule": "Pour dire « pas de » devant un nom, utilise kein à la place de ein (ou devant un nom sans article). Comme ein, kein change avec le nom et son rôle : kein Balkon quand il est sujet ; après hat, keinen Balkon. Au féminin, keine ; au neutre, kein.",
             "examples": [
               [
                 "Die Wohnung hat einen Balkon. → Die Wohnung hat keinen Balkon.",
@@ -1862,7 +1862,7 @@
           },
           {
             "title": "Après mit au pluriel",
-            "rule": "Mit demande le datif. Au pluriel, Zimmer reçoit ici un n; la forme à apprendre est mit zwei Zimmern.",
+            "rule": "Après mit (avec), le nom prend la forme du datif. Au pluriel, Zimmer reçoit alors un n : mit zwei Zimmern.",
             "examples": [
               [
                 "Ich suche eine Wohnung mit zwei Zimmern.",
