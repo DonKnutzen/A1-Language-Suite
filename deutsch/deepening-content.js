@@ -3196,7 +3196,7 @@ window.DE_A1_STUDY_CONTENT = {
   "17": [
     {
       "title": "Formuler une demande",
-      "rule": "**Können Sie mir bitte … geben?** demande un objet. **mir** = à moi ; le verbe geben reste à la fin. Pour une aide : helfen. Pour une permission : **Kann ich … ?**. Conserve Sie ou du pendant l’échange.",
+      "rule": "**Können Sie mir bitte … geben?** demande un objet. **mir** = à moi ; le verbe geben (donner) reste à la fin. Pour une aide : helfen (aider). Pour une permission : **Kann ich … ?**. Conserve Sie ou du pendant l’échange.",
       "rows": [
         [
           "Können Sie mir bitte den |Stift| geben?",
