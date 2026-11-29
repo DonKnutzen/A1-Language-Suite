@@ -8,6 +8,8 @@
   const source=`
 #1 study-1-0
 @R
+!Dans « Anna kommt aus Kanada. », quel mot est le sujet ?|Anna|kommt|Kanada||Le sujet dit qui fait l’action : Anna. Kommt est le verbe conjugué, aus Kanada le complément.
+!Dans « In Halifax wohne ich. », où est le sujet ich ?|juste après le verbe|en première place|avant le verbe||In Halifax occupe la première place, wohne garde la deuxième place, donc le sujet ich vient juste après le verbe.
 ?Le verbe conjugué occupe la deuxième place : quelle phrase est correcte ?|In Berlin wohne ich.|In Berlin ich wohne.|Wohne in Berlin ich.||In Berlin forme le premier groupe ; wohne vient ensuite, puis ich. Dans les deux autres phrases, le verbe n’est pas en deuxième position.
 =J’habite à Vienne et je parle anglais.|Ich wohne in Wien und ich spreche Englisch.|Ich wohne in Wien und ich spreche englisch.|Ich wohne in Wien und ich Englisch spreche.||Le nom de la langue prend une majuscule : Englisch. Après ich, le verbe spreche vient avant la langue.
 >Aus Kanada ___ ich.|komme|kommen|kommst|Je viens du Canada.|Aus Kanada occupe la première place, komme suit en deuxième position, avant ich. Kommen et kommst ne vont pas avec ich.

@@ -24,6 +24,10 @@ Für den Aufbau gilt:
 - Navigation wie im Französischkurs: oben die Themensegmente, unten „← Retour“ und „Suivant : … →“.
 - Die frühere Referenzliste „Autres expressions“ entfällt. Sie enthielt nach dem Entfernen der Hörsätze nur noch Schreibhilfen, und die stehen in der Schreibaufgabe.
 
+## Lektion 1: „La phrase simple“
+
+Die erste Vertiefungsseite von Lektion 1 beginnt vor „Dire qui on est“ mit dem einfachen Satz: Subjekt (*sujet*), konjugiertes Verb, Ergänzung (*complément*). Dazu gehören eine kleine Tabelle „1re place / 2e place : verbe / suite“ mit drei Sätzen samt Audio und die Umstellung „In Halifax wohne ich.“ Zwei Aufgaben in der Übung fragen nach dem Subjekt und seiner Stelle nach dem Verb (`page-checks.js`, `#1 study-1-0`). Umsetzung: `sentenceLead` in `study.js`, Blöcke mit `.grammar-lead` stellt `mergePages` in `lesson-flow.js` vor die erste Unterüberschrift.
+
 ## Kurztests in der Übung
 
 Die Fragen der früheren Kurztests (`@R`, `@H0` … und `@P` in `page-checks.js`) gehen in die eine Übung des Themas ein. Dazu kommen die bisherigen Abschlussfragen (`>`). Es geht keine Frage verloren.

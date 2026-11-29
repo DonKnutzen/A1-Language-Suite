@@ -257,6 +257,7 @@
     }
     const extra=[...(lesson.referencePhrases||lesson.phrases),...lesson.phrases,...(window.DE_A1_APPLICATIONS[lesson.id]?.hints||[])].filter(p=>!taught.has(p[0])&&taught.add(p[0]));
     const holder=document.createElement('div');holder.innerHTML=prepared;
+    if(lesson.id===1)holder.firstElementChild?.querySelector('.grammar-detail-body')?.insertAdjacentHTML('afterbegin',sentenceLead(speakBtn));
     if(lesson.id===1){
       // Templates repeat the patterns already taught; keep concrete alternatives beside their verb.
       for(const pair of extra.filter(p=>!p[0].includes('…'))){
@@ -267,6 +268,15 @@
     }else if(extra.length)holder.lastElementChild.querySelector('.grammar-detail-body').insertAdjacentHTML('beforeend',`<details class="deepening-reference"><summary>Autres expressions · référence</summary><div class="deepening-background">${extra.map(p=>row(p,speakBtn)).join('')}</div></details>`);
     const result=document.createElement('div');result.innerHTML=holder.innerHTML+root.innerHTML;responsiveTables(result);
     return `<div class="lesson-deepening">${result.innerHTML}</div>`;
+  }
+  // Lesson 1 starts with the simple sentence: subject, conjugated verb, the rest; the verb keeps 2nd place.
+  function sentenceLead(speakBtn){
+    const rows=[['Ich','wohne','in Halifax.','J’habite à Halifax.'],['Anna','kommt','aus Kanada.','Anna vient du Canada.'],['In Halifax','wohne','ich.','À Halifax, j’habite.']];
+    return `<section class="grammar-lead sentence-lead"><h4 class="grammar-subtopic-title">La phrase simple</h4>`+
+      `<p>Une phrase simple a trois parties : le <strong>sujet</strong> (qui&nbsp;?), le <strong>verbe</strong> conjugué et le <strong>complément</strong> (le reste). Comme en français : sujet + verbe + complément.</p>`+
+      `<div class="grammar-table-wrap"><table class="sentence-pattern"><thead><tr><th scope="col">1re place</th><th scope="col">2e place : verbe</th><th scope="col">suite</th><th scope="col" aria-label="Écouter"></th></tr></thead><tbody>`+
+      rows.map(([a,v,c,fr])=>`<tr><td lang="de">${esc(a)}</td><td lang="de"><strong>${esc(v)}</strong></td><td lang="de">${esc(c)}<small>${esc(fr)}</small></td><td>${speakBtn(`${a} ${v} ${c}`)}</td></tr>`).join('')+
+      `</tbody></table></div><p>Le verbe reste toujours en <strong>2e place</strong>. Si autre chose vient en premier, le sujet passe juste après le verbe : <strong>In Halifax wohne ich.</strong></p></section>`;
   }
   // Lesson 1 shows its six topics on three pages: two related topics share a page and its practice.
   const pageGroups={

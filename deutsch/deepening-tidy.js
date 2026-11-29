@@ -35,6 +35,7 @@
         const btn=ex.querySelector('.speak-btn');if(btn){btn.dataset.tidy='1';speakerButton(btn,strong.textContent);}
       }
     }
+    for(const btn of page.querySelectorAll('.sentence-pattern .speak-btn:not([data-tidy])')){btn.dataset.tidy='1';speakerButton(btn,btn.dataset.speak||'');}
     for(const btn of page.querySelectorAll('.phrase-row .speak-btn:not([data-tidy]),.deepening-series .speak-btn:not([data-tidy])')){
       btn.dataset.tidy='1';const row=btn.closest('.phrase-row');speakerButton(btn,row?.querySelector('strong')?.textContent.trim()||'');
     }

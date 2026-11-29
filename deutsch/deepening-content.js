@@ -3,7 +3,7 @@ window.DE_A1_STUDY_CONTENT = {
   "1": [
     {
       "title": "Se présenter",
-      "rule": "Le verbe conjugué est en **2e position**. Avec ich, il finit en **-e** : **heiße** (nom), **komme aus** (origine), **wohne in** (ville), **spreche** (langue). Les langues prennent une majuscule : Deutsch.",
+      "rule": "Avec ich, le verbe conjugué finit en **-e** : **heiße** (nom), **komme aus** (origine), **wohne in** (ville), **spreche** (langue). Les langues prennent une majuscule : Deutsch.",
       "rows": [
         [
           "Ich |heiße| Claire.",

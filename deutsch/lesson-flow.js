@@ -103,9 +103,11 @@
           // All "good to know" notes of the page are gathered once, after the explanations.
           holder.querySelectorAll('.lesson-foundations.is-topic').forEach(el=>{notesHost||=el.cloneNode(false);notes.push(...el.querySelectorAll(':scope>.lesson-foundation-rule'));el.remove();});
           const detail=holder.querySelector('details.grammar-detail'),body=detail?.querySelector(':scope>.grammar-detail-body');
+          // A lead block (lesson 1: the simple sentence) opens the page, before the first sub-heading.
+          const lead=[...(body?.querySelectorAll(':scope>.grammar-lead')||[])].map(el=>{el.remove();return el.outerHTML;}).join('');
           const inner=body?body.innerHTML:detail?.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,'')||'';
           const rest=[...holder.children].filter(el=>el!==detail).map(el=>el.outerHTML).join('');
-          return `<section class="grammar-subtopic"><h4 class="grammar-subtopic-title">${esc(part.label)}</h4>${inner}${rest}</section>`;
+          return `${lead}<section class="grammar-subtopic"><h4 class="grammar-subtopic-title">${esc(part.label)}</h4>${inner}${rest}</section>`;
         }).join('');
         if(notesHost)notesHost.append(...notes);const noteHtml=notesHost?.outerHTML||'';
         return {title:group.title,html:`<details class="grammar-detail grammar-merged"><summary>${esc(group.title)}</summary><div class="grammar-detail-body">${sections}${noteHtml}</div></details>`,parts:parts.map(part=>pages[part.index])};

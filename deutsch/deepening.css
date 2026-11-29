@@ -188,3 +188,13 @@
 #lessonGrammarPage.deepening-tidy .deepening-words dl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;padding:2px 0;border:0}
 #lessonGrammarPage.deepening-tidy .deepening-words dt{font-size:.88rem;font-weight:650;line-height:1.4}
 #lessonGrammarPage.deepening-tidy .deepening-words dd{margin:0;font-size:.82rem;line-height:1.4;color:var(--muted)}
+
+/* Lesson 1 lead "La phrase simple": the three places of a simple sentence, verb highlighted */
+#lessonGrammarPage .sentence-lead{display:grid;gap:10px;margin:0 0 var(--tidy-gap,20px)}
+#lessonGrammarPage .sentence-lead>p{margin:0;font-size:.95rem;line-height:1.55}
+#lessonGrammarPage .sentence-pattern{width:100%;border-collapse:collapse;font-size:.95rem}
+#lessonGrammarPage .sentence-pattern th{padding:4px 8px 6px 0;text-align:left;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#lessonGrammarPage .sentence-pattern td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+#lessonGrammarPage .sentence-pattern td strong{color:var(--accent)}
+#lessonGrammarPage .sentence-pattern td small{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}
+#lessonGrammarPage .sentence-pattern td:last-child{width:44px;padding-right:0;text-align:right}
