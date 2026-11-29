@@ -1715,7 +1715,7 @@
         "Présenter sa famille": [
           {
             "title": "Dire avec ma femme",
-            "rule": "Mit demande le datif. Dans ce groupe féminin, meine devient meiner. Apprends la préposition et le groupe ensemble; ce n’est pas la règle de l’accusatif après haben.",
+            "rule": "Après mit (avec), le groupe prend la forme du datif. Avec un nom féminin comme Frau (femme), meine devient meiner : mit meiner Frau. Apprends la préposition et le groupe ensemble; ce n’est pas la règle de l’accusatif après haben.",
             "examples": [
               [
                 "Ich wohne mit meiner Frau in Bonn.",

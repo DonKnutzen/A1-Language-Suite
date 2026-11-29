@@ -1027,7 +1027,7 @@ window.DE_A1_STUDY_CONTENT = {
   "5": [
     {
       "title": "Présenter sa famille",
-      "rule": "Un possessif se rapporte au nom : **mein Vater / meine Mutter**, **mein Bruder / meine Schwester**. Au pluriel : meine Kinder. Après haben, le masculin devient **einen / meinen** ; le féminin reste eine / meine. Pour l’âge, utilise sein : Sie ist dreißig Jahre alt.",
+      "rule": "La forme du possessif dépend du nom qui suit : **mein Vater / meine Mutter**, **mein Bruder / meine Schwester**. Au pluriel : meine Kinder. Après haben, le masculin devient **einen / meinen** ; le féminin reste eine / meine, le neutre ein / mein. Pour l’âge, utilise sein : Sie ist dreißig Jahre alt (elle a trente ans).",
       "rows": [
         [
           "Das ist |mein| Vater.",
@@ -1107,7 +1107,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Informations personnelles",
-      "rule": "**Familienname** ou Name désigne le nom de famille, **Vorname** le prénom. Familienstand demande l’état civil : ledig, verheiratet, geschieden. Geburtsort est le lieu, Geburtsdatum la date. Lis le petit texte allemand, puis reporte chaque valeur dans le bon champ.",
+      "rule": "**Familienname** ou Name désigne le nom de famille, **Vorname** le prénom. Familienstand demande l’état civil : ledig, verheiratet (marié·e), geschieden (divorcé·e). Geburtsort est le lieu de naissance, Geburtsdatum la date de naissance. Lis le petit texte allemand, puis reporte chaque valeur dans le bon champ.",
       "rows": [
         [
           "|Familienname|",

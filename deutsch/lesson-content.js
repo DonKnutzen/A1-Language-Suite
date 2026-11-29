@@ -225,7 +225,7 @@ window.A1_COURSE_CONTENT=[
       ]
     },
     "pronunciation": {
-      "focus": "ch dans ich et Kinder",
+      "focus": "ch dans ich, k dans Kinder",
       "explanation": "Le ch de ich est un souffle léger avec la langue près du palais. Il ne se prononce pas comme le k de Kinder. Répète les mots séparément.",
       "samples": [
         "ich",

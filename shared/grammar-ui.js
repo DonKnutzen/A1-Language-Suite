@@ -39,7 +39,7 @@
       'Prépositions de temps':'La préposition dépend du type d’indication de temps : jour, heure, mois ou période.',
       'Modalverben – formes utiles':'Le modal se conjugue selon la personne ; le verbe principal reste à l’infinitif.',
       'kein – nominatif et accusatif':'kein nie un nom pour exprimer « aucun / pas de » ; sa terminaison dépend du genre et du cas.',
-      'Possessifs utiles':'Le possessif s’adapte au nom qui suit et au cas utilisé.',
+      'Possessifs utiles':'Le possessif change selon le nom qui suit et selon son rôle dans la phrase (sujet ou objet direct).',
       'heißen et sprechen – conjugaison':'Sprechen est irrégulier : e devient i avec du et er/sie/es, pas avec ihr. Après ß, du prend seulement -t : du heißt.',
       'Ordre des mots':'Le type de phrase détermine la position du verbe conjugué.',
       'Verbes séparables':'Dans une proposition principale, le préfixe séparé se place à la fin.'
