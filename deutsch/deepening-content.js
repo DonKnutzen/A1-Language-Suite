@@ -2938,7 +2938,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Répondre à une invitation",
-      "rule": "Remercie : **Vielen Dank für die Einladung**. Accepte : Ich komme gern ; ou refuse : Leider kann ich nicht kommen (**leider** = malheureusement). Pour expliquer : **Ich muss arbeiten**. Avec mitbringen, **mit** reste à la fin : Ich bringe einen Kuchen mit.",
+      "rule": "Remercie : **Vielen Dank für die Einladung**. Accepte : Ich komme gern (je viens avec plaisir) ; ou refuse : Leider kann ich nicht kommen (**leider** = malheureusement). Pour expliquer : **Ich muss arbeiten**. Avec mitbringen, **mit** reste à la fin : Ich bringe einen Kuchen mit.",
       "rows": [
         [
           "Ich bringe einen |Kuchen| mit.",

@@ -2267,7 +2267,7 @@
         "Répondre à une invitation": [
           {
             "title": "Une obligation avec müssen",
-            "rule": "Müssen signifie devoir et est irrégulier : muss au singulier avec ich et er/sie, mais müssen avec wir. Il change de forme avec le sujet; le deuxième verbe reste à l’infinitif à la fin. Une obligation de travailler peut expliquer une absence.",
+            "rule": "Müssen signifie devoir. Au singulier, le ü devient u : ich muss, du musst, er/sie muss ; au pluriel, le ü reste : wir müssen. Le deuxième verbe reste à l’infinitif à la fin. Une obligation de travailler peut expliquer une absence.",
             "examples": [
               [
                 "ich muss · du musst · er/sie muss",
@@ -2275,7 +2275,7 @@
               ],
               [
                 "wir müssen · ihr müsst · sie/Sie müssen",
-                "nous devons · vous devez (proches) · ils/elles doivent / vous devez (politesse)"
+                "nous devons · vous devez (à plusieurs, familier) · ils/elles doivent / vous devez (politesse)"
               ],
               [
                 "Ich muss leider arbeiten.",
@@ -2295,7 +2295,7 @@
           },
           {
             "title": "Une fin de message amicale",
-            "rule": "Ces phrases peuvent compléter ton message. Elles ne remplacent pas les informations demandées dans la consigne.",
+            "rule": "Bitte schreib mir et Ich freue mich auf … peuvent terminer ton message. Ces phrases ne remplacent pas les informations demandées dans la consigne.",
             "examples": [
               [
                 "Bitte schreib mir.",
@@ -2311,7 +2311,7 @@
         "Inviter et préciser": [
           {
             "title": "Chez moi : bei mir",
-            "rule": "Dans cette invitation, bei mir signifie chez moi. Bei demande le datif : le pronom est mir, pas ich. Ce lieu est celui de la fête. Pour indiquer une destination vers quelqu’un, on emploie souvent zu; ces deux mots ne sont pas interchangeables partout.",
+            "rule": "Dans Die Party ist bei mir, bei mir signifie chez moi : c’est le lieu de la fête. Après bei, le pronom prend la forme du datif : mir, pas ich. Pour aller chez quelqu’un, on emploie souvent zu : Komm zu mir! (Viens chez moi !)",
             "examples": [
               [
                 "Die Party ist um achtzehn Uhr bei mir.",
