@@ -876,6 +876,12 @@ html.dark-mode .primary-btn.lesson-finale-btn{background:linear-gradient(110deg,
 
 .lesson-core-phrase[hidden]{display:none}
 .lesson-core-phrases .lesson-audio-all{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 10px;padding:8px 14px;min-height:40px;font-weight:650}
+.lesson-core-phrases .lesson-audio-controls{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.lesson-core-phrases .lesson-audio-controls .lesson-audio-all{flex:1 1 140px;width:auto;margin:0}
+.lesson-core-phrases .lesson-audio-speed{flex:0 0 auto;width:auto;margin:0;min-height:40px;padding:8px 12px;font-weight:600;white-space:nowrap}
+.lesson-core-phrases .lesson-audio-speed[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.lesson-core-phrases .lesson-audio-order{margin:0 0 10px;font-size:12px}
+.lesson-core-phrase.is-playing{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
 .comprehension-transcript-note{margin:12px 0 0;font-size:.85rem}
 .lesson-audio-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
 .lesson-audio-pager .tiny-btn{min-width:44px;min-height:36px;font-size:20px}

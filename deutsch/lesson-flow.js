@@ -3,6 +3,76 @@
   'use strict';
   const UI={fr:{back:'← Leçons',overview:'← Contenu',start:'Commencer les 10 exercices variés',apply:'Pratiquer à l’oral et à l’écrit',part:'PARTIE 2 · À TOI DE PRATIQUER',speak:'À l’oral',write:'À l’écrit',dialogueHelp:'Aide',quiz:'10 exercices',done:'Terminé',open:'À faire',complete:'Leçon terminée',requirements:'Pour terminer : au moins 70 % aux dix exercices, puis les tâches à l’oral et à l’écrit.',instruction:'Réponds à voix haute. Tu peux t’enregistrer ou pratiquer sans micro. Compare ensuite avec l’exemple et vérifie si tu as répondu à la consigne.',aloud:'J’ai répondu à la consigne à voix haute.',showOral:'Comparer avec l’exemple oral',example:'Réponse possible',blocks:'Exemples utiles',listen:'Écouter l’exemple',self:'Ma réponse respecte la consigne.',again:'↻ Réessayer',good:'✓ Terminer la tâche orale',compare:'Comparer avec l’exemple écrit',checkPoints:'J’ai répondu à tous les points de la consigne.',checkLanguage:'J’ai vérifié ma réponse avec l’exemple.',writeGood:'✓ Terminer la tâche écrite',answer:'Ta réponse',placeholder:'Écris ta propre réponse…',min:'Nombre minimal de mots',short:'Fais d’abord la tâche écrite avec une réponse suffisante.',writeNext:'Passer à la tâche écrite ↓',next:'Leçon suivante',all:'Voir les leçons',remaining:'Termine les parties restantes pour compléter la leçon.',retry:'Il faut au moins 70 %. Tes tâches personnelles restent enregistrées.',quizAgain:'Refaire les 10 exercices',best:'Meilleur résultat',dictate:'Écouter le nom épelé',dictateTip:'Écoute le nom épelé et écris-le. La solution apparaît après la comparaison.',writeHelp:'Aide',writeHelpText:'Utilise ces blocs de phrase. Tu peux adapter le nom, le lieu, l’heure ou le nombre.',noGrade:'Tu évalues tes propres réponses libres. Il n’y a pas de correction automatique de la langue.',saved:'✓ Auto-évalué et enregistré.',unavailable:'Micro non disponible. Réponds à voix haute sans enregistrement et confirme ci-dessous.',denied:'Micro inaccessible. Tu peux pratiquer sans enregistrement.',recording:'● Enregistrement en cours…',recorded:'Enregistrement terminé. Écoute ta réponse et compare-la.',empty:'Aucun enregistrement. Réessaie.',core:'Contenu de la leçon',old:'Cette leçon était déjà terminée. Tu peux pratiquer les nouvelles tâches en complément.',plan:'Contenu de la leçon',listenDeepen:'Écouter & approfondir',interactive:'10 exercices interactifs',practical:'Mise en pratique',audioExamples:'Exemples audio & répétition',listenStep:'Écoute',quizStep:'Exercices',practiceStep:'Pratique'}};
   const esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  // "Tout écouter": each phrase is read German → French → German. It can be paused and resumed,
+  // and slowed down to 75 % of the normal tempo. Any other audio stops it.
+  const PLAY_ALL_SLOW_KEY='deA1.playAllSlow';
+  const playAll=(()=>{
+    let session=null,hooked=false,internal=false;
+    function readSlow(){try{return localStorage.getItem(PLAY_ALL_SLOW_KEY)==='1';}catch{return false;}}
+    function writeSlow(v){try{localStorage.setItem(PLAY_ALL_SLOW_KEY,v?'1':'0');}catch{}}
+    let slow=readSlow();
+    function quietCancel(){internal=true;try{window.A1Voice?.cancel();}finally{internal=false;}}
+    function hook(){
+      const voice=window.A1Voice;if(hooked||!voice)return;hooked=true;
+      for(const method of ['cancel','speak','speakSequence','speakDialogue']){
+        const original=voice[method];if(typeof original!=='function')continue;
+        voice[method]=function(...args){if(!internal)session?.stop();return original.apply(this,args);};
+      }
+    }
+    function baseRate(lang){
+      // Same rule as A1Voice.speakSequence: the tempo saved in the voice settings wins.
+      let r=NaN;try{r=Number((JSON.parse(localStorage.getItem('a1suite.voicePrefs.v2')||'{}')||{})[lang.toLowerCase()]?.rate);}catch{}
+      return Number.isFinite(r)&&r>=.65&&r<=1.2?r:window.A1Voice?.isApple?1:.82;
+    }
+    function start({items,onChange,onPhraseStart,onPhraseEnd}){
+      const synth=window.speechSynthesis;
+      if(!synth||typeof window.SpeechSynthesisUtterance==='undefined'||!window.A1Voice){window.A1Voice?.showError?.({error:'synthesis-unavailable'});return;}
+      hook();session?.stop();quietCancel();
+      let pos=0,timer=null,run=0;
+      const s={playing:true,done:false};
+      const notify=()=>onChange?.(s);
+      function clear(){if(timer!==null)window.clearTimeout(timer);timer=null;}
+      function finish(){clear();s.playing=false;s.done=true;if(session===s)session=null;onPhraseStart?.(-1);notify();}
+      function play(){
+        clear();const mine=++run;
+        if(pos>=items.length){finish();return;}
+        const item=items[pos];
+        if(item.first)onPhraseStart?.(item.index);
+        const u=new window.SpeechSynthesisUtterance(item.text),voice=window.A1Voice.select?.(item.lang);
+        u.lang=voice?.lang||item.lang;if(voice)u.voice=voice;
+        u.rate=Math.max(.5,baseRate(item.lang)*(slow?.75:1));u.pitch=1;u.volume=1;
+        u.onend=()=>{
+          if(mine!==run||!s.playing)return;
+          if(item.last)onPhraseEnd?.(item.index);
+          pos++;
+          if(pos>=items.length){finish();return;}
+          timer=window.setTimeout(()=>{timer=null;if(mine===run&&s.playing)play();},item.last?900:450);
+        };
+        u.onerror=e=>{
+          if(mine!==run||!s.playing)return;
+          const code=e?.error;if(code==='canceled'||code==='interrupted')return;
+          window.A1Voice.showError?.(e);s.stop();
+        };
+        window.A1Voice.playUtterance(u,item.lang);
+      }
+      s.pause=()=>{if(!s.playing||s.done)return;s.playing=false;run++;clear();quietCancel();notify();};
+      s.resume=()=>{if(s.playing||s.done)return;s.playing=true;notify();quietCancel();play();};
+      // Restart the current item so a tempo change is heard immediately.
+      s.restart=()=>{if(!s.playing||s.done)return;run++;clear();quietCancel();play();};
+      s.stop=()=>{if(s.done)return;run++;clear();s.playing=false;s.done=true;if(session===s)session=null;onPhraseStart?.(-1);notify();};
+      session=s;notify();
+      // The first utterance starts directly in the click handler, preserving iOS user activation.
+      play();
+      return s;
+    }
+    return {
+      start,
+      current:()=>session,
+      isSlow:()=>slow,
+      setSlow(v){slow=!!v;writeSlow(slow);session?.restart();},
+      stop(){session?.stop();}
+    };
+  })();
   function listProgress(lesson,state,uiLang='de'){
     const L=UI.fr;
     const p=(state.lessonWork&&typeof state.lessonWork==='object'&&!Array.isArray(state.lessonWork)&&state.lessonWork[lesson.id]&&typeof state.lessonWork[lesson.id]==='object')?state.lessonWork[lesson.id]:{};
@@ -257,7 +327,7 @@
       window.A1Voice?.cancel();
       if(p.heardPhrases.some(v=>typeof v!=='string')){p.heardPhrases=p.heardPhrases.filter(v=>typeof v==='string');save();}
       const heardSet=new Set(p.heardPhrases);
-      const corePhrases=`<section class="lesson-core-phrases"><div class="between"><h3>${esc(L.audioExamples)}</h3><small class="lesson-audio-page">${heardCount()} / ${l.phrases.length} écoutés</small></div><button type="button" class="soft-btn lesson-audio-all" id="playAllPhrases">▶ Tout écouter</button><div class="lesson-audio-rows" id="lessonAudioRows">${l.phrases.map(([target,native],i)=>{return `<div class="phrase-row lesson-core-phrase ${heardSet.has(target)?'is-heard':''}" data-core-row="${i}"><div><strong>${esc(target)}</strong><small>${esc(native)}</small></div>${opts.speakBtn(target).replace('<button ',`<button data-core-phrase-index="${i}" `)}</div>`;}).join('')}</div>${audioPageCount>1?`<div class="lesson-audio-pager"><button type="button" class="primary-btn lesson-audio-switch" id="switchAudioPage" aria-controls="lessonAudioRows"></button></div>`:''}</section>`;
+      const corePhrases=`<section class="lesson-core-phrases"><div class="between"><h3>${esc(L.audioExamples)}</h3><small class="lesson-audio-page">${heardCount()} / ${l.phrases.length} écoutés</small></div><div class="lesson-audio-controls"><button type="button" class="soft-btn lesson-audio-all" id="playAllPhrases">▶ Tout écouter</button><button type="button" class="soft-btn lesson-audio-speed" id="playAllSlow" aria-pressed="${playAll.isSlow()}" title="Vitesse de lecture">${playAll.isSlow()?'Vitesse 75 %':'Vitesse 100 %'}</button></div><p class="lesson-audio-order muted">Chaque phrase : allemand, français, puis encore allemand.</p><div class="lesson-audio-rows" id="lessonAudioRows">${l.phrases.map(([target,native],i)=>{return `<div class="phrase-row lesson-core-phrase ${heardSet.has(target)?'is-heard':''}" data-core-row="${i}"><div><strong>${esc(target)}</strong><small>${esc(native)}</small></div>${opts.speakBtn(target).replace('<button ',`<button data-core-phrase-index="${i}" `)}</div>`;}).join('')}</div>${audioPageCount>1?`<div class="lesson-audio-pager"><button type="button" class="primary-btn lesson-audio-switch" id="switchAudioPage" aria-controls="lessonAudioRows"></button></div>`:''}</section>`;
       let body='';
       if(activeStep==='listen')body=`${opts.goalsHtml||opts.introHtml||''}<section class="card lesson-step-content">${corePhrases}${window.A1LessonFoundations?.render('de',l.id)||''}<div class="lesson-listening-practice">${p.quizDone?`<p class="muted">Meilleur résultat : ${best()} %</p>`:''}${!p.quizDone?'<small class="exercise-entry-hint">10 questions rapides</small>':''}<button class="primary-btn exercise-start-btn ${p.quizDone?'is-completed':''}" id="startQuiz">${p.quizDone?`<span class="exercise-completed-mark" aria-hidden="true">✓</span><span class="exercise-entry-copy"><span>10 questions terminées</span><small>Refaire les exercices ↻</small></span>`:p.session?'Continuer le quiz':'Commencer le quiz'}</button></div>${window.A1LessonFoundations?.preparationHtml('de',l.id,'listen',{collapsed:true})||''}${window.A1LessonFoundations?.vocabularyHtml('de',l.id,l.phrases)||''}</section>`;
       if(activeStep==='grammar')body=`<section class="card lesson-step-content"><div class="lesson-grammar-position"><nav class="lesson-grammar-progress" aria-label="Progression en grammaire">${grammarPages.map((page,i)=>`<button type="button" class="lesson-grammar-segment ${i===grammarIndex?'active':''} ${grammarTopicDone(i)?'done':''}" data-grammar-progress="${i}" aria-controls="lessonGrammarPage" aria-label="${esc(page.title)}${grammarTopicDone(i)?' · terminé':''}${i===grammarIndex?' · actuel':''}" ${i===grammarIndex?'aria-current="step"':''}><span class="lesson-topic-number" aria-hidden="true">${grammarTopicDone(i)?'✓':''}</span></button>`).join('')}</nav><small aria-label="Thème ${grammarIndex+1} / ${grammarPages.length}">${grammarIndex+1} / ${grammarPages.length}</small></div><div id="lessonGrammarPage">${window.A1LessonFoundations?.enhance('de',l.id,grammarPages[grammarIndex].title,grammarPages[grammarIndex].html,grammarIndex)||grammarPages[grammarIndex].html}</div></section>`;
@@ -279,14 +349,41 @@
             button.textContent=returning?`← ${label}`:`${label} →`;
           }
         };
-        // One tap plays the visible page in order and counts its sentences as heard.
-        document.getElementById('playAllPhrases')?.addEventListener('click',()=>{
+        // One tap plays the visible page: German, French, German for each phrase. Tap again to pause or resume.
+        const playButton=document.getElementById('playAllPhrases'),slowButton=document.getElementById('playAllSlow');
+        const markHeard=i=>{
+          const key=l.phrases[i]?.[0];if(!key)return;
+          view.querySelector(`.lesson-core-phrase[data-core-row="${i}"]`)?.classList.add('is-heard');
+          if(p.heardPhrases.includes(key))return;
+          p.heardPhrases.push(key);save();refreshSteps();
+          const counter=view.querySelector('.lesson-audio-page');if(counter)counter.textContent=`${heardCount()} / ${l.phrases.length} écoutés`;
+        };
+        const showPlayState=s=>{
+          if(!playButton?.isConnected)return;
+          const active=s&&!s.done;
+          playButton.textContent=!active?'▶ Tout écouter':s.playing?'⏸ Pause':'▶ Reprendre';
+          playButton.setAttribute('aria-pressed',active&&s.playing?'true':'false');
+          playButton.classList.toggle('is-playing',!!(active&&s.playing));
+        };
+        const showSpeed=()=>{if(!slowButton)return;const slow=playAll.isSlow();slowButton.textContent=slow?'Vitesse 75 %':'Vitesse 100 %';slowButton.setAttribute('aria-pressed',String(slow));};
+        playButton?.addEventListener('click',()=>{
+          const running=playAll.current();
+          if(running&&!running.done&&running.owner===playButton){running.playing?running.pause():running.resume();return;}
           const indices=l.phrases.map((_,i)=>i).filter(i=>audioPageFor(i)===audioPage);
-          window.A1Voice?.speakSequence(indices.map(i=>window.DE_A1_ANSWER_AUDIO?.forSpeech(l.phrases[i][0])||l.phrases[i][0]),{lang:'de-DE',rate:.82});
-          let changed=false;
-          for(const i of indices){const key=l.phrases[i][0];if(!p.heardPhrases.includes(key)){p.heardPhrases.push(key);changed=true;}view.querySelector(`.lesson-core-phrase[data-core-row="${i}"]`)?.classList.add('is-heard');}
-          if(changed){save();refreshSteps();const counter=view.querySelector('.lesson-audio-page');if(counter)counter.textContent=`${heardCount()} / ${l.phrases.length} écoutés`;}
+          const items=indices.flatMap(i=>{
+            const [target,native]=l.phrases[i],german=window.DE_A1_ANSWER_AUDIO?.forSpeech(target)||target;
+            const parts=[{text:german,lang:'de-DE'}];
+            if(String(native||'').trim())parts.push({text:native,lang:'fr-FR'});
+            parts.push({text:german,lang:'de-DE'});
+            return parts.map((part,k)=>({...part,index:i,first:k===0,last:k===parts.length-1}));
+          });
+          const s=playAll.start({items,onChange:showPlayState,onPhraseEnd:markHeard,onPhraseStart:i=>{
+            view.querySelectorAll('.lesson-core-phrase.is-playing').forEach(row=>row.classList.remove('is-playing'));
+            if(i>=0)view.querySelector(`.lesson-core-phrase[data-core-row="${i}"]`)?.classList.add('is-playing');
+          }});
+          if(s)s.owner=playButton;
         });
+        slowButton?.addEventListener('click',()=>{playAll.setSlow(!playAll.isSlow());showSpeed();});
         document.getElementById('switchAudioPage')?.addEventListener('click',()=>{
           window.A1Voice?.cancel();
           audioPage=audioPage===audioPageCount-1?0:audioPage+1;
