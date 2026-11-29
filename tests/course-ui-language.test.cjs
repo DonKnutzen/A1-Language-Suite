@@ -34,8 +34,8 @@ test('all 24 German lessons keep vocabulary, audio labels, grammar and Hard Mode
 test('German vocabulary helpers reject a stale English preference while French helpers still support English',()=>{
  const f=fixture('deutsch'),{w}=f;w.A1Profile.getUiLang=()=> 'en';
  for(const file of ['shared/lesson-vocabulary-plan.js','shared/lesson-lexicon.js','shared/vocabulary-content.js','shared/vocabulary-trainer.js'])w.eval(read(file));
- const stage=Object.keys(w.A1LessonVocabularyPlan.de[1].stages).find(k=>w.A1LessonVocabularyPlan.de[1].stages[k].length);
- assert(stage);assert(w.A1LessonFoundations.preparationHtml('de',1,stage).includes('Mots supplémentaires de cette leçon'));
+ const plan=w.A1LessonVocabularyPlan.de,id=Object.keys(plan).find(n=>Object.values(plan[n].stages).some(ws=>ws.length)),stage=Object.keys(plan[id].stages).find(k=>plan[id].stages[k].length);
+ assert(stage);assert(w.A1LessonFoundations.preparationHtml('de',id,stage).includes('Mots supplémentaires de cette leçon'));
  assert(w.A1LessonFoundations.vocabularyHtml('de',1).includes('Liste de mots de la leçon'));
  assert.equal(w.A1Vocabulary.label('de','title'),'Vocabulaire');assert.equal(w.A1Vocabulary.label('fr','title'),'Vocabulary trainer');w.close();
 });

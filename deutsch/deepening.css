@@ -294,3 +294,32 @@
 #lessonGrammarPage.deepening-tidy .grammar-detail-body p strong,
 #lessonGrammarPage.deepening-tidy .lesson-foundation-rule p strong,
 #lessonGrammarPage.deepening-tidy .pronunciation-panel p strong{color:color-mix(in srgb,var(--accent) 72%,var(--ink));font-weight:700}
+
+/* ===== Word lists (listening step, deepening "Mots utiles", comprehension): one look everywhere =====
+   Folded; heading like every section heading; one line per word: German | French | small speaker. */
+#view details.lesson-word-list{margin:22px 0 0;padding:16px 0 0;border:0;border-top:1px solid var(--line)}
+#view details.lesson-word-list+details.lesson-word-list{margin-top:0}
+#view details.lesson-word-list>summary,
+#lessonGrammarPage.deepening-tidy details.lesson-word-list>summary{display:flex;align-items:center;gap:10px;min-height:36px;margin:0;padding:0;font-size:1.05rem;line-height:1.35;font-weight:800;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer;list-style:none}
+#view details.lesson-word-list>summary::-webkit-details-marker{display:none}
+#view details.lesson-word-list>summary::before{content:'';display:block;flex:none;width:4px;height:18px;border-radius:4px;background:var(--accent)}
+#view details.lesson-word-list>summary::after{content:'▸';margin-left:auto;font-size:1rem;color:var(--muted);transition:transform .15s}
+#view details.lesson-word-list[open]>summary::after{transform:rotate(90deg)}
+#view details.lesson-word-list[open]>summary{margin-bottom:8px}
+#view details.lesson-word-list dl,
+#lessonGrammarPage.deepening-tidy details.lesson-word-list dl{display:block;margin:0;padding:0;border:0;border-radius:0;background:none}
+#view details.lesson-word-list dl>div,
+#lessonGrammarPage.deepening-tidy details.lesson-word-list dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;align-items:center;column-gap:12px;margin:0;padding:7px 0;border:0;border-top:1px solid var(--line)}
+#view details.lesson-word-list dl>div:first-child,
+#lessonGrammarPage.deepening-tidy details.lesson-word-list dl>div:first-child{border-top:0}
+#view details.lesson-word-list dt,
+#lessonGrammarPage.deepening-tidy details.lesson-word-list dt{display:contents}
+#view details.lesson-word-list dt>span{grid-column:1;grid-row:1;font-size:.97rem;font-weight:700;line-height:1.35;color:var(--ink)}
+#view details.lesson-word-list dd,
+#lessonGrammarPage.deepening-tidy details.lesson-word-list dd{grid-column:2;grid-row:1;display:block;min-height:0;margin:0;font-size:.9rem;line-height:1.35;color:var(--muted)}
+#view details.lesson-word-list .lesson-vocabulary-audio,
+#lessonGrammarPage.deepening-tidy details.lesson-word-list .lesson-vocabulary-audio{grid-column:3;grid-row:1;justify-self:end;display:inline-grid;place-items:center;width:30px;min-width:30px;height:30px;min-height:30px;padding:0;border:0;border-radius:50%;background:var(--tidy-chip,color-mix(in srgb,var(--accent) 12%,transparent));color:var(--accent)}
+#view details.lesson-word-list .lesson-vocabulary-audio svg{width:15px;height:15px}
+@media(min-width:640px){#lessonGrammarPage.deepening-tidy details.lesson-word-list dl{display:block}}
+/* At the top of the comprehension step the list needs no separator line */
+#view details.lesson-word-list:has(+#lessonComprehension){margin:0 0 16px;padding:0;border-top:0}

@@ -75,7 +75,7 @@
   function foldBlock(node,title,count){
     const details=document.createElement('details');
     for(const {name,value} of node.attributes)details.setAttribute(name,value);
-    details.classList.add('deepening-block','deepening-words');
+    details.classList.add('deepening-block','deepening-words','lesson-word-list');
     const summary=document.createElement('summary');summary.textContent=count?`${title} (${count})`:title;
     details.append(summary,...node.childNodes);node.replaceWith(details);return details;
   }

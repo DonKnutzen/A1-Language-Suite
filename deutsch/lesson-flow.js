@@ -174,6 +174,22 @@
       document.getElementById('previousLessonStep')?.addEventListener('click',()=>goStep(steps[i-1][0]));
       document.getElementById('nextLessonStep')?.addEventListener('click',()=>goStep(steps[i+1][0]));
     }
+    // Every word list of the lesson looks the same: folded, "Title (number of words)", rows only.
+    function wordList(html,title){
+      if(!html)return '';
+      // The same German word appears once, with all its meanings (alt – vieux ; vieille).
+      const box=document.createElement('div');box.innerHTML=html;const seen=new Map();
+      for(const row of [...box.querySelectorAll('dl>div')]){
+        const key=row.querySelector('dt')?.textContent.trim(),dd=row.querySelector('dd');if(!key||!dd)continue;
+        const first=seen.get(key);
+        if(!first){seen.set(key,dd);continue;}
+        if(!first.textContent.split(' ; ').includes(dd.textContent))first.textContent+=' ; '+dd.textContent;
+        row.remove();
+      }
+      html=box.innerHTML;
+      const n=(html.match(/<div><dt/g)||[]).length;
+      return html.replace(/<summary>[\s\S]*?<\/summary>/,`<summary>${esc(title)} (${n})</summary>`).replace(/<p class="muted">[\s\S]*?<\/p>/,'').replace('class="lesson-extra-vocabulary','class="lesson-extra-vocabulary lesson-word-list');
+    }
     function expandContent(root){
       // Core explanations stay visible; answers and self-check solutions keep their reveal controls.
       [...root.querySelectorAll('details:not(.lesson-extra-vocabulary)')].reverse().forEach(detail=>{
@@ -257,11 +273,11 @@
       const heardSet=new Set(p.heardPhrases);
       const corePhrases=`<section class="lesson-core-phrases"><div class="between"><h3>${esc(L.audioExamples)}</h3><small class="lesson-audio-page">${heardCount()} / ${l.phrases.length} écoutés</small></div><button type="button" class="soft-btn lesson-audio-all" id="playAllPhrases">▶ Tout écouter</button><div class="lesson-audio-rows" id="lessonAudioRows">${l.phrases.map(([target,native],i)=>{return `<div class="phrase-row lesson-core-phrase ${heardSet.has(target)?'is-heard':''}" data-core-row="${i}"><div><strong>${esc(target)}</strong><small>${esc(native)}</small></div>${opts.speakBtn(target).replace('<button ',`<button data-core-phrase-index="${i}" `)}</div>`;}).join('')}</div>${audioPageCount>1?`<div class="lesson-audio-pager"><button type="button" class="primary-btn lesson-audio-switch" id="switchAudioPage" aria-controls="lessonAudioRows"></button></div>`:''}</section>`;
       let body='';
-      if(activeStep==='listen')body=`${opts.goalsHtml||opts.introHtml||''}<section class="card lesson-step-content">${corePhrases}${window.A1LessonFoundations?.render('de',l.id)||''}<div class="lesson-listening-practice">${p.quizDone?`<p class="muted">Meilleur résultat : ${best()} %</p>`:''}${!p.quizDone?'<small class="exercise-entry-hint">10 questions rapides</small>':''}<button class="primary-btn exercise-start-btn ${p.quizDone?'is-completed':''}" id="startQuiz">${p.quizDone?`<span class="exercise-completed-mark" aria-hidden="true">✓</span><span class="exercise-entry-copy"><span>10 questions terminées</span><small>Refaire les exercices ↻</small></span>`:p.session?'Continuer le quiz':'Commencer le quiz'}</button></div>${window.A1LessonFoundations?.preparationHtml('de',l.id,'listen',{collapsed:true})||''}${window.A1LessonFoundations?.vocabularyHtml('de',l.id,l.phrases)||''}</section>`;
+      if(activeStep==='listen')body=`${opts.goalsHtml||opts.introHtml||''}<section class="card lesson-step-content">${corePhrases}${window.A1LessonFoundations?.render('de',l.id)||''}<div class="lesson-listening-practice">${p.quizDone?`<p class="muted">Meilleur résultat : ${best()} %</p>`:''}${!p.quizDone?'<small class="exercise-entry-hint">10 questions rapides</small>':''}<button class="primary-btn exercise-start-btn ${p.quizDone?'is-completed':''}" id="startQuiz">${p.quizDone?`<span class="exercise-completed-mark" aria-hidden="true">✓</span><span class="exercise-entry-copy"><span>10 questions terminées</span><small>Refaire les exercices ↻</small></span>`:p.session?'Continuer le quiz':'Commencer le quiz'}</button></div>${wordList(window.A1LessonFoundations?.vocabularyHtml('de',l.id,l.phrases)||'','Liste de mots de la leçon')}</section>`;
       if(activeStep==='grammar')body=`<section class="card lesson-step-content"><div class="lesson-grammar-position"><nav class="lesson-grammar-progress" aria-label="Progression en grammaire">${grammarPages.map((page,i)=>`<button type="button" class="lesson-grammar-segment ${i===grammarIndex?'active':''} ${grammarTopicDone(i)?'done':''}" data-grammar-progress="${i}" aria-controls="lessonGrammarPage" aria-label="${esc(page.title)}${grammarTopicDone(i)?' · terminé':''}${i===grammarIndex?' · actuel':''}" ${i===grammarIndex?'aria-current="step"':''}><span class="lesson-topic-number" aria-hidden="true">${grammarTopicDone(i)?'✓':''}</span></button>`).join('')}</nav><small aria-label="Thème ${grammarIndex+1} / ${grammarPages.length}">${grammarIndex+1} / ${grammarPages.length}</small></div><div id="lessonGrammarPage">${window.A1LessonFoundations?.enhance('de',l.id,grammarPages[grammarIndex].title,grammarPages[grammarIndex].html,grammarIndex)||grammarPages[grammarIndex].html}</div></section>`;
       if(activeStep==='grammar-check')body=`<section class="card lesson-step-content"><h3>Test final</h3><p class="muted">${DE_A1_ASSESSMENTS.grammarCheckTasks().length} questions sur les pronoms et le présent : sein, kommen, wohnen, arbeiten, heißen et sprechen.</p>${DE_A1_ASSESSMENTS.grammarCheckTried(state)?`<p class="muted">Meilleur résultat : ${DE_A1_ASSESSMENTS.grammarCheckBest(state)} %</p>`:''}<button class="primary-btn exercise-start-btn ${DE_A1_ASSESSMENTS.grammarCheckTried(state)?'is-completed':''}" id="startGrammarCheck">${DE_A1_ASSESSMENTS.grammarCheckTasks().length} questions · Commencer</button></section>`;
       if(activeStep==='check')body=`<section class="card lesson-step-content">${opts.masteryHtml||''}<button class="primary-btn lesson-finale-btn ${masteryAttempted()?'is-completed':''}" id="startMasteryOverview" ${!checkReady()?'disabled':''}>${masteryAttempted()?'Refaire le bilan':'Commencer le bilan'}</button>${!checkReady()?`<p class="muted">Termine les exercices de vocabulaire et la compréhension orale pour commencer le bilan.</p>`:''}${complete()?`<div class="spacer"></div><button class="secondary-btn" id="nextLessonFromCheck">${esc(l.id<opts.lessonCount?L.next:L.all)}</button>`:''}</section>`;
-      if(activeStep==='comprehension')body=`${window.A1LessonFoundations?.preparationHtml('de',l.id,'comprehension')||''}<div id="lessonComprehension"></div>`;
+      if(activeStep==='comprehension')body=`${wordList(window.A1LessonFoundations?.preparationHtml('de',l.id,'comprehension',{collapsed:true})||'','Mots utiles')}<div id="lessonComprehension"></div>`;
       view.innerHTML=`${stepHead()}${body}${stepFooter()}`;
       if(activeStep==='check')renderExtras();
       wireStepFooter();

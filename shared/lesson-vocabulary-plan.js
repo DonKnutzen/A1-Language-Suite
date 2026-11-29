@@ -2978,19 +2978,7 @@
   "de": {
     "1": {
       "stages": {
-        "listen": [
-          "am",
-          "Deutsch",
-          "deutsch / Deutscher / Deutsche",
-          "Deutschland",
-          "bitte (höflich)",
-          "guten Abend",
-          "alt",
-          "das Jahr",
-          "dreißig",
-          "heute",
-          "auch"
-        ],
+        "listen": [],
         "grammar:0": [],
         "grammar:1": [],
         "grammar:2": [],
