@@ -2120,7 +2120,7 @@
         "Organiser le week-end": [
           {
             "title": "Proposer une activité",
-            "rule": "Wollen vient de wollen (= vouloir). Wollen wir … ? sert à proposer une activité ensemble, comme « Et si on … ? ». L’autre verbe reste à l’infinitif à la fin; il ne prend pas une terminaison personnelle.",
+            "rule": "Wollen wir … ? (mot à mot « voulons-nous … ? », du verbe wollen = vouloir) sert à proposer une activité ensemble, comme « Et si on … ? ». L’autre verbe reste à l’infinitif à la fin; il ne prend pas une terminaison personnelle.",
             "examples": [
               [
                 "Wollen wir zusammen spielen?",

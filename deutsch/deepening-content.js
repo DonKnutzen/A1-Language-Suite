@@ -2342,7 +2342,7 @@ window.DE_A1_STUDY_CONTENT = {
   "12": [
     {
       "title": "Dire ce qu’on aime",
-      "rule": "**gern** après le verbe signifie aimer faire l’activité ; **nicht gern** indique le contraire. **lieber** marque une préférence. Pour une activité : Fußball spielen, schwimmen, lesen, ins Kino gehen.",
+      "rule": "**gern** après le verbe signifie aimer faire l’activité ; **nicht gern** indique le contraire. **lieber** marque une préférence. Pour une activité : Fußball spielen, schwimmen, lesen (lire), ins Kino gehen.",
       "rows": [
         [
           "Ich spiele gern |Fußball|.",
