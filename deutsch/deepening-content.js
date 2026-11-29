@@ -339,7 +339,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Faire épeler et répéter",
-      "rule": "**können** est irrégulier : **sie kann** = elle peut ; **sie können** = ils/elles peuvent ; **Sie können** = vous pouvez, forme de politesse. Dans **Können Sie … ?**, le deuxième verbe reste à l’infinitif à la fin : buchstabieren, wiederholen, sprechen ou schreiben.",
+      "rule": "**können** est irrégulier : **sie kann** = elle peut ; **sie können** = ils/elles peuvent ; **Sie können** = vous pouvez, forme de politesse. Dans **Können Sie … ?**, le deuxième verbe reste à l’infinitif à la fin : buchstabieren (épeler), wiederholen (répéter), sprechen (parler) ou schreiben (écrire).",
       "rows": [
         [
           "Können Sie das bitte |buchstabieren|?",

@@ -1524,7 +1524,7 @@
         "Lettres et signes": [
           {
             "title": "Man et mit einem Punkt",
-            "rule": "Man signifie on; ce n’est pas Mann (= homme). Avec mit, l’article est au datif : ein Punkt devient einem Punkt. Apprends ici mit einem Punkt comme un groupe; mit Umlaut et mit Bindestrich sont des indications abrégées sans article.",
+            "rule": "Le mot man (en minuscule dans la phrase) signifie « on » ; ce n’est pas Mann (= homme). Après mit (avec), l’article prend la forme du datif : ein Punkt devient einem Punkt. Apprends mit einem Punkt comme un groupe ; mit Umlaut et mit Bindestrich sont des indications courtes, sans article.",
             "examples": [
               [
                 "Anna schreibt man mit Doppel-n.",
@@ -1540,7 +1540,7 @@
         "Faire épeler et répéter": [
           {
             "title": "Den Namen : article et terminaison",
-            "rule": "Den est ici un article défini à l’accusatif, pas un possessif : il marque ce qu’on écrit ou épelle. Der Name devient den Namen; ce nom prend aussi -n. Retenir ce groupe suffit ici. Mein Name (= mon nom) et Ihr Name (= votre nom, politesse) contiennent, eux, un possessif.",
+            "rule": "Den est ici l’article défini (le) à l’accusatif, la forme de l’objet direct ; ce n’est pas un possessif. Den Namen désigne ce qu’on écrit ou épelle. Der Name devient den Namen; ce nom prend aussi -n. Retenir ce groupe suffit ici. Mein Name (= mon nom) et Ihr Name (= votre nom, politesse) contiennent, eux, un possessif.",
             "examples": [
               [
                 "der Name → den Namen",
@@ -1554,7 +1554,7 @@
           },
           {
             "title": "Das peut remplacer un mot",
-            "rule": "Dans Können Sie das buchstabieren?, das signifie cela : il remplace le nom ou le mot déjà mentionné. Ce n’est pas l’article placé devant un nom. Bitte rend la demande polie.",
+            "rule": "Dans Können Sie das buchstabieren?, das signifie cela : das remplace le nom ou le mot déjà mentionné. Ce n’est pas l’article placé devant un nom. Bitte rend la demande polie.",
             "examples": [
               [
                 "Können Sie das bitte buchstabieren?",
