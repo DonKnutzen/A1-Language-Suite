@@ -120,7 +120,7 @@ Ich arbeite ___ Montag.|am|um|im|Je travaille lundi.|Pour un jour précis : am +
 >=Le rendez-vous est vendredi à quinze heures.|Der Termin ist am Freitag um fünfzehn Uhr.|Der Termin ist um Freitag am fünfzehn Uhr.|Der Termin ist im Freitag um fünfzehn Uhr.||am + jour, um + heure. Les autres phrases inversent ou remplacent ces petits mots.
 @H0
 =Je n’ai pas le temps.|Ich habe keine Zeit.|Ich habe nicht Zeit.|Ich habe kein Zeit.||Zeit est un nom féminin sans article : keine Zeit. Nicht ne nie pas un nom ici, et kein n’a pas la terminaison du féminin.
->=Je ne peux pas venir.|Ich kann nicht kommen.|Ich kann kein kommen.|Ich nicht kann kommen.||Nicht nie la possibilité de venir. Kein va seulement devant un nom, et kann doit rester en deuxième position.
+>=Je ne peux pas venir.|Ich kann nicht kommen.|Ich kann kein kommen.|Ich nicht kann kommen.||Nicht rend la phrase négative (ne … pas). Kein va seulement devant un nom, et kann doit rester en deuxième position.
 @H1
 Wir treffen ___ vor der Bibliothek.|uns|wir|unser|Nous nous retrouvons devant la bibliothèque.|Avec treffen, uns indique qu’on se retrouve ensemble. Wir est le sujet, unser un possessif.
 >=Je voudrais te voir.|Ich möchte dich treffen.|Ich möchte du treffen.|Ich möchte treffen dich.||Dich est l’objet de treffen, et treffen reste à l’infinitif à la fin. Du est la forme du sujet.

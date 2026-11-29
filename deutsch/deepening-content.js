@@ -660,7 +660,7 @@ window.DE_A1_STUDY_CONTENT = {
   "4": [
     {
       "title": "Lire et dire l’heure",
-      "rule": "**um** indique l’heure d’un rendez-vous. **halb fünf** = 4 h 30 : on vise la prochaine heure. **Viertel nach vier** = 4 h 15 ; **Viertel vor fünf** = 4 h 45. Pour éviter une confusion, utilise aussi l’heure sur 24 heures : sechzehn Uhr dreißig.",
+      "rule": "**um** (à) indique l’heure d’un rendez-vous. **halb fünf** = 4 h 30 : l’allemand compte la demi-heure vers l’heure suivante (« à moitié vers cinq »). **Viertel nach vier** (un quart après quatre) = 4 h 15 ; **Viertel vor fünf** (un quart avant cinq) = 4 h 45. Pour éviter une confusion, utilise aussi l’heure sur 24 heures : sechzehn Uhr dreißig (16 h 30).",
       "rows": [
         [
           "Es ist |halb| fünf.",
@@ -729,7 +729,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Jours de la semaine",
-      "rule": "Les jours prennent une **majuscule**. Pour un jour précis : **am Montag** ; pour une période : **von Montag bis Freitag**. Montag est lundi et Sonntag est dimanche. Dans une question, welcher Tag demande quel jour.",
+      "rule": "Les jours prennent une **majuscule**. Pour un jour précis : **am Montag** (lundi) ; pour une période : **von Montag bis Freitag** (du lundi au vendredi). Montag est lundi et Sonntag est dimanche. Dans une question, welcher Tag demande quel jour.",
       "rows": [
         [
           "|Montag|",
@@ -823,7 +823,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Mois et dates",
-      "rule": "Les mois prennent une **majuscule**. **im April** = en avril ; **am siebzehnten April** = le dix-sept avril. Pour une période : **vom ersten bis zum dritten August**. N’ajoute pas im devant une date avec un jour.",
+      "rule": "Les mois prennent une **majuscule**. **im April** = en avril ; **am siebzehnten April** = le dix-sept avril. Pour une période : **vom ersten bis zum dritten August** (du 1er au 3 août). N’ajoute pas im devant une date avec un jour.",
       "rows": [
         [
           "|Januar|",

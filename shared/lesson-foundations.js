@@ -1654,7 +1654,7 @@
         "Fixer un rendez-vous": [
           {
             "title": "Dire que l’on n’est pas disponible",
-            "rule": "Nicht nie ici la possibilité de venir. Kein/keine nie un nom sans article défini. Zeit est féminin : utilise keine Zeit pour dire que tu n’as pas le temps.",
+            "rule": "Nicht rend un verbe négatif : Ich kann nicht kommen. Devant un nom, utilise kein / keine (pas de). Zeit est féminin : utilise keine Zeit pour dire que tu n’as pas le temps.",
             "examples": [
               [
                 "Ich kann nicht kommen.",
