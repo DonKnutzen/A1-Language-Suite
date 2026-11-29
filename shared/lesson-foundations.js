@@ -2667,7 +2667,7 @@
         "À la poste et au guichet": [
           {
             "title": "S’inscrire et remplir un formulaire",
-            "rule": "Pour sich anmelden, ich utilise le pronom mich. Avec möchte, l’infinitif reste entier à la fin. Ausfüllen se sépare dans une consigne polie : aus vient à la fin.",
+            "rule": "sich anmelden signifie s’inscrire. Avec ich, sich devient mich : Ich möchte mich anmelden. Après möchte, l’infinitif reste entier à la fin. Ausfüllen (remplir) se sépare dans une consigne polie : aus vient à la fin.",
             "examples": [
               [
                 "Ich möchte mich anmelden.",
