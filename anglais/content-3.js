@@ -14,7 +14,7 @@ There is some cheese.|Il y a du fromage.|Il n’y a pas de fromage.|Il y a de la
 There are some tomatoes.|Il y a quelques tomates.|Il y a quelques pommes de terre.|Il n’y a pas de tomates.
 A cup of tea.|Une tasse de thé.|Un verre de thé.|Une tasse de café.
 I don't eat meat.|Je ne mange pas de viande.|Je ne mange pas de poisson.|Je n’achète pas de viande.`,
-    [topic('Dénombrable ou indénombrable','Les noms dénombrables ont un singulier et un pluriel : an egg, two eggs.\n\nMilk, water, rice et bread sont indénombrables dans leur sens alimentaire habituel : pas de a milk ni de two rices. Le français dit « du lait, du riz » ; l’anglais dit some milk, some rice.\n\nPour compter, il faut une unité : a bottle of milk, two cups of tea.\n\nSome milk s’emploie avec is, some eggs avec are.\n\nDevant un nom, no peut vouloir dire « pas de » : no rice = pas de riz.',
+    [topic('Dénombrable ou indénombrable','Les noms **dénombrables** ont un pluriel : `an egg, two eggs`.\nLes noms **indénombrables** n’en ont pas : **milk, water, rice, bread**.\n• Pas de ~~a milk~~ ni de ~~two rices~~ – on dit `some milk`, `some rice`\n• Pour compter, une unité : `a bottle of milk`, `two cups of tea`\n• `some milk is` – `some eggs are`\n• **no** devant un nom = pas de : `no rice`',
       `an egg / two eggs|un œuf / deux œufs
 some rice|du riz
 two bottles of water|deux bouteilles d’eau`,
@@ -34,7 +34,7 @@ Four glasses ___ water.|of|at|on|Quatre verres d’eau.
 We buy two ___.|tomatoes|a tomato|tomato|Nous achetons deux tomates.
 I need a bottle ___ milk.|of|in|on|J’ai besoin d’une bouteille de lait.
 She eats some ___.|bread|breads|a bread|Elle mange du pain.`),
-    topic('Some et any','Dans une phrase affirmative, on met le plus souvent some. Dans une question neutre et dans une phrase négative, on met le plus souvent any.\n\nCela vaut pour les indénombrables et pour le pluriel : some milk, any eggs. Jamais les deux mots ensemble.\n\nDans les offres et les demandes, some peut aussi apparaître dans une question ; tu verras ces formules polies dans la leçon suivante.\n\nSelon ce qu’on attend, some et any peuvent tous les deux apparaître dans une question. Ici, pour une question explicitement neutre, tu choisis la forme habituelle any ; pour « pas du tout », any aussi.',
+    topic('Some et any','**some** et **any** = du, de la, des.\n• Phrase affirmative : **some** – `I need some milk.`\n• Question neutre : **any** – `Do you have any eggs?`\n• Négation : **any** – `We don\'t have any rice.`\n\nValable pour les indénombrables et le pluriel. Dans les offres polies, on dit some : `Would you like some tea?` (leçon suivante).',
       `We have some eggs.|Nous avons quelques œufs.
 Do you have any milk?|Tu as du lait ?
 We don't have any rice.|Nous n’avons pas de riz.`,
@@ -75,7 +75,7 @@ Can I have the menu, please?|Je peux avoir la carte, s’il vous plaît ?|Je peu
 It is twelve pounds.|Ça coûte douze livres.|Ça coûte vingt livres.|Ça coûte douze euros.
 I'd like some soup.|Je voudrais de la soupe.|J’aime la soupe.|Je voudrais de la salade.
 Can I pay by card?|Je peux payer par carte ?|Je peux payer en espèces ?|Je peux payer plus tard ?`,
-    [topic('Would like pour exprimer un souhait','I would like ou I’d like veut dire « je voudrais ».\n\nC’est une façon polie de commander.\n\nI like, en revanche, exprime un goût général : j’aime.\n\nWould reste identique pour toutes les personnes.\n\nLes questions commencent par Would : Would you like …?\n\nDans une offre, on utilise souvent some : Would you like some tea?',
+    [topic('Would like pour exprimer un souhait','**I would like / I\'d like** = je voudrais – la façon polie de commander.\n• `I\'d like a coffee, please.`\n• Question : **Would you like …?** – `Would you like some water?`\n• **would** est identique pour toutes les personnes\n\nNe confonds pas : **I like** = j’aime (en général) – **I\'d like** = je voudrais (maintenant).',
       `I'd like a sandwich, please.|Je voudrais un sandwich, s’il vous plaît.
 I like sandwiches.|J’aime les sandwichs en général.
 Would you like some tea?|Tu veux du thé ?`,
@@ -95,7 +95,7 @@ Leo would ___ some rice.|like|likes|to like|Leo voudrait du riz.
 I ___ coffee.|like|would like|am like|J’aime le café en général.
 We'd ___ the menu, please.|like|likes|to like|Nous voudrions la carte.
 Would your friends ___ some soup?|like|likes|to like|Tes amis veulent de la soupe ?`),
-    topic('How much et how many','Le français dit toujours « combien » ; l’anglais distingue. How many se place devant un pluriel dénombrable : How many eggs?\n\nHow much se place devant un nom indénombrable : How much water?\n\nPour les prix : How much is it? / How much are they?\n\nAu café, two coffees veut dire deux tasses de café.\n\nCard = carte ; cash = espèces. By card = par carte, in cash = en espèces.\n\nWouldn’t like veut dire « ne voudrait pas » ; la négation va avec would.',
+    topic('How much et how many','Le français dit toujours « combien » ; l’anglais distingue.\n• **How many** + pluriel dénombrable : `How many eggs?`\n• **How much** + indénombrable : `How much water?`\n• Prix : `How much is it?` / `How much are they?`\n\nAu café, `two coffees` = deux cafés. **by card** = par carte, **in cash** = en espèces.',
       `How many sandwiches?|Combien de sandwichs ?
 How much water?|Combien d’eau ?
 How much is the salad?|Combien coûte la salade ?`,
@@ -136,7 +136,7 @@ This size is better.|Cette taille est meilleure.|Cette taille est moins bonne.|C
 It is too big.|C’est trop grand.|C’est trop petit.|C’est assez grand.
 I'd like the smaller one.|Je voudrais le plus petit.|Je voudrais le plus grand.|Je voudrais le moins cher.
 I can pay in cash.|Je peux payer en espèces.|Je peux payer par carte.|Je ne peux pas payer en espèces.`,
-    [topic('Adjectifs courts : -er et than','Pour comparer, un adjectif court prend le plus souvent -er : small → smaller, cheap → cheaper. Le français dit « plus petit » ; l’anglais ajoute une terminaison.\n\nAprès un e final, seulement -r : large → larger.\n\nAprès une voyelle courte accentuée + consonne finale, la consonne est souvent doublée : big → bigger.\n\nConsonne + y devient -ier : happy → happier.\n\nThan veut dire « que ». Pas de more avec -er.',
+    [topic('Adjectifs courts : -er et than','Pour comparer, un adjectif court prend **-er** et **than** = que : `cheaper than`.\n• Après **e** final : seulement **-r** – `large → larger`\n• Voyelle courte + consonne : consonne doublée – `big → bigger`\n• Consonne + **y** → **-ier** – `happy → happier`\n\nPas de more avec -er : `smaller`, pas ~~more smaller~~.',
       `This bag is smaller than that bag.|Ce sac-ci est plus petit que celui-là.
 The red coat is cheaper.|Le manteau rouge est moins cher.
 This room is bigger.|Cette pièce est plus grande.`,
@@ -156,7 +156,7 @@ These shoes are ___.|cheaper|cheap|more cheap|Ces chaussures sont moins chères.
 This coat is ___ than my coat.|warmer|warm|more warm|Ce manteau est plus chaud que mon manteau.
 Her jacket is ___.|longer|long|more long|Sa veste (à elle) est plus longue.
 This phone is newer ___ my phone.|than|then|as|Ce téléphone est plus récent que mon téléphone.`),
-    topic('More, better et worse','Les adjectifs plus longs forment le plus souvent le comparatif avec more : expensive → more expensive.\n\nGood devient better, bad devient worse. C’est comme « bon → meilleur » en français.\n\nNe combine pas ces formes avec more.\n\nToo veut dire « trop » : too big = trop grand.\n\nOne peut remplacer un nom déjà mentionné : the smaller one = le plus petit (de ceux-là).\n\nOurs s’emploie sans nom après lui pour dire « le nôtre / les nôtres » : our coats → ours.',
+    topic('More, better et worse','Adjectifs longs : **more** + adjectif – `more expensive`.\n• Irréguliers : **good → better**, **bad → worse** (comme « bon → meilleur »)\n• Pas de more en plus : `better`, pas ~~more better~~\n• **too** = trop : `too big`\n• **one** remplace un nom : `the smaller one`\n• **ours** = le nôtre, sans nom après',
       `This coat is more expensive.|Ce manteau est plus cher.
 This size is better.|Cette taille est meilleure.
 I'd like the smaller one.|Je voudrais le plus petit.`,
@@ -197,7 +197,7 @@ The station is on the right.|La gare est à droite.|La gare est à gauche.|L’a
 I go to work on foot.|Je vais au travail à pied.|Je vais au travail en bus.|Je vais au travail en train.
 Get off at the next stop.|Descends au prochain arrêt.|Monte au premier arrêt.|Attends au prochain arrêt.
 Is this bus for the airport?|Ce bus va à l’aéroport ?|Ce bus va à la gare ?|C’est l’aéroport ?`,
-    [topic('Consignes et interdictions','Pour donner une consigne, on utilise la forme de base sans sujet : Go straight on. C’est l’impératif.\n\nUne interdiction commence par don’t : Don’t cross here.\n\nTu connais déjà cette forme de base dans des demandes figées comme Repeat, please.\n\nPlease rend la consigne plus polie.\n\nLet’s + forme de base propose de faire quelque chose ensemble : Let’s take the bus. = Prenons le bus.\n\nGet on = monter (dans un véhicule), get off = descendre.',
+    [topic('Consignes et interdictions','Pour une consigne (impératif), on utilise la **forme de base sans sujet** : `Go straight on.`\n• Interdiction : **Don\'t** + forme de base – `Don\'t cross here.`\n• **please** rend la consigne plus polie\n• **Let\'s** + forme de base = proposer ensemble : `Let\'s take the bus.`\n\n**get on** = monter (dans un véhicule), **get off** = descendre.',
       `Turn right, please.|Tourne à droite, s’il te plaît.
 Don't cross here.|Ne traverse pas ici.
 Let's take the train.|Prenons le train.`,
@@ -217,7 +217,7 @@ ___ the next bus.|Take|Takes|To take|Prends le prochain bus.
 Let's ___ here.|wait|waits|to wait|Attendons ici.
 ___ on at this stop.|Get|Gets|To get|Monte à cet arrêt.
 Don't ___ the door.|open|opens|to open|N’ouvre pas la porte.`),
-    topic('Lieu, direction et moyens de transport','To indique une destination : go to the station.\n\nAt indique un lieu : wait at the station. En français, « à la gare » couvre les deux ; en anglais, il faut choisir.\n\nLes moyens de transport se disent souvent avec by sans article : by bus, by train ; à pied se dit on foot.\n\nPour les quais : from platform three.\n\nFirst/second/third indiquent l’ordre. Which demande un choix : « quel », « quelle », « lequel ».',
+    topic('Lieu, direction et moyens de transport','« À la gare » se traduit de deux façons :\n• Direction : **to** – `go to the station`\n• Lieu : **at** – `wait at the station`\n\nMoyens de transport :\n• **by** sans article : `by bus`, `by train`\n• À pied : **on foot**\n• Quai : `from platform three` – **Which …?** = quel / lequel',
       `I go to work by bus.|Je vais au travail en bus.
 Wait at the station.|Attends à la gare.
 The train leaves from platform three.|Le train part du quai trois.`,
@@ -258,7 +258,7 @@ What are you doing?|Qu’est-ce que tu es en train de faire ?|Qu’est-ce que tu
 We are cleaning the kitchen.|Nous sommes en train de nettoyer la cuisine.|Nous sommes en train de nettoyer la salle de bains.|Nous sommes en train de cuisiner dans la cuisine.
 It is raining.|Il pleut en ce moment.|Il fait froid.|Il pleut souvent.
 She is talking on the phone.|Elle est au téléphone en ce moment.|Elle est en train d’écrire sur son téléphone.|Elle est en train d’écouter de la musique.`,
-    [topic('Be + verbe en -ing','Le présent continu décrit ce qui se passe en ce moment. En français, on dit « je suis en train de … » ; en anglais, cette forme est très fréquente.\n\nIl faut am/is/are + -ing : I am working.\n\nUn e final tombe en général : write → writing, make → making.\n\nAvec run et sit, la dernière consonne est doublée : running, sitting.\n\nNe confonds pas avec une habitude au présent simple.',
+    [topic('Be + verbe en -ing','Le **présent continu** décrit ce qui se passe **en ce moment** (« je suis en train de … »).\n• **am / is / are + -ing** : `I am working.`\n• Le **e** final tombe : `write → writing`, `make → making`\n• Consonne doublée : `run → running`, `sit → sitting`\n\nPour une habitude, on garde le présent simple : `I work every day.`',
       `I am working now.|Je suis en train de travailler.
 She is writing a message.|Elle est en train d’écrire un message.
 They are running.|Ils sont en train de courir.`,
@@ -278,7 +278,7 @@ My sister is ___ outside.|running|run|runs|Ma sœur est en train de courir dehor
 They are ___ a message.|sending|send|sends|Ils sont en train d’envoyer un message.
 He is ___ at the picture.|looking|look|looks|Il est en train de regarder l’image.
 I ___ waiting at the station.|am|are|is|Je suis en train d’attendre à la gare.`),
-    topic('Questions et négations au présent continu','Dans une question, be se place devant le sujet : Are you working?\n\nLe verbe garde -ing.\n\nPour dire non, not se place après be : She isn’t working.\n\nOn n’utilise pas do/does ici.\n\nSwim double aussi la consonne finale : swimming.\n\nWhat are you doing? demande ce que la personne est en train de faire.',
+    topic('Questions et négations au présent continu','Au présent continu, on n’utilise **pas do/does**.\n• Question : be devant le sujet – `Are you working?`\n• Négation : not après be – `She isn\'t working.`\n• Le verbe garde **-ing** : `swim → swimming`\n• `What are you doing?` = qu’est-ce que tu fais en ce moment ?',
       `Are you waiting?|Tu es en train d’attendre ?
 She isn't working now.|Elle n’est pas en train de travailler.
 What are they doing?|Qu’est-ce qu’ils sont en train de faire ?`,
@@ -319,7 +319,7 @@ Do you know her name?|Tu connais son nom (à elle) ?|Tu connais son nom (à lui)
 We need a break.|Nous avons besoin d’une pause.|Nous sommes en train de faire une pause.|Nous ne voulons pas de pause.
 What do you want?|Qu’est-ce que tu veux ?|De quoi as-tu besoin ?|Qu’est-ce que tu sais ?
 He is wearing a coat today.|Il porte un manteau aujourd’hui.|Il porte toujours un manteau.|Il achète un manteau aujourd’hui.`,
-    [topic('Habitude et action en cours','Le présent simple décrit des habitudes : every day, usually, often.\n\nLe présent continu décrit des actions en cours ou temporaires : now, at the moment.\n\nEn français, « je travaille » peut vouloir dire les deux ; en anglais, il faut choisir.\n\nUne indication de temps seule n’est pas une règle rigide ; lis la situation.\n\nI work here = je travaille ici (en général) ; I am working = je suis en train de travailler.',
+    [topic('Habitude et action en cours','En français, « je travaille » veut dire les deux ; en anglais, il faut choisir.\n• Habitude : **présent simple** – `I work here.` (avec **every day, usually, often**)\n• En ce moment / temporaire : **am/is/are + -ing** – `I am working now.` (avec **now, at the moment**)\n\nLes indications de temps aident, mais c’est la situation qui décide.',
       `I read every evening.|Je lis tous les soirs.
 I am reading now.|Je suis en train de lire.
 She usually walks, but today she is taking the bus.|D’habitude, elle marche, mais aujourd’hui elle prend le bus.`,
@@ -339,7 +339,7 @@ My parents usually ___ tea.|drink|are drinking|drinks|C’est leur habitude norm
 Our daughter ___ an email now.|is writing|writes|write|Elle est en train d’écrire, à l’instant même.
 Ben often ___ his friends.|visits|is visiting|visit|Ben rend régulièrement visite à ses amis.
 Anna ___ for the train at the moment.|is waiting|waits|wait|Anna est en train d’attendre le train.`),
-    topic('États : like, know, want et need','Certains verbes fréquents décrivent des états, des souhaits ou des connaissances.\n\nDans leur sens courant au niveau A1, tu les utilises le plus souvent au présent simple : I like it, I know, I want water, I need help.\n\nMême si le besoin existe maintenant : I need help, et non I am needing help.\n\nHe/she/it garde le -s ; les questions et les négations utilisent do/does.\n\nHim est la forme complément de he : help him = l’aider.\n\nNeed to help veut dire « devoir aider » ; need help veut dire « avoir besoin d’aide ».',
+    topic('États : like, know, want et need','Les verbes d’**état** restent au présent simple, même pour maintenant :\n• **like, know, want, need** – `I need help.`, pas ~~I am needing help~~\n• he/she/it avec **-s** : `She wants water.`\n• Questions et négations avec do/does : `Do you know?`\n\n**him** = le/lui : `help him`. **need help** = avoir besoin d’aide ; **need to help** = devoir aider.',
       `I need help now.|J’ai besoin d’aide maintenant.
 She knows my name.|Elle connaît mon nom.
 Do you understand?|Tu comprends ?`,

@@ -9,7 +9,7 @@
     const pairs=rows(phrases), meanings=pairs.map(p=>p[1]);
     lessons.push({id,title,topic:title,skills:['Écouter','Parler','Lire','Écrire'],goals:goals.split('|'),
       vocabulary:words.split(';').map(x=>x.split('=')),phrases:pairs,
-      phraseRows:pairs.map(([p,m],i)=>[p,m,meanings[(i+1)%pairs.length],meanings[(i+2)%pairs.length]]),
+      phraseRows:pairs.map(([p,m],i)=>[p,m,...(window.EN_B1_PHRASE_DISTRACTORS?.[p]||[meanings[(i+1)%pairs.length],meanings[(i+2)%pairs.length]])]),
       topics,contexts:rows(contexts),cloze});
   }
   add(1,'Ma vie, mes centres d’intérêt',
@@ -21,7 +21,7 @@
   Although it's difficult, I enjoy it.|Bien que ce soit difficile, ça me plaît.
   What do you do in your free time?|Qu’est-ce que tu fais pendant ton temps libre ?
   I'd like to become more confident.|J’aimerais avoir plus confiance en moi.`,
-  [topic('Habitude ou en ce moment ?',`Le present simple décrit des habitudes et des états : I work ; she works. Le present continuous (am/is/are + -ing) décrit des actions en cours ou temporaires. Le français utilise souvent le même présent pour les deux (« je travaille ») ; en anglais, il faut choisir. Les mots indicateurs aident, mais c’est le sens qui décide. Les verbes d’état comme know, want et belong ne s’emploient normalement pas à la forme progressive.\n\nQuestions : Do you work? / Are you working? Négation : she does not work / she is not working.`,
+  [topic('Habitude ou en ce moment ?',`**Present simple** pour les habitudes et les états, **present continuous** pour ce qui se passe maintenant ou temporairement. En français, on dit « je travaille » dans les deux cas ; en anglais, il faut choisir.\n• Habitude : \`I usually work from home.\` – he/she/it avec **-s** : \`she works\`\n• En ce moment / temporaire : **am/is/are + -ing** – \`This week I'm working from home.\`\n• Question et négation : \`Do you work?\` / \`She doesn't work.\` – \`Are you working?\` / \`She isn't working.\`\n\nLes **verbes d’état** comme **know, want, need, understand, belong** ne se mettent presque jamais en -ing : \`I understand\`, pas ~~I'm understanding~~.`,
   `I usually ___ at seven.|start|am starting|starts|D’habitude, je commence à sept heures.
   This week she ___ from home.|is working|worked|working|Cette semaine, elle travaille temporairement de chez elle.
   My brother ___ to a running club.|belongs|is belonging|belong|Mon frère fait partie d’un club de course.
@@ -29,12 +29,12 @@
   How often ___ you exercise?|do|are|does|Tu fais du sport à quelle fréquence ?
   I ___ what you mean.|understand|am understanding|understands|Je comprends ce que tu veux dire.
   At the moment we ___ for a concert.|are practising|practises|practised|En ce moment, nous répétons pour un concert.
-  Rosa ___ the bus every morning.|takes|is take|take|Rosa prend le bus tous les matins.
+  Rosa ___ the bus every morning.|takes|is taking|take|Rosa prend le bus tous les matins.
   ___ he studying right now?|Is|Does|Do|Est-ce qu’il est en train d’étudier ?
   We ___ any help right now.|do not need|are not needing|does not need|Nous n’avons pas besoin d’aide pour le moment.`),
-  topic('Cause, opposition et conséquence',`Because introduit une cause ; so une conséquence. Although relie une opposition avec une proposition complète, comme « bien que » (mais sans subjonctif en anglais). However est un adverbe de phrase : on sépare deux phrases indépendantes par un point ou un point-virgule.\n\nAprès because, on met sujet + verbe ; après because of, un groupe nominal (« à cause de »). Évite although … but dans la même phrase. Ainsi, tu relies clairement tes idées au lieu d’aligner des phrases isolées.`,
+  topic('Cause, opposition et conséquence',`Avec **because**, **so**, **although** et **however**, tu relies tes idées.\n• Cause : **because** + phrase – \`I practise because I want to improve.\`\n• Cause : **because of** + nom – \`because of the storm\`\n• Conséquence : **so** – \`The club was full, so we tried another one.\`\n• Opposition dans la même phrase : **although** + phrase (sans subjonctif) – \`Although it was raining, we went out.\`\n• Opposition dans une nouvelle phrase : **However,** – \`I like running. However, I dislike competitions.\`\n\nPas de **although** et **but** dans la même phrase.`,
   `I practise ___ I want to improve.|because|although|so|Je m’entraîne parce que je veux progresser.
-  ___ it was raining, we went out.|Although|Because of|Despite of|Bien qu’il pleuve, nous sommes sortis.
+  ___ it was raining, we went out.|Although|Because of|Despite|Bien qu’il pleuve, nous sommes sortis.
   The club was full, ___ we tried another one.|so|because|although|Le club était complet, alors nous en avons essayé un autre.
   I stayed home because ___ the storm.|of|for|to|Je suis resté à la maison à cause de la tempête.
   I like running. ___, I dislike competitions.|However|Because|Although|J’aime courir. Cependant, je n’aime pas les compétitions.
@@ -57,18 +57,18 @@
   Have you finished yet?|Tu as déjà fini ?
   I've just sent my application.|Je viens d’envoyer ma candidature.
   I'm responsible for customer service.|Je suis responsable du service client.`,
-  [topic('Present perfect ou past simple ?',`Present perfect : have/has + participe passé ; l’expérience ou le résultat compte maintenant, sans moment passé précis. Past simple : pour un moment terminé comme yesterday, last year ou in 2020. Piège pour les francophones : « j’ai travaillé » se traduit soit par I have worked, soit par I worked. Dès qu’il y a une date passée, c’est le past simple.\n\nHave you ever worked abroad? I worked in Dublin in 2022. Formes irrégulières : go–went–gone, write–wrote–written, see–saw–seen, lead–led–led, have–had–had. Been veut dire ici « allé et revenu » ; gone veut dire « parti et encore là-bas ».`,
-  `I ___ three jobs so far.|have had|have have|has had|J’ai eu trois emplois jusqu’à présent.
+  [topic('Present perfect ou past simple ?',`Avec un moment précis du passé, on utilise le **past simple** ; sans moment précis (expérience, résultat actuel), le **present perfect**. Attention : « j’ai travaillé » se traduit souvent par le past simple.\n• Indices du past simple : **yesterday, last year, in 2020, two years ago** – \`I worked in Dublin in 2022.\`\n• Present perfect = **have/has + participe** – \`Have you ever worked abroad?\`\n• Participes irréguliers : **go – went – gone**, **see – saw – seen**, **lead – led – led**, **have – had – had**\n\n**been** = allé et revenu : \`I have been to Scotland.\`\n**gone** = parti et toujours là-bas : \`He has gone to the bank.\``,
+  `I ___ three jobs so far.|have had|had|has had|J’ai eu trois emplois jusqu’à présent.
   She ___ in Rome in 2021.|worked|has worked|work|Elle a travaillé à Rome en 2021.
   Have you ever ___ a team?|led|lead|leading|As-tu déjà dirigé une équipe ?
   We ___ the course last Friday.|finished|have finished|has finished|Nous avons terminé le cours vendredi dernier.
   He has ___ to the bank; he isn't back.|gone|been|went|Il est allé à la banque et il n’est pas encore revenu.
   I have never ___ this software.|used|use|using|Je n’ai jamais utilisé ce logiciel.
   ___ you attend the interview yesterday?|Did|Have|Has|Tu es allé à l’entretien hier ?
-  They ___ their results yet.|have not received|did not received|has not received|Ils n’ont pas encore reçu leurs résultats.
-  She ___ her degree two years ago.|completed|has completed|completes now|Elle a terminé ses études il y a deux ans.
+  They ___ their results yet.|have not received|had not received|has not received|Ils n’ont pas encore reçu leurs résultats.
+  She ___ her degree two years ago.|completed|has completed|was completing|Elle a terminé ses études il y a deux ans.
   I have ___ to Scotland twice and returned.|been|gone|went|Je suis allé deux fois en Écosse et je suis revenu.`),
-  topic('For, since, just, already et yet',`For indique une durée ; since le point de départ : for six months, since January. Le français dit « depuis » dans les deux cas ; en anglais, il faut choisir. Pour une situation qui dure jusqu’à maintenant, on utilise le present perfect, jamais le présent : « j’habite ici depuis trois ans » = I have lived here for three years. How long have you …? demande la durée.\n\nJust veut dire « venir de » et se place entre have et le participe : I’ve just sent = je viens d’envoyer. Already se place souvent au même endroit. Yet se place en général à la fin des questions ou des négations. Ever demande une expérience ; never la nie sans not en plus.`,
+  topic('For, since, just, already et yet',`Ces mots accompagnent souvent le **present perfect**. Attention : « depuis » se traduit par **for** ou **since**.\n• **for** + durée : \`for six months\` – **since** + point de départ : \`since January\`\n• Demander la durée : **How long have you …?** – \`How long have you worked here?\` (et non ~~How long do you work here?~~)\n• **just** (venir de) et **already** (déjà) se placent entre **have** et le participe : \`I've just finished.\`\n• **yet** (déjà / pas encore) se place à la fin des questions et négations : \`Has it started yet?\` \`I haven't met her yet.\`\n• **ever** pour l’expérience, **never** sans not : \`I have never had a car.\``,
   `I've known her ___ 2018.|since|for|during|Je la connais depuis 2018.
   We've studied together ___ six months.|for|since|ago|Nous étudions ensemble depuis six mois.
   I've ___ finished; I clicked send a moment ago.|just|yet|ever|Je viens de finir.
@@ -79,9 +79,9 @@
   Have you ___ applied for a job abroad?|ever|yet|since|As-tu déjà postulé à un emploi à l’étranger ?
   He has lived here ___ he left school.|since|for|during|Il habite ici depuis qu’il a quitté l’école.
   We have ___ had a company car: not once.|never|ever|yet|Nous n’avons jamais eu de voiture de fonction.`)],
-  `Tu parles d’une expérience sans moment précis.|I've organised events before.|I organise one yesterday.|I have organise before.
-  Tu demandes depuis combien de temps la personne a son emploi actuel.|How long have you worked here?|When have you worked yesterday?|How many work here?
-  Tu cites un événement terminé.|I started the course in March 2023.|I've started it in March 2023.|I starting in March 2023.`,
+  `Tu parles d’une expérience sans moment précis.|I've organised events before.|I organised events last year.|I'm organising events at the moment.
+  Tu demandes depuis combien de temps la personne a son emploi actuel.|How long have you worked here?|How long do you work here?|How long are you working here?
+  Tu cites un événement terminé.|I started the course in March 2023.|I've started the course in March 2023.|I was starting the course in March 2023.`,
   `I {have worked|'work' : expérience jusqu’à maintenant} in several offices. I {started|start : terminé} my first job in 2019. I have known my colleague {since|depuis 2021} 2021, and we have shared an office {for|durée} four years. She has {just|venir de} become a manager. I haven't applied for promotion {yet|pas encore}. Have you {ever|déjà} led a project? I have {never|jamais} managed one alone.`);
 
   add(3,'Organiser un repas et exprimer ses souhaits',
@@ -93,7 +93,7 @@
   I'd rather eat outside.|Je préférerais manger dehors.
   There's very little milk left.|Il ne reste que très peu de lait.
   I'm allergic to nuts.|Je suis allergique aux noix.`,
-  [topic('Quantités et provisions',`Many et (a) few s’emploient avec des noms dénombrables au pluriel ; much et (a) little avec des noms indénombrables. A few/a little = un peu, il y en a ; few/little insiste sur le manque (« peu de »). A lot of et plenty of conviennent aux deux.\n\nSome est courant dans les offres et les demandes : Would you like some tea? Any apparaît souvent dans les questions neutres et les négations. Advice, information et bread sont indénombrables en anglais (alors que « des conseils », « des informations » sont au pluriel en français) ; utilise a piece of ou une unité adaptée.`,
+  [topic('Quantités et provisions',`Le mot de quantité dépend du nom : dénombrable ou non.\n• Dénombrable (pluriel) : **many**, **a few**, **few** – \`How many guests? a few eggs\`\n• Non dénombrable : **much**, **a little**, **little** – \`How much sugar? a little rice\`\n• Pour les deux : **a lot of**, **plenty of**, **some**, **any**\n\n**a few / a little** = il y en a un peu. **few / little** = pas assez.\n**some** dans les offres et demandes : \`Would you like some water?\` – **any** dans les questions et négations : \`There isn't any bread.\`\n**advice, information, bread** sont non dénombrables : \`some advice\`, \`two bottles of milk\`.`,
   `How ___ guests are coming?|many|much|little|Combien d’invités viennent ?
   We haven't got ___ rice left.|much|many|a few|Il ne nous reste pas beaucoup de riz.
   There are ___ eggs, enough for two people.|a few|a little|much|Il y a quelques œufs, assez pour deux personnes.
@@ -104,7 +104,7 @@
   How ___ sugar does the recipe need?|much|many|few|Combien de sucre faut-il pour la recette ?
   Only ___ people replied, so the room is nearly empty.|a few|a little|much|Seules quelques personnes ont répondu, donc la salle est presque vide.
   We need two ___ of milk.|bottles|milks|pieces|Il nous faut deux bouteilles de lait.`),
-  topic('Demandes polies et propositions',`Could I/we + forme de base formule une demande polie. Would you mind + -ing demande quelque chose à l’autre personne (« ça te dérangerait de … »). How about/What about + -ing fait une proposition ; Shall we et Why don't we demandent la forme de base.\n\nI'd rather + forme de base exprime une préférence (« je préférerais »). Prefer s’emploie avec un nom ou -ing, par exemple I prefer tea to coffee : attention, c’est to et non than. Justifie un refus aimablement et propose une alternative.`,
+  topic('Demandes polies et propositions',`Chaque expression est suivie d’une forme verbale fixe.\n• Demande : **Could I/we** + base verbale – \`Could we have a quieter table?\`\n• Demander à quelqu’un : **Would you mind** + **-ing** – \`Would you mind closing the window?\`\n• Proposition : **How about / What about** + **-ing** – \`How about cooking?\`\n• Proposition : **Shall we / Why don't we** + base verbale – \`Shall we call the restaurant?\`\n• Préférence : **I'd rather** + base verbale – \`I'd rather eat at home.\` négation : \`I'd rather not.\`\n• **prefer A to B** : \`I prefer tea to coffee.\``,
   `Could we ___ a quieter table?|have|having|to have|Pourrions-nous avoir une table plus calme ?
   How about ___ a vegetarian dish?|cooking|cook|to cook|Et si on cuisinait un plat végétarien ?
   Shall we ___ the restaurant?|call|calling|to call|On appelle le restaurant ?
@@ -115,9 +115,9 @@
   What about ___ a table for six?|booking|book|to book|Et si on réservait une table pour six ?
   Would you mind ___ us some water?|bringing|bring|to bring|Ça vous dérangerait de nous apporter de l’eau ?
   I'd rather ___ fish because of my allergy.|not have|don't have|not having|À cause de mon allergie, je préférerais ne pas prendre de poisson.`)],
-  `Tu demandes poliment de l’aide au serveur.|Could you explain this dish, please?|You explain now.|Why did you cook it?
-  Un ami propose de la viande, tu préfères des légumes.|I'd rather have vegetables. How about a curry?|I hate your idea. End of discussion.|I ate vegetables last year.
-  Tu avertis qu’un aliment est dangereux pour toi.|I'm allergic to nuts.|I'm keen on nuts.|There are a few nuts.`,
+  `Tu demandes poliment de l’aide au serveur.|Could you explain this dish, please?|Explain this dish.|Would you mind to explain this dish?
+  Un ami propose de la viande, tu préfères des légumes.|I'd rather have vegetables. How about a curry?|I'd rather to have vegetables. How about a curry?|I'd prefer meat. How about a steak?
+  Tu avertis qu’un aliment est dangereux pour toi.|I'm allergic to nuts.|I'm not keen on nuts.|I'm allergic with nuts.`,
   `How {many|combien (dénombrable)} people are coming? We only have a {little|un peu : indénombrable} rice and a {few|quelques : dénombrable} eggs. We haven't got {any|aucune quantité} bread. How about {making|make après how about} soup? I'd rather {order|order après would rather} pizza. Shall we {call|call après shall} the restaurant? Could we have some water {instead|à la place}?`);
 
   add(4,'Rencontres et histoires',
@@ -129,31 +129,31 @@
   Suddenly, the lights went out.|Soudain, la lumière s’est éteinte.
   Fortunately, nobody was hurt.|Heureusement, personne n’a été blessé.
   What happened next?|Que s’est-il passé ensuite ?`,
-  [topic('Past simple et past continuous',`Past continuous : was/were + -ing décrit une action en cours à un moment passé, un peu comme l’imparfait ou « être en train de ». Past simple raconte un événement terminé, qui interrompt par exemple cette action, souvent comme le passé composé ou le passé simple.\n\nI was walking when I saw him. While relie souvent deux actions longues simultanées. Was/were s’accorde avec le sujet. Les verbes d’état comme know restent en général au past simple, même là où le français utilise l’imparfait (« je savais » = I knew).`,
+  [topic('Past simple et past continuous',`Le **past continuous** décrit une action en cours (comme l’imparfait « j’étais en train de »). Le **past simple** décrit l’événement qui l’interrompt.\n• Arrière-plan : **was/were + -ing** – \`I was cooking …\`\n• Événement : past simple – \`… when the phone rang.\`\n• **while** relie deux actions longues et simultanées : \`While she was studying, I made tea.\`\n• **was** avec I/he/she/it, **were** avec you/we/they : \`What were you doing?\`\n\nLes verbes d’état comme **know** restent au past simple : \`I knew the answer.\``,
   `I ___ dinner when the phone rang.|was cooking|cooked|am cooking|J’étais en train de cuisiner quand le téléphone a sonné.
   We were waiting when the bus ___.|arrived|was arrive|arrives|Nous attendions quand le bus est arrivé.
   While she ___, I made tea.|was studying|is studying|studies|Pendant qu’elle étudiait, j’ai fait du thé.
   What ___ you doing at eight last night?|were|was|did|Que faisais-tu hier soir à huit heures ?
   I ___ the answer immediately.|knew|was knowing|am knowing|Je connaissais la réponse tout de suite.
   They ___ sleeping when the alarm sounded.|were|was|did|Ils dormaient quand l’alarme a sonné.
-  The taxi ___ down while we were crossing the bridge.|broke|was break|breaks tomorrow|Le taxi est tombé en panne pendant que nous traversions le pont.
+  The taxi ___ down while we were crossing the bridge.|broke|was breaking|has broken|Le taxi est tombé en panne pendant que nous traversions le pont.
   At nine yesterday, she ___ a report.|was writing|is writing|writes|Hier à neuf heures, elle était en train d’écrire un rapport.
   ___ he talking when you entered?|Was|Were|Did|Il parlait quand tu es entré ?
-  I ___ my keys while I was running.|lost|was lose|lose now|J’ai perdu mes clés en courant.`),
-  topic('Ordonner clairement une histoire',`At first décrit le début d’une évolution ; then et afterwards les étapes suivantes. Suddenly annonce quelque chose d’inattendu. Eventually et in the end donnent le résultat final. Faux ami : eventually = finalement, et non « éventuellement ». Meanwhile relie des événements parallèles.\n\nAfter et before peuvent précéder une proposition ou une forme en -ing : after we arrived / after arriving. As soon as = dès que ; until marque la limite d’une action qui dure.`,
-  `___, I was nervous, but later I relaxed.|At first|At last of|Since tomorrow|Au début, j’étais nerveux, mais ensuite je me suis détendu.
-  We searched for hours. ___, we found the hotel.|Eventually|Before|While|Nous avons cherché pendant des heures. Finalement, nous avons trouvé l’hôtel.
+  I ___ my keys while I was running.|lost|was losing|have lost|J’ai perdu mes clés en courant.`),
+  topic('Ordonner clairement une histoire',`Les mots de temps montrent l’ordre d’une histoire.\n• Début : **At first** – \`At first, I was nervous.\`\n• Étape suivante : **then**, **afterwards**\n• Imprévu : **Suddenly** – \`Suddenly, the lights went out.\`\n• En même temps : **Meanwhile**\n• Résultat : **Eventually** (finalement, pas « éventuellement »), **In the end**\n• Jugement : **Fortunately / Unfortunately**\n\n**after / before** + phrase ou **-ing** : \`after we arrived\` = \`after arriving\`.\n**as soon as** = dès que, **until** = jusqu’à ce que.`,
+  `___, I was nervous, but later I relaxed.|At first|At last|In the end|Au début, j’étais nerveux, mais ensuite je me suis détendu.
+  We searched for hours. ___, we found the hotel.|Eventually|At first|Meanwhile|Nous avons cherché pendant des heures. Finalement, nous avons trouvé l’hôtel.
   I called home as soon ___ I arrived.|as|than|to|J’ai appelé chez moi dès que je suis arrivé.
   After ___ the station, we took a taxi.|leaving|leave|left|Après avoir quitté la gare, nous avons pris un taxi.
   She waited ___ the rain stopped.|until|during|because of|Elle a attendu jusqu’à ce que la pluie s’arrête.
-  The train stopped. ___, the lights went out.|Suddenly|Because of|During|Le train s’est arrêté. Soudain, la lumière s’est éteinte.
-  I bought tickets. ___, my friend checked the map.|Meanwhile|Because|Although|J’ai acheté les billets. Pendant ce temps, mon ami a regardé le plan.
+  The train stopped. ___, the lights went out.|Suddenly|Eventually|Afterwards|Le train s’est arrêté. Soudain, la lumière s’est éteinte.
+  I bought tickets. ___, my friend checked the map.|Meanwhile|Afterwards|Suddenly|J’ai acheté les billets. Pendant ce temps, mon ami a regardé le plan.
   Before ___, check your bag.|leaving|leave|left|Avant de partir, vérifie ton sac.
-  We missed the bus. ___, a neighbour gave us a lift.|Fortunately|During|Until|Nous avons raté le bus. Heureusement, un voisin nous a emmenés.
-  We had dinner and went home ___.|afterwards|meanwhile before|during|Nous avons dîné, puis nous sommes rentrés.`)],
-  `Tu racontes une action interrompue.|I was reading when the doorbell rang.|I read when the doorbell was ring.|I am reading yesterday.
-  Tu demandes l’événement suivant.|What happened next?|What happens every day?|How often does it happen?
-  Une histoire s’est bien terminée après des difficultés.|In the end, we got home safely.|At first, we haven't left.|Meanwhile, tomorrow was sunny.`,
+  We missed the bus. ___, a neighbour gave us a lift.|Fortunately|Unfortunately|Suddenly|Nous avons raté le bus. Heureusement, un voisin nous a emmenés.
+  We had dinner and went home ___.|afterwards|meanwhile|suddenly|Nous avons dîné, puis nous sommes rentrés.`)],
+  `Tu racontes une action interrompue.|I was reading when the doorbell rang.|I read when the doorbell was ringing.|I was read when the doorbell rang.
+  Tu demandes l’événement suivant.|What happened next?|What was happening next?|What has happened next?
+  Une histoire s’est bien terminée après des difficultés.|In the end, we got home safely.|At first, we got home safely.|Suddenly, we got home safely.`,
   `Yesterday I {was walking|walk : en train de} home when I {noticed|notice : événement} a lost dog. It {was waiting|wait : arrière-plan} outside a shop. {While|pendant que} I was checking its collar, the owner arrived. At {first|au début} he looked worried. As soon {as|dès que} he saw the dog, he smiled. After {thanking|thank après after} me, he took it home. {Fortunately|heureusement}, the dog was safe.`);
 
   add(5,'Argent, règles et bons conseils',
@@ -165,18 +165,18 @@
   You should check the exchange rate.|Tu devrais vérifier le taux de change.
   Can you lend me ten pounds?|Tu peux me prêter dix livres ?
   I'd like to request a refund.|Je voudrais demander un remboursement.`,
-  [topic('Must, have to et l’autorisation',`Must et have to expriment une obligation. Au passé, on utilise had to, au futur will have to. Mustn't est une interdiction (« il ne faut pas ») ; don't have to veut dire « pas nécessaire » (« tu n’es pas obligé ») et permet quand même l’action. Piège : « tu ne dois pas » peut se traduire par les deux selon le sens.\n\nBe allowed to exprime une autorisation. Can peut aussi exprimer une permission. Après must/can, on met la forme de base ; après have to et allowed to, l’infinitif. Les questions avec have to demandent do/does/did.`,
+  [topic('Must, have to et l’autorisation',`Attention : **mustn't** et **don't have to** ont des sens très différents.\n• **must / have to** = obligation – \`You have to enter your PIN.\`\n• **mustn't** = interdiction – \`You mustn't tell anyone your password.\`\n• **don't have to** = pas nécessaire, mais permis – \`The museum is free, so we don't have to pay.\`\n• Passé : **had to**, futur : **will have to**\n• Les questions avec have to prennent **do/does/did** : \`Does she have to sign?\`\n• Autorisation : **can** ou **be allowed to** – \`Are visitors allowed to take photos?\``,
   `You ___ enter your PIN to withdraw money.|have to|mustn't|don't have to|Tu dois entrer ton code pour retirer de l’argent.
   You ___ tell anyone your password: it's forbidden.|mustn't|don't have to|have to|Tu ne dois dire ton mot de passe à personne : c’est interdit.
   The museum is free, so we ___ pay.|don't have to|mustn't|must|Le musée est gratuit, donc nous ne sommes pas obligés de payer.
-  Yesterday I ___ show my ID.|had to|must|have to tomorrow|Hier, j’ai dû montrer ma pièce d’identité.
+  Yesterday I ___ show my ID.|had to|must|have had to|Hier, j’ai dû montrer ma pièce d’identité.
   ___ she have to sign the form?|Does|Must|Has|Est-ce qu’elle doit signer le formulaire ?
   Are visitors allowed ___ photos?|to take|taking|take|Les visiteurs ont-ils le droit de prendre des photos ?
   Next year we will ___ renew the card.|have to|must|had to|L’année prochaine, nous devrons renouveler la carte.
-  You ___ borrow my pen; I give you permission.|can|mustn't|have forbidden|Tu peux emprunter mon stylo.
+  You ___ borrow my pen; I give you permission.|can|mustn't|have to|Tu peux emprunter mon stylo.
   We ___ queue because we booked online.|don't have to|mustn't|must|Nous ne sommes pas obligés de faire la queue, car nous avons réservé en ligne.
   ___ you have to pay a fee yesterday?|Did|Must|Have|As-tu dû payer des frais hier ?`),
-  topic('Conseils et expressions financières',`Should/shouldn't et ought to/ought not to donnent un conseil (« tu devrais »). Had better + forme de base est un conseil plus fort pour une situation précise, avec des conséquences possibles (« tu ferais mieux de »). Après should, pas de to.\n\nBorrow something from somebody = emprunter quelque chose à quelqu’un ; lend something to somebody = prêter quelque chose à quelqu’un. Attention : le français dit « emprunter à » mais l’anglais dit borrow from. Spend money on, pay for et save up for sont des constructions fixes.`,
+  topic('Conseils et expressions financières',`On conseille avec **should** ou **ought to**, et plus fermement avec **had better**.\n• **should** + base verbale (sans to) : \`You should keep your receipts.\`\n• **ought to** + base verbale : \`You ought to compare prices.\`\n• **had better** + base verbale : \`We'd better leave now.\` négation : \`You'd better not lose it.\`\n\nVerbes d’argent (« prêter » / « emprunter ») :\n• **borrow** something **from** somebody = emprunter – **lend** something **to** somebody = prêter\n• **spend** money **on**, **pay for**, **save up for**`,
   `You should ___ your receipts.|keep|keeping|to keep|Tu devrais garder tes reçus.
   You ought ___ compare prices.|to|for|at|Tu devrais comparer les prix.
   We'd better ___ now or the bank will close.|leave|to leave|leaving|Nous ferions mieux de partir maintenant, sinon la banque va fermer.
@@ -187,9 +187,9 @@
   He is saving up ___ a bicycle.|for|on|from|Il économise pour un vélo.
   We paid ___ the tickets by card.|for|on|to|Nous avons payé les billets par carte.
   You had better ___ lose this receipt.|not|don't|to not|Tu ferais mieux de ne pas perdre ce reçu.`)],
-  `L’entrée est gratuite et facultative. Quelle phrase est juste ?|You don't have to pay.|You mustn't enter.|You must pay in cash.
-  Un ami te prête temporairement de l’argent. Tu dis :|Can I borrow some money from you?|Can I lend money from you?|Can I owe from you?
-  Tu mets en garde contre le partage interdit du code.|You mustn't share your PIN.|You don't have to keep it secret.|You ought share it.`,
+  `L’entrée est gratuite. Quelle phrase est juste ?|You don't have to pay.|You mustn't pay.|You have to pay.
+  Un ami te prête temporairement de l’argent. Tu dis :|Can I borrow some money from you?|Can I lend some money from you?|Can you borrow me some money?
+  Tu mets en garde contre le partage interdit du code.|You mustn't share your PIN.|You don't have to share your PIN.|You haven't to share your PIN.`,
   `You {have to|obligation, deux mots} show ID to open an account. You {must not~mustn't|interdiction} share your PIN. You {do not have to~don't have to|pas nécessaire} pay for this free service. Yesterday I {had to|obligation au passé} visit the bank. You should {keep|keep après should} your receipt. I borrowed money {from|emprunter à quelqu’un} my sister and paid {for|payer pour} the repair. Now I'm saving up {for|économiser pour} a new bike.`);
 
   add(6,'Vivre sainement et comparer',
@@ -201,7 +201,7 @@
   The class is too expensive for me.|Le cours est trop cher pour moi.
   I'd rather walk than take the bus.|Je préférerais marcher plutôt que prendre le bus.
   I prefer swimming to running.|Je préfère la natation à la course.`,
-  [topic('Les comparaisons et leurs nuances',`Les adjectifs courts forment en général -er/-est ; les plus longs more/most. Irréguliers : good–better–best, bad–worse–worst. Than compare des différences (« que »), as … as l’égalité (« aussi … que ») ; not as … as veut dire « moins … que ».\n\nMuch/far/a lot renforcent un comparatif (« beaucoup plus ») ; a little/slightly l’atténuent. Very ne se place pas directement devant un comparatif : on dit much better, pas very better. Les superlatifs ont en général the : the most convenient option.`,
+  [topic('Les comparaisons et leurs nuances',`Les adjectifs courts prennent **-er / -est**, les longs **more / most**.\n• \`cheap – cheaper – the cheapest\`, \`convenient – more convenient – the most convenient\`\n• Irréguliers : **good – better – best**, **bad – worse – worst**\n• Différence : **than** – \`Walking is healthier than driving.\`\n• Égalité : **as … as** – \`I'm as fit as my brother.\` Moins : **not as … as**\n• Renforcer : **much / far / a lot** + comparatif. Atténuer : **slightly / a little**\n\nJamais **very** devant un comparatif : \`much cheaper\`, pas ~~very cheaper~~.`,
   `Walking is much ___ than driving.|healthier|healthy|healthiest|Marcher est beaucoup plus sain que conduire.
   This is the ___ expensive membership.|most|more|much|C’est l’abonnement le plus cher.
   The pool isn't as busy ___ the gym.|as|than|to|La piscine n’est pas aussi fréquentée que la salle de sport.
@@ -212,8 +212,8 @@
   It is the ___ crowded time of day.|least|less|little|C’est le moment de la journée où il y a le moins de monde.
   I'm as fit ___ my brother.|as|than|to|Je suis aussi en forme que mon frère.
   The new class is a little ___ than the old one.|harder|hardest|hard|Le nouveau cours est un peu plus difficile que l’ancien.`),
-  topic('Too, enough et les préférences',`Too + adjectif = « trop » : plus que ce qui est bon ou possible. Adjectif + enough = « assez » ; attention à l’ordre : old enough (« assez âgé »). Devant un nom, enough se place avant : enough time. Too much va avec les indénombrables, too many avec les dénombrables au pluriel.\n\nPrefer + -ing + to + -ing ; would rather + forme de base + than + forme de base. Would prefer peut s’employer avec to + infinitif. Compare leurs formes au lieu de les mélanger.`,
-  `The water is too cold ___ swim in.|to|for swimming to|than|L’eau est trop froide pour y nager.
+  topic('Too, enough et les préférences',`**too** = trop, **enough** = assez.\n• **too** + adjectif : \`The water is too cold to swim in.\`\n• adjectif + **enough** : \`She isn't old enough.\` – **enough** + nom : \`enough time\`\n• **too much** + non dénombrable, **too many** + pluriel : \`too much time\`, \`too many people\`\n\nPréférences – ne mélange pas les structures :\n• **prefer** + -ing **to** + -ing : \`I prefer cycling to driving.\`\n• **would rather** + base verbale **than** + base verbale : \`I'd rather walk than run.\`\n• **would prefer to** + base verbale : \`I'd prefer to exercise at home.\``,
+  `The water is too cold ___ swim in.|to|for|than|L’eau est trop froide pour y nager.
   I don't have ___ time to exercise.|enough|too|many|Je n’ai pas assez de temps pour faire du sport.
   She isn't old ___ to join.|enough|too|much|Elle n’est pas encore assez âgée pour s’inscrire.
   There are too ___ people in this class.|many|much|little|Il y a trop de monde dans ce cours.
@@ -223,8 +223,8 @@
   Is this bag light ___ for you to carry?|enough|too|many|Ce sac est-il assez léger pour que tu le portes ?
   I'd prefer ___ at home today.|to exercise|exercise|exercised|Aujourd’hui, je préférerais faire du sport à la maison.
   I prefer swimming ___ running.|to|than|as|Je préfère la natation à la course.`)],
-  `Tu compares deux prix proches.|This one is slightly cheaper.|This is the most cheaper.|This one is very cheaper.
-  Le cours coûte plus que ce que tu peux payer.|It's too expensive for me.|It's expensive enough to afford.|It's enough expensive.
+  `Tu compares deux prix proches.|This one is slightly cheaper.|This one is much cheaper.|This one is the cheapest.
+  Le cours coûte plus que ce que tu peux payer.|It's too expensive for me.|It isn't expensive enough for me.|It's enough expensive for me.
   Tu exprimes correctement une préférence.|I'd rather walk than drive.|I'd rather walking than driving.|I prefer walk than drive.`,
   `The new gym is {cheaper|cheap : comparatif} than my old one, but not as close {as|aussi proche que} the pool. It is much {more|comparatif avec convenient} convenient than driving across town. I don't have {enough|assez devant un nom} time for long journeys. The evening class is {too|trop} crowded, with too {many|trop de personnes} people. I'd rather {swim|swim après would rather} than run. I prefer cycling {to|prefer … to …} driving.`);
   window.EN_B1_AUTHORING={lessons,add,topic};
