@@ -1381,7 +1381,7 @@ window.DE_A1_STUDY_CONTENT = {
   "7": [
     {
       "title": "Prix et quantités",
-      "rule": "Pour un prix : **Wie viel kostet … ?** (une chose) ; pour plusieurs choses : **Wie viel kosten die Äpfel?** En magasin, 19,95 Euro peut se lire neunzehn Euro fünfundneunzig. La virgule sépare euros et centimes. Pour une liste : quantité + produit + prix.",
+      "rule": "Pour un prix : **Wie viel kostet … ?** pour une chose ; pour plusieurs choses, le verbe prend -en : **Wie viel kosten die Äpfel?** (Combien coûtent les pommes ?) En magasin, 19,95 Euro peut se lire neunzehn Euro fünfundneunzig. La virgule sépare euros et centimes. Pour une liste : quantité + produit + prix.",
       "rows": [
         [
           "Das kostet |zwanzig| Euro.",

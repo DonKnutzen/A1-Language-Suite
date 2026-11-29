@@ -1803,7 +1803,7 @@
         "Trouver un article": [
           {
             "title": "Distinguer deux articles par leur couleur",
-            "rule": "Devant Jacke, les couleurs sont ici rote et blaue. Si Jacke vient d’être nommé, tu peux ensuite omettre le nom : die rote ou die blaue désigne toujours la veste.",
+            "rule": "Devant un nom, la couleur prend une terminaison : rot (rouge) → die rote Jacke, blau (bleu) → die blaue Jacke. Si Jacke (veste) vient d’être nommé, tu peux omettre le nom : die blaue = la bleue.",
             "examples": [
               [
                 "Die rote Jacke ist zu teuer. Ich nehme die blaue.",
@@ -1813,7 +1813,7 @@
           },
           {
             "title": "Zu devant un adjectif",
-            "rule": "Dans zu teuer, zu klein ou zu groß, zu signifie trop. Ici, il ne désigne pas une destination. Apprends le sens du groupe : ce petit mot n’a pas toujours la même traduction.",
+            "rule": "Dans zu teuer, zu klein ou zu groß, zu signifie trop. Ici, zu ne désigne pas une destination (comme dans zur Schule). Apprends le sens du groupe : ce petit mot n’a pas toujours la même traduction.",
             "examples": [
               [
                 "Das ist zu teuer.",
