@@ -63,6 +63,10 @@
       if(practice)practice.before(block);
     }
     withoutListeningRepeats(root,listening);
+    // A topic whose examples are all in its word series (weekdays, months) keeps no empty list, and the
+    // wrapper left behind by the moved word list adds no extra gap to the rule card.
+    const leftover=el=>el.matches('.deepening-examples')||!el.attributes.length&&!el.textContent.trim();
+    root.querySelectorAll('.deepening-examples,.grammar-detail-body div:not([class])').forEach(el=>{if(!el.children.length&&leftover(el))el.remove();});
     // The leftover reference list repeats writing hints; the page ends with its practice.
     root.querySelectorAll('.deepening-reference').forEach(el=>el.remove());
     // A single-rule topic gets the same titled card as the sub-topics of lesson 1, so every
