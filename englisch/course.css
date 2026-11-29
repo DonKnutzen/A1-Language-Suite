@@ -45,7 +45,7 @@ html.dark-mode .primary-btn.lesson-next-ready{
 .en-stage-vocabulary>p{margin:0 0 12px;font-size:.88rem;line-height:1.5}
 .en-vocabulary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
 .en-vocabulary-grid .phrase-row{margin:0;padding:10px 0;min-width:0}
-.en-vocabulary-grid .phrase-row>div{min-width:0;overflow-wrap:anywhere}
+.en-vocabulary-grid .phrase-row>div{min-width:0;overflow-wrap:break-word;hyphens:manual}
 .en-vocabulary-grid .phrase-row small{display:block;line-height:1.5}
 @media(max-width:600px){.en-vocabulary-grid{grid-template-columns:minmax(0,1fr)}}
 
@@ -67,3 +67,15 @@ html.dark-mode .primary-btn.lesson-next-ready{
 .en-vocabulary-grid .phrase-row>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px;align-items:baseline}.en-vocabulary-grid .phrase-row small{font-size:.86rem}
 
 @media(max-width:540px){.en-rule-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.en-rule-table tbody tr{display:block;padding:10px 12px}.en-rule-table tbody th,.en-rule-table tbody td{display:block;padding:3px 0;border:0;white-space:normal;overflow-wrap:normal}.en-rule-table tbody th{font-weight:700}.en-rule-table tbody td:last-child{font-weight:400}}
+/* Rule markup: key forms in bold, English examples highlighted, typical errors struck through. */
+.en-rule strong{font-weight:700;color:var(--text,inherit)}
+.en-rule .en-ex{font-style:normal;font-weight:600;color:#1d5fa8;background:#e8f1fb;border-radius:6px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.en-rule .en-wrong{color:#b42318;text-decoration-thickness:2px}
+.en-rule-list{margin:0 0 14px;padding-left:1.2em;line-height:1.65}
+.en-rule-list li{margin:0 0 6px}
+.en-rule-list li::marker{color:#1d5fa8}
+.en-examples-title{margin:18px 0 4px;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#64748b)}
+.en-steps{margin:8px 0 10px;padding-left:1.3em;line-height:1.7}
+html.dark-mode .en-rule .en-ex{color:#9cc9ff;background:#1c3350}
+html.dark-mode .en-rule .en-wrong{color:#ff8a80}
+html.dark-mode .en-rule-list li::marker{color:#9cc9ff}

@@ -45,7 +45,7 @@
       lesson.phrases.forEach(([fr,native],index)=>parts.push({text:fr,lang:'en-GB',phrase:index},{...de(native),sourcePhrase:index}));
       parts.push(...readContent(goals));
       if(root){const copy=root.cloneNode(true);copy.querySelectorAll('.lesson-core-phrases').forEach(el=>el.remove());parts.push(...readContent(copy));}
-      parts.push(de('Jetzt bist du dran. Zehn Fragen zum Wortschatz dieser Lektion. Drücke auf Vokabel-Check starten, wenn du bereit bist.'));
+      parts.push(de('Jetzt bist du dran. Kurze Fragen zu den Hörbeispielen. Drücke auf Vokabel-Check starten, wenn du bereit bist.'));
     }else if(step==='grammar'){
       parts.push(...readContent(root));
       parts.push(de('Jetzt bist du dran. Bearbeite die Übungen auf dieser Seite. Danach kannst du zur nächsten Seite wechseln und den Audiomodus wieder starten.'));

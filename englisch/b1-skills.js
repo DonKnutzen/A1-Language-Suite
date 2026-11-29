@@ -43,7 +43,7 @@
   What is he doing now?|Working part time and developing examples of his work|Waiting to start the course|Teaching design full time
   What does he warn against?|Expecting a certificate to guarantee employment|Studying with other learners|Applying to small companies`,
   `m:I've worked at this café since April. Before that, I studied engineering, but I left the course last year because I realised I preferred practical work. I've already completed food safety training here. I haven't learned to manage the orders yet; that's next month's goal. The evening shifts are tiring, although I like the team. I'm applying for an apprenticeship now, and the manager has offered to write a reference for me.`,
-  `When did he start at the café?|April|Last January|Last year in September
+  `When did he start at the café?|In April|Last year|Next month
   Why did he leave his course?|He preferred practical work|He moved abroad|He couldn't afford the books
   What has he already completed?|Food safety training|Order management training|An apprenticeship
   What support has the manager offered?|A reference|A university place|A pay rise`,

@@ -31,11 +31,13 @@
     '22-t0-8':['if'], '22-t1-6':['Also','Furthermore','Moreover'],
     '24-t1-7':['in which']
   };
+  // Rules carry light markup (**bold**, `example`, ~~wrong~~); hints need plain text.
+  const plain=s=>s.replace(/\*\*|`|~~/g,'').replace(/^• /gm,'');
   const task=(r,l,t,i)=>{
     const [prompt,answer,b,c,meaning]=r,audio=prompt.replace('___',answer);
-    return {type:'choice',kind:'form',q:'Ergänze: '+prompt,prompt,answer,o:[answer,b,c],a:0,context:meaning,meaning,audio,hint:t.rule.split('\n')[0],answerLang:'en',
+    return {type:'choice',kind:'form',q:'Ergänze: '+prompt,prompt,answer,o:[answer,b,c],a:0,context:meaning,meaning,audio,hint:plain(t.rule.split('\n')[0]),answerLang:'en',
       accept:[...variants(answer),...(equivalents[`${l.id}-${t.key}-${i}`]||[]),...((l.id===8||l.id===12)&&['who','which','that'].includes(answer)?(answer==='who'?['that']:answer==='which'?['that']:['which']):[])],
-      family:`b1-${l.id}-${t.key}`,checkKey:`b1-${l.id}-${t.key}-${i}`,explanation:`${audio} = ${meaning} ${t.rule.split('\n')[0]}`};
+      family:`b1-${l.id}-${t.key}`,checkKey:`b1-${l.id}-${t.key}-${i}`,explanation:`${audio} = ${meaning} ${plain(t.rule.split('\n')[0])}`};
   };
   // Nearby meanings from the same situation, rather than unrelated joke answers.
   const listeningAlternatives={
@@ -61,14 +63,6 @@
     22:{3:['The choice of greeting','The order of the questions']},
     23:{0:['A museum visit','A walk in the park'],1:['Limited time to talk','The price of concert tickets']},
     24:{0:['Explaining a grammar rule','Following a conversation in class'],3:['Preparing a complete script','Remembering words for familiar situations']}
-  };
-  const formTables={
-    1:[['Gewohnheit / Zustand','present simple','She works. / Does she work?'],['Jetzt / vorübergehend','am/is/are + -ing','She is working. / Is she working?']],
-    2:[['Abgeschlossener Zeitpunkt','past simple','I worked there last year.'],['Erfahrung bis jetzt','have/has + Partizip','I have worked abroad.'],['Dauer bis jetzt','for + Dauer / since + Beginn','I have lived here for two years / since 2024.']],
-    5:[['Pflicht','must / have to','You must pay.'],['Verbot','must not / mustn’t','You mustn’t enter.'],['Nicht nötig','do not have to','You don’t have to pay.']],
-    13:[['Früher, heute anders','used to + Grundform','I used to write letters.'],['Frage / Verneinung','did + use to','Did you use to write? / I didn’t use to write.'],['An etwas gewöhnt','be used to + -ing','I am used to writing emails.']],
-    16:[['Direkte Frage','Fragewort + Hilfsverb + Subjekt','Where does the train stop?'],['Indirekte Frage','Fragewort + Subjekt + Verb','Do you know where the train stops?'],['Ja/Nein indirekt','if/whether + Subjekt + Verb','Do you know if it stops here?']],
-    17:[['Hintergrund','was/were + -ing','I was waiting.'],['Ereignis','past simple','The bus arrived.'],['Noch früher','had + Partizip','I had bought a ticket.']]
   };
   const speakingTasks=[
     'Erzähle Alex von deinem Alltag und einem neuen Hobby. Nenne Gewohnheiten, eine aktuelle Aktivität und deine Gründe.',
@@ -97,10 +91,9 @@
     'Ziehe mit deiner Lernpartnerin Bilanz: Belege deinen Fortschritt, nenne eine Schwierigkeit und vereinbare einen konkreten Übungsplan.'
   ];
   for(const l of lessons){
-    if(formTables[l.id])l.topics[0].formTable={caption:'Form und Bedeutung im Vergleich',headings:['Verwendung','Form','Beispiel'],rows:formTables[l.id]};
-    l.transfer.speaking='Sprich 1–2 Minuten: '+speakingTasks[l.id-1]+' Ergänze ein Beispiel und eine passende Rückfrage. Weitere Angaben darfst du passend erfinden.';
+    l.transfer.speaking='Sprich 1–2 Minuten: '+speakingTasks[l.id-1]+' Details darfst du erfinden.';
     l.speakingModel=l.model.replace(/^(?:Hi [^,]+|Dear [^,]+),\s*/, '').replace(/ (?:Best wishes|Kind regards), [^.]+$/, '').replace(/I'm writing about/, "I'd like to ask about").replace(/I have attached a copy of my receipt/, 'I have a copy of my receipt');
-    l.transfer.writing='Schreibe 90–110 Wörter (Ziel: ungefähr 100). '+l.writingTask+' Weitere Angaben (z. B. Namen, Daten und Orte) darfst du passend erfinden.';
+    l.transfer.writing='Schreibe etwa 100 Wörter. '+l.writingTask+' Details darfst du erfinden.';
     l.quiz=l.phraseRows.map(([target,meaning,b,c])=>({q:`Was bedeutet „${target}“?`,o:[meaning,b,c],a:0,audio:target,explanation:meaning}));
     const check=l.contexts.map(([q,answer,b,c],i)=>({type:'choice',q,answer,o:[answer,b,c],audio:answer,explanation:answer,family:`b1-${l.id}-communication-${i}`}));
     l.topics.forEach((t,ti)=>{
