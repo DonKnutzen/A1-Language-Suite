@@ -358,7 +358,11 @@
           p.heardPhrases.push(key);save();refreshSteps();
           const counter=view.querySelector('.lesson-audio-page');if(counter)counter.textContent=`${heardCount()} / ${l.phrases.length} écoutés`;
         };
+        // While "Tout écouter" runs and its button is scrolled away, a floating bar keeps Pause and Stop at hand.
+        const dock=window.A1AudioDock?.attach({anchor:view.querySelector('.lesson-audio-controls'),label:'Tout écouter',pause:'⏸ Pause',resume:'▶ Reprendre',stop:'■ Arrêter',
+          onToggle:()=>{const s=playAll.current();if(s&&!s.done)s.playing?s.pause():s.resume();},onStop:()=>playAll.stop()});
         const showPlayState=s=>{
+          dock?.update({active:!!(s&&!s.done),playing:!!(s&&!s.done&&s.playing)});
           if(!playButton?.isConnected)return;
           const active=s&&!s.done;
           playButton.textContent=!active?'▶ Tout écouter':s.playing?'⏸ Pause':'▶ Reprendre';

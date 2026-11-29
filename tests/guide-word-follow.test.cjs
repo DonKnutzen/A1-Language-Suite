@@ -24,6 +24,8 @@ test('current-part scope reads only the selected learning page and mounts no pla
 for(const course of ['francais','francais-a2','deutsch'])test(course+': whole guide follows real grammar pages without a second transcript or grading',()=>{
  const e=coursePage(course);try{
   e.w.renderLesson(1);const w=e.w,view=e.view,api=course==='deutsch'?w.DE_A1_GUIDED_AUDIO:w.FR_A1_GUIDED_AUDIO;
+  // A guide on a page reads only that page; the whole lesson has to be chosen explicitly.
+  const scope=view.querySelector('[data-guide-scope]');assert.equal(scope.value,'part');scope.value='lesson';scope.dispatchEvent(new w.Event('change'));
   const time=require('./helpers/lesson-guide.cjs').clock(w);const before=e.state();view.querySelector('[data-guided-play]').click();let count=0;
   while(!view.querySelector('#lessonGrammarPage')){e.spoken.at(-1).onend();time.next();assert(++count<400);}
   assert.equal(view.querySelectorAll('.guided-audio').length,1);assert.equal(view.querySelector('[data-guided-play]').textContent,'Ⅱ Pause');assert.equal(view.querySelector('[data-guide-scope]').value,'lesson');
@@ -33,3 +35,41 @@ for(const course of ['francais','francais-a2','deutsch'])test(course+': whole gu
   view.querySelector('[data-lesson-step="comprehension"]').click();assert.equal(view.querySelector('.guided-audio'),null);assert.deepEqual(e.errors,[]);
  }finally{e.close();}
 });
+for(const course of ['francais','francais-a2','deutsch'])test(course+': on the first page the labelled play button reads only that page',()=>{
+ const e=coursePage(course);try{
+  e.w.renderLesson(1);const w=e.w,view=e.view,time=require('./helpers/lesson-guide.cjs').clock(w),german=course!=='deutsch';
+  const play=()=>view.querySelector('[data-guided-play]');
+  assert.equal(view.querySelector('[data-guide-scope]').value,'part');assert.equal(play().textContent,german?'▶ Seite anhören':'▶ Écouter la page');
+  play().click();let count=0;
+  while(play().textContent==='Ⅱ Pause'){e.spoken.at(-1).onend();time.next();assert(++count<800);assert.equal(view.querySelector('#lessonGrammarPage'),null,'the guide stays on the first page');}
+  const said=e.spoken.map(u=>u.text).join(' | ');
+  assert.doesNotMatch(said,/Grammatik und Satzmuster|Grammaire et structures|ganzen Lektion|toute la leçon/);
+  assert.match(view.querySelector('[data-guided-status]').textContent,german?/Diese Seite ist vorgelesen/:/Cette page a été lue/);
+  assert.equal(play().textContent,german?'▶ Seite anhören':'▶ Écouter la page');assert.deepEqual(e.errors,[]);
+ }finally{e.close();}
+});
+test('once started, a floating bar keeps pause and stop reachable and disappears with the page',async()=>{
+ const e=environment('deutsch');try{
+  e.options.step='listen';e.mount();const doc=e.w.document,dock=()=>doc.querySelector('.a1-audio-dock'),toggle=()=>dock().querySelector('[data-dock-toggle]'),play=()=>e.view.querySelector('[data-guided-play]');
+  assert(!dock()||dock().hidden,'no bar before playback');
+  e.play();assert.equal(dock().hidden,false);assert.equal(toggle().textContent,'Ⅱ Pause');assert.match(dock().textContent,/Guide audio/);
+  const first=e.spoken.at(-1),n=e.spoken.length;toggle().click();
+  assert.equal(play().textContent,'▶ Reprendre');assert.equal(dock().hidden,false);assert.equal(toggle().textContent,'▶ Reprendre');first.onend();assert.equal(e.spoken.length,n);
+  toggle().click();assert.equal(e.spoken.at(-1).text,first.text);assert.equal(play().textContent,'Ⅱ Pause');
+  dock().querySelector('[data-dock-stop]').click();assert(dock().hidden);assert.equal(play().textContent,'▶ Écouter la page');assert(e.view.querySelector('[data-guided-stop]').hidden);
+  // A position saved earlier does not bring the bar back until the guide is started again.
+  e.play();e.advance();e.mount();assert.equal(play().textContent,'▶ Reprendre');assert(dock().hidden);
+  e.play();assert.equal(dock().hidden,false);e.view.innerHTML='';await Promise.resolve();assert(dock().hidden,'leaving the page hides the bar');
+ }finally{e.dom.window.close();}
+});
+test('German "Tout écouter" can be paused and stopped from the floating bar',()=>{
+ const e=coursePage('deutsch');try{
+  e.w.renderLesson(1);const doc=e.w.document,button=()=>e.view.querySelector('#playAllPhrases'),dock=()=>doc.querySelector('.a1-audio-dock'),toggle=()=>dock().querySelector('[data-dock-toggle]');
+  assert(!dock()||dock().hidden);button().click();assert.equal(button().textContent,'⏸ Pause');
+  assert.equal(dock().hidden,false);assert.match(dock().textContent,/Tout écouter/);assert.equal(toggle().textContent,'⏸ Pause');
+  const n=e.spoken.length;toggle().click();assert.equal(button().textContent,'▶ Reprendre');assert.equal(toggle().textContent,'▶ Reprendre');
+  toggle().click();assert.equal(button().textContent,'⏸ Pause');assert.equal(e.spoken.length,n+1);
+  dock().querySelector('[data-dock-stop]').click();assert.equal(button().textContent,'▶ Tout écouter');assert(dock().hidden);assert.deepEqual(e.errors,[]);
+ }finally{e.close();}
+});
+
