@@ -249,3 +249,38 @@
   #lessonGrammarPage.deepening-tidy details.deepening-words,
   #lessonGrammarPage.deepening-tidy>.deepening-practice{padding:14px 12px}
 }
+
+/* Joined tables (audit 2026-11-29): pronouns with sein, four present-tense verbs, word order.
+   The meaning sits under the verb in the header and a translation under its example, so no extra box repeats them. */
+#lessonGrammarPage.deepening-tidy .grammar-table .verb-meaning{display:block;margin-top:1px;font-size:.7rem;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;white-space:nowrap}
+#lessonGrammarPage.deepening-tidy .grammar-table .table-translation{display:block;margin-top:3px;font-size:.84rem;font-weight:400;line-height:1.35;color:var(--muted)}
+#lessonGrammarPage.deepening-tidy .study-pronoun-table tbody th{width:27%;white-space:nowrap}
+#lessonGrammarPage.deepening-tidy .study-pronoun-table td:last-child{font-size:.9rem;line-height:1.35}
+#lessonGrammarPage.deepening-tidy .study-matrix .table-translation{white-space:normal;font-size:.72rem;text-align:center}
+
+/* Phones (audit 2026-11-29): the topic page sits in a card that holds cards. Less nested padding gives the text
+   more width, so explanations need fewer lines; rows and gaps are a little tighter. Nothing is hidden. */
+@media(max-width:560px){
+  .lesson-step-content:has(#lessonGrammarPage){padding:12px 10px}
+  #lessonGrammarPage.deepening-tidy .grammar-subtopic,
+  #lessonGrammarPage.deepening-tidy .deepening-notes,
+  #lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes,
+  #lessonGrammarPage.deepening-tidy .pronunciation-panel,
+  #lessonGrammarPage.deepening-tidy details.deepening-words,
+  #lessonGrammarPage.deepening-tidy>.deepening-practice{padding:12px 11px;gap:10px}
+  #lessonGrammarPage.deepening-tidy .grammar-detail-body{gap:12px}
+  #lessonGrammarPage.deepening-tidy .lesson-pronunciation-bonus,
+  #lessonGrammarPage.deepening-tidy details.deepening-words,
+  #lessonGrammarPage.deepening-tidy>.deepening-practice{margin-top:12px}
+  #lessonGrammarPage.deepening-tidy .grammar-subtopic p,
+  #lessonGrammarPage.deepening-tidy .grammar-merged .grammar-detail-body p,
+  #lessonGrammarPage.deepening-tidy .deepening-rule-blocks>p{line-height:1.5}
+  #lessonGrammarPage.deepening-tidy .deepening-examples .phrase-row,
+  #lessonGrammarPage.deepening-tidy .lesson-foundation-example{padding:8px 0}
+  #lessonGrammarPage.deepening-tidy .grammar-subtopic>.grammar-subtopic-title,
+  #lessonGrammarPage.deepening-tidy .deepening-notes-title,
+  #lessonGrammarPage.deepening-tidy .pronunciation-panel .lesson-content-heading,
+  #lessonGrammarPage.deepening-tidy>.deepening-practice>.between{padding-bottom:8px}
+}
+/* Narrow phones: row labels such as "négation" fit their column instead of running under the next cell. */
+@media(max-width:420px){#lessonGrammarPage.deepening-tidy .study-matrix tbody th{font-size:.8rem}}

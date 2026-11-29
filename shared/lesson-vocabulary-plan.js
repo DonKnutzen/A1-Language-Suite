@@ -3275,16 +3275,15 @@
     "4": {
       "stages": {
         "listen": [],
-        "grammar:0": [],
-        "grammar:1": [
+        "grammar:0": [
           "der Morgen",
           "gestern"
         ],
-        "grammar:2": [
+        "grammar:1": [
           "der Monat",
           "der zweite / die zweite"
         ],
-        "grammar:3": [
+        "grammar:2": [
           "wann",
           "der Kurs",
           "der Gruß",
@@ -3415,10 +3414,9 @@
         "unser / unsere"
       ],
       "titles": {
-        "grammar:0": "Lire et dire l’heure",
-        "grammar:1": "Jours de la semaine",
-        "grammar:2": "Mois et dates",
-        "grammar:3": "Fixer un rendez-vous"
+        "grammar:0": "L’heure et les jours",
+        "grammar:1": "Mois et dates",
+        "grammar:2": "Fixer un rendez-vous"
       }
     },
     "5": {
@@ -3438,9 +3436,7 @@
           "der Schlüssel",
           "die Tasche",
           "lesen",
-          "suchen"
-        ],
-        "grammar:3": [
+          "suchen",
           "frei",
           "das Datum",
           "die Tochter / das Mädchen"
@@ -3549,8 +3545,7 @@
       "titles": {
         "grammar:0": "Présenter sa famille",
         "grammar:1": "Informations personnelles",
-        "grammar:2": "Possessifs utiles",
-        "grammar:3": "haben – conjugaison"
+        "grammar:2": "Possessifs et verbe haben"
       }
     },
     "6": {
@@ -3777,11 +3772,7 @@
     "8": {
       "stages": {
         "listen": [],
-        "grammar:0": [],
-        "grammar:1": [
-          "geschlossen"
-        ],
-        "grammar:2": [
+        "grammar:0": [
           "brauchen",
           "das Brötchen",
           "das Museum",
@@ -3791,6 +3782,9 @@
           "die Fahrkarte",
           "die Zeitung",
           "kaufen"
+        ],
+        "grammar:1": [
+          "geschlossen"
         ],
         "comprehension": [],
         "check": []
@@ -3898,9 +3892,8 @@
         "zwölf"
       ],
       "titles": {
-        "grammar:0": "Décrire un logement",
-        "grammar:1": "Demander une visite",
-        "grammar:2": "Articles à l’accusatif"
+        "grammar:0": "Logement et accusatif",
+        "grammar:1": "Demander une visite"
       }
     },
     "9": {
@@ -4040,11 +4033,10 @@
     "10": {
       "stages": {
         "listen": [],
-        "grammar:0": [],
-        "grammar:1": [],
-        "grammar:2": [
+        "grammar:0": [
           "der Arzt / die Ärztin"
         ],
+        "grammar:1": [],
         "comprehension": [],
         "check": []
       },
@@ -4135,8 +4127,7 @@
       ],
       "titles": {
         "grammar:0": "Métier et horaires",
-        "grammar:1": "Prévenir au travail",
-        "grammar:2": "Verbes réguliers au présent"
+        "grammar:1": "Prévenir au travail"
       }
     },
     "11": {
@@ -5184,8 +5175,7 @@
           "das Wetter / die Zeit",
           "oft"
         ],
-        "grammar:1": [],
-        "grammar:2": [
+        "grammar:1": [
           "der Frühling"
         ],
         "comprehension": [],
@@ -5313,8 +5303,7 @@
       ],
       "titles": {
         "grammar:0": "Décrire la météo",
-        "grammar:1": "Choisir ses vêtements",
-        "grammar:2": "Articles à l’accusatif"
+        "grammar:1": "Choisir ses vêtements"
       }
     },
     "21": {
@@ -5656,14 +5645,12 @@
         "listen": [],
         "grammar:0": [
           "denn",
-          "langsam"
-        ],
-        "grammar:1": [],
-        "grammar:2": [
+          "langsam",
           "sagen",
           "sehr",
           "die Freizeit"
         ],
+        "grammar:1": [],
         "comprehension": [
           "bei mir zu Hause"
         ],
@@ -5814,9 +5801,8 @@
         "zusammen"
       ],
       "titles": {
-        "grammar:0": "Répondre et se faire comprendre",
-        "grammar:1": "Préparer un message complet",
-        "grammar:2": "Ordre des mots"
+        "grammar:0": "Questions et ordre des mots",
+        "grammar:1": "Préparer un message complet"
       }
     }
   }

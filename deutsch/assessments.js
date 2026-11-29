@@ -54,14 +54,26 @@
   const unitFor=key=>Object.values(window.DE_A1_STUDY.content).flat().find(u=>u.key===key);
   // Tasks of one topic page: its former short checks, then a varied selection from the topic pool.
   // A page that joins several topics takes turns between them, so every topic keeps its questions.
-  function pageTasks(lessonId,practice){
+  // Every practice block aims at the same length (PRACTICE_TARGET tasks). The questions written for the
+  // page (its former short checks and closing questions) always stay; the selection from the general
+  // topic pool fills the rest, at least one task. Pool tasks left out here stay in the review bank.
+  const PRACTICE_TARGET=12;
+  function authoredCount(lessonId,practice){
+    const checks=window.DE_A1_PAGE_CHECKS;if(!checks)return 0;
+    return Object.values(checks.inline(lessonId,practice.key)||{}).flat().length+checks.closing(lessonId,practice.key,[]).length;
+  }
+  function pageTasks(lessonId,practice,poolCount){
     if(practice.parts){
-      const lists=practice.parts.map(part=>pageTasks(lessonId,part)),mixed=[];
+      // Joined topics often bring twelve page questions between them; then no pool task is added on top.
+      const free=Math.max(0,PRACTICE_TARGET-practice.parts.reduce((sum,part)=>sum+authoredCount(lessonId,part),0));
+      const share=i=>Math.floor(free/practice.parts.length)+(i<free%practice.parts.length?1:0);
+      const lists=practice.parts.map((part,i)=>pageTasks(lessonId,part,share(i))),mixed=[];
       for(let i=0;lists.some(list=>i<list.length);i++)for(const list of lists)if(i<list.length)mixed.push(list[i]);
-      return withoutDuplicates(mixed).slice(0,practice.cap||14);
+      return withoutDuplicates(mixed).slice(0,practice.cap||16);
     }
     const checks=window.DE_A1_PAGE_CHECKS,unit=unitFor(practice.key);practice.drillTasks||=practice.tasks;
-    return withoutDuplicates(checks?[...Object.values(checks.inline(lessonId,practice.key)||{}).flat(),...checks.closing(lessonId,practice.key,unit?window.DE_A1_STUDY.unitTasks(unit):practice.drillTasks)]:practice.tasks);
+    const count=poolCount??Math.min(8,Math.max(1,PRACTICE_TARGET-authoredCount(lessonId,practice)));
+    return withoutDuplicates(checks?[...Object.values(checks.inline(lessonId,practice.key)||{}).flat(),...checks.closing(lessonId,practice.key,unit?window.DE_A1_STUDY.unitTasks(unit):practice.drillTasks,count)]:practice.tasks);
   }
   // One practice for a page that joins several topics. It is done once it is passed, or once every
   // joined topic was already done before the pages were combined.

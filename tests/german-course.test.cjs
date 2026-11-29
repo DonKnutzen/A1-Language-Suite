@@ -47,7 +47,7 @@ test('all lessons render separate learning steps with practice after each prepar
 });
 test('topic mini-tests resume, play the correct German answer and mark only their own progress',()=>{
  const env=environment(),{w,view}=env,s=state(),audio=[];render(env,4,s,audio);view.querySelector('[data-lesson-step="grammar"]').click();view.querySelector('#topicPracticeStart').click();
- const p=s.lessonGrammarPractice[4]['study-4-0'];answerCurrent(w,view,p.session);assert.equal(p.session.score,1);assert.equal(audio.at(-1),p.session.ex[0].audio);
+ const p=s.lessonGrammarPractice[4]['study-4-0 + study-4-1'];answerCurrent(w,view,p.session);assert.equal(p.session.score,1);assert.equal(audio.at(-1),p.session.ex[0].audio);
  render(env,4,s,audio);view.querySelector('[data-lesson-step="grammar"]').click();view.querySelector('#topicPracticeStart').click();assert.equal(p.session.score,1);assert(view.querySelector('#mixedNext'));
  while(p.session){view.querySelector('#mixedNext')?.click();if(p.session&&!p.session.response)answerCurrent(w,view,p.session);}
  assert.equal(p.done,true);assert.equal(p.last,p.total);assert(view.querySelector('[data-grammar-progress="0"]').classList.contains('done'));assert(!view.querySelector('[data-grammar-progress="1"]').classList.contains('done'));env.dom.window.close();
@@ -168,7 +168,10 @@ test('German lessons distinguish female, plural and polite Sie and keep all thre
  assert(panel.querySelector('.pronoun-guide'));assert(panel.querySelector('.pronoun-guide').textContent.includes('En début de phrase'));
  assert([...panel.querySelectorAll('td,th')].some(cell=>/^sie\s*\/\s*Sie$/.test(cell.textContent)));assert(!panel.firstElementChild.firstElementChild.querySelector('.pronoun-guide'));assert(!panel.querySelector('.deepening-background'));
  for(const l of w.testData.lessons){const ref=w.document.createElement('div');ref.innerHTML=w.testRefs(l.id);assert([...ref.querySelectorAll('[data-speak]')].every(b=>!/(?:elle|ils|politesse|vous)\b/.test(b.dataset.speak)));}
- assert.equal(panel.querySelector('.pronoun-guide').querySelectorAll('[data-speak]').length,3);dom.window.close();
+ // The pronouns are introduced with sein in one table; sie ist / sie sind / Sie sind are its rows (with audio), not a second list.
+ const table=panel.querySelector('.study-pronoun-table'),spoken=[...table.querySelectorAll('[data-grammar-speak]')].map(b=>decodeURIComponent(b.dataset.grammarSpeak));
+ assert.deepEqual(spoken,['ich bin','du bist','er ist, sie ist, es ist','wir sind','ihr seid','sie sind']);assert(table.textContent.includes('vous êtes (politesse)'));
+ assert(!panel.querySelector('.pronoun-guide .pronoun-example'));assert(![...panel.querySelectorAll('details.grammar-detail')].find(d=>d.querySelector('summary').textContent==='sein – conjugaison').querySelector('table'));dom.window.close();
 });
 test('German mini-test length follows the topic while opening and final checks retain their distinct purpose',()=>{
  const {dom,w}=environment(),lengths=new Set();

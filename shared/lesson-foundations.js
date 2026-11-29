@@ -1461,7 +1461,7 @@
         "Poser les premières questions": [
           {
             "title": "Répondre avec oui ou non",
-            "rule": "Sans mot interrogatif, le verbe vient en premier. Nein = non ; nicht = ne … pas.",
+            "rule": "Sans mot interrogatif (wie, wo, woher), le verbe vient en premier. On répond Ja (oui) ou Nein (non) ; nicht = ne … pas.",
             "examples": [
               [
                 "Wohnen Sie in Paris? — Nein, ich wohne nicht in Paris.",
@@ -1493,7 +1493,7 @@
           },
           {
             "title": "Dire son âge",
-            "rule": "L’âge se dit avec sein (pas avoir) : Ich bin … Jahre alt.",
+            "rule": "L’âge se dit avec sein (être), pas avec haben (avoir) : Ich bin … Jahre alt (mot à mot « je suis … ans vieux »).",
             "examples": [
               [
                 "Ich bin dreißig Jahre alt.",
@@ -1524,7 +1524,7 @@
         "Lettres et signes": [
           {
             "title": "Man et mit einem Punkt",
-            "rule": "Man signifie on; ce n’est pas Mann (= homme). Avec mit, l’article est au datif : ein Punkt devient einem Punkt. Apprends ici mit einem Punkt comme un groupe; mit Umlaut et mit Bindestrich sont des indications abrégées sans article.",
+            "rule": "Le mot man (en minuscule dans la phrase) signifie « on » ; ce n’est pas Mann (= homme). Après mit (avec), l’article prend la forme du datif : ein Punkt devient einem Punkt. Apprends mit einem Punkt comme un groupe ; mit Umlaut et mit Bindestrich sont des indications courtes, sans article.",
             "examples": [
               [
                 "Anna schreibt man mit Doppel-n.",
@@ -1540,7 +1540,7 @@
         "Faire épeler et répéter": [
           {
             "title": "Den Namen : article et terminaison",
-            "rule": "Den est ici un article défini à l’accusatif, pas un possessif : il marque ce qu’on écrit ou épelle. Der Name devient den Namen; ce nom prend aussi -n. Retenir ce groupe suffit ici. Mein Name (= mon nom) et Ihr Name (= votre nom, politesse) contiennent, eux, un possessif.",
+            "rule": "Den est ici l’article défini (le) à l’accusatif, la forme de l’objet direct ; ce n’est pas un possessif. Den Namen désigne ce qu’on écrit ou épelle. Der Name devient den Namen; ce nom prend aussi -n. Retenir ce groupe suffit ici. Mein Name (= mon nom) et Ihr Name (= votre nom, politesse) contiennent, eux, un possessif.",
             "examples": [
               [
                 "der Name → den Namen",
@@ -1554,7 +1554,7 @@
           },
           {
             "title": "Das peut remplacer un mot",
-            "rule": "Dans Können Sie das buchstabieren?, das signifie cela : il remplace le nom ou le mot déjà mentionné. Ce n’est pas l’article placé devant un nom. Bitte rend la demande polie.",
+            "rule": "Dans Können Sie das buchstabieren?, das signifie cela : das remplace le nom ou le mot déjà mentionné. Ce n’est pas l’article placé devant un nom. Bitte rend la demande polie.",
             "examples": [
               [
                 "Können Sie das bitte buchstabieren?",
@@ -1589,7 +1589,7 @@
         "Dates et coordonnées": [
           {
             "title": "Lire un jour dans une date",
-            "rule": "Pour les jours 1–19, ajoute généralement -te au nombre; les exceptions utiles sont erste, dritte et siebte. À partir de 20, ajoute -ste. Après am, la terminaison devient -ten ou -sten. Pour une année 19xx, dis neunzehnhundert puis les deux derniers chiffres.",
+            "rule": "Pour les jours 1–19, ajoute généralement -te au nombre; les exceptions sont erste (1er), dritte (3e), siebte (7e) et achte (8e, avec un seul t). À partir de 20, ajoute -ste. Après am, la terminaison devient -ten ou -sten. Pour une année 19xx, dis neunzehnhundert puis les deux derniers chiffres.",
             "examples": [
               [
                 "der dritte April → am dritten April",
@@ -1607,7 +1607,7 @@
           },
           {
             "title": "Nommer sa date de naissance",
-            "rule": "Dans Ich bin am … geboren, bin … geboren signifie je suis né(e). Apprends cette formule pour ta date de naissance; tu n’as pas à construire une nouvelle conjugaison ici.",
+            "rule": "Dans Ich bin am … geboren, bin … geboren signifie je suis né(e). Apprends la phrase Ich bin am … geboren pour ta date de naissance ; tu n’as pas à construire une nouvelle conjugaison ici.",
             "examples": [
               [
                 "Ich bin am siebzehnten April geboren.",
@@ -1654,7 +1654,7 @@
         "Fixer un rendez-vous": [
           {
             "title": "Dire que l’on n’est pas disponible",
-            "rule": "Nicht nie ici la possibilité de venir. Kein/keine nie un nom sans article défini. Zeit est féminin : utilise keine Zeit pour dire que tu n’as pas le temps.",
+            "rule": "Nicht rend un verbe négatif : Ich kann nicht kommen. Devant un nom, utilise kein / keine (pas de). Zeit est féminin : utilise keine Zeit pour dire que tu n’as pas le temps.",
             "examples": [
               [
                 "Ich kann nicht kommen.",
@@ -1715,21 +1715,11 @@
         "Présenter sa famille": [
           {
             "title": "Dire avec ma femme",
-            "rule": "Mit demande le datif. Dans ce groupe féminin, meine devient meiner. Apprends la préposition et le groupe ensemble; ce n’est pas la règle de l’accusatif après haben.",
+            "rule": "Après mit (avec), le groupe prend la forme du datif. Avec un nom féminin comme Frau (femme), meine devient meiner : mit meiner Frau. Apprends la préposition et le groupe ensemble; ce n’est pas la règle de l’accusatif après haben.",
             "examples": [
               [
                 "Ich wohne mit meiner Frau in Bonn.",
                 "J’habite à Bonn avec ma femme."
-              ]
-            ]
-          },
-          {
-            "title": "Le possesseur et le nom jouent deux rôles différents",
-            "rule": "Mein indique que la personne ou la chose est à moi; la terminaison dépend du nom et de sa fonction. Mein Vater et meine Mutter signifient mon père et ma mère, quel que soit le genre de la personne qui parle. Après haben, mein Vater devient meinen Vater : le nom est l’objet direct.",
-            "examples": [
-              [
-                "mein Vater · meine Mutter · meine Eltern",
-                "mon père · ma mère · mes parents"
               ]
             ]
           }
@@ -1756,15 +1746,15 @@
         "Commander un repas": [
           {
             "title": "Une demande pour plusieurs personnes",
-            "rule": "Les demandes polies changent avec la personne. Ces formes sont ici des blocs pour commander; tu n’as pas besoin de former le conditionnel de tous les verbes.",
+            "rule": "Les deux formes changent avec la personne. Hätte s’emploie avec gern : wir hätten gern … Apprends ces formes comme des blocs pour commander ; tu n’as pas besoin de former le conditionnel d’autres verbes.",
             "examples": [
               [
                 "ich hätte · du hättest · er/sie hätte",
-                "je voudrais · tu voudrais · il/elle voudrait"
+                "(+ gern) je voudrais · tu voudrais · il/elle voudrait"
               ],
               [
                 "wir hätten · ihr hättet · sie/Sie hätten",
-                "nous voudrions · vous voudriez (proches) · ils/elles voudraient / vous voudriez (politesse)"
+                "(+ gern) nous voudrions · vous voudriez (à plusieurs, familier) · ils/elles voudraient / vous voudriez (politesse)"
               ],
               [
                 "ich möchte · du möchtest · er/sie möchte",
@@ -1772,7 +1762,7 @@
               ],
               [
                 "wir möchten · ihr möchtet · sie/Sie möchten",
-                "nous voudrions · vous voudriez (proches) · ils/elles voudraient / vous voudriez (politesse)"
+                "nous voudrions · vous voudriez (à plusieurs, familier) · ils/elles voudraient / vous voudriez (politesse)"
               ],
               [
                 "Wir hätten gern zwei Kaffees.",
@@ -1803,7 +1793,7 @@
         "Trouver un article": [
           {
             "title": "Distinguer deux articles par leur couleur",
-            "rule": "Devant Jacke, les couleurs sont ici rote et blaue. Si Jacke vient d’être nommé, tu peux ensuite omettre le nom : die rote ou die blaue désigne toujours la veste.",
+            "rule": "Devant un nom, la couleur prend une terminaison : rot (rouge) → die rote Jacke, blau (bleu) → die blaue Jacke. Si Jacke (veste) vient d’être nommé, tu peux omettre le nom : die blaue = la bleue.",
             "examples": [
               [
                 "Die rote Jacke ist zu teuer. Ich nehme die blaue.",
@@ -1813,7 +1803,7 @@
           },
           {
             "title": "Zu devant un adjectif",
-            "rule": "Dans zu teuer, zu klein ou zu groß, zu signifie trop. Ici, il ne désigne pas une destination. Apprends le sens du groupe : ce petit mot n’a pas toujours la même traduction.",
+            "rule": "Dans zu teuer, zu klein ou zu groß, zu signifie trop. Ici, zu ne désigne pas une destination (comme dans zur Schule). Apprends le sens du groupe : ce petit mot n’a pas toujours la même traduction.",
             "examples": [
               [
                 "Das ist zu teuer.",
@@ -1848,7 +1838,7 @@
         "Décrire un logement": [
           {
             "title": "Dire ce qui manque",
-            "rule": "Pour nier un nom sans article défini, utilise kein. La forme change avec le nom et sa fonction : au nominatif masculin, kein Balkon; après hat, keinen Balkon. Au féminin, utilise keine; au neutre, kein.",
+            "rule": "Pour dire « pas de » devant un nom, utilise kein à la place de ein (ou devant un nom sans article). Comme ein, kein change avec le nom et son rôle : kein Balkon quand il est sujet ; après hat, keinen Balkon. Au féminin, keine ; au neutre, kein.",
             "examples": [
               [
                 "Die Wohnung hat einen Balkon. → Die Wohnung hat keinen Balkon.",
@@ -1862,7 +1852,7 @@
           },
           {
             "title": "Après mit au pluriel",
-            "rule": "Mit demande le datif. Au pluriel, Zimmer reçoit ici un n; la forme à apprendre est mit zwei Zimmern.",
+            "rule": "Après mit (avec), le nom prend la forme du datif. Au pluriel, Zimmer reçoit alors un n : mit zwei Zimmern.",
             "examples": [
               [
                 "Ich suche eine Wohnung mit zwei Zimmern.",
@@ -1893,7 +1883,7 @@
         "Expliquer un chemin": [
           {
             "title": "À un proche : Geh ou Nimm",
-            "rule": "Gehen Sie et Nehmen Sie sont des consignes polies. Avec un proche, utilise Geh et Nimm, sans du. Nimm est la forme irrégulière de nehmen pour cette consigne. Pour mitbringen (apporter), mit reste à la fin. Garde la même forme d’adresse pendant l’échange.",
+            "rule": "Gehen Sie et Nehmen Sie sont des consignes polies. Avec une personne que tu tutoies (du), utilise Geh et Nimm, sans le mot du. Nimm est irrégulier : le e de nehmen devient i. Pour mitbringen (apporter), mit reste à la fin. Garde la même forme d’adresse pendant l’échange.",
             "examples": [
               [
                 "Gehen Sie geradeaus. → Geh geradeaus.",
@@ -1911,7 +1901,7 @@
           },
           {
             "title": "Zum et zur : une destination",
-            "rule": "Avec un nom, zu peut indiquer une destination. Zu + dem devient zum (masculin ou neutre), zu + der devient zur (féminin). Zu Hause reste une expression fixe pour le lieu où l’on est.",
+            "rule": "Avec un nom, zu peut indiquer une destination. Zu + dem devient zum (masculin ou neutre), zu + der devient zur (féminin). Zu Hause (à la maison) reste une expression fixe pour le lieu où l’on est.",
             "examples": [
               [
                 "Ich gehe zum Bahnhof.",
@@ -1935,13 +1925,13 @@
               ],
               [
                 "wir fahren · ihr fahrt · sie/Sie fahren",
-                "nous allons · vous allez (proches) · ils/elles vont / vous allez (politesse)"
+                "nous allons · vous allez (à plusieurs, familier) · ils/elles vont / vous allez (politesse)"
               ]
             ]
           },
           {
             "title": "Le transport avec mit",
-            "rule": "Mit demande le datif : der Bus devient dem Bus; die Bahn devient der Bahn. La préposition ne change pas selon la personne.",
+            "rule": "Après mit, l’article prend la forme du datif : der Bus devient dem Bus ; die Bahn devient der Bahn. La préposition ne change pas selon la personne.",
             "examples": [
               [
                 "Ich fahre mit dem Bus. Ich fahre mit der Bahn.",
@@ -1986,17 +1976,7 @@
         "Prévenir au travail": [
           {
             "title": "Demander de prévenir un collègue",
-            "rule": "Avec Sie, la demande polie commence par le verbe. Cette phrase peut être reprise comme un bloc quand tu annonces un retard.",
-            "examples": [
-              [
-                "Bitte informieren Sie meinen Kollegen.",
-                "Veuillez prévenir mon collègue."
-              ]
-            ]
-          },
-          {
-            "title": "Meinen Kollegen : deux changements",
-            "rule": "Dans informieren Sie meinen Kollegen, la personne prévenue est l’objet direct. Mein devient meinen à l’accusatif masculin. Comme Name, le nom masculin Kollege prend aussi -n : der Kollege → den Kollegen. Retiens ici le groupe entier.",
+            "rule": "Dans une demande polie avec Sie, le verbe vient avant Sie ; bitte peut se placer devant. La personne prévenue est l’objet direct : mein devient meinen à l’accusatif masculin et, comme der Name → den Namen (leçon 2), Kollege prend aussi -n : der Kollege → den Kollegen. Reprends la phrase entière comme un bloc quand tu annonces un retard.",
             "examples": [
               [
                 "Bitte informieren Sie meinen Kollegen.",
@@ -2016,7 +1996,7 @@
               ],
               [
                 "wir arbeiten · ihr arbeitet · sie arbeiten",
-                "nous travaillons · vous travaillez (proches) · ils/elles travaillent"
+                "nous travaillons · vous travaillez (à plusieurs, familier) · ils/elles travaillent"
               ]
             ]
           }
@@ -2067,13 +2047,13 @@
               ],
               [
                 "wir lesen · ihr lest · sie/Sie lesen",
-                "nous lisons · vous lisez (proches) · ils/elles lisent / vous lisez (politesse)"
+                "nous lisons · vous lisez (à plusieurs, familier) · ils/elles lisent / vous lisez (politesse)"
               ]
             ]
           },
           {
             "title": "Apporter un livre",
-            "rule": "Sans modal, mitbringen se sépare. Après können, l’infinitif reste entier à la fin.",
+            "rule": "Sans verbe comme können, mitbringen se sépare : mit va à la fin. Après können, l’infinitif reste entier à la fin.",
             "examples": [
               [
                 "Ich bringe mein Buch mit.",
@@ -2120,7 +2100,7 @@
         "Organiser le week-end": [
           {
             "title": "Proposer une activité",
-            "rule": "Wollen vient de wollen (= vouloir). Wollen wir … ? sert à proposer une activité ensemble, comme « Et si on … ? ». L’autre verbe reste à l’infinitif à la fin; il ne prend pas une terminaison personnelle.",
+            "rule": "Wollen wir … ? (mot à mot « voulons-nous … ? », du verbe wollen = vouloir) sert à proposer une activité ensemble, comme « Et si on … ? ». L’autre verbe reste à l’infinitif à la fin; il ne prend pas une terminaison personnelle.",
             "examples": [
               [
                 "Wollen wir zusammen spielen?",
@@ -2220,7 +2200,7 @@
         "Décrire des symptômes": [
           {
             "title": "Depuis combien de temps ?",
-            "rule": "Une situation qui continue s’exprime avec seit et le présent. Seit demande le datif : au pluriel, Tage reçoit un n. Ne remplace pas cette durée par deux jours d’absence à venir.",
+            "rule": "Une situation qui continue s’exprime avec seit et le présent. Après seit, le nom prend la forme du datif : au pluriel, Tage reçoit un n (seit zwei Tagen). Sans seit, zwei Tage indique une durée à venir : Ich kann zwei Tage nicht kommen.",
             "examples": [
               [
                 "Ich bin seit zwei Tagen krank.",
@@ -2267,7 +2247,7 @@
         "Répondre à une invitation": [
           {
             "title": "Une obligation avec müssen",
-            "rule": "Müssen signifie devoir et est irrégulier : muss au singulier avec ich et er/sie, mais müssen avec wir. Il change de forme avec le sujet; le deuxième verbe reste à l’infinitif à la fin. Une obligation de travailler peut expliquer une absence.",
+            "rule": "Müssen signifie devoir. Au singulier, le ü devient u (ich muss, du musst) ; au pluriel, il reste (wir müssen). Le deuxième verbe reste à l’infinitif à la fin. Une obligation de travailler peut expliquer une absence.",
             "examples": [
               [
                 "ich muss · du musst · er/sie muss",
@@ -2275,7 +2255,7 @@
               ],
               [
                 "wir müssen · ihr müsst · sie/Sie müssen",
-                "nous devons · vous devez (proches) · ils/elles doivent / vous devez (politesse)"
+                "nous devons · vous devez (à plusieurs, familier) · ils/elles doivent / vous devez (politesse)"
               ],
               [
                 "Ich muss leider arbeiten.",
@@ -2295,7 +2275,7 @@
           },
           {
             "title": "Une fin de message amicale",
-            "rule": "Ces phrases peuvent compléter ton message. Elles ne remplacent pas les informations demandées dans la consigne.",
+            "rule": "Bitte schreib mir et Ich freue mich auf … terminent bien un message, mais ne remplacent pas les informations demandées dans la consigne.",
             "examples": [
               [
                 "Bitte schreib mir.",
@@ -2311,7 +2291,7 @@
         "Inviter et préciser": [
           {
             "title": "Chez moi : bei mir",
-            "rule": "Dans cette invitation, bei mir signifie chez moi. Bei demande le datif : le pronom est mir, pas ich. Ce lieu est celui de la fête. Pour indiquer une destination vers quelqu’un, on emploie souvent zu; ces deux mots ne sont pas interchangeables partout.",
+            "rule": "Dans Die Party ist bei mir, bei mir signifie chez moi : c’est le lieu de la fête. Après bei, le pronom prend la forme du datif : mir, pas ich. Pour aller chez quelqu’un, on emploie souvent zu : Komm zu mir! (Viens chez moi !)",
             "examples": [
               [
                 "Die Party ist um achtzehn Uhr bei mir.",
@@ -2338,7 +2318,7 @@
         "Lire panneaux et restrictions": [
           {
             "title": "Une permission avec dürfen",
-            "rule": "Dürfen signifie avoir le droit de et est irrégulier : ich darf, man darf, mais wir dürfen. Man signifie on et utilise la forme du singulier. Avec nicht, dürfen exprime une interdiction, pas une absence d’obligation.",
+            "rule": "Dürfen signifie avoir le droit de. Au singulier, ü devient a : ich darf, du darfst, man darf ; au pluriel : wir dürfen. Le mot man (on) utilise la forme du singulier. Avec nicht, dürfen exprime une interdiction, pas une absence d’obligation.",
             "examples": [
               [
                 "ich darf · du darfst · er/sie darf",
@@ -2346,7 +2326,7 @@
               ],
               [
                 "wir dürfen · ihr dürft · sie/Sie dürfen",
-                "nous avons le droit · vous avez le droit (proches) · ils/elles ont le droit / vous avez le droit (politesse)"
+                "nous avons le droit · vous avez le droit (à plusieurs, familier) · ils/elles ont le droit / vous avez le droit (politesse)"
               ],
               [
                 "Darf ich fotografieren? Hier darf man nicht fotografieren.",
@@ -2358,7 +2338,7 @@
         "Horaires et annonces": [
           {
             "title": "Fällt … aus : annulation",
-            "rule": "Ausfallen est séparable. Sans modal, aus se place à la fin et fallen devient fällt avec der Zug : a → ä. La phrase signifie que le train est annulé; aus n’est pas ici une indication de provenance.",
+            "rule": "Ausfallen se sépare : aus va à la fin de la phrase (sauf après können ou müssen, « pouvoir » ou « devoir »). Avec der Zug, fallen devient fällt : a → ä, comme fahren (aller en véhicule) → fährt. La phrase signifie que le train est annulé ; aus n’indique pas ici une provenance.",
             "examples": [
               [
                 "Der Zug fällt heute aus.",
@@ -2467,7 +2447,7 @@
         "Demander une aide médicale": [
           {
             "title": "Diese Tabletten : ces comprimés",
-            "rule": "Diese signifie ici ces : il s’agit d’un démonstratif, pas d’un possessif. Tablette devient Tabletten au pluriel. Dans cette consigne, diese Tabletten est ce qu’il faut prendre; diese garde la même forme au nominatif et à l’accusatif pluriels.",
+            "rule": "Diese signifie ces : ce mot montre une chose précise ; ce n’est pas un possessif. Tablette (comprimé) devient Tabletten au pluriel. Au pluriel, diese ne change pas, que le groupe soit sujet ou objet direct.",
             "examples": [
               [
                 "Nehmen Sie diese Tabletten.",
@@ -2510,7 +2490,7 @@
         "Choisir ses vêtements": [
           {
             "title": "Conseiller quoi emporter",
-            "rule": "Mitnehmen se sépare. Pour donner une consigne à un proche, utilise Nimm … mit. Eine warme Jacke est ici un groupe prêt à utiliser; la déclinaison complète des adjectifs n’est pas demandée.",
+            "rule": "Mitnehmen se sépare. Pour donner une consigne à une personne que tu tutoies, utilise Nimm … mit. Eine warme Jacke est un groupe prêt à utiliser ; tu n’as pas besoin d’apprendre ici toutes les terminaisons des adjectifs.",
             "examples": [
               [
                 "Nimm einen Regenschirm mit.",
@@ -2571,7 +2551,7 @@
         "Proposer une sortie": [
           {
             "title": "Ins pour une destination",
-            "rule": "Ins est la contraction de in das. Avec gehen, ces expressions indiquent le lieu où tu vas; apprends-les avec le nom neutre correspondant.",
+            "rule": "Ins est la contraction de in das. Avec gehen, ins Kino, ins Museum ou ins Konzert indiquent le lieu où tu vas ; apprends-les avec le nom neutre correspondant.",
             "examples": [
               [
                 "ins Kino · ins Museum · ins Konzert",
@@ -2612,7 +2592,7 @@
           },
           {
             "title": "Le lieu de départ : von zu Hause",
-            "rule": "Von zu Hause signifie depuis la maison. Garde l’expression zu Hause après von. Dans anrufen, an se place à la fin de la phrase.",
+            "rule": "Von zu Hause signifie depuis la maison. Garde l’expression zu Hause après von. Dans anrufen (appeler), an se place à la fin de la phrase.",
             "examples": [
               [
                 "Ich rufe von zu Hause an.",
@@ -2667,7 +2647,7 @@
         "À la poste et au guichet": [
           {
             "title": "S’inscrire et remplir un formulaire",
-            "rule": "Pour sich anmelden, ich utilise le pronom mich. Avec möchte, l’infinitif reste entier à la fin. Ausfüllen se sépare dans une consigne polie : aus vient à la fin.",
+            "rule": "sich anmelden signifie s’inscrire. Avec ich, sich devient mich : Ich möchte mich anmelden. Après möchte, l’infinitif reste entier à la fin. Ausfüllen (remplir) se sépare dans une consigne polie : aus vient à la fin.",
             "examples": [
               [
                 "Ich möchte mich anmelden.",

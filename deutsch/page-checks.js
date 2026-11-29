@@ -19,7 +19,7 @@ Woher ___ Sie?|sind|seid|bist|D’où êtes-vous ?|Avec Sie, sein donne sind : c
 >!Que demande Woher ?|l’origine|le lieu où l’on habite|le nom||Woher demande d’où l’on vient. Wo demande le lieu où l’on habite, Wie le nom.
 @H0
 =Habitez-vous à Paris ?|Wohnen Sie in Paris?|Wohnen in Paris Sie?|Wo wohnen Sie in Paris?||Sans mot interrogatif, le verbe vient en premier, avant Sie. Wo pose une autre question : où exactement.
->Nein, ich wohne ___ in Paris.|nicht|kein|nein|Non, je n’habite pas à Paris.|Nicht nie ici le lieu où l’on habite. Nein répond seulement non, et kein va devant un nom sans article.
+>Nein, ich wohne ___ in Paris.|nicht|kein|nein|Non, je n’habite pas à Paris.|Nicht rend la phrase négative (ne … pas). Nein répond seulement « non », et kein va devant un nom sans article.
 @H1
 Wie geht es ___?|Ihnen|Sie|Ihr|Comment allez-vous ?|La formule fixe utilise Ihnen. Sie et Ihr ne vont pas dans cette question.
 >?Quelle réponse convient à « Wie geht es Ihnen? » ?|Gut, danke.|Ich heiße Anna.|Aus Berlin.||Wie geht es Ihnen? demande comment on va. Les autres réponses donnent le nom ou l’origine.
@@ -120,7 +120,7 @@ Ich arbeite ___ Montag.|am|um|im|Je travaille lundi.|Pour un jour précis : am +
 >=Le rendez-vous est vendredi à quinze heures.|Der Termin ist am Freitag um fünfzehn Uhr.|Der Termin ist um Freitag am fünfzehn Uhr.|Der Termin ist im Freitag um fünfzehn Uhr.||am + jour, um + heure. Les autres phrases inversent ou remplacent ces petits mots.
 @H0
 =Je n’ai pas le temps.|Ich habe keine Zeit.|Ich habe nicht Zeit.|Ich habe kein Zeit.||Zeit est un nom féminin sans article : keine Zeit. Nicht ne nie pas un nom ici, et kein n’a pas la terminaison du féminin.
->=Je ne peux pas venir.|Ich kann nicht kommen.|Ich kann kein kommen.|Ich nicht kann kommen.||Nicht nie la possibilité de venir. Kein va seulement devant un nom, et kann doit rester en deuxième position.
+>=Je ne peux pas venir.|Ich kann nicht kommen.|Ich kann kein kommen.|Ich nicht kann kommen.||Nicht rend la phrase négative (ne … pas). Kein va seulement devant un nom, et kann doit rester en deuxième position.
 @H1
 Wir treffen ___ vor der Bibliothek.|uns|wir|unser|Nous nous retrouvons devant la bibliothèque.|Avec treffen, uns indique qu’on se retrouve ensemble. Wir est le sujet, unser un possessif.
 >=Je voudrais te voir.|Ich möchte dich treffen.|Ich möchte du treffen.|Ich möchte treffen dich.||Dich est l’objet de treffen, et treffen reste à l’infinitif à la fin. Du est la forme du sujet.
@@ -436,7 +436,7 @@ Meine Füße ___ weh.|tun|tut|tue|J’ai mal aux pieds.|Au pluriel : tun weh.
 >Ich ___ Tabletten gegen Husten.|brauche|braucht|brauchen|J’ai besoin de comprimés contre la toux.|Avec ich : brauche.
 @H0
 Nehmen Sie ___ Tabletten zweimal am Tag.|diese|dieser|dies|Prenez ces comprimés deux fois par jour.|Pluriel : diese Tabletten.
->!Dans « diese Tabletten », diese signifie :|ces|mes|vos||diese est un démonstratif, pas un possessif.
+>!Dans « diese Tabletten », diese signifie :|ces|mes|vos||diese montre une chose précise (ces) ; ce n’est pas un possessif.
 @P
 ?Dans quel mot entends-tu au ?|Bauch|Bein|Buch||Bauch contient au ; Bein contient ei, Buch un u long.
 #20 study-20-0
@@ -534,7 +534,7 @@ Ich lerne Deutsch, ___ ich spreche noch nicht gut.|aber|und|oder|J’apprends l�
 #24 Ordre des mots
 @R
 =Demain, je travaille.|Morgen arbeite ich.|Morgen ich arbeite.|Arbeite morgen ich.||Après Morgen, le verbe vient en deuxième position.
-=Quand le film commence-t-il ?|Wann beginnt der Film?|Wann der Film beginnt?|Beginnt wann der Film?||Question W : mot interrogatif, verbe, sujet.
+=Quand le film commence-t-il ?|Wann beginnt der Film?|Wann der Film beginnt?|Beginnt wann der Film?||Question avec mot en W- (wann, wo …) : mot interrogatif, verbe, sujet.
 >=Habites-tu à Berlin ?|Wohnst du in Berlin?|Wohnt du in Berlin?|Wo wohnst du in Berlin?||Question oui/non : le verbe en premier, puis du ; avec du, le verbe prend -st. Wo pose une autre question (où exactement).
 @P
 !Où faire une courte pause dans « Ich heiße Claire und komme aus Lyon » ?|avant und|après Ich|entre komme et aus||Une pause sépare deux informations, ici avant und.
@@ -566,9 +566,10 @@ Ich lerne Deutsch, ___ ich spreche noch nicht gut.|aber|und|oder|J’apprends l�
     return picked;
   }
   const inline=(lessonId,key)=>pages[lessonId+':'+key]?.inline||null;
-  function closing(lessonId,key,tasks){
+  function closing(lessonId,key,tasks,count){
     // Lesson 1 has six topic pages: a shorter selection keeps the first lesson within one session.
-    return [...varied(tasks.filter(q=>q.type!=='gap'),Number(lessonId)===1?5:8),...(pages[lessonId+':'+key]?.closing||[])];
+    // A given count comes from the topic practice, which keeps every block at about the same length.
+    return [...varied(tasks.filter(q=>q.type!=='gap'),count??(Number(lessonId)===1?5:8)),...(pages[lessonId+':'+key]?.closing||[])];
   }
   window.DE_A1_PAGE_CHECKS={pages,inline,closing,varied};
 })();
