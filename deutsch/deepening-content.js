@@ -2594,7 +2594,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Départs et arrivées",
-      "rule": "Les verbes **abfahren** et **ankommen** se séparent au présent : Der Zug fährt … **ab** ; er kommt … **an**. Wann demande l’heure. Pour une date : vom … bis zum … . Une heure de départ n’est pas une durée.",
+      "rule": "Les verbes **abfahren** (partir) et **ankommen** (arriver) se séparent au présent : Der Zug fährt … **ab** ; er kommt … **an**. Wann demande l’heure. Pour une date : vom … bis zum … . Une heure de départ n’est pas une durée.",
       "rows": [
         [
           "Der Zug fährt um |acht| Uhr ab.",
