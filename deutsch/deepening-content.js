@@ -2676,7 +2676,7 @@ window.DE_A1_STUDY_CONTENT = {
   "14": [
     {
       "title": "Décrire des symptômes",
-      "rule": "Avec les symptômes : **Ich habe + nom**. Avec un état : **Ich bin krank / müde** (= je suis malade / fatigué·e). Depuis hier = **seit gestern**, depuis deux jours = seit zwei Tagen. Pour la durée : Seit wann? ou Wie lange?",
+      "rule": "Avec les symptômes : **Ich habe + nom**. Avec un état : **Ich bin krank / müde** (= je suis malade / fatigué·e). Depuis hier = **seit gestern**, depuis deux jours = seit zwei Tagen. Pour la durée : Seit wann? (depuis quand ?) ou Wie lange? (combien de temps ?)",
       "rows": [
         [
           "Ich habe |Fieber|.",

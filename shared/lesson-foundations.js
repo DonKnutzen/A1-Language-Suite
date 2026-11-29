@@ -2220,7 +2220,7 @@
         "Décrire des symptômes": [
           {
             "title": "Depuis combien de temps ?",
-            "rule": "Une situation qui continue s’exprime avec seit et le présent. Seit demande le datif : au pluriel, Tage reçoit un n. Ne remplace pas cette durée par deux jours d’absence à venir.",
+            "rule": "Une situation qui continue s’exprime avec seit et le présent. Après seit, le nom prend la forme du datif : au pluriel, Tage reçoit un n (seit zwei Tagen). Sans seit, zwei Tage indique une durée à venir : Ich kann zwei Tage nicht kommen.",
             "examples": [
               [
                 "Ich bin seit zwei Tagen krank.",

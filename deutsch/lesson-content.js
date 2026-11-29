@@ -694,7 +694,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "h et voyelles",
-      "explanation": "Au début de haben et Hals, h est un souffle audible. Après une voyelle, comme dans weh, il sert souvent à indiquer une voyelle longue.",
+      "explanation": "Au début de haben et Hals, h est un souffle audible. Après une voyelle, comme dans weh (mal), il sert souvent à indiquer une voyelle longue.",
       "samples": [
         "haben",
         "weh"
