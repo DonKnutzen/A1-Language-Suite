@@ -2267,7 +2267,7 @@
         "Répondre à une invitation": [
           {
             "title": "Une obligation avec müssen",
-            "rule": "Müssen signifie devoir. Au singulier, le ü devient u : ich muss, du musst, er/sie muss ; au pluriel, le ü reste : wir müssen. Le deuxième verbe reste à l’infinitif à la fin. Une obligation de travailler peut expliquer une absence.",
+            "rule": "Müssen signifie devoir. Au singulier, le ü devient u (ich muss, du musst) ; au pluriel, il reste (wir müssen). Le deuxième verbe reste à l’infinitif à la fin. Une obligation de travailler peut expliquer une absence.",
             "examples": [
               [
                 "ich muss · du musst · er/sie muss",
@@ -2295,7 +2295,7 @@
           },
           {
             "title": "Une fin de message amicale",
-            "rule": "Bitte schreib mir et Ich freue mich auf … peuvent terminer ton message. Ces phrases ne remplacent pas les informations demandées dans la consigne.",
+            "rule": "Bitte schreib mir et Ich freue mich auf … terminent bien un message, mais ne remplacent pas les informations demandées dans la consigne.",
             "examples": [
               [
                 "Bitte schreib mir.",
