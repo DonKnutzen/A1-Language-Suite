@@ -179,8 +179,10 @@
         }).join('');
         if(notesHost)notesHost.append(...notes);const noteHtml=notesHost?.outerHTML||'';
         return {title:group.title,html:`<details class="grammar-detail grammar-merged"><summary>${esc(group.title)}</summary><div class="grammar-detail-body">${sections}${noteHtml}</div></details>`,parts:parts.map(part=>pages[part.index])};
-      }).filter(Boolean);
-      return [...merged,...pages.filter((_,i)=>!used.has(i))];
+      });
+      // A joined page takes the place of its first topic, so the lesson keeps its order.
+      const at=new Map(groups.map((group,g)=>[Math.min(...group.parts.map(part=>part.index)),merged[g]]));
+      return pages.flatMap((page,i)=>at.has(i)?(at.get(i)?[at.get(i)]:[]):used.has(i)?[]:[page]);
     }
     function remember(mode='overview'){
       p.resume={step:activeStep,grammarIndex,audioPage,mode,topicTitle:activeStep==='grammar'?grammarPages[grammarIndex]?.title:null,practiceKey:activeStep==='grammar'?grammarPracticeKey(grammarIndex)||null:null};

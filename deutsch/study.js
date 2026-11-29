@@ -278,11 +278,19 @@
     return `<div class="lesson-deepening">${result.innerHTML}</div>`;
   }
   // Lesson 1 shows its six topics on three pages: two related topics share a page and its practice.
+  // Indices are the topic pages in their usual order; a joined page stays where its first topic was.
   const pageGroups={
     1:[
       {title:'Se présenter et poser des questions',parts:[{index:0,label:'Dire qui on est'},{index:1,label:'Poser des questions'}]},
       {title:'Pronoms et verbe sein',parts:[{index:2,label:'Les pronoms'},{index:3,label:'Le verbe sein'}]},
       {title:'Le présent des verbes',parts:[{index:4,label:'Verbes réguliers'},{index:5,label:'heißen et sprechen'}]}
+    ],
+    // Lessons 4 and 5 had four pages, two of them very short: these share one page, so each lesson has three.
+    4:[
+      {title:'L’heure et les jours',parts:[{index:0,label:'Lire et dire l’heure'},{index:1,label:'Jours de la semaine'}]}
+    ],
+    5:[
+      {title:'Possessifs et verbe haben',parts:[{index:2,label:'Possessifs utiles'},{index:3,label:'haben – conjugaison'}]}
     ]
   };
   window.DE_A1_STUDY={pageGroups,configure,content,unitTasks,lessonExercises,assessmentTasks,refreshSession,grammarHtml,ruleHtml,studyExamples,compactPage};
