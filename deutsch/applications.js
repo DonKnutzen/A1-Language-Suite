@@ -73,7 +73,7 @@ window.DE_A1_APPLICATIONS = {
     "hints": [
       [
         "Wie schreibt man das?",
-        "Comment cela s’écrit-il ?"
+        "Comment on écrit ça ?"
       ],
       [
         "Können Sie das bitte buchstabieren?",

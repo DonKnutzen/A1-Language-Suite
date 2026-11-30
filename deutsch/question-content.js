@@ -29,11 +29,11 @@ ___|Welche Sprachen sprechen Sie?|Welche Sprachen Sie sprechen?|Welche Sprachen 
 Wie ___ es Ihnen?|geht|gehen|gehst|Comment allez-vous ?
 ___|Woher kommen Sie?|Woher Sie kommen?|Woher kommt Sie?|Pose une question neutre : D’où venez-vous ?
 #2.0
-Müller schreibt man ___ Umlaut.|mit|ohne|für|Müller s’écrit avec un tréma.
-Mueller schreibt man ___ Umlaut.|ohne|mit|für|Mueller s’écrit sans tréma.
-Anna-Maria schreibt man mit ___.|Bindestrich|Doppel-s|Eszett|Anna-Maria s’écrit avec un trait d’union.
-Weiß schreibt man mit ___.|Eszett|Doppel-s|Bindestrich|Weiß s’écrit avec un ß.
-Meier schreibt man ___ Doppel-s.|ohne|mit|für|Meier s’écrit sans double s.
+Müller schreibt man ___ Umlaut.|mit|ohne|für|On écrit Müller avec un tréma.
+Mueller schreibt man ___ Umlaut.|ohne|mit|für|On écrit Mueller sans tréma.
+Anna-Maria schreibt man mit ___.|Bindestrich|Doppel-s|Eszett|On écrit Anna-Maria avec un trait d’union.
+Weiß schreibt man mit ___.|Eszett|Doppel-s|Bindestrich|On écrit Weiß avec un ß.
+Meier schreibt man ___ Doppel-s.|ohne|mit|für|On écrit Meier sans double s.
 Anna: Bitte mit ___.|Doppel-n|Doppel-s|Doppel-m|Précise la consonne doublée dans Anna.
 #2.1
 Kannst du den Namen ___?|buchstabieren|buchstabierst|buchstabiert|Peux-tu épeler le nom ?
@@ -783,7 +783,7 @@ G|Vielen Dank und viele ___!|Grüße|Merci beaucoup et amitiés !|salutation-fin
   remask(23,0,2,'Ich brauche |einen| Umschlag.',['ein','eine']);
   remask(23,0,3,'Ich brauche |einen| Ausweis.',['ein','eine']);
   // Previously absent prerequisites are explicitly taught before they are tested.
-  content[2][0].extra.push(['Anna schreibt man mit Doppel-n.','Anna s’écrit avec deux n.']);
+  content[2][0].extra.push(['Anna schreibt man mit Doppel-n.','On écrit Anna avec deux n.']);
   content[7][0].rule+=' **Wie viele Äpfel?** demande un nombre de pommes ; **Wie viel kostet …?** demande un prix. Une bouteille = eine Flasche, deux bouteilles = zwei Flaschen.';
   content[7][0].extra.push(['zwei Flaschen Wasser','deux bouteilles d’eau']);
   content[11][1].extra.push(['Können Sie das Wort erklären?','Pouvez-vous expliquer le mot ?'],['Du liest ein Buch.','Tu lis un livre.']);

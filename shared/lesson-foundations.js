@@ -1524,15 +1524,15 @@
         "Lettres et signes": [
           {
             "title": "man = « on »",
-            "rule": "man veut dire « on » ; le verbe prend la forme de er / sie : man schreibt (on écrit). Dans Anna schreibt man mit Doppel-n, Anna n’écrit pas : c’est le nom qu’on écrit. Mot à mot : « Anna, on l’écrit avec deux n » = Anna s’écrit avec deux n. Attention : man ≠ der Mann (l’homme).",
+            "rule": "man = « on ». Wie schreibt man das? = Comment on écrit ça ? Anna schreibt man mit Doppel-n = On écrit Anna avec deux n. C’est la même idée qu’en français ; l’allemand commence simplement par Anna. Ne confonds pas avec der Mann (l’homme).",
             "examples": [
               [
                 "Wie schreibt man das?",
-                "Comment ça s’écrit ? (mot à mot : comment écrit-on cela ?)"
+                "Comment on écrit ça ?"
               ],
               [
                 "Anna schreibt man mit Doppel-n.",
-                "Anna s’écrit avec deux n. (mot à mot : Anna, on l’écrit avec deux n)"
+                "On écrit Anna avec deux n."
               ]
             ]
           },

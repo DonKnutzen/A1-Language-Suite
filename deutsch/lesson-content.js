@@ -59,11 +59,11 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Épeler et demander de répéter",
-      "explanation": "Pour demander l’orthographe, utilise « Wie schreibt man das? » (man = « on » : mot à mot « Comment écrit-on cela ? »). Pour faire épeler ou répéter poliment : « Können Sie das bitte buchstabieren? » ou « Wie bitte? ». Dans « Wie ist Ihr Familienname? », Ihr est le déterminant possessif de la forme de politesse Sie : il signifie « votre » et prend une majuscule. En minuscule, ihr peut être le pronom personnel « vous » adressé familièrement à plusieurs personnes, par exemple « Ihr seid … ».",
+      "explanation": "Pour demander l’orthographe, utilise « Wie schreibt man das? » (man = « on » : « Comment on écrit ça ? »). Pour faire épeler ou répéter poliment : « Können Sie das bitte buchstabieren? » ou « Wie bitte? ». Dans « Wie ist Ihr Familienname? », Ihr est le déterminant possessif de la forme de politesse Sie : il signifie « votre » et prend une majuscule. En minuscule, ihr peut être le pronom personnel « vous » adressé familièrement à plusieurs personnes, par exemple « Ihr seid … ».",
       "examples": [
         [
           "Wie schreibt man das?",
-          "Comment ça s’écrit ?"
+          "Comment on écrit ça ?"
         ]
       ]
     },

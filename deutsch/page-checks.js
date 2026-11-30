@@ -57,8 +57,8 @@ Paul ___ Englisch und Deutsch.|spricht|sprecht|sprechst|Paul parle anglais et al
 =Mon prénom est Lena.|Mein Vorname ist Lena.|Mein Familienname ist Lena.|Meine Vorname ist Lena.||Vorname = prénom ; der Vorname est masculin : mein Vorname. Familienname désigne le nom de famille.
 >?Un nom s’écrit Schröder. Comment préciser le ö ?|mit Umlaut|ohne Umlaut|mit Eszett||ö porte un Umlaut : on dit mit Umlaut. Ohne Umlaut dirait le contraire, et Eszett désigne ß.
 @H0
-Anna schreibt ___ mit Doppel-n.|man|Mann|mein|Anna s’écrit avec deux n.|Man signifie on. Mann veut dire homme, et mein est un possessif.
->Das schreibt man mit ___ Punkt.|einem|ein|eine|Cela s’écrit avec un point.|Après mit (avec), ein devient einem : mit einem Punkt = avec un point. Retiens ce groupe tel quel.
+Anna schreibt ___ mit Doppel-n.|man|Mann|mein|On écrit Anna avec deux n.|man = on : « On écrit Anna avec deux n ». der Mann = l’homme ; mein = mon.
+>Das schreibt man mit ___ Punkt.|einem|ein|eine|On écrit ça avec un point.|Après mit (avec), ein devient einem : mit einem Punkt = avec un point. Retiens ce groupe tel quel.
 @P
 ?Quelle lettre se nomme « faou » ?|V|W|F||En allemand, v se nomme « faou » et w « vé ». F se nomme « eff ».
 #2 study-2-1

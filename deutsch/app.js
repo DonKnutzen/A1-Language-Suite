@@ -92,7 +92,7 @@ const lessons = [
       ],
       [
         "Wie schreibt man das?",
-        "Comment ça s’écrit ?"
+        "Comment on écrit ça ?"
       ],
       [
         "Können Sie das bitte buchstabieren?",
