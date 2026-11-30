@@ -1471,7 +1471,7 @@
           },
           {
             "title": "Vous : Sie ou Ihnen ?",
-            "rule": "Dans Wie geht es Ihnen?, Ihnen = vous (politesse). Apprends cette question comme un bloc.",
+            "rule": "Wie geht es Ihnen? = Comment allez-vous ? (mot à mot « Comment ça va pour vous ? »). Ihnen est une forme de Sie (vous, politesse) ; avec un ami, on dit Wie geht es dir? ou simplement Wie geht’s?. Apprends ces questions comme des blocs.",
             "examples": [
               [
                 "Wie geht es Ihnen? — Gut, danke.",
@@ -1523,13 +1523,23 @@
       "topics": {
         "Lettres et signes": [
           {
-            "title": "Man et mit einem Punkt",
-            "rule": "Le mot man (en minuscule dans la phrase) signifie « on » ; ce n’est pas Mann (= homme). Après mit (avec), l’article prend la forme du datif : ein Punkt devient einem Punkt. Apprends mit einem Punkt comme un groupe ; mit Umlaut et mit Bindestrich sont des indications courtes, sans article.",
+            "title": "man = « on »",
+            "rule": "man veut dire « on » ; le verbe prend la forme de er / sie : man schreibt (on écrit). Dans Anna schreibt man mit Doppel-n, Anna n’écrit pas : c’est le nom qu’on écrit. Mot à mot : « Anna, on l’écrit avec deux n » = Anna s’écrit avec deux n. Attention : man ≠ der Mann (l’homme).",
             "examples": [
               [
-                "Anna schreibt man mit Doppel-n.",
-                "Anna s’écrit avec deux n."
+                "Wie schreibt man das?",
+                "Comment ça s’écrit ? (mot à mot : comment écrit-on cela ?)"
               ],
+              [
+                "Anna schreibt man mit Doppel-n.",
+                "Anna s’écrit avec deux n. (mot à mot : Anna, on l’écrit avec deux n)"
+              ]
+            ]
+          },
+          {
+            "title": "mit einem Punkt",
+            "rule": "Après mit (avec), ein devient einem : mit einem Punkt. Apprends ce groupe tel quel ; la règle viendra plus tard.",
+            "examples": [
               [
                 "mit einem Punkt",
                 "avec un point"
@@ -1540,11 +1550,11 @@
         "Faire épeler et répéter": [
           {
             "title": "Den Namen : article et terminaison",
-            "rule": "Den est ici l’article défini (le) à l’accusatif, la forme de l’objet direct ; ce n’est pas un possessif. Den Namen désigne ce qu’on écrit ou épelle. Der Name devient den Namen; ce nom prend aussi -n. Retenir ce groupe suffit ici. Mein Name (= mon nom) et Ihr Name (= votre nom, politesse) contiennent, eux, un possessif.",
+            "rule": "der Name = le nom. Quand le nom est ce qu’on épelle ou écrit (l’objet du verbe), der devient den, et Name prend un -n : den Namen. Les deux veulent dire « le nom » ; seule la place dans la phrase change. Retiens simplement le groupe den Namen ; cette règle (l’accusatif) sera expliquée plus tard.",
             "examples": [
               [
                 "der Name → den Namen",
-                "le nom → le nom (objet direct)"
+                "le nom (sujet) → le nom (ce qu’on épelle ou écrit)"
               ],
               [
                 "Ich kann den Namen buchstabieren.",
@@ -1593,11 +1603,11 @@
             "examples": [
               [
                 "der dritte April → am dritten April",
-                "le trois avril → le trois avril (dans une phrase avec am)"
+                "le 3 avril (seul) → le 3 avril (dans une phrase : am = « le »)"
               ],
               [
                 "der siebzehnte April → am siebzehnten April",
-                "le dix-sept avril → le dix-sept avril (avec am)"
+                "le 17 avril (seul) → le 17 avril (dans une phrase avec am)"
               ],
               [
                 "neunzehnhundertsechsundneunzig",
@@ -1715,7 +1725,7 @@
         "Présenter sa famille": [
           {
             "title": "Dire avec ma femme",
-            "rule": "Après mit (avec), le groupe prend la forme du datif. Avec un nom féminin comme Frau (femme), meine devient meiner : mit meiner Frau. Apprends la préposition et le groupe ensemble; ce n’est pas la règle de l’accusatif après haben.",
+            "rule": "Après mit (avec), les petits mots devant le nom changent de forme (c’est le datif). Avec un nom féminin comme Frau (femme), meine devient meiner : mit meiner Frau = avec ma femme. Pour l’instant, apprends le groupe entier ; pas besoin de connaître toute la règle.",
             "examples": [
               [
                 "Ich wohne mit meiner Frau in Bonn.",

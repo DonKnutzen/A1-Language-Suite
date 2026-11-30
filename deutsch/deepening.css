@@ -180,13 +180,6 @@
 #lessonGrammarPage.deepening-tidy .grammar-detail-body h4.deepening-notes-title{font-size:.72rem;letter-spacing:.07em}
 #lessonGrammarPage.deepening-tidy .grammar-detail-body h4.deepening-notes-title::before{display:none}
 
-/* "Mots utiles": folded by default, opened with one tap; same quiet label as the other sub-headings */
-#lessonGrammarPage.deepening-tidy details.deepening-words{padding:0;margin:var(--tidy-gap) 0 0;border-top:1px solid var(--line)}
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:10px 0;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;list-style:none}
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary::-webkit-details-marker{display:none}
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary::after{content:'▸';margin-left:auto;font-size:1rem;transition:transform .15s}
-#lessonGrammarPage.deepening-tidy details.deepening-words[open]>summary::after{transform:rotate(90deg)}
-
 /* ===== Card layout (2026-11-29): every block of a topic page is one card with the same title,
    like the French course: rule card(s) → "Bon à savoir" → pronunciation → words → practice. ===== */
 #lessonGrammarPage.deepening-tidy .grammar-detail-body{gap:14px}
@@ -194,17 +187,17 @@
 #lessonGrammarPage.deepening-tidy .deepening-notes,
 #lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes,
 #lessonGrammarPage.deepening-tidy .pronunciation-panel,
-#lessonGrammarPage.deepening-tidy details.deepening-words,
+#lessonGrammarPage.deepening-tidy .deepening-words,
 #lessonGrammarPage.deepening-tidy>.deepening-practice{display:grid;gap:12px;margin:0;padding:16px;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:14px;background:var(--tidy-soft)}
 #lessonGrammarPage.deepening-tidy .lesson-pronunciation-bonus,
-#lessonGrammarPage.deepening-tidy details.deepening-words,
+#lessonGrammarPage.deepening-tidy .deepening-words,
 #lessonGrammarPage.deepening-tidy>.deepening-practice{margin-top:14px}
 /* One card title style everywhere */
 #lessonGrammarPage.deepening-tidy .grammar-subtopic>.grammar-subtopic-title,
 #lessonGrammarPage.deepening-tidy .grammar-detail-body h4.deepening-notes-title,
 #lessonGrammarPage.deepening-tidy .deepening-notes-title,
 #lessonGrammarPage.deepening-tidy .pronunciation-panel .lesson-content-heading,
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary,
+#lessonGrammarPage.deepening-tidy .deepening-words>.deepening-words-title,
 #lessonGrammarPage.deepening-tidy>.deepening-practice>.between strong{display:flex;align-items:center;gap:10px;margin:0;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:1.02rem;line-height:1.35;font-weight:800;letter-spacing:0;text-transform:none;color:var(--ink)}
 #lessonGrammarPage.deepening-tidy .grammar-subtopic>.grammar-subtopic-title::before,
 #lessonGrammarPage.deepening-tidy .deepening-notes-title::before,
@@ -232,11 +225,6 @@
 #lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .lesson-foundation-rule p{font-size:.95rem;line-height:1.55}
 #lessonGrammarPage.deepening-tidy .deepening-notes .lesson-foundation-example,
 #lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes .lesson-foundation-example{padding:8px 0;border-top:0}
-/* Words: the summary is the card title, the arrow sits right */
-#lessonGrammarPage.deepening-tidy details.deepening-words{gap:0}
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary{min-height:0;border-bottom:0;padding:0}
-#lessonGrammarPage.deepening-tidy details.deepening-words[open]>summary{padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
-#lessonGrammarPage.deepening-tidy details.deepening-words>summary::before{content:'';display:block;flex:none;width:4px;height:18px;border-radius:4px;background:var(--accent)}
 /* Practice: same card, the title row keeps the exercise count on the right */
 #lessonGrammarPage.deepening-tidy>.deepening-practice>.between{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:0 0 10px;border-bottom:1px solid var(--line)}
 #lessonGrammarPage.deepening-tidy>.deepening-practice>.between strong{padding:0;border:0}
@@ -246,7 +234,7 @@
   #lessonGrammarPage.deepening-tidy .deepening-notes,
   #lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes,
   #lessonGrammarPage.deepening-tidy .pronunciation-panel,
-  #lessonGrammarPage.deepening-tidy details.deepening-words,
+  #lessonGrammarPage.deepening-tidy .deepening-words,
   #lessonGrammarPage.deepening-tidy>.deepening-practice{padding:14px 12px}
 }
 
@@ -266,11 +254,11 @@
   #lessonGrammarPage.deepening-tidy .deepening-notes,
   #lessonGrammarPage.deepening-tidy .grammar-merged .deepening-notes,
   #lessonGrammarPage.deepening-tidy .pronunciation-panel,
-  #lessonGrammarPage.deepening-tidy details.deepening-words,
+  #lessonGrammarPage.deepening-tidy .deepening-words,
   #lessonGrammarPage.deepening-tidy>.deepening-practice{padding:12px 11px;gap:10px}
   #lessonGrammarPage.deepening-tidy .grammar-detail-body{gap:12px}
   #lessonGrammarPage.deepening-tidy .lesson-pronunciation-bonus,
-  #lessonGrammarPage.deepening-tidy details.deepening-words,
+  #lessonGrammarPage.deepening-tidy .deepening-words,
   #lessonGrammarPage.deepening-tidy>.deepening-practice{margin-top:12px}
   #lessonGrammarPage.deepening-tidy .grammar-subtopic p,
   #lessonGrammarPage.deepening-tidy .grammar-merged .grammar-detail-body p,
@@ -284,3 +272,29 @@
 }
 /* Narrow phones: row labels such as "négation" fit their column instead of running under the next cell. */
 @media(max-width:420px){#lessonGrammarPage.deepening-tidy .study-matrix tbody th{font-size:.8rem}}
+
+/* "Mots utiles" (2026-11-30): always open, never folded. A compact grid of word chips — word + speaker on
+   one line, the meaning right under it — so many words fit in little space and stay readable. */
+.deepening-words{display:grid;gap:10px;margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--tidy-soft,var(--panel))}
+.deepening-words>.deepening-words-title{display:flex;align-items:center;gap:10px;margin:0;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:1.02rem;line-height:1.35;font-weight:800;letter-spacing:0;text-transform:none;color:var(--ink)}
+.deepening-words>.deepening-words-title::before,
+#lessonGrammarPage.deepening-tidy .deepening-block.deepening-words>h4.deepening-words-title::before{content:'';display:block;flex:none;width:4px;height:18px;border-radius:4px;background:var(--accent)}
+.deepening-words>p{display:none}
+#lessonGrammarPage.deepening-tidy .deepening-words dl,
+.lesson-step-content .deepening-words dl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0;padding:0;border:0;border-radius:0;background:none}
+#lessonGrammarPage.deepening-tidy .deepening-words dl>div,
+.lesson-step-content .deepening-words dl>div{display:block;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel,transparent)}
+#lessonGrammarPage.deepening-tidy .deepening-words dl>div:nth-child(n),
+.lesson-step-content .deepening-words dl>div:nth-child(n){border-top:1px solid var(--line)}
+#lessonGrammarPage.deepening-tidy .deepening-words dt,
+.lesson-step-content .deepening-words dt{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;font-size:.95rem;font-weight:700;line-height:1.3;color:var(--ink)}
+.deepening-words dt>span{min-width:0;overflow-wrap:anywhere}
+#lessonGrammarPage.deepening-tidy .deepening-words dd,
+.lesson-step-content .deepening-words dd{display:block;min-height:0;margin:2px 0 0;font-size:.84rem;line-height:1.3;color:var(--muted)}
+#lessonGrammarPage.deepening-tidy .deepening-words .lesson-vocabulary-audio,
+.lesson-step-content .deepening-words .lesson-vocabulary-audio{width:26px;height:26px;min-width:26px;min-height:26px}
+@media(max-width:420px){
+  #lessonGrammarPage.deepening-tidy .deepening-words dl,
+  .lesson-step-content .deepening-words dl{grid-template-columns:1fr 1fr}
+  .deepening-words{padding:12px 10px}
+}

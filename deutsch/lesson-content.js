@@ -59,7 +59,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Épeler et demander de répéter",
-      "explanation": "Pour demander l’orthographe, utilise « Wie schreibt man das? ». Pour faire épeler ou répéter poliment : « Können Sie das bitte buchstabieren? » ou « Wie bitte? ». Dans « Wie ist Ihr Familienname? », Ihr est le déterminant possessif de la forme de politesse Sie : il signifie « votre » et prend une majuscule. En minuscule, ihr peut être le pronom personnel « vous » adressé familièrement à plusieurs personnes, par exemple « Ihr seid … ».",
+      "explanation": "Pour demander l’orthographe, utilise « Wie schreibt man das? » (man = « on » : mot à mot « Comment écrit-on cela ? »). Pour faire épeler ou répéter poliment : « Können Sie das bitte buchstabieren? » ou « Wie bitte? ». Dans « Wie ist Ihr Familienname? », Ihr est le déterminant possessif de la forme de politesse Sie : il signifie « votre » et prend une majuscule. En minuscule, ihr peut être le pronom personnel « vous » adressé familièrement à plusieurs personnes, par exemple « Ihr seid … ».",
       "examples": [
         [
           "Wie schreibt man das?",
@@ -955,7 +955,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "au et ei",
-      "explanation": "Au combine a et ou dans Bauch ; ei ressemble à « aï » dans Bein. Écoute la différence et garde une seule syllabe dans chaque mot.",
+      "explanation": "Le groupe au se prononce « aou », d’un seul coup, dans Bauch (ventre) ; ei se prononce « aï » dans Bein (jambe). Écoute la différence et garde une seule syllabe dans chaque mot.",
       "samples": [
         "Bauch",
         "Bein"

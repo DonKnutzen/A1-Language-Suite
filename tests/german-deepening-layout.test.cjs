@@ -35,8 +35,8 @@ test('all 51 pages (lessons 1, 4 and 5 on three; 8, 10, 20 and 24 on two) keep t
     assert.equal(count,Object.keys(f.w.A1LessonVocabularyPlan.de[lesson.id].titles).length);
     for(let i=0;i<count;i++){
       f.view.querySelector(`[data-grammar-progress="${i}"]`).click();const root=f.view.querySelector('#lessonGrammarPage');
-      assert(root.querySelector('h3'));assert(!root.querySelector('details:not(.deepening-words)'),'only the extra word list is folded');
-      for(const list of root.querySelectorAll('[data-vocabulary-stage]')){assert.equal(list.tagName,'DETAILS');assert(!list.open,'extra words start folded');assert.match(list.querySelector(':scope>summary')?.textContent,/^Mots utiles \(\d+\)$/);assert(list.querySelector('dt'));}
+      assert(root.querySelector('h3'));assert(!root.querySelector('details'),'nothing on a topic page is folded');
+      for(const list of root.querySelectorAll('[data-vocabulary-stage]')){assert.equal(list.tagName,'SECTION','the words stay open, without a fold');assert(!list.querySelector('summary'));assert.equal(list.querySelector(':scope>h4')?.textContent,'Mots utiles');assert(list.querySelector('dt'));}
       if(i<2)assert(root.querySelector('#topicPracticeStart'));
     }
   }

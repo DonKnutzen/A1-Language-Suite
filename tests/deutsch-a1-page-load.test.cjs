@@ -27,12 +27,12 @@ function visible(node,page){
  }
  return true;
 }
-// Words a learner reads before the practice starts.
+// Words a learner reads before the practice starts. The open "Mots utiles" grid is a glossary to look up, not text to read.
 function measure(page,w){
  const start=page.querySelector('#topicPracticeStart');
  const before=el=>!start||!!(el.compareDocumentPosition(start)&w.Node.DOCUMENT_POSITION_FOLLOWING);
  const walker=w.document.createTreeWalker(page,w.NodeFilter.SHOW_TEXT);let words=0,n;
- while((n=walker.nextNode())){if(!before(n))break;if(visible(n,page)&&!n.parentElement.closest('button'))words+=countWords(n.textContent);}
+ while((n=walker.nextNode())){if(!before(n))break;if(visible(n,page)&&!n.parentElement.closest('button,.deepening-words'))words+=countWords(n.textContent);}
  const open=sel=>[...page.querySelectorAll(sel)].filter(el=>visible(el,page)&&before(el));
  return {words,tables:open('table').length,examples:open('.phrase-row,.lesson-foundation-example,.pronoun-example').filter(el=>!el.closest('.deepening-vocabulary')).length};
 }
@@ -43,7 +43,7 @@ test('every German deepening topic is one open page that ends in one practice bl
   for(let topic=1;;topic++){
    const page=view.querySelector('#lessonGrammarPage');w.DE_A1_DEEPENING_TIDY.tidy(page);
    const where=`L${id} T${topic}`;pages++;lessons.add(id);
-   if(page.querySelector('details:not(.deepening-words)'))problems.push(`${where}: folded block`);
+   if(page.querySelector('details'))problems.push(`${where}: folded block`);
    if(page.querySelector('.page-check'))problems.push(`${where}: short check inside the page`);
    if(page.querySelector('[hidden]:not(.exercise-start-btn)')||view.querySelector('#nextGrammarPart,#previousGrammarPart'))problems.push(`${where}: hidden sub-page`);
    if(page.querySelector('.deepening-reference'))problems.push(`${where}: reference box`);

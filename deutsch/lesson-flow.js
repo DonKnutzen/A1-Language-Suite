@@ -188,23 +188,24 @@
       const at=new Map(groups.map((group,g)=>[Math.min(...group.parts.map(part=>part.index)),merged[g]]));
       return pages.flatMap((page,i)=>at.has(i)?(at.get(i)?[at.get(i)]:[]):used.has(i)?[]:[page]);
     }
-    // Under the listening quiz: one fold for the words of the lesson. The extra words for the quiz are its last
-    // block instead of a second fold above it, and a word is listed only once.
+    // Under the listening quiz: the words the quiz uses stay open as "Mots utiles" (no fold), then the
+    // reference list of the lesson; a word is listed only once.
     function listenWordLists(){
       const F=window.A1LessonFoundations;if(!F)return '';
       const holder=document.createElement('div');holder.innerHTML=F.vocabularyHtml('de',l.id,l.phrases)||'';
       const overview=holder.querySelector('details.lesson-extra-vocabulary');
-      if(!overview)return F.preparationHtml('de',l.id,'listen',{collapsed:true})+holder.innerHTML;
       const box=document.createElement('div');box.innerHTML=F.preparationHtml('de',l.id,'listen')||'';
       const extra=box.querySelector('[data-vocabulary-stage]');
-      if(extra){
+      if(!extra)return holder.innerHTML;
+      extra.classList.add('deepening-words');
+      const heading=extra.querySelector(':scope>h4');if(heading){heading.textContent='Mots utiles';heading.className='deepening-words-title';}
+      if(overview){
         const word=row=>row.querySelector('dt')?.textContent.trim();
         const quiz=new Set([...extra.querySelectorAll('dl>div')].map(word));
         overview.querySelectorAll(':scope>dl>div').forEach(row=>{if(quiz.has(word(row)))row.remove();});
         if(!overview.querySelector(':scope>dl>div'))overview.querySelector(':scope>dl')?.remove();
-        overview.append(extra);
       }
-      return holder.innerHTML;
+      return extra.outerHTML+holder.innerHTML;
     }
     // A joined page already gathered the notes of its parts; its own title never adds them a second time.
     function topicNotesKey(page){return page.parts?null:page.title;}

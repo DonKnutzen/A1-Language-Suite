@@ -58,7 +58,7 @@ Paul ___ Englisch und Deutsch.|spricht|sprecht|sprechst|Paul parle anglais et al
 >?Un nom s’écrit Schröder. Comment préciser le ö ?|mit Umlaut|ohne Umlaut|mit Eszett||ö porte un Umlaut : on dit mit Umlaut. Ohne Umlaut dirait le contraire, et Eszett désigne ß.
 @H0
 Anna schreibt ___ mit Doppel-n.|man|Mann|mein|Anna s’écrit avec deux n.|Man signifie on. Mann veut dire homme, et mein est un possessif.
->Das schreibt man mit ___ Punkt.|einem|ein|eine|Cela s’écrit avec un point.|Après mit, ein Punkt devient einem Punkt. Ein et eine ne prennent pas la forme du datif.
+>Das schreibt man mit ___ Punkt.|einem|ein|eine|Cela s’écrit avec un point.|Après mit (avec), ein devient einem : mit einem Punkt = avec un point. Retiens ce groupe tel quel.
 @P
 ?Quelle lettre se nomme « faou » ?|V|W|F||En allemand, v se nomme « faou » et w « vé ». F se nomme « eff ».
 #2 study-2-1

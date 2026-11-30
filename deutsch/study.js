@@ -56,9 +56,8 @@
       }
       section.querySelector(':scope>summary,:scope>h4')?.remove();
       section.querySelectorAll(':scope>p').forEach(p=>p.remove());
-      // Extra words are a reference, not the lesson itself: folded by default so the
-      // page stays calm; the summary shows how many words are inside.
-      const block=foldBlock(section,'Mots utiles',section.querySelectorAll('dl>div').length);
+      // The words of the exercises stay open (no fold) in a compact multi-column list.
+      const block=wordsBlock(section,'Mots utiles');
       // The words stay right above the exercises that use them.
       if(practice)practice.before(block);
     }
@@ -85,13 +84,14 @@
       notes.insertAdjacentHTML('afterbegin','<h4 class="deepening-notes-title">Bon à savoir</h4>');
     }
   }
-  // The word list as a closed fold-out (same classes and attributes).
-  function foldBlock(node,title,count){
-    const details=document.createElement('details');
-    for(const {name,value} of node.attributes)details.setAttribute(name,value);
-    details.classList.add('deepening-block','deepening-words');
-    const summary=document.createElement('summary');summary.textContent=count?`${title} (${count})`:title;
-    details.append(summary,...node.childNodes);node.replaceWith(details);return details;
+  // The word list as an always open card (same classes and attributes, no fold-out).
+  function wordsBlock(node,title){
+    const section=document.createElement('section');
+    for(const {name,value} of node.attributes)section.setAttribute(name,value);
+    section.classList.remove('is-collapsed');
+    section.classList.add('deepening-block','deepening-words');
+    const heading=document.createElement('h4');heading.className='deepening-words-title';heading.textContent=title;
+    section.append(heading,...node.childNodes);node.replaceWith(section);return section;
   }
   // A titled, always open block in place of a fold-out (same classes and attributes).
   function openBlock(node,title){
