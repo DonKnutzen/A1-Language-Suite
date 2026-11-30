@@ -138,12 +138,8 @@ function renderHome(){
 
       <button class="primary-btn home-continue-btn" id="continueLesson"><span>${allDone?'Weiter üben':'Fortsetzen'}</span><span class="home-continue-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
     </section>
-    ${A1DailyReview.html(state,{lang:A1Profile.getUiLang()==='en'?'en':'de',available:completed.length>0||FR_A1_REVIEW.pending(state).length>0,mistakes:FR_A1_REVIEW.pending(state).length})}
-    ${A1WritingExam.homeHtml(state,{course:'francais-a2',lessons,lang:A1Profile.getUiLang()==='en'?'en':'de'})}
-    <section class="card recap-entry-card">
-      <div class="between"><div><h2>Gelerntes auf einen Blick</h2><p class="muted">${completed.length} abgeschlossene Lektion${completed.length===1?'':'en'} · Regeln, Vokabeln und Sätze</p></div></div>
-      <button class="secondary-btn" id="openRecap" ${completed.length?'':'disabled'}>Übersicht öffnen</button>
-    </section>
+    ${A1DailyReview.html(state,{lang:A1Profile.getUiLang()==='en'?'en':'de',available:completed.length>0||FR_A1_REVIEW.pending(state).length>0,mistakes:FR_A1_REVIEW.pending(state).length,recap:completed.length})}
+    ${A1WritingExam.isUnlocked(state,lessons)?A1WritingExam.homeHtml(state,{course:'francais-a2',lessons,lang:A1Profile.getUiLang()==='en'?'en':'de'}):''}
     <section class="card course-progress-card" data-streak-anchor>
       <h2>Dein Baum</h2>
       <p class="course-progress-caption oak-explanation">Wächst mit jeder abgeschlossenen Lektion.</p>
@@ -152,7 +148,7 @@ function renderHome(){
     </section>
 `;
   document.getElementById('continueLesson').onclick=()=>renderLesson(next.id);
-  document.getElementById('openRecap')?.addEventListener('click',()=>setRoute('recap'));
+  document.getElementById('homeRecap')?.addEventListener('click',()=>setRoute('recap'));
   const openReview=initialMode=>{stopHomeMotion();FR_A1_REVIEW.render({view,lessons,state,save,onBack:renderHome,speak,grammarHtml:lessonGrammarHtml,initialMode});};
   document.getElementById('homeReview')?.addEventListener('click',()=>openReview(completed.length?'mixed':'mistakes'));
   document.getElementById('homeMistakes')?.addEventListener('click',()=>openReview('mistakes'));

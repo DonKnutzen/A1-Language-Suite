@@ -1830,12 +1830,8 @@ function renderHome(){
 
       <button class="primary-btn home-continue-btn" id="continueLesson"><span>${allDone?'Continuer à pratiquer':'Continuer'}</span><span class="home-continue-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
     </section>
-    ${A1DailyReview.html(state,{lang:A1Profile.getUiLang()==='en'?'en':'fr',available:completed.length>0||DE_A1_REVIEW.pending(state).length>0,mistakes:DE_A1_REVIEW.pending(state).length})}
-    ${A1WritingExam.homeHtml(state,{course:'deutsch-a1',lessons,lang:A1Profile.getUiLang()==='en'?'en':'fr'})}
-    <section class="card recap-entry-card">
-      <div class="between"><div><h2>L’essentiel en un coup d’œil</h2><p class="muted">${completed.length} leçon${completed.length===1?'':'s'} terminée${completed.length===1?'':'s'} · règles, vocabulaire et phrases</p></div></div>
-      <button class="secondary-btn" id="openRecap" ${completed.length?'':'disabled'}>Ouvrir l’aperçu</button>
-    </section>
+    ${A1DailyReview.html(state,{lang:A1Profile.getUiLang()==='en'?'en':'fr',available:completed.length>0||DE_A1_REVIEW.pending(state).length>0,mistakes:DE_A1_REVIEW.pending(state).length,recap:completed.length})}
+    ${A1WritingExam.isUnlocked(state,lessons)?A1WritingExam.homeHtml(state,{course:'deutsch-a1',lessons,lang:A1Profile.getUiLang()==='en'?'en':'fr'}):''}
     <section class="card course-progress-card" data-streak-anchor>
       <h2>Ton arbre</h2>
       <p class="course-progress-caption oak-explanation">Grandit à chaque leçon terminée.</p>
@@ -1844,7 +1840,7 @@ function renderHome(){
     </section>
 `;
   document.getElementById('continueLesson').onclick=()=>renderLesson(next.id);
-  document.getElementById('openRecap')?.addEventListener('click',()=>setRoute('recap'));
+  document.getElementById('homeRecap')?.addEventListener('click',()=>setRoute('recap'));
   const openReview=initialMode=>{stopHomeMotion();DE_A1_REVIEW.render({view,lessons,state,save,onBack:renderHome,speak,grammarHtml:l=>DE_A1_STUDY.grammarHtml(l,lessonGrammarReferenceHtml(l.id),speakBtn),initialMode});};
   document.getElementById('homeReview')?.addEventListener('click',()=>openReview(completed.length?'mixed':'mistakes'));
   document.getElementById('homeMistakes')?.addEventListener('click',()=>openReview('mistakes'));

@@ -22,3 +22,4 @@ html.dark-mode .daily-review-completed{background:#203e2d;border-color:#39604a;c
 html.dark-mode .daily-review-completed>p{color:#b2cdbb}
 html.dark-mode .daily-review-card.is-complete .daily-review-primary{background:#22392c;color:#c3ead0;border-color:#42654e}
 html.dark-mode .daily-review-card.is-complete .daily-review-arrow{background:#2d4b39;border-color:#4b6d56}
+.daily-review-recap{border-color:var(--line);background:var(--panel);color:var(--ink)}@media(hover:hover){.daily-review-recap:hover{background:var(--accent-soft);border-color:var(--accent)}}
