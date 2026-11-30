@@ -43,15 +43,15 @@ Bitte ___ einmal.|noch|nicht|nur|Encore une fois, s’il vous plaît.
 Können Sie bitte langsamer ___?|sprechen|spricht|sprecht|Pouvez-vous parler plus lentement ?
 Ihr könnt den Namen ___.|schreiben|schreibt|schreibst|Vous pouvez écrire le nom (plusieurs proches).
 #3.0
-16 = ___|sechzehn|sechzig|sechsundsechzig|Écris le nombre indiqué.
-17 = ___|siebzehn|siebzig|siebenundzehn|Écris le nombre indiqué.
-28 = ___|achtundzwanzig|zweiundachtzig|achtzehn|Écris le nombre indiqué.
-82 = ___|zweiundachtzig|achtundzwanzig|zweiundzwanzig|Écris le nombre indiqué.
-31 = ___|einunddreißig|dreizehn|dreiundzwanzig|Écris le nombre indiqué.
-23 = ___|dreiundzwanzig|zweiunddreißig|dreizehn|Écris le nombre indiqué.
+16 = ___|sechzehn|sechzig|sechsundsechzig|Choisis ce nombre écrit en lettres.
+17 = ___|siebzehn|siebzig|siebenundzehn|Choisis ce nombre écrit en lettres.
+28 = ___|achtundzwanzig|zweiundachtzig|achtzehn|Choisis ce nombre écrit en lettres.
+82 = ___|zweiundachtzig|achtundzwanzig|zweiundzwanzig|Choisis ce nombre écrit en lettres.
+31 = ___|einunddreißig|dreizehn|dreiundzwanzig|Choisis ce nombre écrit en lettres.
+23 = ___|dreiundzwanzig|zweiunddreißig|dreizehn|Choisis ce nombre écrit en lettres.
 #3.1
 Berlin gehört in das Feld ___.|Geburtsort|Geburtsdatum|Postleitzahl|Le formulaire demande la ville de naissance.
-2000 schreibt man ___.|zweitausend|zweihundert|zwanzig|Écris l’année en lettres.
+2000 schreibt man ___.|zweitausend|zweihundert|zwanzig|Choisis l’année écrite en lettres.
 17.04. = am siebzehnten ___.|April|August|Oktober|Donne le mois de cette date.
 10115 ist eine ___.|Postleitzahl|Telefonnummer|Hausnummer|L’adresse est à Berlin, 10115. Nomme le champ de ces cinq chiffres.
 null drei null = ___|030|300|003|Transcris chaque chiffre dans le même ordre.
@@ -392,7 +392,7 @@ G|Anna und ich ___ Deutsch.|sprechen|Anna et moi parlons allemand.|sprechen-wir
 C|Tu ne comprends pas un nom prononcé rapidement. Demande de l’épeler.|Können Sie den Namen buchstabieren?|Können Sie den Namen wiederholen?|Können Sie den Namen schreiben?|épeler
 C|« On épelle : M, Ü, L, L, E, R. » Quelle écriture correspond ?|Müller|Muller|Möller|umlaut
 C|« Weiß, mit Eszett. » Quelle écriture correspond ?|Weiß|Weiss|Weis|eszett
-C|Tu as besoin d’entendre la phrase encore une fois.|Bitte noch einmal.|Bitte ohne Umlaut.|Bitte mit Bindestrich.|répéter
+C|Tu as besoin d’entendre la phrase encore une fois. Que dis-tu ?|Bitte noch einmal.|Bitte ohne Umlaut.|Bitte mit Bindestrich.|répéter
 C|Choisis la phrase correcte pour « Vous pouvez écrire le nom » (plusieurs proches).|Ihr könnt den Namen schreiben.|Ihr können den Namen schreiben.|Ihr könnt den Namen schreibt.|modal-ihr
 C|« Anna kann Deutsch sprechen. » Remplace Anna par elle.|Sie kann Deutsch sprechen.|Sie können Deutsch sprechen.|Sie könnt Deutsch sprechen.|modal-elle
 G|___ Sie das Wort bitte wiederholen?|Können|Demande poliment de répéter le mot.|modal-formel
@@ -855,7 +855,7 @@ G|Vielen Dank und viele ___!|Grüße|Merci beaucoup et amitiés !|salutation-fin
     "1:0": "Ich komme aus Kanada répond à la question d’origine Woher kommen Sie? Wo wohnen Sie? demande le domicile, Welche Sprachen sprechen Sie? les langues.",
     "1:1": "Ich wohne in Berlin donne le domicile ; aus Kanada donne seulement l’origine. Halifax n’apparaît pas dans la phrase.",
     "1:2": "Avec Sie de politesse, le verbe prend -en : Wie heißen Sie? Wie heißt Sie? mélange la forme de er/sie et Sie ; Wie heißen du? met du avec la forme de Sie.",
-    "1:3": "Im Text steht « Ich spreche Deutsch und Französisch » : Anna parle allemand et français, donc deux langues. Rien ne dit qu’elle habite en France.",
+    "1:3": "Le texte dit « Ich spreche Deutsch und Französisch » : Anna parle allemand et français, donc deux langues. Rien ne dit qu’elle habite en France.",
     "1:4": "Guten Morgen est la salutation du matin. Guten Abend s’utilise le soir ; Auf Wiedersehen sert à dire au revoir.",
     "1:5": "Avec wir, le verbe prend -en : wir kommen. kommt va avec er/sie/es ou ihr, kommst avec du.",
     "1:12": "Anna et Paul = sie (pluriel) avec sind. Sie ist parle d’une seule personne ; ihr seid s’adresse directement à plusieurs proches.",
@@ -881,11 +881,11 @@ G|Vielen Dank und viele ___!|Grüße|Merci beaucoup et amitiés !|salutation-fin
     "4:7": "Le septième mois est Juli (juillet). Juni est le sixième mois, Januar le premier.",
     "5:0": "Le texte dit Anna ist meine Schwester : Anna est la sœur. Mutter (mère) et Tochter (fille) ne sont pas mentionnées ; Paul est le père.",
     "5:1": "Ein Sohn = un fils, eine Tochter = une fille. Cela fait zwei Kinder, deux enfants.",
-    "5:2": "Mutter est féminin : au nominatif, le possessif prend -e, meine Mutter. mein va avec un nom masculin ou neutre ; meinen est l’accusatif masculin.",
-    "5:3": "Après haben, le complément est à l’accusatif. Bruder est masculin : mein devient meinen. mein Bruder est le nominatif ; meine Bruder ne correspond pas au masculin.",
+    "5:2": "Mutter est féminin : après Das ist, le possessif prend -e, meine Mutter. mein va avec un nom masculin ou neutre ; meinen sert pour un nom masculin après haben (accusatif).",
+    "5:3": "Après haben, le complément est à l’accusatif. Bruder est masculin : mein devient meinen. mein Bruder est la forme de base (Das ist mein Bruder) ; meine Bruder ne correspond pas au masculin.",
     "5:4": "Familienname signifie nom de famille. Dans Anna Klein, Anna est le prénom et Klein le nom de famille.",
     "5:5": "Familienstand est l’état civil ; verheiratet signifie marié(e), et non célibataire ou divorcé(e).",
-    "5:14": "Votre mère à toi et à ton frère = notre mère : unser. Mutter est féminin, donc unsere au nominatif. unser va avec un nom masculin ou neutre ; unseren est l’accusatif masculin.",
+    "5:14": "Votre mère à toi et à ton frère = notre mère : unser. Mutter est féminin, donc unsere après Das ist. unser va avec un nom masculin ou neutre ; unseren sert pour un nom masculin après haben (accusatif).",
     "6:0": "Suppe est féminin : eine Suppe ; Wasser est neutre : ein Wasser. Ein Suppe et eine Wasser inversent les genres ; einen n’existe qu’au masculin accusatif.",
     "6:1": "ohne Fleisch = sans viande. mit Fleisch dit le contraire ; Eine Suppe commande une soupe au lieu d’une salade.",
     "6:2": "Die Speisekarte est le menu, la carte. Die Rechnung est l’addition à la fin ; Noch ein Wasser commande une autre eau.",
@@ -919,7 +919,7 @@ G|Vielen Dank und viele ___!|Grüße|Merci beaucoup et amitiés !|salutation-fin
     "11:0": "Vormittag est la matinée, tandis que Nachmittag est l’après-midi. Le cours a lieu am Vormittag.",
     "11:1": "seit + durée : l’action a commencé avant et continue, au présent en allemand comme en français. « Il y a six mois » se dit vor sechs Monaten ; une durée à venir se dit sechs Monate lang.",
     "11:2": "Was bedeutet dieses Wort? demande le sens d’un mot. buchstabieren (épeler) et wiederholen (répéter) ne donnent pas la signification.",
-    "11:3": "Après le modal können, le deuxième verbe est à l’infinitif à la fin : wiederholen. wiederholt et wiederholst sont des formes conjuguées.",
+    "11:3": "Après können, le deuxième verbe est à l’infinitif à la fin : wiederholen. wiederholt et wiederholst sont des formes conjuguées.",
     "11:4": "Ich lese ein Buch vient avant und mache dann die Hausaufgaben. Dann marque l’action suivante : les devoirs.",
     "11:5": "Heute occupe la première position : le verbe conjugué mache suit directement, puis le sujet ich. Heute ich mache met le verbe en troisième position ; machen ne va pas avec ich.",
     "12:0": "nicht gern Tennis : la personne n’aime pas le tennis ; aber ich schwimme gern : elle aime nager, Schwimmen. Fußball n’est pas mentionné.",

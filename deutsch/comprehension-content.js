@@ -96,9 +96,9 @@ window.A1_COMPREHENSION_CONTENT = {
         "answer": "Weber"
       },
       {
-        "label": "Demande",
+        "label": "Ce que B demande",
         "options": [
-          "lauter sprechen",
+          "das wiederholen",
           "langsamer sprechen",
           "den Namen schreiben"
         ],
@@ -199,7 +199,7 @@ window.A1_COMPREHENSION_CONTENT = {
         "options": [
           "vor der Bibliothek",
           "in der Bibliothek",
-          "vor dem Bahnhof"
+          "vor dem Kino"
         ],
         "answer": "vor der Bibliothek"
       }
@@ -279,7 +279,7 @@ window.A1_COMPREHENSION_CONTENT = {
         "options": [
           "eine Suppe",
           "einen Salat",
-          "ein Brötchen"
+          "ein Brot"
         ],
         "answer": "eine Suppe"
       },
@@ -542,7 +542,7 @@ window.A1_COMPREHENSION_CONTENT = {
         "options": [
           "Sport machen und lesen",
           "Hausaufgaben machen und lesen",
-          "Hausaufgaben machen und fernsehen"
+          "Hausaufgaben machen und arbeiten"
         ],
         "answer": "Hausaufgaben machen und lesen"
       }
@@ -827,16 +827,16 @@ window.A1_COMPREHENSION_CONTENT = {
         "options": [
           "das Fenster öffnen",
           "die Tür schließen",
-          "das Licht einschalten"
+          "die Tür öffnen"
         ],
         "answer": "das Fenster öffnen"
       },
       {
         "label": "Réponse finale",
         "options": [
-          "sofort gehen",
+          "jetzt gehen",
           "einen Moment warten",
-          "morgen wiederkommen"
+          "morgen kommen"
         ],
         "answer": "einen Moment warten"
       }
@@ -883,7 +883,7 @@ window.A1_COMPREHENSION_CONTENT = {
       {
         "label": "Action finale",
         "options": [
-          "den Text vorlesen",
+          "den Text schreiben",
           "den Namen buchstabieren",
           "die Antwort ankreuzen"
         ],
@@ -1063,7 +1063,7 @@ window.A1_COMPREHENSION_CONTENT = {
         "options": [
           "Computer kaputt",
           "Handy kaputt",
-          "Telefon verloren"
+          "Drucker kaputt"
         ],
         "answer": "Handy kaputt"
       },
@@ -1111,7 +1111,7 @@ window.A1_COMPREHENSION_CONTENT = {
         "label": "Démarche",
         "options": [
           "einen Brief schicken",
-          "ein Konto schließen",
+          "ein Paket schicken",
           "sich anmelden"
         ],
         "answer": "sich anmelden"

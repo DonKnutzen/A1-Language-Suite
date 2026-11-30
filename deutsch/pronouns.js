@@ -5,11 +5,14 @@
   function role(task={}){
     if(task.pronounRole)return task.pronounRole;
     if(/^Lies den Dialog:/i.test(task.q||''))return '';
-    const answer=task.answer||task.o?.[task.a]||'',target=String(task.audio||task.prompt||task.q||'').replace(/___/g,answer),native=[task.context,task.q,answer,task.explanation].filter(Boolean).join(' ');
+    // A task that asks what sie/Sie means is about that very distinction: a label would give it away or contradict it.
+    if(/\b[Ss]ie\s+signifie\b/.test(task.q||''))return '';
+    // The explanation also names the wrong options (“Elle se dit sie”), so only the task and its answer decide.
+    const answer=task.answer||task.o?.[task.a]||'',target=String(task.audio||task.prompt||task.q||'').replace(/___/g,answer),native=[task.context,task.q,answer].filter(Boolean).join(' ');
     if(/\bIhr\s+(?:seid|habt|könnt|wohnt|sprecht|heißt|müsst)\b|\bihr\s+(?:seid|habt|könnt|wohnt|sprecht|heißt|müsst)\b/.test(target))return 'familiar';
     if(!/\b[Ss]ie\b/.test(target))return '';
     if(/\belle\b/i.test(native))return 'female';
-    if(/\b(?:ils|elles)\b/i.test(native))return 'plural';
+    if(/\b(?:ils|elles|eux)\b/i.test(native))return 'plural';
     const subject=target.match(/^[Ss]ie\s+([\p{L}]+)/u);
     if(subject&&/t$/.test(subject[1]))return 'female';
     if(/\b[Ss]ie\s+(?:ist|hat|kann|muss|darf|spricht|heißt|wohnt|kommt|lernt|kauft|arbeitet|möchte|fährt)\b|\b(?:ist|hat|kann|spricht|heißt|wohnt|kommt)\s+sie\b/.test(target))return 'female';

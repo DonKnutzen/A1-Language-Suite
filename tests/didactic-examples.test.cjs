@@ -37,7 +37,7 @@ test('German possessives cover plural possessions and distinguish his and her us
  assert(tasks.some(q=>q.q.includes('C’est son père (à lui)')&&q.o[q.a]==='sein'));assert(tasks.some(q=>q.q.includes('C’est son père (à elle)')&&q.o[q.a]==='ihr'));f.dom.window.close();
 });
 test('German dialogues place clarification before the answer and specify a working callback location',()=>{
- const f=fixture('deutsch'),d=f.w.A1_COMPREHENSION_CONTENT;const t=d[2].turns.map(t=>t.text);assert(t.indexOf('Können Sie bitte langsamer sprechen?')<t.indexOf('Weber. W, E, B, E, R.'));assert.equal(d[2].fields.find(f=>f.label==='Demande').answer,'langsamer sprechen');assert(d[22].turns[2].text.includes('im Büro'));assert(d[22].turns[2].text.includes('030 555 1840'));f.dom.window.close();
+ const f=fixture('deutsch'),d=f.w.A1_COMPREHENSION_CONTENT;const t=d[2].turns.map(t=>t.text);assert(t.indexOf('Können Sie bitte langsamer sprechen?')<t.indexOf('Weber. W, E, B, E, R.'));assert.equal(d[2].fields.find(f=>f.label==='Ce que B demande').answer,'langsamer sprechen');assert(d[22].turns[2].text.includes('im Büro'));assert(d[22].turns[2].text.includes('030 555 1840'));f.dom.window.close();
 });
 test('all French active grammar pools keep valid elision and short demonstrative examples use a plausible situation',()=>{
  const f=fixture('francais');let checked=0;

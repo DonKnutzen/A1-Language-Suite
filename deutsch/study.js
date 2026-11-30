@@ -242,7 +242,7 @@
   const formAudio=text=>`<button type="button" class="grammar-audio-btn" data-grammar-speak="${encodeURIComponent(text)}" aria-label="Écouter la prononciation: ${esc(text)}" title="Écouter la prononciation">🔊</button>`;
   // Lesson 1: the pronouns are introduced together with their first verb. One table reads each person once,
   // with its form of sein and the French meaning, instead of a pronoun table followed by a sein table.
-  const PRONOUNS_WITH_SEIN=[['ich','bin','ich bin','je suis'],['du','bist','du bist','tu es'],['er / sie / es','ist','er ist, sie ist, es ist','il / elle est','es : nom neutre (das Kind → es)'],['wir','sind','wir sind','nous sommes'],['ihr','seid','ihr seid','vous êtes','à plusieurs, tutoiement'],['sie / Sie','sind','sie sind','ils / elles sont','Sie : vous êtes (politesse)']];
+  const PRONOUNS_WITH_SEIN=[['ich','bin','ich bin','je suis'],['du','bist','du bist','tu es'],['er / sie / es','ist','er ist, sie ist, es ist','il / elle est','der Tisch (la table) → er · das Kind (l’enfant) → es'],['wir','sind','wir sind','nous sommes'],['ihr','seid','ihr seid','vous êtes','à plusieurs, tutoiement'],['sie / Sie','sind','sie sind','ils / elles sont','Sie : vous êtes (politesse)']];
   function joinPronounsWithSein(pronouns,sein){
     const body=pronouns?.querySelector('.grammar-detail-body'),seinBody=sein?.querySelector('.grammar-detail-body');if(!body||!seinBody)return;
     body.querySelectorAll(':scope>.grammar-table-wrap').forEach(el=>el.remove());

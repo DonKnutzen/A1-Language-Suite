@@ -1524,7 +1524,7 @@
         "Lettres et signes": [
           {
             "title": "Man et mit einem Punkt",
-            "rule": "Le mot man (en minuscule dans la phrase) signifie « on » ; ce n’est pas Mann (= homme). Après mit (avec), l’article prend la forme du datif : ein Punkt devient einem Punkt. Apprends mit einem Punkt comme un groupe ; mit Umlaut et mit Bindestrich sont des indications courtes, sans article.",
+            "rule": "Le mot man (en minuscule dans la phrase) signifie « on » ; ce n’est pas Mann (= homme). Après mit (avec), l’article change de forme : ein Punkt devient einem Punkt (cette forme s’appelle le datif). Apprends mit einem Punkt comme un groupe ; mit Umlaut et mit Bindestrich sont des indications courtes, sans article.",
             "examples": [
               [
                 "Anna schreibt man mit Doppel-n.",
