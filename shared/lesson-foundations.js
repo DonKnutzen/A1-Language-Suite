@@ -1524,7 +1524,7 @@
         "Lettres et signes": [
           {
             "title": "man = « on »",
-            "rule": "man = « on ». Wie schreibt man das? = Comment on écrit ça ? Anna schreibt man mit Doppel-n = On écrit Anna avec deux n. C’est la même idée qu’en français ; l’allemand commence simplement par Anna. Ne confonds pas avec der Mann (l’homme).",
+            "rule": "man est un pronom impersonnel : il ne désigne personne en particulier, mais « quelqu’un » ou « tout le monde ». Il correspond exactement au français « on ». Le verbe est toujours à la 3e personne du singulier (comme avec er/sie/es) : man spricht, man kann, man darf. Ne confonds pas avec der Mann (l’homme).",
             "examples": [
               [
                 "Wie schreibt man das?",
