@@ -26,7 +26,7 @@ Wie geht es ___?|Ihnen|Sie|Ihr|Comment allez-vous ?|La formule fixe utilise Ihne
 #1 Pronoms personnels
 @R
 !Dans « Woher kommen Sie? », Sie signifie :|vous, forme de politesse|elle|nous||Au milieu de la phrase, Sie avec majuscule est la forme de politesse. Elle se dit sie, nous se dit wir.
-?Der Tisch, la table : quel pronom le remplace ?|er|sie|es||Tisch est masculin en allemand : on le remplace par er, même si table est féminin en français.
+?Der Name, le nom : quel pronom le remplace ?|er|sie|es||Name est masculin : der Name. Le pronom suit l’article : der → er, die → sie, das → es. Ici, er.
 >!« Anna und Paul? Sie wohnen in Bonn. » Ici, Sie signifie :|ils|elle|tu||Sie porte une majuscule parce qu’il commence la phrase. Il remplace Anna und Paul, donc ils. Elle serait sie avec un verbe au singulier, tu serait du.
 #1 sein – conjugaison
 @R
@@ -123,7 +123,7 @@ Ich arbeite ___ Montag.|am|um|im|Je travaille lundi.|Pour un jour précis : am +
 >=Je ne peux pas venir.|Ich kann nicht kommen.|Ich kann kein kommen.|Ich nicht kann kommen.||Nicht rend la phrase négative (ne … pas). Kein va seulement devant un nom, et kann doit rester en deuxième position.
 @H1
 Wir treffen ___ vor der Bibliothek.|uns|wir|unser|Nous nous retrouvons devant la bibliothèque.|Avec treffen, uns indique qu’on se retrouve ensemble. Wir est le sujet, unser un possessif.
->=Je voudrais te voir.|Ich möchte dich treffen.|Ich möchte du treffen.|Ich möchte treffen dich.||Dich est l’objet de treffen, et treffen reste à l’infinitif à la fin. Du est la forme du sujet.
+>=Nous nous retrouvons lundi.|Wir treffen uns am Montag.|Wir treffen am Montag uns.|Wir uns treffen am Montag.||treffen est en deuxième position, uns suit le verbe, puis am Montag. Dans les autres phrases, uns ou le verbe sont mal placés.
 @P
 ?Laquelle signifie 5 heures ?|fünf Uhr|halb fünf|Viertel vor fünf||halb fünf = 4 h 30, Viertel vor fünf = 4 h 45. Accentue fünf et Uhr.
 #5 study-5-0
@@ -164,11 +164,11 @@ Ich nehme ___ Salat.|den|der|die|Je prends la salade.|Der Salat est masculin : d
 >Ich möchte ___ Brot.|ein|einen|eine|Je voudrais un pain.|Brot est neutre : ein ne change pas à l’accusatif.
 @H0
 Was ___ Sie gern?|hätten|hätte|hättest|Que désirez-vous ?|Avec Sie : hätten. Hätte va avec ich ou er/sie, hättest avec du.
->Wir ___ gern zwei Kaffee.|hätten|hätte|hättet|Nous voudrions deux cafés.|Avec wir : hätten. Hättet va avec ihr.
+>Wir ___ gern zwei Kaffees.|hätten|hätte|hättet|Nous voudrions deux cafés.|Avec wir : hätten. Hättet va avec ihr.
 #6 study-6-1
 @R
 =Un café sans sucre, s’il vous plaît.|Einen Kaffee ohne Zucker, bitte.|Einen Kaffee mit Zucker, bitte.|Einen Kaffee kein Zucker, bitte.||ohne = sans, mit = avec. Kein ne remplace pas ohne dans une commande.
-!Que demandes-tu avec « Die Rechnung, bitte » ?|l’addition|le menu|une autre boisson||Rechnung = addition. Le menu se dit Speisekarte.
+!Que demandes-tu avec « Die Rechnung, bitte » ?|l’addition|la carte|une autre boisson||Rechnung = addition. La carte se dit Speisekarte.
 >=Encore un thé, s’il vous plaît.|Noch einen Tee, bitte.|Mehr ein Tee, bitte.|Noch keinen Tee, bitte.||Noch + produit demande une unité de plus. Keinen dirait que tu n’en veux pas.
 @P
 ?Dans quel mot entends-tu ü ?|Frühstück|Fleisch|Brot||Frühstück contient ü : lèvres arrondies, comme dans « tu ».
@@ -369,7 +369,7 @@ Du ___ heute arbeiten.|musst|muss|müsst|Tu dois travailler aujourd’hui.|Avec 
 ___ ich einen Kuchen mitbringen?|Soll|Sollst|Sollen|Dois-je apporter un gâteau ?|Avec ich : soll, sans terminaison.
 >=Dois-je apporter des boissons ?|Soll ich Getränke mitbringen?|Soll ich mitbringen Getränke?|Soll ich Getränke bringen mit?||Après soll, mitbringen reste entier à la fin.
 @H2
-!« Ich freue mich auf die Feier » signifie :|je me réjouis de la fête|je suis à la fête|j’organise la fête||sich freuen auf = se réjouir de.
+!« Ich freue mich auf die Feier » signifie :|j’ai hâte d’être à la fête|je suis à la fête|j’organise la fête||sich freuen auf = attendre avec plaisir, avoir hâte de.
 >=Écris-moi, s’il te plaît.|Bitte schreib mir.|Bitte schreibst mir.|Bitte schreib mich.||Consigne à un proche : schreib ; à moi = mir.
 @P
 ?Quel mot se termine par -ung ?|Einladung|einladen|eingeladen||Le -ng final de Einladung forme un seul son nasal.

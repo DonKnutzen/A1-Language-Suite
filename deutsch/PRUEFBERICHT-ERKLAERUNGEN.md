@@ -1,6 +1,6 @@
 # Prüfbericht Deutsch A1: Werden Wörter und Zusammenhänge gut erklärt?
 
-Stand: 2026-11-30, Branch `claude/laughing-feynman-rq1gjn` (Basis `a33e5c5`). Reiner Prüfbericht: Code und Inhalte sind nicht geändert.
+Stand: 2026-11-30, Branch `claude/laughing-feynman-rq1gjn` (Basis `a33e5c5`). Prüfbericht; Umsetzung siehe „Umsetzungsstand“.
 Blickwinkel: DaF-Lehrkraft für französischsprachige Erwachsene, die allein am Handy lernen.
 Kennzeichnung: **[g]** = geprüft (im gerenderten Kurs gesehen oder im Code nachgewiesen), **[V]** = Vermutung oder Einschätzung.
 Schwere: **kritisch** (die Aufgabe ist nur durch Raten lösbar, oder die Lernende lernt etwas Falsches) · **mittel** (das Verständnis wird erschwert) · **gering** (Verbesserung).
@@ -8,6 +8,9 @@ Schwere: **kritisch** (die Aufgabe ist nur durch Raten lösbar, oder die Lernend
 **Methode [g].** Ich habe die echte App (`deutsch/index.html`) in Chromium für alle 24 Lektionen gerendert und den sichtbaren Text in Lernreihenfolge ausgegeben: Écouter mit allen Audioseiten, „Mots utiles“ und „Liste de mots“, dann jede Approfondir-Seite mit „Bon à savoir“, dann Compréhension. Die Wörter vor dem Hard Mode kommen aus `A1LessonFoundations.preparationHtml(…,'hard')`. Dazu kommen alle Aufgaben mit Optionen, Lösung und Erklärung: Quiz, Seitenaufgaben, Themenpools, Compréhension, Bilan und Hard Mode (Lückentext, Hörtexte, Schreibauftrag). Die 💡-Karten (`shared/explain-de.js`) sind für alle Poolaufgaben ohne eigene Erklärung erzeugt. Ein Skript prüft für jedes deutsche Wort in Aufgaben und Hörtexten, ob es vorher in einer Wortliste, einem übersetzten Satz oder auf einer Erklärseite stand; die Treffer habe ich von Hand nachgeprüft. Oral und Écriture habe ich nicht eigens geprüft, weil sie laut `PRUEFBERICHT-A1.md` bewusst ausgeblendet sind. Die Recap-Seite „L’essentiel en un coup d’œil“ (`deutsch/recap-content.js`) ist geprüft, weil sie für jede abgeschlossene Lektion sichtbar ist (`shared/recap-sheet.js:39`).
 
 Nicht erneut gemeldet sind Punkte, die in `DE-A1-QUALITAET.md`, `QUESTION-QUALITY.md`, `PRUEFBERICHT-A1.md` und `FR-PARITY-REVIEW.md` behoben oder bewusst entschieden sind. Dazu gehören: *haben* als Chunk in L4, Konjugationsseiten in L1, Lücken-Erklärungen in der Form „Satz = Kontext“, die Kognat-Fragen und ausgeblendetes Oral/Écrit. Ausnahmen begründe ich beim jeweiligen Fund.
+
+
+**Umsetzungsstand (2026-11-30):** Alle Funde aus den Abschnitten 2, 3 und 5 sind umgesetzt. Die Glossen stehen in `shared/lesson-lexicon.js`, die DE-eigenen Anzeigen in `shared/vocabulary-trainer.js` (`germanCourseRows`, der Französischkurs bleibt unverändert) und der Plan in `shared/lesson-vocabulary-plan.js`. Neue „Bon à savoir“-Notizen in `shared/lesson-foundations.js`: Genus, Großschreibung, Tippen, *nicht*, *also*, *hier*, Dativ, Plural, *sein/ihr*, *es gibt*, *nach/zum/ins*, *wer*, *gern/möchte*, *antworten*. Die Wortlisten zeigen jetzt den Plural der Nomen (aus `dePlural`). Geändert sind außerdem Regeltexte, Aussprache und Écouter-Übersetzungen (`deepening-content.js`, `lesson-content.js`), die Seitenaufgaben (`page-checks.js`: *Der Name → er* statt *Der Tisch*, *Wir treffen uns am Montag* statt *Ich möchte dich treffen*) und die Recap-Seiten L3, L6, L9–L15, L17, L19 und L21–L23 (nur noch Stoff der Lektion). Versionen `?v=erklaerung-290`, DE-Cache angehoben. Der Test `tests/lexical-coverage.test.cjs` ignoriert die neue Pluralangabe beim Bedeutungsvergleich. Volle Suite: dieselben 23 Fehler wie vor der Änderung. Nicht ergänzt: *kennen/wissen*, das im Kurs nicht vorkommt.
 
 ---
 

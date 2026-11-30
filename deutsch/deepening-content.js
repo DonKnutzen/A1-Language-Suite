@@ -1107,7 +1107,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Informations personnelles",
-      "rule": "**Familienname** ou Name désigne le nom de famille, **Vorname** le prénom. Familienstand demande l’état civil : ledig, verheiratet (marié·e), geschieden (divorcé·e). Geburtsort est le lieu de naissance, Geburtsdatum la date de naissance. Lis le petit texte allemand, puis reporte chaque valeur dans le bon champ.",
+      "rule": "**Familienname** ou Name désigne le nom de famille, **Vorname** le prénom. Familienstand demande l’état civil : ledig (célibataire), verheiratet (marié·e), geschieden (divorcé·e). Geburtsort est le lieu de naissance, Geburtsdatum la date de naissance. Lis le petit texte allemand, puis reporte chaque valeur dans le bon champ.",
       "rows": [
         [
           "|Familienname|",
@@ -1192,7 +1192,7 @@ window.DE_A1_STUDY_CONTENT = {
   "6": [
     {
       "title": "Commander un repas",
-      "rule": "**Ich hätte gern …** (mot à mot « j’aurais volontiers ») et **Ich möchte …** signifient tous les deux « je voudrais » : ce sont deux demandes polies. Le produit est l’objet direct, à l’accusatif. Au masculin : **ein Kaffee → einen Kaffee**; avec l’article défini : **der Kaffee → den Kaffee**. Au féminin et au neutre : **eine Suppe**, **ein Wasser**. Apprends le produit avec son article.",
+      "rule": "**Ich hätte gern …** (mot à mot « j’aurais volontiers ») et **Ich möchte …** signifient tous les deux « je voudrais » : ce sont deux demandes polies. Le produit est l’objet direct, à l’accusatif (la forme du nom qui répond à la question « quoi ? » : je prends quoi ? → einen Kaffee). Au masculin : **ein Kaffee → einen Kaffee** ; avec l’article défini : **der Kaffee → den Kaffee**. Au féminin et au neutre : **eine Suppe**, **ein Wasser**. Apprends le produit avec son article.",
       "rows": [
         [
           "Ich hätte gern |einen| Kaffee.",
@@ -1284,7 +1284,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Préciser et payer",
-      "rule": "**ohne** = sans, **mit** = avec. Pour une demande courte : le nom + **bitte**. Die Rechnung demande l’addition ; die Speisekarte, le menu. Noch ein Wasser signifie une eau supplémentaire. Zum Frühstück = au petit-déjeuner.",
+      "rule": "**ohne** = sans, **mit** = avec. Pour une demande courte : le nom + **bitte**. Die Rechnung demande l’addition ; die Speisekarte, la carte (das Menü est une formule à prix fixe). Noch ein Wasser signifie une eau supplémentaire. Zum Frühstück = au petit-déjeuner.",
       "rows": [
         [
           "Ohne |Fleisch|, bitte.",
@@ -1310,7 +1310,7 @@ window.DE_A1_STUDY_CONTENT = {
         ],
         [
           "Die Speisekarte, bitte.",
-          "Le menu, s’il vous plaît."
+          "La carte, s’il vous plaît."
         ],
         [
           "Noch ein Wasser, bitte.",
@@ -1351,7 +1351,7 @@ window.DE_A1_STUDY_CONTENT = {
         "Die Rechnung, bitte.": [
           [
             "Die Speisekarte, bitte.",
-            "Le menu, s’il vous plaît."
+            "La carte, s’il vous plaît."
           ],
           [
             "Noch ein Wasser, bitte.",
@@ -1767,7 +1767,7 @@ window.DE_A1_STUDY_CONTENT = {
         ],
         [
           "Gehen Sie |zurück|.",
-          "Revenez en arrière."
+          "Retournez sur vos pas."
         ]
       ],
       "extra": [
@@ -2594,7 +2594,7 @@ window.DE_A1_STUDY_CONTENT = {
     },
     {
       "title": "Départs et arrivées",
-      "rule": "Les verbes **abfahren** (partir) et **ankommen** (arriver) se séparent au présent : Der Zug fährt … **ab** ; er kommt … **an**. Wann demande l’heure. Pour une date : vom … bis zum … . Une heure de départ n’est pas une durée.",
+      "rule": "Les verbes **abfahren** (partir) et **ankommen** (arriver) se séparent au présent : Der Zug fährt … **ab** ; er kommt … **an**. On les appelle **verbes séparables** : la petite partie accentuée (ab, an, mit, zurück) va à la fin de la phrase. Avec können ou möchte, le verbe reste entier : Ich möchte um acht Uhr abfahren. Wann demande l’heure. Pour une date : vom … bis zum … . Une heure de départ n’est pas une durée.",
       "rows": [
         [
           "Der Zug fährt um |acht| Uhr ab.",
@@ -2701,8 +2701,8 @@ window.DE_A1_STUDY_CONTENT = {
           "J’ai de la fièvre depuis hier."
         ],
         [
-          "Ich habe seit heute Husten.",
-          "Je tousse depuis aujourd’hui."
+          "Ich habe seit heute Morgen Husten.",
+          "Je tousse depuis ce matin."
         ]
       ],
       "practice": [
@@ -2746,7 +2746,7 @@ window.DE_A1_STUDY_CONTENT = {
             "J’ai de la fièvre depuis deux jours."
           ]
         ],
-        "Ich habe seit heute Husten.": [
+        "Ich habe seit heute Morgen Husten.": [
           [
             "Ich habe seit gestern Husten.",
             "Je tousse depuis hier."
@@ -2792,7 +2792,7 @@ window.DE_A1_STUDY_CONTENT = {
         ],
         [
           "Ich bin zwei Tage krank.",
-          "Je suis malade pour deux jours."
+          "Je suis malade pendant deux jours."
         ],
         [
           "Gute Besserung!",

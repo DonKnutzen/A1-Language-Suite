@@ -12,7 +12,7 @@ window.DE_A1_RECAP={
   3:[
     {t:'Nombres',p:'De 21 à 99, l’unité vient <b>avant</b> la dizaine : <b>einundzwanzig</b> = 1 + 20.',tab:[['13','dreizehn'],['16','sechzehn'],['17','siebzehn'],['21','einundzwanzig'],['30','dreißig'],['82','zweiundachtzig'],['100','hundert']]},
     {t:'Âge et date',p:'<b>Ich bin</b> 26 <b>Jahre alt</b> (verbe sein !). <b>Ich bin am</b> 17. April <b>geboren</b>.'},
-    {t:'haben – avoir',tab:[['ich','habe'],['du','hast'],['er / sie / es','hat'],['wir','haben'],['ihr','habt'],['sie / Sie','haben']]}
+    {t:'Formulaire',p:'<b>Geburtsdatum</b> (date de naissance) · <b>Geburtsort</b> (lieu de naissance) · <b>Postleitzahl</b> (code postal) · <b>Telefonnummer</b> : chiffre par chiffre, null drei null …'}
   ],
   4:[
     {t:'L’heure',p:'<b>halb neun</b> = 8 h 30 (« à moitié vers neuf ») – attention !',tab:[['8:15','Viertel nach acht'],['8:30','halb neun'],['8:45','Viertel vor neun'],['8:50','zehn vor neun'],['14:00','vierzehn Uhr']],hl:[1]},
@@ -24,9 +24,9 @@ window.DE_A1_RECAP={
     {t:'Possessifs',p:'<b>mein</b> (m./n.) / <b>meine</b> (f./pl.) · dein / deine · sein (à lui) / ihr (à elle) · unser · euer · Ihr (politesse).',ex:[['Das ist meine Mutter und mein Bruder.','C’est ma mère et mon frère.']]}
   ],
   6:[
-    {t:'Accusatif',p:'Après la plupart des verbes (<b>nehmen, möchten, haben, essen</b>…), seul le <b>masculin</b> change.',tab:[['','nominatif','accusatif'],['m.','der / ein','<b>den / einen</b>'],['f.','die / eine','die / eine'],['n.','das / ein','das / ein']],hl:[0]},
-    {t:'Commander',p:'<b>Ich möchte</b> einen Kaffee. · <b>Ich nehme</b> die Suppe. · <b>Die Rechnung, bitte.</b> · <b>Zahlen, bitte!</b>'},
-    {t:'Préférence',p:'<b>gern</b> (aimer) · <b>lieber</b> (préférer) · <b>am liebsten</b> (le plus) : Ich trinke <b>gern</b> Tee, aber <b>lieber</b> Kaffee.'}
+    {t:'Accusatif',p:'Le produit commandé est l’<b>objet direct</b> (accusatif) : seul le <b>masculin</b> change. Après <b>sein</b>, rien ne change : Das ist ein Kaffee.',tab:[['','nominatif','accusatif'],['m.','der / ein','<b>den / einen</b>'],['f.','die / eine','die / eine'],['n.','das / ein','das / ein']],hl:[0]},
+    {t:'Commander',p:'<b>Ich hätte gern</b> einen Kaffee. · <b>Ich möchte</b> eine Suppe. · <b>Ich nehme</b> die Suppe. · <b>Die Rechnung, bitte.</b>'},
+    {t:'Préciser',p:'<b>mit</b> (avec) / <b>ohne</b> (sans) : Einen Tee ohne Zucker, bitte. · <b>Noch</b> ein Wasser, bitte.'}
   ],
   7:[
     {t:'Prix',p:'<b>Was kostet</b> … ? (sing.) / <b>Was kosten</b> … ? (pl.) · 2,50 € = <b>zwei Euro fünfzig</b>.'},
@@ -38,48 +38,51 @@ window.DE_A1_RECAP={
     {t:'Adresse',p:'Rue + numéro, puis code postal + ville : <b>Hauptstraße 12, 10115 Berlin</b>. Ich wohne <b>in der</b> Hauptstraße.'}
   ],
   9:[
-    {t:'Itinéraire',p:'<b>geradeaus</b> (tout droit) · <b>links / rechts</b> · <b>die erste Straße links</b> · <b>über die Kreuzung</b>.'},
-    {t:'Transports : mit + datif',tab:[['mit dem','Bus / Zug (m.)'],['mit der','U-Bahn / S-Bahn (f.)'],['mit dem','Auto / Fahrrad (n.)']],ex:[['Ich fahre mit dem Bus. Ich gehe zu Fuß.','Je prends le bus. Je vais à pied.']]},
-    {t:'Verbes séparables',p:'La particule va à la <b>fin</b> : <b>umsteigen</b> → Sie <b>steigen</b> in Köln <b>um</b>. <b>ankommen</b> → Der Zug <b>kommt</b> um 9 Uhr <b>an</b>.'}
+    {t:'Itinéraire',p:'<b>geradeaus</b> (tout droit) · <b>links / rechts</b> · <b>zuerst … dann</b> · Nehmen Sie die zweite Straße links.'},
+    {t:'Destination',p:'<b>zum</b> Bahnhof (m./n.) · <b>zur</b> Post (f.) · <b>nach</b> Berlin (ville, pays).'},
+    {t:'Transports : mit + datif',tab:[['mit dem','Bus / Zug (m.)'],['mit der','Bahn (f.)']],ex:[['Ich fahre mit dem Bus. Ich gehe zu Fuß.','Je prends le bus. Je vais à pied.']]},
+    {t:'fahren',p:'ich fahre · du <b>fährst</b> · er <b>fährt</b> · wir fahren. Sie müssen in Köln <b>umsteigen</b>.'}
   ],
   10:[
-    {t:'Présent régulier',tab:[['ich','arbeit<b>e</b>'],['du','arbeit<b>est</b>'],['er / sie','arbeit<b>et</b>'],['wir','arbeit<b>en</b>'],['ihr','arbeit<b>et</b>'],['sie / Sie','arbeit<b>en</b>']]},
-    {t:'Métier sans article',p:'Ich bin <b>Lehrer</b> / <b>Lehrerin</b> (pas de ein). Féminin souvent <b>-in</b>.'},
-    {t:'Lieu de travail',p:'Ich arbeite <b>bei</b> Siemens (entreprise) · <b>in einem</b> Büro · <b>im</b> Krankenhaus.'}
+    {t:'Présent régulier',tab:[['ich','arbeite'],['du','arbeitest'],['er / sie','arbeitet'],['wir','arbeiten'],['ihr','arbeitet'],['sie / Sie','arbeiten']]},
+    {t:'Métier sans article',p:'Ich bin Lehrer / Lehrerin (pas de ein). Ich arbeite <b>als</b> Verkäuferin. Féminin souvent -in.'},
+    {t:'Lieu de travail',p:'Ich arbeite <b>im</b> Büro · <b>im</b> Krankenhaus · <b>in der</b> Schule. Heute <b>komme ich</b> später.'}
   ],
   11:[
-    {t:'Verbes de modalité',p:'Le verbe modal en 2e position, l’infinitif à la <b>fin</b>.',tab:[['','können','müssen','wollen'],['ich','kann','muss','will'],['du','kannst','musst','willst'],['er / sie','kann','muss','will'],['wir','können','müssen','wollen']],ex:[['Ich muss heute Hausaufgaben machen.','Je dois faire mes devoirs aujourd’hui.']]},
-    {t:'Langues',p:'Ich spreche <b>Deutsch</b>, <b>Französisch</b>, <b>Englisch</b> (majuscule, sans article).'}
+    {t:'Depuis, il y a',p:'<b>seit</b> + présent (depuis) : Ich lerne <b>seit</b> sechs Monat<b>en</b> Deutsch. · <b>vor</b> = il y a : vor zwei Jahren.'},
+    {t:'lesen (e → ie)',tab:[['ich','lese'],['du','<b>liest</b>'],['er / sie','<b>liest</b>'],['wir','lesen'],['ihr','lest']]},
+    {t:'Demander de l’aide',p:'Können Sie das <b>wiederholen</b>? · Was <b>bedeutet</b> das Wort? · Kannst du dein Wörterbuch <b>mitbringen</b>?'}
   ],
   12:[
-    {t:'Verbes à voyelle changeante',p:'Seulement avec <b>du</b> et <b>er/sie/es</b>.',tab:[['fahren','du fährst','er fährt'],['lesen','du liest','er liest'],['sehen','du siehst','er sieht'],['essen','du isst','er isst'],['treffen','du triffst','er trifft']]},
-    {t:'Loisirs',p:'Ich spiele <b>Fußball</b>. Ich <b>schwimme gern</b>. Am Wochenende <b>gehe</b> ich ins Kino.'}
+    {t:'Goûts',p:'Verbe + <b>gern</b> (aimer faire) · <b>nicht gern</b> · <b>lieber</b> (préférer) : Ich spiele <b>gern</b> Tennis, aber ich schwimme <b>lieber</b>. ≠ <b>Ich möchte</b> = je voudrais.'},
+    {t:'Proposer',p:'<b>Wollen wir</b> am Samstag Fußball <b>spielen</b>? · <b>Hast du</b> am Sonntag Zeit?'},
+    {t:'Lieu ou destination',p:'<b>Wo?</b> zu Hause · <b>Wohin?</b> nach Hause · <b>ins</b> Kino (in + das). Am Wochenende <b>gehe ich</b> ins Kino.'}
   ],
   13:[
-    {t:'Passé : Perfekt',p:'<b>haben / sein</b> (2e position) + participe à la <b>fin</b>. Participe : <b>ge-…-t</b> (gemacht) ou <b>ge-…-en</b> (gefahren).',ex:[['Ich habe ein Hotel gebucht.','J’ai réservé un hôtel.'],['Wir sind nach Berlin gefahren.','Nous sommes allés à Berlin.']]},
-    {t:'Avec sein',p:'Déplacement ou changement d’état : <b>fahren, gehen, fliegen, kommen, bleiben</b> → ich <b>bin</b> gefahren.'}
+    {t:'Verbes séparables',p:'La particule va à la fin : <b>abfahren</b> → Der Zug <b>fährt</b> um 8 Uhr <b>ab</b>. <b>ankommen</b> → Er <b>kommt</b> um 10 Uhr <b>an</b>.'},
+    {t:'Réserver',p:'Ich möchte ein <b>Einzelzimmer</b> / <b>Doppelzimmer</b> reservieren. · <b>für</b> zwei Personen · <b>für</b> drei Nächte · Ist das Frühstück inklusive?'}
   ],
   14:[
-    {t:'Avoir mal',p:'<b>Ich habe</b> Kopfschmerzen / Bauchschmerzen / Fieber. · <b>Mir tut</b> der Rücken <b>weh</b>. · Ich bin krank.'},
-    {t:'Conseil : Impératif',p:'Politesse : verbe + <b>Sie</b> : <b>Nehmen Sie</b> die Tabletten. <b>Bleiben Sie</b> im Bett.'}
+    {t:'Avoir mal, être malade',p:'<b>Ich habe</b> Fieber / Husten / Kopfschmerzen. · <b>Ich bin</b> krank / müde.'},
+    {t:'Depuis',p:'Ich bin <b>seit</b> zwei Tag<b>en</b> krank. · <b>Seit wann</b>? · Ich brauche einen Termin <b>beim</b> Arzt. · Gute Besserung!'}
   ],
   15:[
-    {t:'Message court',p:'Couvre les <b>3 points</b> de la consigne. Ouverture : <b>Liebe</b> Anna / <b>Lieber</b> Tom / <b>Sehr geehrte Damen und Herren</b>. Fin : <b>Viele Grüße</b>.'},
-    {t:'Inviter',p:'<b>Ich möchte dich einladen.</b> · <b>Hast du Zeit?</b> · <b>Kannst du kommen?</b> · Réponse : <b>Gern!</b> / <b>Leider kann ich nicht.</b>'}
+    {t:'Message court',p:'Couvre les 3 points de la consigne. Ouverture : Liebe Anna / Lieber Tom / Sehr geehrte Frau Klein. Fin : Viele Grüße.'},
+    {t:'Inviter et répondre',p:'Ich feiere am Samstag Geburtstag. · <b>Kannst du</b> kommen? · Ich komme gern. / Leider kann ich nicht kommen. Ich <b>muss</b> arbeiten. · Ich bringe einen Kuchen <b>mit</b>.'}
   ],
   16:[
     {t:'Panneaux',tab:[['geöffnet / geschlossen','ouvert / fermé'],['Eingang / Ausgang','entrée / sortie'],['Rauchen verboten','interdit de fumer'],['Sonderangebot','promotion'],['Gleis','quai / voie']]}
   ],
   17:[
-    {t:'Demande polie',p:'<b>Können Sie</b> … ? · <b>Könnten Sie</b> mir helfen? · <b>Ich hätte gern</b> … · avec <b>bitte</b>.'},
-    {t:'Répondre',p:'<b>Ja, gern.</b> · <b>Natürlich.</b> · <b>Hier, bitte.</b> · <b>Leider nicht.</b> · Merci : <b>Danke!</b> – <b>Bitte!</b>'}
+    {t:'Demande polie',p:'<b>Können Sie mir</b> bitte das Buch <b>geben</b>? · <b>Kann ich</b> das Fenster öffnen? · Können Sie <b>mir</b> helfen? (helfen + datif)'},
+    {t:'Répondre',p:'Ja, natürlich. · Gern, hier bitte. · Einen Moment, bitte. · Leider nicht. · Tut mir leid, das geht nicht.'}
   ],
   18:[
     {t:'Stratégie',p:'Lis la consigne <b>avant</b> le texte. Cherche l’information précise (nombre, jour, lieu). À l’écrit : traite les <b>trois points</b>, phrases simples.'}
   ],
   19:[
-    {t:'Corps',p:'der Kopf · der Arm · das Bein · der Bauch · der Rücken · die Hand · das Auge (die Augen).'},
-    {t:'Datif après weh tun',p:'<b>Mir</b> tut der Kopf weh. <b>Dir</b> … ? Pluriel : <b>Mir tun</b> die Füße weh.'}
+    {t:'Corps',p:'der Kopf · der Arm · das Bein · der Bauch · der Rücken · der Hals · die Hand.'},
+    {t:'Avoir mal',p:'Mein Kopf <b>tut</b> weh (singulier). Meine Beine <b>tun</b> weh (pluriel). · Ich habe seit gestern Kopfschmerzen. · Wo ist die <b>nächste</b> Apotheke?'}
   ],
   20:[
     {t:'Météo',p:'Avec <b>es</b> : <b>es regnet</b>, <b>es schneit</b>, <b>es ist</b> kalt / warm / sonnig.'},
@@ -87,19 +90,19 @@ window.DE_A1_RECAP={
     {t:'Saisons et mois',p:'<b>im</b> Sommer, <b>im</b> Winter, <b>im</b> Januar.'}
   ],
   21:[
-    {t:'Fréquence',p:'<b>immer</b> · <b>oft</b> · <b>manchmal</b> · <b>selten</b> · <b>nie</b>.'},
-    {t:'Rendez-vous',p:'<b>Hast du Lust?</b> · <b>Gehen wir ins Kino?</b> (in + das = ins) · <b>Treffen wir uns um 8?</b>'}
+    {t:'Goûts',p:'Ich lese <b>gern</b>. · Ich höre <b>lieber</b> Musik. · du <b>liest</b>, er <b>liest</b>.'},
+    {t:'Sortie',p:'<b>Wollen wir</b> ins Kino gehen? · <b>ins</b> Kino / Museum / Konzert (in + das) · Der <b>Eintritt</b> kostet zehn Euro. · Das Konzert <b>beginnt</b> um 20 Uhr. · Treffen wir uns um 19 Uhr?'}
   ],
   22:[
-    {t:'Téléphone',p:'<b>Hier ist</b> … (c’est … à l’appareil) · <b>Ich rufe an, weil</b> … · <b>Rufen Sie mich bitte zurück.</b>'},
-    {t:'weil',p:'Le verbe va à la <b>fin</b> : …, <b>weil</b> ich krank <b>bin</b>.'}
+    {t:'Téléphone',p:'Hallo, <b>hier ist</b> … (c’est … à l’appareil) · Ich rufe Sie morgen <b>zurück</b>. · Können Sie mich <b>zurückrufen</b>?'},
+    {t:'À qui ? Qui ?',p:'<b>dir / Ihnen</b> = à toi / à vous : Ich schicke <b>dir</b> eine Nachricht. · <b>mich / Sie</b> = me / vous (objet direct) : Rufen Sie <b>mich</b> zurück. · Antworte <b>mir</b>.'}
   ],
   23:[
-    {t:'Démarches',p:'<b>das Formular ausfüllen</b> (remplir) · <b>unterschreiben</b> (signer) · <b>der Termin</b> · <b>der Ausweis</b> (pièce d’identité).'},
-    {t:'Datif après prépositions',p:'<b>mit, bei, zu, von, aus, nach</b> + datif : <b>zum</b> Arzt (zu + dem), <b>zur</b> Post (zu + der), <b>beim</b> Amt.'}
+    {t:'Démarches',p:'das Formular <b>ausfüllen</b> (remplir) · <b>unterschreiben</b> (signer) · der Ausweis (pièce d’identité) · Ich möchte <b>mich anmelden</b>.'},
+    {t:'bekommen',p:'Wo <b>bekomme</b> ich eine Briefmarke? <b>bekommen</b> = obtenir, recevoir (pas « devenir »).'}
   ],
   24:[
     {t:'Position du verbe',tab:[['Énoncé','Ich <b>komme</b> morgen.'],['Après un élément','Morgen <b>komme</b> ich.'],['Question oui/non','<b>Kommst</b> du morgen?'],['Question W','Wann <b>kommst</b> du?'],['Modal','Ich <b>kann</b> morgen <b>kommen</b>.']]},
-    {t:'W-Fragen',p:'<b>wer</b> (qui) · <b>was</b> (quoi) · <b>wo</b> (où) · <b>woher</b> (d’où) · <b>wohin</b> (où, direction) · <b>wann</b> · <b>wie</b> · <b>wie viel</b> · <b>warum</b>.'}
+    {t:'W-Fragen',p:'<b>wer</b> (qui) · <b>was</b> (quoi) · <b>wo</b> (où) · <b>woher</b> (d’où) · <b>wohin</b> (où, direction) · <b>wann</b> · <b>wie</b> · <b>wie viel</b>.'}
   ]
 };

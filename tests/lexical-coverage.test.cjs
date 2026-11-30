@@ -9,6 +9,8 @@ for(const[course,code]of [['francais','fr'],['deutsch','de']]){
   for(const[target,usedIn,forms]of api.entries[code])for(const id of usedIn){const entry=bank.find(e=>e.target===target&&e.lessons.includes(id));assert(entry,`${id}: ${target}`);for(const form of forms)assert(entry.searchForms.includes(form));}
   assert(bank.every(e=>e.kind==='word'));f.dom.window.close();
  });
+  // German lists add the noun plural next to the meaning; the meaning itself stays unchanged.
+  const meaningText=row=>{const dd=row.querySelector('dd').cloneNode(true);dd.querySelector('.vocabulary-plural')?.remove();return dd.textContent;};
  test(course+': the overview includes all regular words of this lesson while Hard Mode additions remain separate',()=>{
   const f=fixture(course);words(f);for(const l of f.lessons){
    const html=f.w.A1LessonFoundations.vocabularyHtml(code,l.id),el=f.w.document.createElement('div');el.innerHTML=html;
@@ -20,7 +22,7 @@ for(const[course,code]of [['francais','fr'],['deutsch','de']]){
    // French lists show one row per word; several meanings are joined in that row.
    if(code==='fr'){const base=t=>t.replace(/\s*\([^)]*\)\s*$/,'').trim(),count=new Map();expected.forEach(t=>count.set(base(t),(count.get(base(t))||0)+1));expected=[...new Set(expected.map(t=>count.get(base(t))>1?base(t):t))];}
    assert.deepEqual([...labels].sort(),expected.sort(),`L${l.id}: complete regular overview`);
-   for(const entry of entries){const row=[...el.querySelectorAll('dl>div')].find(row=>(row.querySelector('dt').textContent===entry.target&&row.querySelector('dd').textContent===entry.meaning)||(code==='fr'&&row.querySelector('dt').textContent===entry.target.replace(/\s*\([^)]*\)\s*$/,'').trim()&&row.querySelector('dd').textContent.split(' / ').join('\n').includes(entry.meaning.split(' / ').join('\n'))));assert(row,`${l.id}: ${entry.target} → ${entry.meaning}`);}
+   for(const entry of entries){const row=[...el.querySelectorAll('dl>div')].find(row=>(row.querySelector('dt').textContent===entry.target&&meaningText(row)===entry.meaning)||(code==='fr'&&row.querySelector('dt').textContent===entry.target.replace(/\s*\([^)]*\)\s*$/,'').trim()&&row.querySelector('dd').textContent.split(' / ').join('\n').includes(entry.meaning.split(' / ').join('\n'))));assert(row,`${l.id}: ${entry.target} → ${entry.meaning}`);}
    if(labels.length){assert(!el.querySelector('details').open);assert(el.textContent.includes(code==='fr'?'Wortliste der Lektion':'Liste de mots de la leçon'));}else assert.equal(html,'');
 
 

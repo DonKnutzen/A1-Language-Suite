@@ -1501,6 +1501,30 @@
               ]
             ]
           }
+        ],
+        "Pronoms personnels": [
+          {
+            "title": "Le genre des noms : der, die, das",
+            "rule": "Chaque nom a un genre : der = masculin, die = féminin, das = neutre (un genre absent du français). Il ne suit pas le français : die Sonne (le soleil), das Mädchen (la fille). Le pronom suit l’article : der → er, die → sie, das → es. Apprends le nom avec son article ; -ung est féminin (die Wohnung), -chen neutre.",
+            "examples": [
+              [
+                "der Name → er · die Sprache → sie",
+                "le nom → il · la langue → elle"
+              ]
+            ]
+          }
+        ],
+        "Se présenter": [
+          {
+            "title": "Une majuscule à tous les noms",
+            "rule": "En allemand, tous les noms prennent une majuscule, pas seulement les noms propres : der Name, die Sprache, das Hobby. Les adjectifs et les verbes restent en minuscules : Ich spreche Deutsch, mais deutsch (allemand, adjectif).",
+            "examples": [
+              [
+                "Mein Name ist Claire. Mein Hobby ist Volleyball.",
+                "Mon nom est Claire. Mon passe-temps est le volleyball."
+              ]
+            ]
+          }
         ]
       },
       "words": [
@@ -1545,6 +1569,11 @@
                 "avec un point"
               ]
             ]
+          },
+          {
+            "title": "Taper ä, ö, ü et ß",
+            "rule": "Pour ä, ö, ü, ß : boutons sous le champ, ou appui long sur a, o, u, s. Le bilan accepte ae, oe, ue, ss ; le mode difficile veut ä, ö, ü.",
+            "examples": []
           }
         ],
         "Faire épeler et répéter": [
@@ -1599,7 +1628,7 @@
         "Dates et coordonnées": [
           {
             "title": "Lire un jour dans une date",
-            "rule": "Pour les jours 1–19, ajoute généralement -te au nombre; les exceptions sont erste (1er), dritte (3e), siebte (7e) et achte (8e, avec un seul t). À partir de 20, ajoute -ste. Après am, la terminaison devient -ten ou -sten. Pour une année 19xx, dis neunzehnhundert puis les deux derniers chiffres.",
+            "rule": "Pour les jours 1–19, ajoute généralement -te au nombre ; les exceptions sont erste (1er), dritte (3e), siebte (7e) et achte (8e, avec un seul t). À partir de 20, ajoute -ste. Après am, la terminaison devient -ten ou -sten. Pour une année 19xx, dis neunzehnhundert puis les deux derniers chiffres.",
             "examples": [
               [
                 "der dritte April → am dritten April",
@@ -1664,8 +1693,12 @@
         "Fixer un rendez-vous": [
           {
             "title": "Dire que l’on n’est pas disponible",
-            "rule": "Nicht rend un verbe négatif : Ich kann nicht kommen. Devant un nom, utilise kein / keine (pas de). Zeit est féminin : utilise keine Zeit pour dire que tu n’as pas le temps.",
+            "rule": "Nicht rend un verbe négatif. Il n’entoure pas le verbe comme « ne … pas » : il se place à la fin de la phrase simple (Ich verstehe das nicht), mais devant l’infinitif final, un lieu ou un adjectif : Ich kann nicht kommen · Ich wohne nicht in Paris · Das ist nicht teuer. Devant un nom, utilise kein / keine (pas de). Zeit est féminin : utilise keine Zeit pour dire que tu n’as pas le temps.",
             "examples": [
+              [
+                "Heute arbeite ich nicht.",
+                "Aujourd’hui, je ne travaille pas."
+              ],
               [
                 "Ich kann nicht kommen.",
                 "Je ne peux pas venir."
@@ -1678,15 +1711,15 @@
           },
           {
             "title": "Une proposition de rencontre",
-            "rule": "sich treffen = se retrouver ; avec wir, on dit wir treffen uns (uns = nous, comme « nous nous retrouvons »). Ich möchte dich treffen est une autre phrase utile pour proposer de voir quelqu’un.",
+            "rule": "sich treffen = se retrouver ; avec wir, on dit wir treffen uns (uns = nous, comme « nous nous retrouvons »). Uns suit directement le verbe conjugué.",
             "examples": [
               [
                 "Wir treffen uns vor der Bibliothek.",
                 "Nous nous retrouvons devant la bibliothèque."
               ],
               [
-                "Ich möchte dich treffen.",
-                "Je voudrais te voir."
+                "Wir treffen uns am Montag.",
+                "Nous nous retrouvons lundi."
               ]
             ]
           }
@@ -1703,6 +1736,22 @@
               [
                 "vom ersten bis zum dritten August",
                 "du premier au trois août"
+              ]
+            ]
+          }
+        ],
+        "Lire et dire l’heure": [
+          {
+            "title": "Also ne veut pas dire « aussi »",
+            "rule": "Attention, faux ami : also = donc, c’est-à-dire. On l’entend souvent pour préciser une heure. « Aussi » se dit auch.",
+            "examples": [
+              [
+                "Es ist halb fünf, also sechzehn Uhr dreißig.",
+                "Il est quatre heures et demie, donc 16 h 30."
+              ],
+              [
+                "Ich komme auch.",
+                "Je viens aussi."
               ]
             ]
           }
@@ -1724,12 +1773,56 @@
       "topics": {
         "Présenter sa famille": [
           {
+            "title": "Hier ne veut pas dire « hier »",
+            "rule": "Attention, faux ami : hier = ici. Le français « hier » se dit gestern.",
+            "examples": [
+              [
+                "Meine Eltern sind hier.",
+                "Mes parents sont ici."
+              ],
+              [
+                "Gestern war ich in Bonn.",
+                "Hier, j’étais à Bonn."
+              ]
+            ]
+          },
+          {
             "title": "Dire avec ma femme",
-            "rule": "Après mit (avec), les petits mots devant le nom changent de forme (c’est le datif). Avec un nom féminin comme Frau (femme), meine devient meiner : mit meiner Frau = avec ma femme. Pour l’instant, apprends le groupe entier ; pas besoin de connaître toute la règle.",
+            "rule": "Le datif est une autre forme des petits mots devant le nom. Il vient après certaines prépositions comme mit (avec), bei, seit, zu et von. Avec un nom féminin comme Frau (femme), meine devient meiner : mit meiner Frau = avec ma femme ; au masculin, mit dem Bus (leçon 9). Pour l’instant, apprends ces groupes entiers ; pas besoin de connaître toute la règle.",
             "examples": [
               [
                 "Ich wohne mit meiner Frau in Bonn.",
                 "J’habite à Bonn avec ma femme."
+              ]
+            ]
+          },
+          {
+            "title": "Un frère, deux frères",
+            "rule": "Le pluriel allemand ne se forme pas avec un simple -s. Il faut l’apprendre avec le nom : der Bruder → die Brüder, die Schwester → die Schwestern. Les frères et sœurs ensemble : die Geschwister.",
+            "examples": [
+              [
+                "Ich habe einen Bruder und zwei Schwestern.",
+                "J’ai un frère et deux sœurs."
+              ],
+              [
+                "Ich habe zwei Brüder.",
+                "J’ai deux frères."
+              ]
+            ]
+          }
+        ],
+        "Possessifs utiles": [
+          {
+            "title": "Son, sa : à lui ou à elle ?",
+            "rule": "En français, son / sa dépend de l’objet possédé (son frère, sa sœur). En allemand, on regarde d’abord le possesseur : à lui → sein, à elle → ihr. Ensuite seulement, la terminaison suit le nom : seine Schwester, ihr Bruder.",
+            "examples": [
+              [
+                "Anna und ihr Bruder",
+                "Anna et son frère"
+              ],
+              [
+                "Paul und seine Schwester",
+                "Paul et sa sœur"
               ]
             ]
           }
@@ -1756,7 +1849,7 @@
         "Commander un repas": [
           {
             "title": "Une demande pour plusieurs personnes",
-            "rule": "Les deux formes changent avec la personne. Hätte s’emploie avec gern : wir hätten gern … Apprends ces formes comme des blocs pour commander ; tu n’as pas besoin de former le conditionnel d’autres verbes.",
+            "rule": "Les deux formes changent avec la personne. Hätte s’emploie avec gern : wir hätten gern … Apprends ces formes comme des blocs pour commander ; tu n’as pas besoin de former le conditionnel d’autres verbes. En commandant, on entend aussi zwei Kaffee (sans -s) : les deux sont corrects.",
             "examples": [
               [
                 "ich hätte · du hättest · er/sie hätte",
@@ -1821,6 +1914,22 @@
               ]
             ]
           }
+        ],
+        "Prix et quantités": [
+          {
+            "title": "Le pluriel des noms",
+            "rule": "Le pluriel allemand ne se forme pas avec un simple -s : der Apfel → die Äpfel, die Flasche → die Flaschen, das Kind → die Kinder, das Auto → die Autos. Apprends chaque nom avec son article et son pluriel ; la liste de mots l’indique. Au pluriel, l’article est toujours die, et le verbe prend -en : die Äpfel kosten.",
+            "examples": [
+              [
+                "ein Apfel → zwei Äpfel",
+                "une pomme → deux pommes"
+              ],
+              [
+                "eine Flasche → zwei Flaschen",
+                "une bouteille → deux bouteilles"
+              ]
+            ]
+          }
         ]
       },
       "words": [
@@ -1867,6 +1976,18 @@
               [
                 "Ich suche eine Wohnung mit zwei Zimmern.",
                 "Je cherche un appartement de deux pièces."
+              ]
+            ]
+          }
+        ],
+        "Demander une visite": [
+          {
+            "title": "Il y a : es gibt",
+            "rule": "« Il y a » + chose = es gibt + accusatif : es gibt einen Balkon. Mais « il y a deux ans » = vor zwei Jahren (leçon 11), et pour la météo : Es ist windig.",
+            "examples": [
+              [
+                "Es gibt eine Küche, aber es gibt keinen Balkon.",
+                "Il y a une cuisine, mais il n’y a pas de balcon."
               ]
             ]
           }
@@ -1922,6 +2043,16 @@
                 "Je vais à la poste."
               ]
             ]
+          },
+          {
+            "title": "Aller à : nach, zum / zur ou ins ?",
+            "rule": "« Aller à » : nach + ville ou pays (nach Berlin) ; zum / zur + lieu (zum Bahnhof, zur Post) ; ins + bâtiment neutre (ins Kino). Être à : in Berlin, im Kino.",
+            "examples": [
+              [
+                "Ich fahre nach Berlin.",
+                "Je vais à Berlin."
+              ]
+            ]
           }
         ],
         "Comprendre les transports": [
@@ -1951,7 +2082,7 @@
           },
           {
             "title": "Müssen dans une consigne",
-            "rule": "Sie müssen … signifie vous devez. Avec Sie, müssen garde la forme de base; umsteigen reste à l’infinitif à la fin. Retiens cette consigne ici; les autres formes de müssen sont expliquées en leçon 15.",
+            "rule": "Sie müssen … signifie vous devez. Avec Sie, müssen garde la forme de base ; umsteigen reste à l’infinitif à la fin. Retiens cette consigne ici ; les autres formes de müssen sont expliquées en leçon 15.",
             "examples": [
               [
                 "Sie müssen am Bahnhof umsteigen.",
@@ -2014,7 +2145,7 @@
         "Métier et horaires": [
           {
             "title": "Im Büro et in der Schule",
-            "rule": "Pour le lieu où l’on travaille, in est suivi du datif : das Büro devient dem Büro, et in dem se contracte en im. Die Schule devient der Schule; in der reste séparé. Als introduit le métier, pas le lieu.",
+            "rule": "Pour le lieu où l’on travaille, in est suivi du datif : das Büro devient dem Büro, et in dem se contracte en im. Die Schule devient der Schule ; in der reste séparé. Als introduit le métier, pas le lieu.",
             "examples": [
               [
                 "Ich arbeite im Büro.",
@@ -2079,11 +2210,25 @@
         "Parler du cours": [
           {
             "title": "Seit et le pluriel au datif",
-            "rule": "Seit signifie depuis et demande le datif. Au pluriel, Monate reçoit un n : seit sechs Monaten. Le présent décrit une activité qui continue; le français utilise aussi le présent dans cette phrase.",
+            "rule": "Seit signifie depuis et demande le datif. Au pluriel, Monate reçoit un n : seit sechs Monaten. Le présent décrit une activité qui continue ; le français utilise aussi le présent dans cette phrase.",
             "examples": [
               [
                 "Ich lerne seit sechs Monaten Deutsch.",
                 "J’apprends l’allemand depuis six mois."
+              ]
+            ]
+          },
+          {
+            "title": "Wer, wo, wann",
+            "rule": "Attention : wer = qui, même s’il ressemble au français « où ». « Où » se dit wo ; « quand » se dit wann.",
+            "examples": [
+              [
+                "Wer ist das? — Das ist mein Lehrer.",
+                "Qui est-ce ? — C’est mon professeur."
+              ],
+              [
+                "Wo ist der Kurs?",
+                "Où est le cours ?"
               ]
             ]
           }
@@ -2110,7 +2255,7 @@
         "Organiser le week-end": [
           {
             "title": "Proposer une activité",
-            "rule": "Wollen wir … ? (mot à mot « voulons-nous … ? », du verbe wollen = vouloir) sert à proposer une activité ensemble, comme « Et si on … ? ». L’autre verbe reste à l’infinitif à la fin; il ne prend pas une terminaison personnelle.",
+            "rule": "Wollen wir … ? (mot à mot « voulons-nous … ? », du verbe wollen = vouloir) sert à proposer une activité ensemble, comme « Et si on … ? ». L’autre verbe reste à l’infinitif à la fin ; il ne prend pas une terminaison personnelle.",
             "examples": [
               [
                 "Wollen wir zusammen spielen?",
@@ -2136,11 +2281,25 @@
         "Dire ce qu’on aime": [
           {
             "title": "Ins Kino : une destination",
-            "rule": "Ins = in das. Avec gehen, ins Kino indique où tu vas. Kino est neutre : das Kino. Apprends cette destination comme un groupe; la même contraction reviendra avec ins Museum en leçon 21.",
+            "rule": "Ins = in das. Avec gehen, ins Kino indique où tu vas. Kino est neutre : das Kino. Apprends cette destination comme un groupe ; la même contraction reviendra avec ins Museum en leçon 21.",
             "examples": [
               [
                 "Ich gehe lieber ins Kino.",
                 "Je préfère aller au cinéma."
+              ]
+            ]
+          },
+          {
+            "title": "Gern, mögen ou möchte ?",
+            "rule": "Ich spiele gern Tennis = j’aime jouer au tennis : verbe + gern pour une activité. Ich mag Tennis = j’aime bien le tennis (mögen + nom). Ich möchte einen Kaffee = je voudrais un café : c’est une demande polie, pas un goût. Ne dis pas Ich möchte Tennis pour « j’aime le tennis ».",
+            "examples": [
+              [
+                "Ich schwimme gern.",
+                "J’aime nager."
+              ],
+              [
+                "Ich möchte schwimmen gehen.",
+                "Je voudrais aller nager."
               ]
             ]
           }
@@ -2167,7 +2326,7 @@
         "Réserver une chambre": [
           {
             "title": "Für : personnes et durée",
-            "rule": "Für signifie ici pour. Nacht devient Nächte au pluriel; les nombres servent à compter les nuits ou les personnes. Une durée comme für zwei Nächte ne donne pas l’heure de départ.",
+            "rule": "Für signifie ici pour. Nacht devient Nächte au pluriel ; les nombres servent à compter les nuits ou les personnes. Une durée comme für zwei Nächte ne donne pas l’heure de départ.",
             "examples": [
               [
                 "für zwei Personen · für drei Nächte",
@@ -2210,7 +2369,7 @@
         "Décrire des symptômes": [
           {
             "title": "Depuis combien de temps ?",
-            "rule": "Une situation qui continue s’exprime avec seit et le présent. Après seit, le nom prend la forme du datif : au pluriel, Tage reçoit un n (seit zwei Tagen). Sans seit, zwei Tage indique une durée à venir : Ich kann zwei Tage nicht kommen.",
+            "rule": "Une situation qui continue s’exprime avec seit et le présent. Après seit, le nom prend la forme du datif : au pluriel, Tage reçoit un n (seit zwei Tagen). Sans seit, zwei Tage indique seulement une durée (pendant deux jours) : Ich kann zwei Tage nicht kommen.",
             "examples": [
               [
                 "Ich bin seit zwei Tagen krank.",
@@ -2226,7 +2385,7 @@
         "Prendre rendez-vous et prévenir": [
           {
             "title": "Beim Arzt : une contraction",
-            "rule": "Beim = bei dem. Bei demande le datif : der Arzt devient dem Arzt. Le groupe beim Arzt signifie ici chez le médecin; il ne s’agit pas d’un nouveau verbe ou d’un possessif.",
+            "rule": "Beim = bei dem. Bei demande le datif : der Arzt devient dem Arzt. Le groupe beim Arzt signifie ici chez le médecin ; il ne s’agit pas d’un nouveau verbe ou d’un possessif.",
             "examples": [
               [
                 "Ich brauche einen Termin beim Arzt.",
@@ -2285,7 +2444,7 @@
           },
           {
             "title": "Une fin de message amicale",
-            "rule": "Bitte schreib mir et Ich freue mich auf … terminent bien un message, mais ne remplacent pas les informations demandées dans la consigne.",
+            "rule": "Bitte schreib mir et Ich freue mich auf … (j’ai hâte de …) terminent bien un message, mais ne remplacent pas les informations demandées dans la consigne.",
             "examples": [
               [
                 "Bitte schreib mir.",
@@ -2293,7 +2452,7 @@
               ],
               [
                 "Ich freue mich auf die Feier.",
-                "Je me réjouis de la fête."
+                "J’ai hâte d’être à la fête."
               ]
             ]
           }
@@ -2383,7 +2542,7 @@
         "Formuler une demande": [
           {
             "title": "À qui et quoi ?",
-            "rule": "Dans mir den Stift geben, mir (= à moi) désigne le destinataire au datif; den Stift désigne l’objet donné à l’accusatif. Der Stift devient den Stift, tandis que das Buch et die Tasche gardent ici leur article. Helfen demande aussi le datif : mir helfen, pas mich helfen.",
+            "rule": "Dans mir den Stift geben, mir (= à moi) désigne le destinataire au datif ; den Stift désigne l’objet donné à l’accusatif. Der Stift devient den Stift, tandis que das Buch et die Tasche gardent ici leur article. Helfen demande aussi le datif : mir helfen, pas mich helfen.",
             "examples": [
               [
                 "Können Sie mir bitte den Stift geben?",
@@ -2526,7 +2685,7 @@
           },
           {
             "title": "Es dans les expressions météo",
-            "rule": "Es est le sujet grammatical de es regnet et es schneit; il ne désigne pas une personne. Le français utilise aussi un il impersonnel : il pleut, il neige. Après Heute, le verbe passe devant es, sans changer le sens de es.",
+            "rule": "Es est le sujet grammatical de es regnet et es schneit ; il ne désigne pas une personne. Le français utilise aussi un il impersonnel : il pleut, il neige. Après Heute, le verbe passe devant es, sans changer le sens de es.",
             "examples": [
               [
                 "Es regnet. → Heute regnet es.",
@@ -2574,7 +2733,7 @@
       "words": [
         [
           "die Karte",
-          "le billet (de spectacle)"
+          "la carte (bancaire) ; le billet (de spectacle)"
         ],
         [
           "der Eintritt",
@@ -2614,7 +2773,7 @@
         "Écrire un SMS clair": [
           {
             "title": "Dir, Ihnen, mich et Sie",
-            "rule": "Dir (= à toi) et Ihnen (= à vous, politesse) désignent le destinataire avec schicken. Avec zurückrufen, la personne rappelée est un objet direct : mich (= me) ou Sie (= vous). Le choix du pronom dépend donc à la fois de la personne et du verbe.",
+            "rule": "Dir (= à toi) et Ihnen (= à vous, politesse) désignent le destinataire avec schicken. Avec zurückrufen, la personne rappelée est un objet direct : mich (= me) ou Sie (= vous). Le choix du pronom dépend donc à la fois de la personne et du verbe. Antworten (répondre à quelqu’un) prend aussi le datif : Antworte mir ! Comme le radical finit par -t, on garde un -e à l’impératif : antworte (mais ruf, geh).",
             "examples": [
               [
                 "Ich schicke dir ein Foto.",
@@ -2627,6 +2786,10 @@
               [
                 "Können Sie mich zurückrufen?",
                 "Pouvez-vous me rappeler ?"
+              ],
+              [
+                "Bitte antworten Sie mir.",
+                "Répondez-moi, s’il vous plaît."
               ]
             ]
           }
@@ -2792,7 +2955,9 @@
     for(const word of bank){
       const target=word.target.normalize('NFC');if(targets&&!targets.includes(target))continue;
       const pairs=window.A1Vocabulary.displayPairs?.(course,word)||[{target:display(word.target),meaning:display(word.meaning)}];
-      for(const pair of pairs)rows.set(JSON.stringify([pair.target,pair.meaning]),pair);
+      // German nouns show their plural next to the meaning: it cannot be guessed from the singular.
+      const plural=course==='de'&&pairs.length===1&&/^die /.test(word.note||'')?word.note:'';
+      for(const pair of pairs)rows.set(JSON.stringify([pair.target,pair.meaning]),{...pair,plural});
     }
     // French course: one word with several meanings is one row (terminer – beenden / aufhören).
     let list=[...rows.values()];
@@ -2801,7 +2966,7 @@
       for(const pair of list){const key=base(pair.target),row=merged.get(key);if(!row)merged.set(key,{...pair,count:1});else{row.target=key;row.count++;if(!row.meaning.split(' / ').includes(pair.meaning))row.meaning+=' / '+pair.meaning;}}
       list=[...merged.values()];
     }
-    return `<dl data-i18n-ignore>${list.map(pair=>`<div><dt lang="${course}"><span>${esc(pair.target)}</span>${wordAudioButton(course,pair.target)}</dt><dd lang="${course==='fr'?'de':'fr'}">${esc(pair.meaning)}</dd></div>`).join('')}</dl>`;
+    return `<dl data-i18n-ignore>${list.map(pair=>`<div><dt lang="${course}"><span>${esc(pair.target)}</span>${wordAudioButton(course,pair.target)}</dt><dd lang="${course==='fr'?'de':'fr'}">${esc(pair.meaning)}${pair.plural?`<small class="vocabulary-plural" lang="de"> · pluriel : ${esc(pair.plural)}</small>`:''}</dd></div>`).join('')}</dl>`;
   }
   function vocabularyHtml(course,id){
     const bank=vocabularyBank(course).filter(word=>word.lessons.includes(Number(id)));

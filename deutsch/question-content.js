@@ -113,7 +113,7 @@ ___ Sie einen Kaffee?|Möchten|Möchtest|Möchte|Demande poliment à un client s
 #6.1
 Einen Kaffee ___ Milch, bitte.|mit|ohne|für|Un café avec du lait, s’il vous plaît.
 Die ___, bitte.|Rechnung|Speisekarte|Suppe|Tu as fini de manger et tu demandes l’addition.
-Die ___, bitte.|Speisekarte|Rechnung|Suppe|Tu veux choisir ton repas et demandes le menu.
+Die ___, bitte.|Speisekarte|Rechnung|Suppe|Tu veux choisir ton repas et demandes la carte.
 Noch ___ Wasser, bitte.|ein|eine|einen|Encore une eau, s’il vous plaît.
 ___ Frühstück nehme ich einen Tee.|Zum|Am|Um|Au petit-déjeuner, je prends un thé.
 Ich möchte ___.|bezahlen|bezahle|bezahlt|Je voudrais payer.
@@ -226,7 +226,7 @@ Meine Schwester ___ müde.|ist|hat|bin|Ma sœur est fatiguée.
 Ich kann heute nicht ___.|kommen|komme|kommt|Je ne peux pas venir aujourd’hui.
 Ich brauche ___ Termin.|einen|ein|eine|J’ai besoin d’un rendez-vous.
 Ich bin ___ Arzt.|beim|zum|vom|Je suis chez le médecin.
-Ich ___ zwei Tage krank.|bin|habe|bist|Je suis malade pour deux jours.
+Ich ___ zwei Tage krank.|bin|habe|bist|Je suis malade pendant deux jours.
 ___|Heute kann ich nicht kommen.|Heute ich kann nicht kommen.|Heute kann ich komme nicht.|Aujourd’hui, je ne peux pas venir.
 Gute ___!|Besserung|Besserungen|Bessern|Bon rétablissement !
 #15.0
@@ -855,7 +855,7 @@ G|Vielen Dank und viele ___!|Grüße|Merci beaucoup et amitiés !|salutation-fin
     "1:0": "Ich komme aus Kanada répond à la question d’origine Woher kommen Sie? Wo wohnen Sie? demande le domicile, Welche Sprachen sprechen Sie? les langues.",
     "1:1": "Ich wohne in Berlin donne le domicile ; aus Kanada donne seulement l’origine. Halifax n’apparaît pas dans la phrase.",
     "1:2": "Avec Sie de politesse, le verbe prend -en : Wie heißen Sie? Wie heißt Sie? mélange la forme de er/sie et Sie ; Wie heißen du? met du avec la forme de Sie.",
-    "1:3": "Im Text steht « Ich spreche Deutsch und Französisch » : Anna parle allemand et français, donc deux langues. Rien ne dit qu’elle habite en France.",
+    "1:3": "Le texte dit « Ich spreche Deutsch und Französisch » : Anna parle allemand et français, donc deux langues. Rien ne dit qu’elle habite en France.",
     "1:4": "Guten Morgen est la salutation du matin. Guten Abend s’utilise le soir ; Auf Wiedersehen sert à dire au revoir.",
     "1:5": "Avec wir, le verbe prend -en : wir kommen. kommt va avec er/sie/es ou ihr, kommst avec du.",
     "1:12": "Anna et Paul = sie (pluriel) avec sind. Sie ist parle d’une seule personne ; ihr seid s’adresse directement à plusieurs proches.",
@@ -888,7 +888,7 @@ G|Vielen Dank und viele ___!|Grüße|Merci beaucoup et amitiés !|salutation-fin
     "5:14": "Votre mère à toi et à ton frère = notre mère : unser. Mutter est féminin, donc unsere au nominatif. unser va avec un nom masculin ou neutre ; unseren est l’accusatif masculin.",
     "6:0": "Suppe est féminin : eine Suppe ; Wasser est neutre : ein Wasser. Ein Suppe et eine Wasser inversent les genres ; einen n’existe qu’au masculin accusatif.",
     "6:1": "ohne Fleisch = sans viande. mit Fleisch dit le contraire ; Eine Suppe commande une soupe au lieu d’une salade.",
-    "6:2": "Die Speisekarte est le menu, la carte. Die Rechnung est l’addition à la fin ; Noch ein Wasser commande une autre eau.",
+    "6:2": "Die Speisekarte est la carte du restaurant. Die Rechnung est l’addition à la fin ; Noch ein Wasser commande une autre eau.",
     "6:3": "bezahlen = payer. bestellen veut dire commander, frühstücken prendre le petit-déjeuner.",
     "6:4": "Mit Zucker signifie avec sucre et ohne Milch sans lait. La commande est donc un thé sucré sans lait.",
     "6:5": "Avec wir, la forme est hätten ; gern suit directement le verbe : Wir hätten gern zwei Kaffees. hätte va avec ich ou er/sie ; zwei gern Kaffees sépare le nombre de son nom.",

@@ -17,7 +17,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ei et ie",
-      "explanation": "ei se prononce comme « aï » dans heißen ; ie correspond à un i long dans Sie. Écoute les deux et répète sans ajouter de voyelle finale.",
+      "explanation": "ei se prononce comme « aï » dans heißen ; ie correspond à un i long dans Sie. Devant une voyelle, s se prononce [z] comme dans « rose » : Sie, sieben, Sonntag. Écoute les deux et répète sans ajouter de voyelle finale.",
       "samples": [
         "heißen",
         "Sie"
@@ -69,7 +69,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Les noms des lettres",
-      "explanation": "Les lettres allemandes se prononcent différemment du français : j se nomme « jot », w « vé » et v « faou ». ä, ö et ü sont des lettres distinctes ; ß se nomme Eszett.",
+      "explanation": "Les lettres allemandes se prononcent différemment du français : j se nomme « jot », w « vé » et v « faou ». ä, ö et ü sont des lettres distinctes ; ß se nomme Eszett. Le r allemand se prononce au fond de la gorge, proche du r français ; en fin de mot (-er), il devient presque un « a » : Lehrer.",
       "samples": [
         "Wie schreibt man das?",
         "Können Sie das bitte buchstabieren?"
@@ -121,7 +121,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "z et les nombres composés",
-      "explanation": "z se prononce « ts » dans zwei et zwanzig. Écoute la différence entre vierzehn et vierzig, puis prononce chaque partie d’un nombre composé.",
+      "explanation": "z se prononce « ts » dans zwei et zwanzig. Écoute la différence entre vierzehn et vierzig, puis prononce chaque partie d’un nombre composé. En général, l’accent tombe sur la première syllabe du mot : Montag, Vater (en français, il tombe à la fin).",
       "samples": [
         "zwei",
         "vierzehn",
@@ -174,7 +174,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Accent dans les heures",
-      "explanation": "Accentue les informations utiles : le jour, le nombre et Uhr. Compare halb fünf et fünf Uhr pour ne pas confondre 4 h 30 et 5 h.",
+      "explanation": "Accentue les informations utiles : le jour, le nombre et Uhr. Compare halb fünf et fünf Uhr pour ne pas confondre 4 h 30 et 5 h. En fin de mot, b, d et g se prononcent p, t et k : Tag [k], Abend [t].",
       "samples": [
         "halb fünf",
         "fünf Uhr"
@@ -486,7 +486,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "er final et syllabes",
-      "explanation": "Dans Verkäufer et Lehrer, la fin -er est souvent peu accentuée. Garde l’accent principal sur le mot et écoute les syllabes de arbeiten.",
+      "explanation": "Dans Verkäufer et Lehrer, la fin -er est souvent peu accentuée. Garde l’accent principal sur le mot et écoute les syllabes de arbeiten. äu se prononce comme eu, « oï » : Verkäufer.",
       "samples": [
         "Verkäufer",
         "arbeiten"
@@ -746,7 +746,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ng et rythme",
-      "explanation": "Dans Einladung, ng représente un seul son nasal, comme à la fin de l’anglais sing. Écoute les groupes Vielen Dank et Ich komme gern comme des unités.",
+      "explanation": "Dans Einladung, ng représente un seul son nasal, comme à la fin de « parking ». Écoute les groupes Vielen Dank et Ich komme gern comme des unités.",
       "samples": [
         "Einladung",
         "Vielen Dank"
@@ -903,7 +903,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Mots importants dans une consigne",
-      "explanation": "Repère d’abord l’action : lesen, hören, schreiben. Écoute ensuite les mots qui indiquent ce qu’il faut produire : Frage (question), Antwort, Lösung (solution).",
+      "explanation": "Repère d’abord l’action : lesen, hören, schreiben. Écoute ensuite les mots qui indiquent ce qu’il faut produire : Frage (question), Antwort (réponse), Lösung (solution).",
       "samples": [
         "Lesen Sie die Aufgabe.",
         "Stellen Sie eine Frage."
@@ -1112,7 +1112,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "z et r dans zurück",
-      "explanation": "Z de zurück commence par « ts ». R varie selon les régions ; vise surtout une articulation claire. Répète zurückrufen puis la phrase entière.",
+      "explanation": "Z de zurück commence par « ts ». Le r se prononce au fond de la gorge (leçon 2) et varie selon les régions ; vise surtout une articulation claire. Répète zurückrufen puis la phrase entière.",
       "samples": [
         "zurückrufen",
         "Nachricht"
