@@ -144,7 +144,7 @@ function renderHome(){
     ${A1DailyReview.html(state,{lang:A1Profile.getUiLang()==='en'?'en':'de',available:completed.length>0||FR_A1_REVIEW.pending(state).length>0,mistakes:FR_A1_REVIEW.pending(state).length})}
     ${A1WritingExam.homeHtml(state,{course:'francais-a1',lessons,lang:A1Profile.getUiLang()==='en'?'en':'de'})}
     <section class="card recap-entry-card">
-      <div class="between"><div><h2>Gelerntes auf einen Blick</h2><p class="muted">${completed.length} abgeschlossene Lektion${completed.length===1?'':'en'} · Kernsätze zum Wiederholen</p></div></div>
+      <div class="between"><div><h2>Gelerntes auf einen Blick</h2><p class="muted">${completed.length} abgeschlossene Lektion${completed.length===1?'':'en'} · Regeln, Vokabeln und Sätze</p></div></div>
       <button class="secondary-btn" id="openRecap" ${completed.length?'':'disabled'}>Übersicht öffnen</button>
     </section>
     <section class="card course-progress-card" data-streak-anchor>
@@ -166,20 +166,7 @@ function renderHome(){
 
 function renderRecap(){
   stopHomeMotion();
-  const completed=lessons.filter(l=>state.doneLessons.includes(l.id));
-  const body=completed.length
-    ? completed.map(l=>`
-      <details class="card recap-lesson" ${completed.length<=3?'open':''}>
-        <summary><span class="num">${l.id}</span> <strong>${esc(l.title)}</strong></summary>
-        ${l.grammar?.explanation?`<p class="muted">${esc(l.grammar.explanation)}</p>`:''}
-        <ul class="recap-phrases">${(l.phrases||[]).map(([fr,de])=>`<li><span class="recap-fr">${esc(fr)}</span> <span class="recap-de">${esc(de)}</span></li>`).join('')}</ul>
-      </details>`).join('')
-    : `<section class="card"><p>Noch keine abgeschlossene Lektion. Sobald du eine Lektion beendest, erscheint sie hier.</p></section>`;
-  view.innerHTML=`
-    <div class="between"><button class="tiny-btn" id="backRecap">← Start</button><span class="pill">${completed.length} / ${lessons.length}</span></div>
-    <section class="card hero"><h2 style="margin-top:12px">Gelerntes auf einen Blick</h2><p class="muted">Nur abgeschlossene Lektionen: Kernsätze Français · Deutsch.</p></section>
-    <div class="list">${body}</div>`;
-  document.getElementById('backRecap').onclick=()=>setRoute('home');
+  A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'fr',ui:'de',rules:window.FR_A1_RECAP||{},speak,onBack:()=>setRoute('home')});
 }
 
 function renderLearn(){
