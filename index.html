@@ -14,14 +14,24 @@
 .lang-toggle button.active{background:#fff;color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.08)}
 .hero{margin:34px 0 18px;padding:26px;border-radius:24px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;box-shadow:0 20px 60px rgba(15,23,42,.16)}
 .hero p{color:#cbd5e1;line-height:1.55}
+[hidden]{display:none!important}
+.group{margin-top:26px}
+.group-title{margin:0 0 12px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.course{display:block;text-decoration:none;color:inherit;background:white;border:1px solid #e2e8f0;border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(15,23,42,.07);transition:transform .15s ease,box-shadow .15s ease}
-.course[hidden]{display:none}
+.course{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:white;border:1px solid #e2e8f0;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(15,23,42,.07);transition:transform .15s ease,box-shadow .15s ease}
 .course:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(15,23,42,.11)}
-.flag{font-size:38px}
-.course h2{margin:12px 0 6px}
-.course p{color:#64748b;line-height:1.5;margin:0}
-.pill{display:inline-block;margin-top:14px;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}
+.course-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.flag{font-size:32px;line-height:1}
+.course-title{flex:1;min-width:0}
+.course h3{margin:0;font-size:18px}
+.expl{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#64748b}
+.level{flex:none;font-size:12px;font-weight:900;border-radius:10px;padding:5px 9px;background:#e2e8f0;color:#334155}
+.level-a1{background:#dcfce7;color:#166534}
+.level-a2{background:#d1fae5;color:#065f46}
+.level-b1{background:#dbeafe;color:#1e40af}
+.level-c1{background:#ede9fe;color:#5b21b6}
+.course p{color:#64748b;line-height:1.5;margin:0;flex:1}
+.pill{align-self:flex-start;margin-top:14px;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}
 .note{margin-top:18px;background:white;border:1px solid #e2e8f0;border-radius:18px;padding:16px;color:#475569;line-height:1.5}
 
 @media(max-width:760px){
@@ -47,9 +57,16 @@ html.dark-mode .course{
   box-shadow:0 12px 30px rgba(0,0,0,.20);
 }
 
-html.dark-mode .course p{
+html.dark-mode .course p,
+html.dark-mode .expl,
+html.dark-mode .group-title{
   color:#94a3b8;
 }
+
+html.dark-mode .level{background:#334155;color:#e2e8f0}
+html.dark-mode .level-a1,html.dark-mode .level-a2{background:#14532d;color:#bbf7d0}
+html.dark-mode .level-b1{background:#1e3a8a;color:#bfdbfe}
+html.dark-mode .level-c1{background:#4c1d95;color:#ddd6fe}
 
 html.dark-mode .note{
   background:#1e293b;
@@ -109,69 +126,116 @@ html.dark-mode .theme-toggle{
     <p id="heroText"></p>
   </div>
 
-  <div class="grid">
-    <a class="course" href="deutsch/">
-      <div class="flag">🇩🇪</div>
-      <h2>Deutsch A1</h2>
-      <p id="deCourseText"></p>
-      <span class="pill" id="deCoursePill"></span>
-    </a>
+  <section class="group">
+    <h2 class="group-title" data-group="de"></h2>
+    <div class="grid">
+      <a class="course" href="deutsch/">
+        <div class="course-head">
+          <span class="flag">🇩🇪</span>
+          <div class="course-title"><h3>Deutsch A1</h3><span class="expl" data-expl="fr"></span></div>
+          <span class="level level-a1">A1</span>
+        </div>
+        <p id="deCourseText"></p>
+        <span class="pill" id="deCoursePill"></span>
+      </a>
+      <a class="course" href="turkisch-deutsch/?v=c1-4-dtb" hidden>
+        <div class="course-head">
+          <span class="flag">🇩🇪</span>
+          <div class="course-title"><h3>Deutsch C1</h3><span class="expl" data-expl="tr"></span></div>
+          <span class="level level-c1">C1</span>
+        </div>
+        <p id="trDeCourseText"></p>
+        <span class="pill" id="trDeCoursePill"></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="course" href="francais/">
-      <div class="flag">🇫🇷</div>
-      <h2>Français A1</h2>
-      <p id="frCourseText"></p>
-      <span class="pill" id="frCoursePill"></span>
-    </a>
+  <section class="group">
+    <h2 class="group-title" data-group="en"></h2>
+    <div class="grid">
+      <a class="course" href="anglais/">
+        <div class="course-head">
+          <span class="flag">🇬🇧</span>
+          <div class="course-title"><h3>English A1</h3><span class="expl" data-expl="fr"></span></div>
+          <span class="level level-a1">A1</span>
+        </div>
+        <p id="enFrCourseText"></p>
+        <span class="pill" id="enFrCoursePill"></span>
+      </a>
+      <a class="course" href="englisch/">
+        <div class="course-head">
+          <span class="flag">🇬🇧</span>
+          <div class="course-title"><h3>English B1</h3><span class="expl" data-expl="de"></span></div>
+          <span class="level level-b1">B1</span>
+        </div>
+        <p id="enCourseText"></p>
+        <span class="pill" id="enCoursePill"></span>
+      </a>
+      <a class="course" href="anglais-b1/">
+        <div class="course-head">
+          <span class="flag">🇬🇧</span>
+          <div class="course-title"><h3>English B1</h3><span class="expl" data-expl="fr"></span></div>
+          <span class="level level-b1">B1</span>
+        </div>
+        <p id="enB1FrCourseText"></p>
+        <span class="pill" id="enB1FrCoursePill"></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="course" href="griechisch/" hidden>
-      <div class="flag">🇬🇷</div>
-      <h2>Ελληνικά A1 · Griechisch</h2>
-      <p id="elCourseText"></p>
-      <span class="pill" id="elCoursePill"></span>
-    </a>
+  <section class="group">
+    <h2 class="group-title" data-group="fr"></h2>
+    <div class="grid">
+      <a class="course" href="francais/">
+        <div class="course-head">
+          <span class="flag">🇫🇷</span>
+          <div class="course-title"><h3>Français A1</h3><span class="expl" data-expl="de-en"></span></div>
+          <span class="level level-a1">A1</span>
+        </div>
+        <p id="frCourseText"></p>
+        <span class="pill" id="frCoursePill"></span>
+      </a>
+      <a class="course" href="francais-a2/">
+        <div class="course-head">
+          <span class="flag">🇫🇷</span>
+          <div class="course-title"><h3>Français A2</h3><span class="expl" data-expl="de"></span></div>
+          <span class="level level-a2">A2</span>
+        </div>
+        <p id="frA2CourseText"></p>
+        <span class="pill" id="frA2CoursePill"></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="course" href="francais-a2/">
-      <div class="flag">🇫🇷</div>
-      <h2>Français A2</h2>
-      <p id="frA2CourseText"></p>
-      <span class="pill" id="frA2CoursePill"></span>
-    </a>
+  <section class="group">
+    <h2 class="group-title" data-group="es"></h2>
+    <div class="grid">
+      <a class="course" href="spanisch/">
+        <div class="course-head">
+          <span class="flag">🇪🇸</span>
+          <div class="course-title"><h3>Español A1</h3><span class="expl" data-expl="de"></span></div>
+          <span class="level level-a1">A1</span>
+        </div>
+        <p id="esCourseText"></p>
+        <span class="pill" id="esCoursePill"></span>
+      </a>
+    </div>
+  </section>
 
-    <a class="course" href="englisch/">
-      <div class="flag">🇬🇧</div>
-      <h2>English B1</h2>
-      <p id="enCourseText"></p>
-      <span class="pill" id="enCoursePill"></span>
-    </a>
-
-    <a class="course" href="anglais/">
-      <div class="flag">🇫🇷 → 🇬🇧</div>
-      <h2>English A1 · Français</h2>
-      <p id="enFrCourseText"></p>
-      <span class="pill" id="enFrCoursePill"></span>
-    </a>
-
-    <a class="course" href="anglais-b1/">
-      <div class="flag">🇫🇷 → 🇬🇧</div>
-      <h2>English B1 · Français</h2>
-      <p id="enB1FrCourseText"></p>
-      <span class="pill" id="enB1FrCoursePill"></span>
-    </a>
-
-    <a class="course" href="spanisch/">
-      <div class="flag">🇪🇸</div>
-      <h2>Español A1</h2>
-      <p id="esCourseText"></p>
-      <span class="pill" id="esCoursePill"></span>
-    </a>
-    <a class="course" href="turkisch-deutsch/?v=c1-4-dtb" hidden>
-      <div class="flag">🇹🇷 → 🇩🇪</div>
-      <h2>Deutsch C1 · Türkçe</h2>
-      <p id="trDeCourseText"></p>
-      <span class="pill" id="trDeCoursePill"></span>
-    </a>
-  </div>
+  <section class="group" hidden>
+    <h2 class="group-title" data-group="el"></h2>
+    <div class="grid">
+      <a class="course" href="griechisch/">
+        <div class="course-head">
+          <span class="flag">🇬🇷</span>
+          <div class="course-title"><h3>Ελληνικά A1</h3><span class="expl" data-expl="de"></span></div>
+          <span class="level level-a1">A1</span>
+        </div>
+        <p id="elCourseText"></p>
+        <span class="pill" id="elCoursePill"></span>
+      </a>
+    </div>
+  </section>
 
   <div class="note" id="profileNote"></div>
 </div>
@@ -269,6 +333,10 @@ function renderUi(){
   document.getElementById('esCoursePill').textContent=t.esPill;
   document.getElementById('trDeCourseText').textContent=t.trDeText;
   document.getElementById('trDeCoursePill').textContent=t.trDePill;
+  const groups={de:{de:'Deutsch',en:'Englisch',fr:'Französisch',es:'Spanisch',el:'Griechisch'},en:{de:'German',en:'English',fr:'French',es:'Spanish',el:'Greek'},fr:{de:'Allemand',en:'Anglais',fr:'Français',es:'Espagnol',el:'Grec'},tr:{de:'Almanca',en:'İngilizce',fr:'Fransızca',es:'İspanyolca',el:'Yunanca'}}[l];
+  document.querySelectorAll('[data-group]').forEach(el=>el.textContent=groups[el.dataset.group]);
+  const expl={de:{label:'Erklärungen auf',de:'Deutsch',fr:'Französisch',tr:'Türkisch','de-en':'Deutsch oder Englisch'},en:{label:'Explanations in',de:'German',fr:'French',tr:'Turkish','de-en':'German or English'},fr:{label:'Explications en',de:'allemand',fr:'français',tr:'turc','de-en':'allemand ou anglais'},tr:{label:'Açıklama dili',de:'Almanca',fr:'Fransızca',tr:'Türkçe','de-en':'Almanca veya İngilizce'}}[l];
+  document.querySelectorAll('[data-expl]').forEach(el=>el.textContent=expl.label+(l==='tr'?': ':' ')+expl[el.dataset.expl]);
   document.getElementById('profileNote').innerHTML=A1Profile.cloudConfigured?t.noteCloud:t.noteLocal;
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
 }
