@@ -26,3 +26,6 @@ window.ES_A1_VOCABULARY={
 23:[['nombre y apellidos','Vor- und Nachname'],['la dirección','die Adresse'],['el correo electrónico','die E-Mail-Adresse'],['¿cómo eres?','wie bist du (Charakter)?'],['se alquila','zu vermieten'],['la zona','die Gegend'],['llame al …','rufen Sie … an']],
 24:[['leer','lesen'],['primero','zuerst'],['la pregunta','die Frage'],['escuchar','hören, zuhören'],['dos veces','zweimal'],['marcar','markieren'],['la opción correcta','die richtige Antwort(möglichkeit)'],['la palabra','das Wort'],['presentarse','sich vorstellen'],['el aspecto','der Aspekt'],['el entrevistador / la entrevistadora','der Prüfer / die Prüferin'],['las notas','die Notizen']]
 };
+// The shared games (Finale, Arcade, quiz show) read a vocabulary bank of {target, meaning, targetLessons} rows.
+// On the Spanish page it is built from the list above; other courses load their own shared bank instead.
+if(!window.A1_VOCABULARY_CONTENT)window.A1_VOCABULARY_CONTENT=Object.entries(window.ES_A1_VOCABULARY).flatMap(([id,rows])=>rows.map(([es,de])=>({es,de,esLessons:[Number(id)]})));

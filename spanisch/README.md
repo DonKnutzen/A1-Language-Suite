@@ -28,3 +28,24 @@ Neu hinzugefuegt: `spanisch/` (Deutsch -> Spanisch, DELE A1).
 - Bestenlisten-Flagge: 🇪🇸
 
 Die bestehende `shared/profile.js` wurde fuer `es` erweitert und die Startseite enthaelt jetzt die dritte Kurskarte.
+
+## Funktionsstand (Angleichung an Français A1)
+
+| Funktion | Dateien |
+|---|---|
+| Lektionsschritte Hören & Verstehen → Vertiefung → Hörverstehen → Lektions-Check → Sprechen & Schreiben | `shared/lesson-flow.js`, `lesson-practice.js`, `comprehension-content.js` |
+| Zurückblättern, Antwort-Audio (nie deutsche Antworten mit spanischer Stimme), 💡-Erklärungen | `shared/exercise-review.js`, `answer-audio.js`, `shared/explain-es.js` |
+| Fehlersammlung, tägliche Wiederholung | `review-practice.js`, `shared/daily-review.js`, `shared/review-audio.js` |
+| Modultests (4 × 6 Lektionen) | `mastery-specs.js`, `mastery.js` |
+| Vokabeltrainer mit Fehlerstapeln | `vocabulary.js`, `shared/vocabulary-trainer.js` |
+| Gelerntes auf einen Blick, Schreibprüfung DELE A1 | `recap-content.js`, `shared/recap-sheet.js`, `shared/writing-exam.js` |
+| Abkürzungen, Fortschritt je Bereich, Audio-Guide | `shared/lesson-shortcuts.js`, `shared/practice-progress.js`, `shared/lesson-audio-guide.js` |
+| Finale & Arcade, Millionen-Turm | `hard-mode-content.js`, `hard-mode.js`, `shared/game-hard-mode.js`, `../francais/hard-mode-arcade.js`, `shared/quiz-show.js` |
+| Lern-Baum, Schriftgröße, Fehler melden, Rollenstimmen | `shared/learning-oak.js`, `shared/text-size.js`, `shared/bug-reports.js`, `shared/dialogue-voices.js` |
+
+Neue State-Felder (mit Defaults, bestehender Fortschritt bleibt erhalten): `reviewPractice`, `moduleTests`,
+`vocabularyTrainer`, `writingExam`, `practiceDone`, `lessonWork[id].comprehension`, `lessonWork[id].hardMode`.
+
+Neue Inhalte verwenden nur Spanisch aus der jeweiligen oder einer früheren Lektion; das prüfen die Tests
+`tests/spanish-a1-*.test.cjs` (Hilfsdateien `tests/spanish-a1-vocab.cjs`, `tests/spanish-a1-page.cjs`).
+Nach Änderungen an `index.html`: `node tools/bump-spanisch.cjs` gleicht Cache-Name und `ASSETS` im Service Worker an.

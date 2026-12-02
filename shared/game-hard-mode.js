@@ -9,6 +9,7 @@ const norm=s=>String(s??'').normalize('NFC').trim().toLowerCase();
 const calm=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const COURSES={
  fr:{content:()=>window.FR_A1_HARD_CONTENT,mode:()=>window.FR_A1_HARD_MODE,audio:()=>window.FR_A1_HARD_AUDIO,target:'fr',meaning:'de',lessons:'frLessons',voice:'fr-FR',ui:'de',first:window.A1_APP_META?.course==='francais-a2'?1:2,accents:['é','è','ê','à','ç','’','î','ô','û']},
+ es:{content:()=>window.ES_A1_HARD_CONTENT,mode:()=>window.ES_A1_HARD_MODE,audio:()=>window.ES_A1_HARD_AUDIO,target:'es',meaning:'de',lessons:'esLessons',voice:'es-ES',ui:'de',first:1,accents:['á','é','í','ó','ú','ñ','ü','¿','¡']},
  de:{content:()=>window.DE_A1_HARD_CONTENT,mode:()=>window.DE_A1_HARD_MODE,audio:()=>window.DE_A1_HARD_AUDIO,target:'de',meaning:'fr',lessons:'deLessons',voice:'de-DE',ui:'fr',first:1,accents:['ä','ö','ü','ß','Ä','Ö','Ü']}
 };
 let course='fr';
@@ -31,8 +32,8 @@ const GAMES={
  text:{icon:'🪄',name:()=>T('Zauber-Lücken','Magic gaps','Les trous magiques'),rule:()=>T('Fülle die leuchtenden Lücken und repariere die Sätze.','Fill the glowing gaps and repair the sentences.','Remplis les trous lumineux et répare les phrases.')},
  listening:{icon:'🎧',name:()=>T('Radio-Quiz','Radio quiz','Le quiz radio'),rule:()=>T('Tipp: Lies dir zuerst die Fragen durch! Dann hör dir das Gespräch an – aber Vorsicht: Du kannst es dir insgesamt nur 3× anhören.','Tip: Read the questions first! Then listen to the recording – but careful: you can only play it 3 times in total.','Astuce : lis d’abord les questions ! Ensuite, écoute l’enregistrement – mais attention : tu ne peux l’écouter que 3 fois au total.')}
 };
-const SPECIAL={fr:{2:'spell',3:'numbers',4:'clock'},de:{2:'spell',3:'numbers',4:'clock'}};
-const cheers={fr:['Bravo !','Super !','Génial !','Parfait !'],de:['Super!','Klasse!','Prima!','Genau!']};
+const SPECIAL={fr:{2:'spell',3:'numbers',4:'clock'},de:{2:'spell',3:'numbers',4:'clock'},es:{2:'spell',3:'numbers',7:'clock'}};
+const cheers={es:['¡Muy bien!','¡Genial!','¡Perfecto!','¡Bravo!'],fr:['Bravo !','Super !','Génial !','Parfait !'],de:['Super!','Klasse!','Prima!','Genau!']};
 
 /* ---------- Words for the special games ---------- */
 const FR_UNITS=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
@@ -44,9 +45,15 @@ function numberFr(n){if(n<=16)return FR_UNITS[n];if(n<20)return 'dix-'+FR_UNITS[
 const DE_UNITS=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'];
 const DE_TENS={20:'zwanzig',30:'dreißig',40:'vierzig',50:'fünfzig',60:'sechzig',70:'siebzig',80:'achtzig',90:'neunzig'};
 function numberDe(n){if(n<20)return DE_UNITS[n];if(n===100)return 'hundert';const t=Math.floor(n/10)*10,u=n%10;return u===0?DE_TENS[t]:(u===1?'ein':DE_UNITS[u])+'und'+DE_TENS[t];}
-const NUMBERS={fr:[16,17,21,30,41,57,66,70,71,75,80,81,90,96,99,100],de:[13,16,17,21,30,32,45,57,60,66,71,77,89,93,99,100]};
-const SPELL={fr:['LÉA','MARTIN','HUGO','CHLOÉ','DUPONT','NANTES','ZOÉ','FRANÇOIS','BERNARD','LYON'],de:['MEIER','ANNA','MÜLLER','JÜRGEN','SCHULZ','KÖLN','LENA','BÄCKER','ZIEGLER','WAGNER']};
-const DECOYS={fr:'ABCDEFGHILMNOPRSTUVÉÈ',de:'ABCDEFGHIKLMNOPRSTUWZÄÖÜ'};
+// Spanish: 16–29 in one word, from 31 with „y“; „uno“ stays „uno“ when said alone.
+const ES_UNITS=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const ES_TENS={30:'treinta',40:'cuarenta',50:'cincuenta',60:'sesenta',70:'setenta',80:'ochenta',90:'noventa'};
+function numberEs(n){if(n<30)return ES_UNITS[n];if(n===100)return 'cien';const t=Math.floor(n/10)*10,u=n%10;return ES_TENS[t]+(u?' y '+ES_UNITS[u]:'');}
+const ES_HOURS=['','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'];
+function timeEs(h,m){const next=h%12+1,say=x=>(x===1?'Es la una':'Son las '+ES_HOURS[x]);return (m===0?say(h):m===15?say(h)+' y cuarto':m===30?say(h)+' y media':say(next)+' menos cuarto')+'.';}
+const NUMBERS={es:[15,16,21,22,30,31,42,53,66,70,77,80,90,99,100],fr:[16,17,21,30,41,57,66,70,71,75,80,81,90,96,99,100],de:[13,16,17,21,30,32,45,57,60,66,71,77,89,93,99,100]};
+const SPELL={es:['ANA','LAURA','PABLO','SANZ','MUÑIZ','JUANA','MADRID','ELENA','JOSÉ','CARLOS'],fr:['LÉA','MARTIN','HUGO','CHLOÉ','DUPONT','NANTES','ZOÉ','FRANÇOIS','BERNARD','LYON'],de:['MEIER','ANNA','MÜLLER','JÜRGEN','SCHULZ','KÖLN','LENA','BÄCKER','ZIEGLER','WAGNER']};
+const DECOYS={es:'ABCDEGHIJLMNÑOPRSTUVZ',fr:'ABCDEFGHILMNOPRSTUVÉÈ',de:'ABCDEFGHIKLMNOPRSTUWZÄÖÜ'};
 const FR_HOURS=['','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'];
 const DE_HOURS=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
 function timeFr(h,m){const next=h%12+1,hours=x=>x===1?'une heure':FR_HOURS[x]+' heures';return 'Il est '+(m===0?hours(h):m===15?hours(h)+' et quart':m===30?hours(h)+' et demie':hours(next)+' moins le quart')+'.';}
@@ -116,6 +123,24 @@ const STRINGS={
   23:[['f','le livre|je le lis','la lettre|je la lis','les journaux|je les lis','à Marie|je lui écris','à mes parents|je leur écris','à Paris|j’y vais','du pain|j’en achète']],
   24:[['s','📖|Lisez le texte.','🎧|Écoutez le dialogue.','✍️|Écrivez un message.','☑️|Cochez la bonne réponse.','🔗|Reliez.','🗣️|Parlez avec votre partenaire.']]
  },
+ es:{
+  1:[['q','¿Cómo te llamas?|Me llamo Laura.','¿De dónde eres?|Soy de Alemania.','¿Dónde vives?|Vivo en Halifax.','¿Hablas español?|Sí, un poco.','¿Y tú?|Soy Pablo.','Buenos días.|¡Hola!']],
+  2:[['p','H|hache','J|jota','Ñ|eñe','V|uve','Z|zeta','G|ge','C|ce','B|be']],
+  3:[['n','15|quince','16|dieciséis','21|veintiuno','30|treinta','42|cuarenta y dos','53|cincuenta y tres','60|sesenta','100|cien']],
+  4:[['f','yo|soy','tú|eres','él|es','nosotros|somos','vosotros|sois','ellos|son'],['f','yo|estoy','tú|estás','él|está','nosotros|estamos','vosotros|estáis','ellos|están']],
+  5:[['p','el padre|la madre','el hermano|la hermana','el hijo|la hija','mi hermano|mis hermanos','mi padre|mis padres','su hijo|sus hijos']],
+  6:[['f','yo|me levanto','tú|te levantas','él|se levanta','nosotros|nos levantamos','vosotros|os levantáis','ellos|se levantan']],
+  7:[['t','4:00|Son las cuatro.','4:15|Son las cuatro y cuarto.','4:30|Son las cuatro y media.','4:45|Son las cinco menos cuarto.','1:00|Es la una.','10:00|Son las diez.']],
+  8:[['q','¿Qué desea?|Una ensalada, por favor.','¿Y para beber?|Agua, por favor.','¿Algo más?|No, gracias.','¿Te gusta el pescado?|Sí, me gusta mucho.','¿Qué prefieres?|Prefiero pescado.','¿Está rico?|Sí, está muy rico.']],
+  11:[['s','⬆️|Siga todo recto.','➡️|Gire a la derecha.','🚌|Tome el autobús.','🚶|a pie','🚆|el tren','🚇|el metro']],
+  14:[['s','☀️|Hace sol.','🥶|Hace frío.','🥵|Hace calor.','💨|Hace viento.','🌧️|Está lloviendo.','☂️|el paraguas']],
+  16:[['p','Me duele|la cabeza','Tengo|fiebre','Estoy|enfermo','Tome|estas pastillas','Beba|mucha agua','Necesito|una cita']],
+  19:[['f','yo|hablo','tú|hablas','él|habla','nosotros|hablamos','vosotros|habláis','ellos|hablan'],['f','yo|como','tú|comes','él|come','nosotros|comemos','vosotros|coméis','ellos|comen']],
+  20:[['f','ir|voy','tener|tengo','venir|vengo','hacer|hago','poder|puedo','querer|quiero','saber|sé','decir|digo']],
+  21:[['f','libro|el libro','casa|la casa','problema|el problema','mano|la mano','coche|el coche','calle|la calle']],
+  22:[['q','¿Dónde vives?|En Madrid.','¿Cuándo empieza?|A las nueve.','¿Por qué estudias español?|Porque trabajo en España.','¿Con quién vas?|Con mi hermana.','¿Cuánto cuesta?|Diez euros.','¿De dónde eres?|De Canadá.']],
+  24:[['s','📖|Lea la pregunta.','🎧|Escuche dos veces.','☑️|Marque la opción correcta.','✍️|Escriba entre treinta y cuarenta palabras.','🗣️|Hable de tres aspectos.','❓|Haga dos preguntas.']]
+ },
  de:{
   1:[['q','Wie heißt du?|Ich heiße Lena.','Woher kommst du?|Aus Frankreich.','Wo wohnst du?|In Köln.','Wie alt bist du?|Ich bin 25.','Was bist du von Beruf?|Ich bin Lehrerin.','Welche Sprachen sprichst du?|Deutsch und Französisch.'],['p','Wie heißt du?|Wie heißen Sie?','Woher kommst du?|Woher kommen Sie?','Hallo!|Guten Tag!','Tschüss!|Auf Wiedersehen!','Wo wohnst du?|Wo wohnen Sie?','Wie geht’s dir?|Wie geht es Ihnen?']],
   2:[['p','J|Jot','V|Vau','W|We','Y|Ypsilon','Z|Zett','ß|Eszett','H|Ha','G|Ge']],
@@ -157,9 +182,9 @@ function vocabulary(courseKey,id){const cfg=COURSES[courseKey],V=window.A1_VOCAB
  for(const v of V){if(!(v[cfg.lessons]||[]).includes(Number(id)))continue;const t=String(v[cfg.target]||'').trim(),m=String(v[cfg.meaning]||'').trim();if(!t||!m||t.length>26||m.length>30||/[()…]/.test(t+m)||seenT.has(norm(t))||seenM.has(norm(m)))continue;seenT.add(norm(t));seenM.add(norm(m));out.push([t,m]);}
  return out;}
 function special(courseKey,id){const kind=SPECIAL[courseKey]?.[Number(id)];
- if(kind==='numbers'){const rounds=shuffle(NUMBERS[courseKey]).slice(0,6).map(n=>({n,word:courseKey==='fr'?numberFr(n):numberDe(n)}));return {type:'numbers',rounds,title:['Zahlen hören und eintippen','Hear and key in numbers','Écouter et taper les nombres'],skills:['nombres']};}
+ if(kind==='numbers'){const rounds=shuffle(NUMBERS[courseKey]).slice(0,6).map(n=>({n,word:courseKey==='fr'?numberFr(n):courseKey==='es'?numberEs(n):numberDe(n)}));return {type:'numbers',rounds,title:['Zahlen hören und eintippen','Hear and key in numbers','Écouter et taper les nombres'],skills:['nombres']};}
  if(kind==='spell'){const rounds=shuffle(SPELL[courseKey]).slice(0,5).map(word=>{const letters=[...word],decoys=shuffle([...DECOYS[courseKey]].filter(c=>!letters.includes(c))).slice(0,3);return {word,tiles:shuffle([...letters,...decoys])};});return {type:'spell',rounds,title:['Namen buchstabieren','Spell names','Épeler des noms'],skills:['alphabet']};}
- if(kind==='clock'){const used=new Set(),rounds=[];while(rounds.length<6){const h=1+Math.floor(Math.random()*12),m=[0,15,30,45][Math.floor(Math.random()*4)];if(used.has(h+':'+m))continue;used.add(h+':'+m);const say=courseKey==='fr'?timeFr:timeDe;rounds.push({h,m,answer:say(h,m),options:shuffle([0,15,30,45].map(x=>say(h,x)))});}return {type:'clock',rounds,title:['Wie spät ist es?','What time is it?','Quelle heure est-il ?'],skills:['heure']};}
+ if(kind==='clock'){const used=new Set(),rounds=[];while(rounds.length<6){const h=1+Math.floor(Math.random()*12),m=[0,15,30,45][Math.floor(Math.random()*4)];if(used.has(h+':'+m))continue;used.add(h+':'+m);const say=courseKey==='fr'?timeFr:courseKey==='es'?timeEs:timeDe;rounds.push({h,m,answer:say(h,m),options:shuffle([0,15,30,45].map(x=>say(h,x)))});}return {type:'clock',rounds,title:['Wie spät ist es?','What time is it?','Quelle heure est-il ?'],skills:['heure']};}
  const pairs=shuffle(vocabulary(courseKey,id)).slice(0,6);return pairs.length>=4?{type:'memory',pairs,title:['Vokabel-Memory','Vocabulary memory','Memory du vocabulaire'],skills:['vocabulaire']}:null;}
 function build(courseKey,id){course=courseKey;const data=COURSES[courseKey].content()[id],tasks=[],pages=[];
  const warm=special(courseKey,id);if(warm){pages.push({key:warm.type,ids:[tasks.length]});tasks.push(warm);}
@@ -244,7 +269,7 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=
  function progress(){const all=pages().flatMap(pg=>pg.ids),n=a.solved.filter(Boolean).length;return `<div class="challenge-progress game-progress"><span><b class="game-stars" aria-hidden="true">⭐ ${n}</b> ${n}/${all.length} ${T('geschafft','done','réussis')}</span><div role="progressbar" style="--pilot-total:${all.length}" aria-label="${T('Geschaffte Aufgaben','Completed tasks','Exercices réussis')}" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${all.length}">${all.map(i=>`<i class="${a.solved[i]?'is-done':''}"></i>`).join('')}</div></div>`;}
  function nav(){const extra=arcadeOpen(),groups=sections(pages());return `<nav class="pilot-scenes game-nav" style="--pilot-pages:${groups.length+(extra?1:0)}" aria-label="${T('Spiele','Games','Jeux')}">${groups.map((pg,n)=>{const ok=pg.ids.every(i=>a.solved[i]),g=gameOf(pg),target=pg.sheets.includes(a.page)?a.page:pg.sheets.find(page=>pages()[page].ids.some(pending))??pg.page;return `<button type="button" data-games-goto="${target}" class="game-${pg.key} ${ok?'is-done':''}" aria-label="${n+1}: ${E(g.name())}${ok?' ✓':''}" ${pg.sheets.includes(a.page)?'aria-current="step"':''}><i aria-hidden="true">${ok?'✅':g.icon}</i>${n+1}</button>`;}).join('')}${extra?`<button type="button" data-games-arcade class="game-arcade" aria-label="${T('Spielhalle','Arcade','Salle de jeux')}"><i aria-hidden="true">🕹️</i>${T('Spiele','Games','Jeux')}</button>`:''}</nav>`;}
 
- function intro(){const content=a?.content||build(courseKey,id);mount(`<section class="card hard-intro game-intro"><span class="hard-eyebrow">${T('FINALE & ARCADE ALS SPIELWELT','FINALE & ARCADE AS A GAME WORLD','LA FINALE EN JEUX')}</span><h3>${T(`Deine Spielwelt: ${sections(content.pages).length} Mini-Spiele`,`Your game world: ${sections(content.pages).length} mini-games`,`Ton monde de jeux : ${sections(content.pages).length} mini-jeux`)}</h3><p>${T('Alles aus dem Abschlusstest dieser Lektion – als Spiele. Schaffst du alle, schaltest du die Spielhalle frei.','Everything from this lesson’s final test – as games. Finish them all to unlock the arcade.','Tout le test final de cette leçon – en jeux. Réussis-les tous pour débloquer la salle de jeux.')}</p><ol class="game-map">${sections(content.pages).map((pg,n)=>{const g=gameOf(pg);return `<li class="game-tile game-${pg.key}"><button type="button" data-games-start-at="${pg.page}"><span class="game-icon" aria-hidden="true">${g.icon}</span><strong>${n+1}. ${E(g.name())}</strong><small>${pg.ids.length} ${pg.ids.length===1?T('Spiel','game','jeu'):T('Runden','rounds','manches')}</small></button></li>`;}).join('')}</ol>${arcadeOpen()?`<button type="button" class="arcade-entry" data-games-arcade>🕹️ ${T('Spielhalle','Arcade','Salle de jeux')} →</button>`:''}<p>${T('Ohne Zeitlimit. Hinweise sind freiwillig. Was beim ersten Prüfen nicht klappt, übst du am Ende gezielt.','No time limit. Hints are optional. Whatever is wrong at the first check comes back at the end.','Sans limite de temps. Les indices sont facultatifs. Ce qui est faux au premier essai revient à la fin.')}</p><button class="hard-start" data-games-begin>${a?T('Weiterspielen','Continue','Continuer'):T('Los geht’s','Let’s go','C’est parti')} →</button><div class="hard-links"><button class="tiny-btn" data-games-legacy>${T('Bisherigen Abschlusstest öffnen','Open the previous final test','Ouvrir l’ancien test final')}</button></div></section>`);
+ function intro(){const content=a?.content||build(courseKey,id);mount(`<section class="card hard-intro game-intro"><span class="hard-eyebrow">${T('FINALE & ARCADE ALS SPIELWELT','FINALE & ARCADE AS A GAME WORLD','LA FINALE EN JEUX')}</span><h3>${T(`Deine Spielwelt: ${sections(content.pages).length} Mini-Spiele`,`Your game world: ${sections(content.pages).length} mini-games`,`Ton monde de jeux : ${sections(content.pages).length} mini-jeux`)}</h3><p>${T('Alles aus dem Abschlusstest dieser Lektion – als Spiele. Schaffst du alle, schaltest du die Spielhalle frei.','Everything from this lesson’s final test – as games. Finish them all to unlock the arcade.','Tout le test final de cette leçon – en jeux. Réussis-les tous pour débloquer la salle de jeux.')}</p><ol class="game-map">${sections(content.pages).map((pg,n)=>{const g=gameOf(pg);return `<li class="game-tile game-${pg.key}"><button type="button" data-games-start-at="${pg.page}"><span class="game-icon" aria-hidden="true">${g.icon}</span><strong>${n+1}. ${E(g.name())}</strong><small>${pg.ids.length} ${pg.ids.length===1?T('Spiel','game','jeu'):T('Runden','rounds','manches')}</small></button></li>`;}).join('')}</ol>${arcadeOpen()?`<button type="button" class="arcade-entry" data-games-arcade>🕹️ ${T('Spielhalle','Arcade','Salle de jeux')} →</button>`:''}<p>${T('Ohne Zeitlimit. Hinweise sind freiwillig. Was beim ersten Prüfen nicht klappt, übst du am Ende gezielt.','No time limit. Hints are optional. Whatever is wrong at the first check comes back at the end.','Sans limite de temps. Les indices sont facultatifs. Ce qui est faux au premier essai revient à la fin.')}</p><button class="hard-start" data-games-begin>${a?T('Weiterspielen','Continue','Continuer'):T('Los geht’s','Let’s go','C’est parti')} →</button>${onLegacy?`<div class="hard-links"><button class="tiny-btn" data-games-legacy>${T('Bisherigen Abschlusstest öffnen','Open the previous final test','Ouvrir l’ancien test final')}</button></div>`:''}</section>`);
   root.querySelector('[data-games-begin]').onclick=()=>a?(a.phase==='running'?scene():summary()):start();
   root.querySelectorAll('[data-games-start-at]').forEach(el=>el.onclick=()=>{if(!a||done(a))start();a.page=Number(el.dataset.gamesStartAt);persist();draw();focusTop();});}
  const pending=i=>a.round?a.retryIds.includes(i)&&!a.checked[i]:!a.checked[i];
@@ -373,6 +398,6 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=
  function draw(){if(arcadeView&&arcadeOpen())return arcade();if(!a)return intro();if(a.phase==='running')return scene();return summary();}
  redraw=()=>{if(root?.isConnected&&!stopGame)draw();};
  draw();}
-window.A1_GAME_HARD={supports,arcadeUnlocked,build,entryHtml,render,numberFr,numberDe,timeFr,timeDe,sentencesOf,STRINGS};
+window.A1_GAME_HARD={supports,arcadeUnlocked,build,entryHtml,render,numberFr,numberDe,numberEs,timeFr,timeDe,timeEs,sentencesOf,STRINGS};
 })();
 

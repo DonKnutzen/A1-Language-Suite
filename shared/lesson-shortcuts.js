@@ -19,7 +19,7 @@
     if(P?.comprehension?.(id))tasks.push({key:'comprehension',done:p.comprehension?.done===true,start:{step:'comprehension'}});
     const best=P?.checkBest(state,id)||0,attempted=p.check?.best!=null,passed=attempted&&best>=(P?.PASS||80);
     const apply={key:'apply',done:p.speakingDone===true&&p.writingDone===true,start:{step:'apply'}};
-    return {tasks,open:tasks.filter(t=>!t.done),apply,ready:state.doneLessons?.includes(id)||attempted||quiz,passed,arcade:!!window.A1_GAME_HARD?.arcadeUnlocked?.('es',state,id),hard:!!window.A1_GAME_HARD?.supports?.('es')};
+    return {tasks,open:tasks.filter(t=>!t.done),apply,ready:state.doneLessons?.includes(id)||attempted||quiz,passed,arcade:!!window.A1_GAME_HARD?.arcadeUnlocked?.('es',state,id),hard:!!window.A1_GAME_HARD?.supports?.('es',id)};
   }
   function summary(lesson,state,{course='fr',grammarCheck=false}={}){
     if(course==='es'){const w=state.lessonWork?.[lesson.id];return spanishSummary(lesson,state,w&&typeof w==='object'&&!Array.isArray(w)?w:{});}

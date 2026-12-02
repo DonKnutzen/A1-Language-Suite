@@ -62,7 +62,7 @@ function distance(a,b){a=norm(a);b=norm(b);const d=Array.from({length:b.length+1
 function distractors(answer,pool,{near=false,exclude=[]}={}){const banned=new Set([answer,...exclude].map(norm));const seen=new Set();const cand=[];for(const w of pool){const k=norm(w);if(!w||banned.has(k)||seen.has(k))continue;seen.add(k);cand.push(w);}
  if(!near)return shuffle(cand).slice(0,3);return cand.map(w=>[w,distance(w,answer)/Math.max(String(w).length,String(answer).length)+(norm(w)[0]===norm(answer)[0]?0:.25)+Math.random()*.05]).sort((x,y)=>x[1]-y[1]).slice(0,3).map(x=>x[0]);}
 // Word cores without articles or notes, and a rough sound key ("Katze" ≈ "Tatze") for the low levels.
-const ART=/^(der|die|das|den|dem|ein|eine|le|la|les|l[’']|un|une|des|du)\s*/i;
+const ART=/^(der|die|das|den|dem|ein|eine|le|la|les|l[’']|un|une|des|du|el|los|las|unos|unas)\s*/i;
 const article=s=>(norm(s).match(ART)||[''])[0].trim().replace(/[’']$/,'l');
 const CORE=new Map(),core=s=>{let k=CORE.get(s);if(k===undefined){k=coreOf(s);CORE.set(s,k);}return k;},coreOf=s=>norm(s).replace(/\([^)]*\)/g,'').replace(/…/g,'').replace(ART,'').replace(/[?!.,]/g,'').trim();
 const keys=(...xs)=>xs.flatMap(x=>String(x).startsWith('#')?[x]:core(x).split(/\s*\/\s*/)).filter(k=>k&&k!=='…'),concept=h=>{const k=core(String(h||'').split(/[:,(]/)[0]);return k?'#'+k:'';};
@@ -86,7 +86,11 @@ function rhymeFr(w){let s=lastWord(w).normalize('NFC');
   .replace(/^(.{2,}?)(es|e|s|t|x|d|ts|ds)$/,'$1').replace(/eaux?|au|ô/g,'o').replace(/[èêë]/g,'è').replace(/oi/g,'wa').replace(/qu/g,'k').replace(/c(?=[aou])|ck/g,'k').replace(/ph/g,'f').replace(/(.)\1/g,'$1');
  const groups=[...s.matchAll(/wa|[aeiouyéèàâîïûùĩãõ]+/g)];if(!groups.length)return '';return s.slice(groups[groups.length-1].index);}
 const RHYME=new Map();
-const rhyme=(w,lang)=>{const key=lang+'|'+w;let k=RHYME.get(key);if(k===undefined){k=lang==='de'?rhymeDe(w):rhymeFr(w);RHYME.set(key,k);}return k;};
+// Spanish: from the stressed vowel – a written accent marks it; otherwise words ending in a vowel, n or s stress the second-last syllable.
+function rhymeEs(w){const s=lastWord(w).normalize('NFC');const groups=[...s.matchAll(/[aeiouáéíóúü]+/g)];if(!groups.length)return '';
+ const accented=groups.findLast(g=>/[áéíóú]/.test(g[0]));const g=accented||(/[aeiouns]$/.test(s)&&groups.length>1?groups[groups.length-2]:groups[groups.length-1]);
+ return s.slice(g.index).normalize('NFD').replace(/[\u0301]/g,'').normalize('NFC');}
+const rhyme=(w,lang)=>{const key=lang+'|'+w;let k=RHYME.get(key);if(k===undefined){k=lang==='de'?rhymeDe(w):lang==='es'?rhymeEs(w):rhymeFr(w);RHYME.set(key,k);}return k;};
 // Three rhymes for the answer, preferring the same article; none (and so no question) when the course has no three.
 function rhymes(answer,pool,lang,not=[]){const k=rhyme(answer,lang);if(!k)return [];const art=article(answer),scored=[];
  for(const w of pool){if(rhyme(w,lang)!==k||!unlike(answer,w,not))continue;scored.push([w,(article(w)===art?0:.4)+Math.random()*.5]);}
@@ -94,7 +98,8 @@ function rhymes(answer,pool,lang,not=[]){const k=rhyme(answer,lang);if(!k)return
 function startsWith(word){const w=String(word);return w.length>3?w.slice(0,2)+'…':w.slice(0,1)+'…';}
 const COURSES={
  fr:{target:'fr',meaning:'de',lessons:'frLessons',hard:()=>window.FR_A1_HARD_CONTENT,lang:['Französisch','French','français']},
- de:{target:'de',meaning:'fr',lessons:'deLessons',hard:()=>window.DE_A1_HARD_CONTENT,lang:['Deutsch','German','allemand']}
+ de:{target:'de',meaning:'fr',lessons:'deLessons',hard:()=>window.DE_A1_HARD_CONTENT,lang:['Deutsch','German','allemand']},
+ es:{target:'es',meaning:'de',lessons:'esLessons',hard:()=>window.ES_A1_HARD_CONTENT,lang:['Spanisch','Spanish','espagnol']}
 };
 // Sentences of the Hard Mode cloze text; every gap keeps its sentence template so whole-sentence options can be built.
 function gapSentences(data){if(!data?.text)return [];const out=[];const parts=String(data.text).split(/\n+|(?<=[.!?])\s+/);
@@ -107,6 +112,7 @@ function hintText(hint){const parts=String(hint).split(' / ');return (parts.leng
 
 /* Close wrong answers: other forms of the same word – the kind of choice an A1 exam actually tests. */
 const WORD_SETS={
+ es:[['el','la','los','las'],['un','una','unos','unas'],['mi','mis','tu','tus','su','sus'],['soy','eres','es','somos','sois','son'],['estoy','estás','está','estamos','estáis','están'],['al','del','a','de','en'],['este','esta','estos','estas'],['qué','cómo','dónde','cuándo','cuánto','quién'],['me','te','se','nos','os']],
  de:[['der','die','das','den','dem','des'],['ein','eine','einen','einem','einer','eines'],['kein','keine','keinen','keinem','keiner'],['mein','meine','meinen','meinem','meiner'],['dein','deine','deinen','deinem','deiner'],['sein','seine','seinen','seinem','seiner'],['ihr','ihre','ihren','ihrem','ihrer'],['unser','unsere','unseren','unserem'],['euer','eure','euren','eurem'],['mich','mir','dich','dir'],['in','im','ins'],['an','am','ans'],['zu','zum','zur'],['von','vom'],['bin','bist','ist','sind','seid'],['habe','hast','hat','haben','habt'],['wo','woher','wohin','wie','wann','was','wer'],['am','um','im','an'],['heute','morgen','übermorgen','gestern']],
  fr:[['le','la','les','l’'],['un','une','des'],['du','de la','des','de','d’'],['au','aux','à la','à l’','à'],['mon','ma','mes','ton','ta','tes','son','sa','ses','notre','nos','votre','vos','leur','leurs'],['ce','cet','cette','ces'],['je','j’'],['de','d’'],['me','m’'],['te','t’'],['se','s’'],['ne','n’'],['que','qu’'],['suis','es','est','sommes','êtes','sont'],['ai','as','a','avons','avez','ont'],['vais','vas','va','allons','allez','vont'],['fais','fait','faisons','faites','font'],['où','ou'],['quand','où','comment','pourquoi','combien'],['à','a'],['aujourd’hui','demain','hier','après-demain'],['le','à','en','au']]
 };
@@ -115,14 +121,16 @@ const OBJECT_PRONOUNS={fr:['lui','leur','le','la','les']},PRONOUN_HINT=/\b(ihm|i
 // Other persons of a regular verb, built from the infinitive in the hint: parle → parles, parlez, parlent; mache → machst, macht.
 // Irregular stems (peux, kann, prends) get none: their wrong answers come from the forms the course really uses.
 function personForms(tail,course,hint){const inf=norm(String(hint).split(/[,:(/]/)[0]).trim().replace(/^(s’|se |sich )/,'');
+ if(course==='es'){const m=inf.replace(/se$/,'').match(/^(.+)(ar|er|ir)$/);if(!m)return [];const st=m[1];if(!tail.startsWith(st))return [];
+  return ({ar:['o','as','a','amos','an'],er:['o','es','e','emos','en'],ir:['o','es','e','imos','en']})[m[2]].map(e=>st+e);}
  if(course==='fr'){if(!/er$/.test(inf))return [];const st=inf.slice(0,-2);if(!tail.startsWith(st))return [];
   return [st+'e',st+'es',st+'ent',/g$/.test(st)?st+'eons':/c$/.test(st)?st.slice(0,-1)+'çons':st+'ons',st+'ez'];}
  const m=inf.match(/^(.+?)(en|ern|eln)$/);if(!m)return [];const st=m[2]==='en'?m[1]:inf.slice(0,-1);if(!tail.startsWith(st))return [];
  if(m[2]!=='en')return [st+'e',st+'st',st+'t',st+'n'];
  return [st+'e',/[td]$/.test(st)?st+'est':/[sßzx]$/.test(st)?st+'t':st+'st',/[td]$/.test(st)?st+'et':st+'t',st+'en'];}
 // Real learner slips only: dropping a mark (é→e, ü→u, ß→ss) or mixing up look-alikes (é/è/ê, ie/ei) – never marks on random letters.
-const MARKS={de:[['ä','a'],['ö','o'],['ü','u'],['ß','ss'],['ie','ei'],['ei','ie']],fr:[['é','e'],['è','e'],['ê','e'],['é','è'],['è','é'],['ê','é'],['é','ê'],['à','a'],['ù','u'],['î','i'],['ô','o'],['ç','c']]};
-const INFINITIVE={fr:/^(s’|se )?[a-zàâçéèêëîïôûü]+(er|ir|re|oir)$/,de:/^[a-zäöüß]+(en|ern|eln)$/};
+const MARKS={es:[['á','a'],['é','e'],['í','i'],['ó','o'],['ú','u'],['ñ','n']],de:[['ä','a'],['ö','o'],['ü','u'],['ß','ss'],['ie','ei'],['ei','ie']],fr:[['é','e'],['è','e'],['ê','e'],['é','è'],['è','é'],['ê','é'],['é','ê'],['à','a'],['ù','u'],['î','i'],['ô','o'],['ç','c']]};
+const INFINITIVE={es:/^[a-záéíóúñ]+(ar|er|ir)(se)?$/,fr:/^(s’|se )?[a-zàâçéèêëîïôûü]+(er|ir|re|oir)$/,de:/^[a-zäöüß]+(en|ern|eln)$/};
 function variants(word,course,verb,hint=''){const w=String(word),out=new Set(),m=w.match(/^(.*?)([^\s’']+)$/),head=m?m[1]:'',tail=m?m[2]:w;
  const lead=w.match(/^(\S+)(\s.+)$/),keepCase=(orig,x)=>/^\p{Lu}/u.test(orig)?x.charAt(0).toUpperCase()+x.slice(1):x;
  const pronoun=PRONOUN_HINT.test(hint),sets=WORD_SETS[course].filter(set=>!(pronoun&&set.includes('leurs'))).concat(pronoun&&OBJECT_PRONOUNS[course]?[OBJECT_PRONOUNS[course]]:[]);
@@ -196,6 +204,7 @@ function generate(course,lessonId){
  const cls=new Map(),other=course==='de'?'fr':'de',first=t=>norm(String(t||'').split(/\s*[\/,]\s*/)[0]).replace(/^(s’|se |sich )/,'');
  for(const v of V)for(const part of String(v[C.target]||'').split(/\s*[\/,]\s*/)){const p=part.trim();
   if(course==='de'){for(const w of p.split(/\s+/))if(/^\p{Lu}\p{Ll}/u.test(w)&&!cls.has(norm(w)))cls.set(norm(w),'n');}
+  else if(course==='es'){const m=p.match(/^(?:el|la|los|las|un|una)\s+([^\s(]+)/i);if(m){const n=norm(m[1]);cls.set(n,'n');if(/s$/.test(n))cls.set(n.slice(0,-1),'n');}}
   else{const m=p.match(/^(?:le|la|les|un|une|des)\s+([^\s(]+)|^l[’']([^\s(]+)/i);if(m){const n=norm(m[1]||m[2]);cls.set(n,'n');if(/s$/.test(n))cls.set(n.slice(0,-1),'n');}}
   // A verb only when both sides are infinitives: noir = schwarz is an adjective.
   if(INFINITIVE[course].test(norm(p))&&INFINITIVE[other].test(first(v[C.meaning])))cls.set(norm(p),'v');}

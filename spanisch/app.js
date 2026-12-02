@@ -151,11 +151,11 @@ function renderLearn(){
       <div class="progress"><div style="width:${lessonPct()}%"></div></div>
     </section>
     <div class="list">
-      ${lessons.map(l=>`<div class="lesson-entry"><button class="lesson ${state.doneLessons.includes(l.id)?'done':''}" data-lesson="${l.id}">
-        <div><span class="num">${l.id}</span><strong>${esc(l.title)}</strong></div>
+      ${lessons.map(l=>{const hard=window.ES_A1_HARD_MODE?.achievement(state,l.id);return `<div class="lesson-entry"><button class="lesson ${state.doneLessons.includes(l.id)?'done':''} ${hard?ES_A1_HARD_MODE.achievementClass(hard):''}" data-lesson="${l.id}">
+        <div><span class="num">${l.id}</span><strong>${esc(l.title)}</strong></div>${hard?ES_A1_HARD_MODE.achievementBadge(hard):''}
         <p class="lesson-goal-preview">${A1LessonGuide.goal(l.id,esc)}</p>
         <div class="lesson-meta lesson-progress-meta">${A1LessonFlow.listProgress(l,state,'de',window.ES_A1_PRACTICE)}</div>
-      </button>${window.A1LessonShortcuts?A1LessonShortcuts.html(l,state,{course:'es',ui:'de'}):''}</div>${l.id%6===0&&window.ES_A1_MODULES?ES_A1_MODULES.cardHtml(state,l.id/6):''}`).join('')}
+      </button>${window.A1LessonShortcuts?A1LessonShortcuts.html(l,state,{course:'es',ui:'de'}):''}</div>${l.id%6===0&&window.ES_A1_MODULES?ES_A1_MODULES.cardHtml(state,l.id/6):''}`;}).join('')}
     </div>`;
   document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(+b.dataset.lesson));
   window.ES_A1_MODULES?.wire(view,{state,save,speak,onBack:renderLearn});
@@ -173,6 +173,8 @@ const LESSON_WRITING_SUPPORT={
 };
 
 function renderLesson(id,startAt=null){
+  // Finale & Arcade open directly from the course overview shortcuts.
+  if(startAt?.step==='hard'&&window.ES_A1_HARD_MODE){const l=lessons.find(x=>x.id===id);return ES_A1_HARD_MODE.render({lesson:l,view,state,save,arcade:!!startAt.arcade,onBack:()=>renderLesson(id,{step:'check'})});}
   const l=lessons.find(x=>x.id===id),c=window.A1_COURSE_CONTENT.find(x=>x.id===id);
   const goalsHtml=A1LessonGuide.goals(id,'de',esc);
   const grammarHtml=A1LessonGuide.grammar(id,'de',esc,speakBtn,{referencesHtml:lessonGrammarReferenceHtml(id)});
@@ -185,6 +187,7 @@ function renderLesson(id,startAt=null){
     model,writingModel:writingSupport.model,placeholder:writingSupport.placeholder,writingHints:writingSupport.hints,writingHelpText:writingSupport.helpText,recorderHtml:recorderHtml,
     repeatHint:'Höre die Beispiele an und sprich sie laut nach.',practice:window.ES_A1_PRACTICE,
     startAt,guidedAudio:window.ES_A1_GUIDED_AUDIO,
+    hardMode:window.ES_A1_HARD_MODE?{html:()=>ES_A1_HARD_MODE.entryHtml(l,state),wire:(root,{back})=>ES_A1_HARD_MODE.wireEntry(root,{lesson:l,view,state,save,onBack:back})}:null,
     exerciseOptions:{review:true,answerAudioAfterResponse:true,onAnswer:(q,status)=>{recordMistake(id,'lesson','Lektionsübungen',{...q,o:['choice','listening'].includes(q.type)?q.o:null},status==='ok');save();}},speak,speakBtn,wireSpeakButtons,playFeedbackAudio:playCorrectAudio,renderLesson,renderLearn
   });
 }

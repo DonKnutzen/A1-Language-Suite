@@ -61,6 +61,8 @@ const lnorm=s=>String(s??'').normalize('NFC').trim().toLowerCase();
 // Look-alike misspellings for the balloon hunt: one typical spelling slip (accent, double letter, silent ending, ie/ei …).
 const END="(?=$|[\\s.,!?;:…’'\\-])",V='[aeiouyéèêàâîôû]';
 const SPELL={
+ // Spanish: typical learner slips – missing accent or tilde, b/v, c/z, ll/y.
+ es:[['á','a'],['é','e'],['í','i'],['ó','o'],['ú','u'],['ñ','n'],['b','v'],['v','b'],['z','c'],['ce','se'],['ll','y'],['qu','k'],['h(?=[aeiou])','']],
  fr:[['é','è'],['é','e'],['è','é'],['ê','è'],['ê','e'],['à','a'],['â','a'],['ç','c'],['ô','o'],['î','i'],['û','u'],['eau','au'],['au','o'],['ai','é'],['qu','k'],['ph','f'],['gn','ni'],
   ['([lnmtsrpf])\\1','$1'],['('+V+')([lnmtpf])('+V+')','$1$2$2$3'],['er'+END,'é'],['er'+END,'ez'],['é'+END,'er'],['ée'+END,'é'],['ez'+END,'er'],['ent'+END,'e'],['ait'+END,'ais'],['ais'+END,'ait'],
   ['([a-zé]{2})s'+END,'$1'],['([a-z]{2}[aeiouré])'+END,'$1s'],['([a-z]{2}[^\\Wesxz])e'+END,'$1'],['([a-z]{3}[tdpn])'+END,'$1e'],['ill','il'],['an','en'],['en','an']],
@@ -74,7 +76,7 @@ function misspell(text,course){const s=String(text),out=new Set();
  return [...out];}
 // Throw and catch use the lesson's cloze sentences with the quiz show's look-alike options; balloons the lesson's words;
 // the sorter asks for the article and for right or wrong forms.
-function lessonContent(course,id){const cfg={fr:{H:window.FR_A1_HARD_CONTENT,target:'fr',meaning:'de',lessons:'frLessons',voice:'fr-FR'},de:{H:window.DE_A1_HARD_CONTENT,target:'de',meaning:'fr',lessons:'deLessons',voice:'de-DE'}}[course],data=cfg?.H?.[id];if(!data)return null;
+function lessonContent(course,id){const cfg={es:{H:window.ES_A1_HARD_CONTENT,target:'es',meaning:'de',lessons:'esLessons',voice:'es-ES'},fr:{H:window.FR_A1_HARD_CONTENT,target:'fr',meaning:'de',lessons:'frLessons',voice:'fr-FR'},de:{H:window.DE_A1_HARD_CONTENT,target:'de',meaning:'fr',lessons:'deLessons',voice:'de-DE'}}[course],data=cfg?.H?.[id];if(!data)return null;
  const ui=(de,english,f)=>course==='de'?[de,english,f]:[de,english];
  const rounds=[];for(const q of window.A1_QUIZ_SHOW?.generate(course,id)||[]){if(!String(q.kind).startsWith('gap')||!String(q.q[0]).includes('___'))continue;const m=String(q.q[0]).match(/^(.*?)(?: \(([^)]*)\))?$/),[before,after]=m[1].split('___');if(rounds.some(r=>r.before===before&&r.after===after))continue;rounds.push({before,after,verb:m[2]||'…',answer:q.o[0],others:q.o.slice(1),own:!String(q.src||'').includes('/'),sentence:(before+q.o[0]+after).replace(/([’'])\s+/g,'$1')});}
  if(rounds.filter(r=>r.own).length>=4)rounds.splice(0,rounds.length,...rounds.filter(r=>r.own));
@@ -86,6 +88,7 @@ function lessonContent(course,id){const cfg={fr:{H:window.FR_A1_HARD_CONTENT,tar
  const nouns=words(ls=>ls.some(n=>n<=Number(id))),SORTSL=[];
  // Each card: [text, side, the full form shown in the review afterwards].
  if(course==='fr'){const g=nouns.filter(v=>/^(le|la) /.test(v.fr)).map(v=>[v.fr.slice(3),v.fr.startsWith('le ')?0:1,v.fr+' – '+v.de]);if(g.length>=10)SORTSL.push({title:['le oder la?','le or la?'],sides:[['♂ le','♂ le'],['♀ la','♀ la']],cards:shuffle(g).slice(0,24)});}
+ else if(course==='es'){const g=nouns.filter(v=>/^(el|la) /.test(v.es)&&!/\//.test(v.es)).map(v=>[v.es.slice(v.es.indexOf(' ')+1),v.es.startsWith('el ')?0:1,v.es+' – '+v.de]);if(g.length>=10)SORTSL.push({title:['el oder la?','el or la?'],sides:[['♂ el','♂ el'],['♀ la','♀ la']],cards:shuffle(g).slice(0,24)});}
  else{const g=nouns.filter(v=>/^(der|die) /.test(v.de)&&!/\//.test(v.de)).map(v=>[v.de.replace(/^(der|die) /,''),v.de.startsWith('der ')?0:1,v.de+' – '+v.fr]);if(g.length>=10)SORTSL.push({title:['der oder die?','der or die?','der ou die ?'],sides:[['der','der','der'],['die','die','die']],cards:shuffle(g).slice(0,24)});}
  // Wrong is on the left (red), right on the right (green) – like swiping yes to the right.
  const hint=r=>r.verb&&r.verb!=='…'?' ('+r.verb+')':'';
@@ -93,7 +96,7 @@ function lessonContent(course,id){const cfg={fr:{H:window.FR_A1_HARD_CONTENT,tar
  if(forms.length>=10)SORTSL.push({kind:'forms',title:['Richtig oder falsch?','Right or wrong?','Juste ou faux ?'],sides:[['✗ falsch','✗ wrong','✗ faux'],['✓ richtig','✓ right','✓ juste']],colors:['#ff5d8f','#06d6a0'],cards:forms});
  if(!SORTSL.length)SORTSL.push(...SORTS);
  return {course,voice:cfg.voice,formRound:rounds.length?formRoundL:formRound,PHRASES:PHRASESL.length>=4?PHRASESL:PHRASES,SORTS:SORTSL,tags:{throw:ui('Formen aus dem Lückentext','Forms from the cloze text','Les formes du texte à trous'),balloons:ui('Wörter der Lektion hören','Hear the lesson’s words','Écouter les mots de la leçon'),catch:ui('Das Wort für die Lücke','The word for the gap','Le mot pour le trou'),sort:ui(SORTSL.map(x=>x.title[0]).join(' · '),SORTSL.map(x=>x.title[1]).join(' · '),SORTSL.map(x=>x.title[2]??x.title[0]).join(' · '))}};}
-function lessonGames(course,id){L=lessonContent(course,id);const tags=L?.tags;const list=GAMES.map(g=>({id:g.id,icon:g.icon,theme:g.theme,title:tx(g.name),tagline:tags?tx(tags[g.id]):tx(g.tag)}));L=null;return list;}
+function lessonGames(course,id){L=lessonContent(course,id);const tags=L?.tags;const list=GAMES.filter(g=>course!=='es'||g.id!=='quiz').map(g=>({id:g.id,icon:g.icon,theme:g.theme,title:tx(g.name),tagline:tags?tx(tags[g.id]):tx(g.tag)}));L=null;return list;}
 
 /* ---------- Sound: tiny synthesised effects and music, no files ---------- */
 let audio=null;

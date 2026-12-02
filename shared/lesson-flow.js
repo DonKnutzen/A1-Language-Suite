@@ -180,7 +180,7 @@
       if(activeStep==='comprehension')body=`<div id="lessonComprehension"></div>`;
       if(activeStep==='check'){
         const ready=p.quizDone===true||best()>0;
-        body=`<section class="card lesson-step-content">${practice.checkSummaryHtml(l.id,state)}${ready?'':`<p class="notice">Bearbeite zuerst die ${esc(L.quiz)} im Schritt „Hören & Verstehen“, um den Lektions-Check zu starten.</p>`}<button class="primary-btn lesson-finale-btn" id="startCheck" ${ready?'':'disabled'}>${practice.checkStarted(state,l.id)?'Lektions-Check fortsetzen':practice.checkBest(state,l.id)?'Lektions-Check wiederholen':'Lektions-Check starten'}</button></section>`;
+        body=`<section class="card lesson-step-content">${practice.checkSummaryHtml(l.id,state)}${ready?'':`<p class="notice">Bearbeite zuerst die ${esc(L.quiz)} im Schritt „Hören & Verstehen“, um den Lektions-Check zu starten.</p>`}<button class="primary-btn lesson-finale-btn" id="startCheck" ${ready?'':'disabled'}>${practice.checkStarted(state,l.id)?'Lektions-Check fortsetzen':practice.checkBest(state,l.id)?'Lektions-Check wiederholen':'Lektions-Check starten'}</button></section>${opts.hardMode?`<section class="card lesson-step-content" data-hard-entries>${opts.hardMode.html()}</section>`:''}`;
       }
       view.innerHTML=stepHead()+body+stepFooter();
       remember();
@@ -197,6 +197,7 @@
       document.getElementById('startCheck')?.addEventListener('click',drawCheck);
       document.getElementById('audioPrev')?.addEventListener('click',()=>{audioPage--;drawSteps();});
       document.getElementById('audioNext')?.addEventListener('click',()=>{audioPage++;drawSteps();});
+      if(activeStep==='check'&&opts.hardMode){const box=view.querySelector('[data-hard-entries]');if(box)opts.hardMode.wire(box,{back:()=>{activeStep='check';drawSteps();}});}
       if(activeStep==='comprehension')window.A1Comprehension?.render({root:view.querySelector('#lessonComprehension'),data:comprehensionData,work:p,lessonId:l.id,targetLang:opts.targetLang,uiLang:opts.uiLang,nextLabel:'Weiter zum Lektions-Check →',save:completed=>save(completed),onUpdate:refreshStepMarks,onGraded:results=>practice.onComprehensionGraded?.(state,l,comprehensionData,results),onContinue:()=>goStep('check')});
       if(activeStep==='grammar'&&grammarIndex>0)practice.wireDeepening(view,{lesson:l,state,save,speak:opts.speak,onUpdate:refreshStepMarks});
       opts.wireSpeakButtons();window.A1Pronunciation?.wire(view);
