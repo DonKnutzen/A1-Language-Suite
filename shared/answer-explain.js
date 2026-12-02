@@ -273,13 +273,16 @@
     const course=String(window.A1_APP_META?.course||'');
     if(course.startsWith('francais'))return 'fr';
     if(course.startsWith('deutsch'))return 'de';
+    if(course.startsWith('spanisch'))return 'es';
     return '';
   }
   const UI={
     fr:{button:'Warum?',label:'Erklärung zur Antwort anzeigen',none:'Zu dieser Antwort gibt es keine besondere Grammatikregel – präge dir die Lösung als festen Ausdruck ein.',
       yours:'Deine Antwort',typed:(c,a)=>`Du hast <b>${esc(c)}</b> eingesetzt – richtig ist <b>${esc(a)}</b>.`,hint:'Hinweis in der Aufgabe'},
     de:{button:'Pourquoi ?',label:'Afficher l’explication de la réponse',none:'Pas de règle de grammaire particulière ici : retiens la solution comme expression toute faite.',
-      yours:'Ta réponse',typed:(c,a)=>`Tu as mis <b>${esc(c)}</b> – la bonne réponse est <b>${esc(a)}</b>.`,hint:'Indice de l’exercice'}
+      yours:'Ta réponse',typed:(c,a)=>`Tu as mis <b>${esc(c)}</b> – la bonne réponse est <b>${esc(a)}</b>.`,hint:'Indice de l’exercice'},
+    es:{button:'Warum?',label:'Erklärung zur Antwort anzeigen',none:'Zu dieser Antwort gibt es keine besondere Grammatikregel – präge dir die Lösung als festen Ausdruck ein.',
+      yours:'Deine Antwort',typed:(c,a)=>`Du hast <b>${esc(c)}</b> eingesetzt – richtig ist <b>${esc(a)}</b>.`,hint:'Hinweis in der Aufgabe'}
   };
 
   function explain(ctx){
