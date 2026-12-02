@@ -246,8 +246,9 @@
       view.innerHTML=`${stepHead()}${body}${stepFooter()}`;
       if(activeStep==='check'){const panel=document.createElement('div');panel.className='en-practice-links';panel.innerHTML='<button class="secondary-btn" data-lesson-step="speak">S’entraîner à l’oral</button><button class="secondary-btn" data-lesson-step="write">S’entraîner à l’écrit</button>';renderExtras();const footer=view.querySelector(':scope > .lesson-step-footer');if(footer)view.append(footer);view.append(panel);}
       wireStepFooter();
+      let updateAudioPage=()=>{};
       if(activeStep==='listen'){
-        const updateAudioPage=()=>{
+        updateAudioPage=()=>{
           view.querySelectorAll('[data-core-row]').forEach(row=>row.hidden=audioPageFor(Number(row.dataset.coreRow))!==audioPage);
           const button=document.getElementById('switchAudioPage');
           if(button){
@@ -294,6 +295,16 @@
         if(!p.heardPhrases.includes(phraseKey)){p.heardPhrases.push(phraseKey);save();refreshSteps();const counter=view.querySelector('.lesson-audio-page');if(counter)counter.textContent=`${heardCount()} / ${l.phrases.length} écoutés`;}
         view.querySelector(`.lesson-core-phrase[data-core-row="${i}"]`)?.classList.add('is-heard');
       }));
+      // Audio guide for this page or the whole lesson (shared lesson guide, explanations in French).
+      if(opts.targetLang==='en')window.EN_A1_GUIDED_AUDIO?.mount({
+        view,lesson:l,content:c,grammarIndex,showPage:page=>{activeStep=page.step;if(page.index!==undefined)grammarIndex=page.index;drawOverview();},goalsHtml:opts.goalsHtml,dialogueHtml:opts.dialogueHtml,
+        introHtml:(window.A1LessonFoundations?.render('en',l.id)||'')+(opts.pronunciationHtml||''),
+        grammarPages:grammarPages.map(page=>({title:page.title,html:page.html})),
+        step:activeStep,title:activeStep==='grammar'?`Approfondissement. ${grammarPages[grammarIndex].title}`:steps.find(([key])=>key===activeStep)?.[1],
+        root:view.querySelector(activeStep==='grammar'?'#lessonGrammarPage':'.lesson-step-content'),goals:view.querySelector('.lesson-goals'),masteryCount:opts.masteryCount,
+        onPhraseStart:index=>{const page=audioPageFor(index);if(page!==audioPage){audioPage=page;updateAudioPage();}},
+        onPhraseEnd:index=>{const phrase=l.phrases[index][0];if(!p.heardPhrases.includes(phrase)){p.heardPhrases.push(phrase);save();refreshSteps();}view.querySelector(`[data-core-row="${index}"]`)?.classList.add('is-heard');const counter=view.querySelector('.lesson-audio-page');if(counter)counter.textContent=`${heardCount()} / ${l.phrases.length} écoutés`;}
+      });
       window.scrollTo({top:0,behavior:'instant'});
     }
     function drawQuiz(){
