@@ -875,3 +875,7 @@ html.dark-mode .select-input:focus{
 .es-module-card.is-passed{border-style:solid;border-color:#86efac}
 .es-module-list .es-module-card{width:100%}
 .list>.es-module-card{margin:4px 0 14px}
+
+/* Recap: long sentence tables (Weg, Ämter, Prüfung) wrap inside the card instead of widening the page. */
+.rx-rules,.rx-rule{min-width:0}
+.rx-rule .rx-table td{overflow-wrap:anywhere}

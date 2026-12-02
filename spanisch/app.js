@@ -2,7 +2,7 @@ const D=window.ES_A1_DATA;
 const lessons=D.lessons;
 
 const defaultState={
-  reviewPractice:{},moduleTests:{},vocabularyTrainer:{version:2,items:{},settings:{},session:null},
+  reviewPractice:{},moduleTests:{},vocabularyTrainer:{version:2,items:{},settings:{},session:null},writingExam:null,
   doneLessons:[],lessonWork:{},
   lessonQuizBest:{},
   grammarBest:{},
@@ -109,7 +109,8 @@ function renderHome(){
       <div class="home-learning-goal"><span class="home-detail-label">Dein Lernziel</span><p>${esc(goal)}</p></div>
       <button class="primary-btn home-continue-btn" id="continueLesson"><span>${allDone?'Weiter üben':'Fortsetzen'}</span><span class="home-continue-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
     </section>
-    ${window.A1DailyReview?A1DailyReview.html(state,{lang:'de',available:completed.length>0||open>0,mistakes:open}):''}
+    ${window.A1DailyReview?A1DailyReview.html(state,{lang:'de',available:completed.length>0||open>0,mistakes:open,recap:window.A1RecapSheet?completed.length:null}):''}
+    ${window.A1WritingExam&&A1WritingExam.isUnlocked(state,lessons)?A1WritingExam.homeHtml(state,{course:'spanisch-a1',lessons,lang:'de'}):''}
     <section class="card course-progress-card" data-streak-anchor>
       <h2>Dein Baum</h2>
       <p class="course-progress-caption oak-explanation">Wächst mit jeder abgeschlossenen Lektion · ${state.doneLessons.length}/${lessons.length} Lektionen</p>
@@ -126,6 +127,14 @@ function renderHome(){
   document.getElementById('homeMistakes')?.addEventListener('click',()=>openReview('mistakes'));
   if(window.A1LearningOak)homeOakCleanup=A1LearningOak.mount(view.querySelector('[data-learning-oak]'));
   if(window.A1DailyReview)homeDailyCleanup=A1DailyReview.mount(view.querySelector('[data-daily-review]'),{onDayChange:renderHome});
+  document.getElementById('homeRecap')?.addEventListener('click',renderRecap);
+  window.A1WritingExam?.wireHome(view,{course:'spanisch-a1',state,save,lessons,lang:()=>'de',onBack:renderHome,beforeOpen:stopHomeMotion});
+}
+// „Gelerntes auf einen Blick“: rules (recap-content.js), words (vocabulary.js) and key sentences of completed lessons.
+function renderRecap(){
+  stopHomeMotion();
+  A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'es',ui:'es',rules:window.ES_A1_RECAP||{},speak,onBack:renderHome});
+  window.scrollTo({top:0,behavior:'instant'});
 }
 
 function renderLearn(){
@@ -364,6 +373,11 @@ function renderExam(){
     box.innerHTML=`<div class="between"><div><div class="eyebrow">ÜBER MEHRERE LEKTIONEN</div><h3>Modultests</h3></div><span class="pill ${[1,2,3,4].every(n=>ES_A1_MODULES.passed(state,n))?'green':'gray'}">${[1,2,3,4].filter(n=>ES_A1_MODULES.passed(state,n)).length}/4 sicher</span></div><p class="muted">Vier Tests zu je sechs Lektionen: neue Situationen, Hörfragen und Formen zum Eintippen.</p><button class="secondary-btn" id="moduleTests">Modultests öffnen</button>`;
     view.append(box);
     document.getElementById('moduleTests').onclick=()=>ES_A1_MODULES.renderMenu({view,state,save,speak,onBack:renderExam});
+  }
+  // Final writing exam: shown here with its lock state, opened once all lessons are complete.
+  if(window.A1WritingExam){
+    view.insertAdjacentHTML('beforeend',A1WritingExam.homeHtml(state,{course:'spanisch-a1',lessons,lang:'de'}));
+    A1WritingExam.wireHome(view,{course:'spanisch-a1',state,save,lessons,lang:()=>'de',onBack:renderExam});
   }
 }
 function startListeningExam(){

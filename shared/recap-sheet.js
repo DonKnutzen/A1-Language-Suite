@@ -16,8 +16,11 @@
       none:'Aucun résultat.',empty:'Aucune leçon terminée pour l’instant. Chaque leçon terminée apparaîtra ici.',
       noRules:'Pas de règle propre – voir vocabulaire et phrases.',listen:'Écouter',lesson:'Leçon'}
   };
+  // Spanish course: German interface with a Spanish search example.
+  UI.es={...UI.de,search:'Suchen, z. B. „tener“ oder „Uhr“'};
   const clean=s=>String(s??'').replace(/\|/g,'').trim();
   function words(course,id){
+    if(course==='es')return (window.ES_A1_VOCABULARY?.[id]||[]).map(([t,n])=>({t:clean(t),n:clean(n),pl:''}));
     const field={fr:'frLessons','fr-a2':'frA2Lessons',de:'deLessons'}[course];
     return (window.A1_VOCABULARY_CONTENT||[]).filter(v=>(v[field]||[]).includes(id)).map(v=>course==='de'
       ?{t:clean(v.de),n:clean(v.fr),pl:v.dePlural?clean(v.dePlural):''}
