@@ -32,8 +32,8 @@
     return `<div class="gx-table-wrap"><table class="gx-table rx-table">${thead}<tbody>${body.map((r,i)=>`<tr${marks.has(i)?' class="gx-hl"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
   function ruleHtml(r,target){
-    return `<article class="rx-rule" data-rx-text="${esc(fold([r.t,r.p,JSON.stringify(r.tab||''),JSON.stringify(r.ex||'')].join(' ')))}">
-      <h4>${r.t}</h4>${r.p?`<p>${r.p}</p>`:''}${r.tab?table(r.tab,r.hl,r.th):''}
+    return `<article class="rx-rule" data-rx-text="${esc(fold([r.t,r.p,r.html,JSON.stringify(r.tab||''),JSON.stringify(r.ex||'')].join(' ')))}">
+      <h4>${r.t}</h4>${r.p?`<p>${r.p}</p>`:''}${r.html||''}${r.tab?table(r.tab,r.hl,r.th):''}
       ${(r.ex||[]).map(([a,b])=>`<p class="rx-ex"><span lang="${esc(target||'x-target')}">${a}</span><small>${b}</small></p>`).join('')}
     </article>`;
   }
