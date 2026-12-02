@@ -37,7 +37,8 @@ test('lesson overview shows French shortcuts and opens the next open step',()=>{
   w.EN_A1_APP.setRoute('learn');
   const notes=[...view.querySelectorAll('.lesson-shortcut-note')].map(n=>n.textContent);
   assert.equal(notes[0],'✓ Bilan réussi');assert.match(notes[1],/Bilan prêt · encore 1 tâche/);assert.match(notes[2],/Encore 4 sur 4 tâches/);
-  assert(!view.querySelector('.lesson-shortcut.is-arcade'),'no arcade entry before the A1 arcade exists');
+  // lesson 1 passed: finale and arcade are open; lessons without a passed check offer no arcade
+  assert(view.querySelector('[data-shortcut-lesson="1"].is-arcade:not([disabled])'));assert(!view.querySelector('[data-shortcut-lesson="2"].is-arcade'));
   view.querySelector('[data-shortcut-lesson="2"].is-secondary').click();
   assert.equal(view.querySelector('.lesson-step.active').dataset.lessonStep,'grammar');
   w.EN_A1_APP.setRoute('learn');view.querySelector('[data-shortcut-lesson="2"].is-check').click();

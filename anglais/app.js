@@ -37,9 +37,10 @@
   function renderRecap(){cleanup();A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'en',ui:'fr',target:'en',rules:window.EN_A1_RECAP||{},speak,search:'Chercher, p. ex. « was » ou « heure »',onBack:()=>setRoute('home')});}
   function openReview(initialMode){cleanup();EN_A1_REVIEW.render({view,lessons,state,save,onBack:()=>setRoute('home'),speak,grammarHtml:EN_A1_DEEPENING.grammarHtml,initialMode});}
   function renderLearn(){
-    view.innerHTML=`<div class="between"><h2>Ton cours d’anglais A1</h2><span class="pill">${percent()} %</span></div><p class="muted">Choisis une leçon. Ta progression reste enregistrée.</p><div class="lesson-grid">${lessons.map(l=>{const award=EN_A1_HARD_MODE.achievement(state,l.id),done=state.doneLessons.includes(l.id);return `<div class="lesson-entry"><button class="card lesson-card ${done?'done':''} ${EN_A1_HARD_MODE.achievementClass(award)}" data-lesson="${l.id}"><span class="lesson-number">${l.id}</span><h3>${esc(l.title)}</h3><p>${esc(l.goals[0])}</p>${A1LessonFlow.listProgress(l,state,'fr')}${award?EN_A1_HARD_MODE.achievementBadge(award):''}</button>${A1LessonShortcuts.html(l,state,{course:'en',ui:'fr',arcade:false})}</div>`;}).join('')}</div>`;
+    view.innerHTML=`<div class="between"><h2>Ton cours d’anglais A1</h2><span class="pill">${percent()} %</span></div><p class="muted">Choisis une leçon. Ta progression reste enregistrée.</p><div class="lesson-grid">${lessons.map(l=>{const award=EN_A1_HARD_MODE.achievement(state,l.id),done=state.doneLessons.includes(l.id);return `<div class="lesson-entry"><button class="card lesson-card ${done?'done':''} ${EN_A1_HARD_MODE.achievementClass(award)}" data-lesson="${l.id}"><span class="lesson-number">${l.id}</span><h3>${esc(l.title)}</h3><p>${esc(l.goals[0])}</p>${A1LessonFlow.listProgress(l,state,'fr')}${award?EN_A1_HARD_MODE.achievementBadge(award):''}</button>${A1LessonShortcuts.html(l,state,{course:'en',ui:'fr',arcadeReady:EN_A1_HARD_MODE.unlocked(state,l.id)})}</div>`;}).join('')}</div>`;
     view.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(+b.dataset.lesson));
-    A1LessonShortcuts.wire(view,(id,startAt)=>renderLesson(id,startAt));
+    // the arcade has its own menu; every other shortcut opens the lesson at the given step
+    A1LessonShortcuts.wire(view,(id,startAt)=>{const l=lessons.find(x=>x.id===id);if(startAt.arcade&&l&&window.EN_A1_ARCADE){cleanup();return EN_A1_ARCADE.menu({lesson:l,view,state,save:completed=>save(completed),onBack:()=>renderLearn()});}renderLesson(id,startAt);});
   }
   function renderLesson(id,position){
     cleanup();const l=lessons.find(l=>l.id===Number(id));if(!l)return renderLearn();
@@ -120,7 +121,7 @@
   window.EN_A1_OPEN_LESSON=renderLesson;
   window.A1CourseProgressPercent=percent;
   window.A1ResetCourseProgress=async()=>{const fresh=JSON.parse(JSON.stringify(defaults));await A1Profile.resetProgress('anglais-a1',fresh);state=fresh;createPractice();setRoute('home');};
-  window.EN_A1_APP={get state(){return state;},renderLesson,renderLearn,renderTraining,renderExam,setRoute};
+  window.EN_A1_APP={save,get state(){return state;},renderLesson,renderLearn,renderTraining,renderExam,setRoute};
   setRoute('home');
   if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 })();
