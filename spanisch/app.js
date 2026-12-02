@@ -2,6 +2,7 @@ const D=window.ES_A1_DATA;
 const lessons=D.lessons;
 
 const defaultState={
+  reviewPractice:{},
   doneLessons:[],lessonWork:{},
   lessonQuizBest:{},
   grammarBest:{},
@@ -52,8 +53,21 @@ function speak(text,force=false,rate=.82){
   A1Voice.speak(text,{lang:'es-ES',rate});
 }
 function playCorrectAudio(text){if(text)speak(text,true,.80);}
+// Short exchanges in the listening pool are written as "A — B". They are played with one voice per role.
+function dialogueTurns(text){const parts=String(text||'').split(/\s+[—–]\s+/).map(x=>x.trim()).filter(Boolean);return parts.length>1?parts.map((t,i)=>({speaker:i%2?'B':'A',text:t})):null;}
+function speakListening(text,rate=.76){const turns=dialogueTurns(text);if(turns&&window.A1Voice?.speakDialogue&&window.A1Voice.speakDialogue(turns,{lang:'es-ES',rate})!==false)return;speak(text,true,rate);}
+function recordMistake(lessonId,topic,label,q,ok){if(!window.ES_A1_REVIEW)return;ES_A1_REVIEW.record(state,ES_A1_REVIEW.task(lessonId,topic,label,q),ok);}
 function speakBtn(text){return `<button class="speak-btn" data-speak="${encodeURIComponent(text)}" aria-label="Aussprache anhören">🔊</button>`;}
-function wireSpeakButtons(){document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.speak),true));}
+function wireSpeakButtons(){
+  document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.speak),true));
+  document.querySelectorAll('[data-es-dialogue]').forEach(b=>b.onclick=()=>playLessonDialogue(+b.dataset.esDialogue));
+}
+// The lesson dialogue alternates between person A and B; each role keeps its own voice.
+function playLessonDialogue(id){
+  const c=window.A1_COURSE_CONTENT.find(x=>x.id===id);if(!c?.dialogue?.length)return;
+  const turns=c.dialogue.map(([text],i)=>({speaker:i%2?'B':'A',text}));
+  if(!window.A1Voice?.speakDialogue||A1Voice.speakDialogue(turns,{lang:'es-ES',rate:.8})===false)speak(turns.map(t=>t.text).join(' '),true);
+}
 function updateAudioButton(){
   audioToggle.textContent=audioEnabled?'🔊 Auto':'🔇 Auto';
   audioToggle.classList.toggle('audio-off',!audioEnabled);
@@ -73,33 +87,45 @@ function skillBar(name){
 
 function setRoute(route){
   if(cloudStatePending){state=loadState();cloudStatePending=false;}
-  currentRoute=route;
+  currentRoute=route;stopHomeMotion();
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.route===route));
   ({home:renderHome,learn:renderLearn,practice:renderPractice,exam:renderExam}[route]||renderHome)();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setRoute(b.dataset.route));
 
+let homeOakCleanup=null,homeDailyCleanup=null;
+function stopHomeMotion(){homeOakCleanup?.();homeOakCleanup=null;homeDailyCleanup?.();homeDailyCleanup=null;}
 function renderHome(){
+  stopHomeMotion();
   const next=lessons.find(l=>!state.doneLessons.includes(l.id))||lessons[lessons.length-1];
+  const completed=lessons.filter(l=>state.doneLessons.includes(l.id)),allDone=completed.length===lessons.length;
+  const open=window.ES_A1_REVIEW?ES_A1_REVIEW.pending(state).length:0;
+  const goal=window.A1_COURSE_CONTENT?.find(x=>x.id===next.id)?.canDo?.[0]||next.topic;
   view.innerHTML=`
-    <section class="card hero" data-streak-anchor>
-      <div class="eyebrow">KURSFORTSCHRITT</div>
-      <h2 style="margin-top:12px">Spanisch A1 🇪🇸</h2>
-      <p class="muted">${state.doneLessons.length}/${lessons.length} Lektionen abgeschlossen</p>
-      <div class="progress"><div style="width:${lessonPct()}%"></div></div>
-      <div class="between" style="margin-top:10px"><small>DEUTSCH → SPANISCH · DELE A1</small><strong>${lessonPct()}%</strong></div>
-    ${A1Streak.render('de')}</section>
-    <section class="card">
-      <div class="between"><div><div class="eyebrow">WEITERLERNEN</div><h3>${esc(next.title)}</h3></div><span class="pill gray">Lektion ${next.id}</span></div>
-      <p class="muted">${esc(next.topic)} · ${next.skills.join(' · ')}</p>
-      <button class="primary-btn" id="continueLesson">Fortsetzen</button>
+    <section class="card home-continue-card" aria-labelledby="continueTitle">
+      <div class="between"><span class="eyebrow">${allDone?'WIEDERHOLEN':'WEITERLERNEN'}</span><span class="pill">Lektion ${next.id}</span></div>
+      <h2 id="continueTitle">${esc(next.title)}</h2>
+      <div class="home-learning-goal"><span class="home-detail-label">Dein Lernziel</span><p>${esc(goal)}</p></div>
+      <button class="primary-btn home-continue-btn" id="continueLesson"><span>${allDone?'Weiter üben':'Fortsetzen'}</span><span class="home-continue-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
+    </section>
+    ${window.A1DailyReview?A1DailyReview.html(state,{lang:'de',available:completed.length>0||open>0,mistakes:open}):''}
+    <section class="card course-progress-card" data-streak-anchor>
+      <h2>Dein Baum</h2>
+      <p class="course-progress-caption oak-explanation">Wächst mit jeder abgeschlossenen Lektion · ${state.doneLessons.length}/${lessons.length} Lektionen</p>
+      ${window.A1LearningOak?A1LearningOak.render({percent:lessonPct(),lang:'de',course:'spanisch-a1'}):`<div class="progress"><div style="width:${lessonPct()}%"></div></div>`}
+      ${A1Streak.render('de',{showEmpty:true})}
     </section>
     <section class="card">
       <div class="between"><h3>Prüfungsreife</h3><span class="pill gray">${state.bestMock}% bester Schnelltest</span></div>
       ${['Hören','Lesen','Schreiben','Sprechen'].map(skillBar).join('')}
     </section>`;
   document.getElementById('continueLesson').onclick=()=>renderLesson(next.id);
+  const openReview=initialMode=>{stopHomeMotion();ES_A1_REVIEW.render({view,lessons,state,save,onBack:renderHome,speak,initialMode});};
+  document.getElementById('homeReview')?.addEventListener('click',()=>openReview(completed.length?'mixed':'mistakes'));
+  document.getElementById('homeMistakes')?.addEventListener('click',()=>openReview('mistakes'));
+  if(window.A1LearningOak)homeOakCleanup=A1LearningOak.mount(view.querySelector('[data-learning-oak]'));
+  if(window.A1DailyReview)homeDailyCleanup=A1DailyReview.mount(view.querySelector('[data-daily-review]'),{onDayChange:renderHome});
 }
 
 function renderLearn(){
@@ -134,14 +160,15 @@ function renderLesson(id){
   const l=lessons.find(x=>x.id===id),c=window.A1_COURSE_CONTENT.find(x=>x.id===id);
   const goalsHtml=A1LessonGuide.goals(id,'de',esc);
   const grammarHtml=A1LessonGuide.grammar(id,'de',esc,speakBtn,{referencesHtml:lessonGrammarReferenceHtml(id)});
-  const dialogueHtml=A1LessonGuide.parts(id,'de',esc,speakBtn).dialogue;
+  const dialogueHtml=A1LessonGuide.parts(id,'de',esc,speakBtn).dialogue.replace(/<\/details>$/,`<button type="button" class="soft-btn" data-es-dialogue="${id}">🔊 Ganzen Dialog mit verteilten Rollen anhören</button></details>`);
   const model=(c.grammar.examples?.[0]?.[0]||l.phrases[0][0])+' '+l.phrases.slice(1,4).map(p=>p[0]).join(' ');
   const writingSupport=LESSON_WRITING_SUPPORT[id]||{};
   A1LessonFlow.render({
     lesson:l,content:c,view,state,save,lessonCount:lessons.length,targetLang:'es',uiLang:'de',
     goalsHtml,grammarHtml,dialogueHtml,pronunciationHtml:A1Pronunciation.render(c,'es','de'),
     model,writingModel:writingSupport.model,placeholder:writingSupport.placeholder,writingHints:writingSupport.hints,writingHelpText:writingSupport.helpText,recorderHtml:recorderHtml,
-    repeatHint:'Höre die Beispiele an und sprich sie laut nach.',practice:window.ES_A1_PRACTICE,speak,speakBtn,wireSpeakButtons,playFeedbackAudio:playCorrectAudio,renderLesson,renderLearn
+    repeatHint:'Höre die Beispiele an und sprich sie laut nach.',practice:window.ES_A1_PRACTICE,
+    exerciseOptions:{review:true,answerAudioAfterResponse:true,onAnswer:(q,status)=>{recordMistake(id,'lesson','Lektionsübungen',{...q,o:['choice','listening'].includes(q.type)?q.o:null},status==='ok');save();}},speak,speakBtn,wireSpeakButtons,playFeedbackAudio:playCorrectAudio,renderLesson,renderLearn
   });
 }
 
@@ -231,7 +258,7 @@ function startGrammarSet(id){
     if(i>=qs.length){const pct=Math.round(score/qs.length*100);state.grammarBest[id]=Math.max(state.grammarBest[id]||0,pct);save(true);view.innerHTML=`<section class="card center"><span class="pill ${pct>=70?'green':'amber'}">${esc(set.title)}</span><div class="score">${pct}%</div><h2>${score}/${qs.length}</h2><p class="muted">Audio wird nur abgespielt, wenn es eindeutig zur spanischen Aufgabe gehört.</p><div class="button-row"><button class="secondary-btn" id="againGrammar">Noch einmal</button><button class="primary-btn" id="backGrammar">Alle Sets</button></div></section>`;document.getElementById('againGrammar').onclick=()=>startGrammarSet(id);document.getElementById('backGrammar').onclick=renderGrammarMenu;return;}
     const q=qs[i];view.innerHTML=`<div class="between"><button class="tiny-btn" id="backGrammar">← Grammatik</button><span class="pill">${i+1}/${qs.length}</span></div><section class="card" style="margin-top:12px"><div class="eyebrow">${esc(set.title)}</div><div class="quiz-q">${esc(q.q)}</div><div class="options">${q.o.map((o,j)=>`<button class="option-btn" data-o="${j}">${esc(o)}</button>`).join('')}</div><div id="grammarFeedback"></div></section>`;
     document.getElementById('backGrammar').onclick=renderGrammarMenu;
-    document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{const chosen=+btn.dataset.o,ok=chosen===q.a;if(ok)score++;if(q.audio)playCorrectAudio(q.audio);document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('grammarFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(q.o[q.a])}${q.explanation?`<p class="grammar-answer-explanation">${esc(q.explanation)}</p>`:''}</div><div class="spacer"></div><button class="primary-btn" id="nextGrammar">${i<qs.length-1?'Weiter':'Ergebnis'}</button>`;window.A1AnswerFeedback?.mount(document.querySelector('#grammarFeedback .feedback'),{text:q.audio||q.o[q.a],lang:'es',autoplay:!q.audio});document.getElementById('nextGrammar').onclick=()=>{i++;draw();};});
+    document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{const chosen=+btn.dataset.o,ok=chosen===q.a;if(ok)score++;recordMistake(0,'extra-grammar:'+id,set.title,q,ok);save();if(q.audio)playCorrectAudio(q.audio);document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('grammarFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(q.o[q.a])}${q.explanation?`<p class="grammar-answer-explanation">${esc(q.explanation)}</p>`:''}</div><div class="spacer"></div><button class="primary-btn" id="nextGrammar">${i<qs.length-1?'Weiter':'Ergebnis'}</button>`;window.A1AnswerFeedback?.mount(document.querySelector('#grammarFeedback .feedback'),{text:q.audio||q.o[q.a],lang:'es',autoplay:!q.audio});document.getElementById('nextGrammar').onclick=()=>{i++;draw();};});
   }
   draw();
 }
@@ -254,8 +281,8 @@ function renderListeningTask(part,examMode=false,onDone=null,forced=null,progres
   const task=randomizedChoices(forced||rand(D.listening['part'+part]));let plays=0,answered=false;const maxPlays=examMode?2:99;
   view.innerHTML=`${timerText?`<div class="notice" style="margin-bottom:10px">⏱ ${esc(timerText)}</div>`:''}<div class="between"><button class="tiny-btn" id="backListen">← ${examMode?'Prüfung':'Hören'}</button><span class="pill">${progressLabel||'Tarea '+part}</span></div><section class="card" style="margin-top:12px"><div class="audio-panel"><button class="speak-btn large" id="playAudio">▶️</button><div><strong>Audio abspielen</strong></div><div class="play-count" id="playCount">${examMode?`0/${maxPlays} Wiedergaben`:'Training · beliebig oft'}</div></div><div class="quiz-q">${esc(task.q)}</div><div class="options">${task.o.map((x,j)=>`<button class="option-btn" data-o="${j}">${esc(x)}</button>`).join('')}</div><div id="hearFeedback"></div></section>`;
   document.getElementById('backListen').onclick=()=>examMode?renderExam():renderListeningMenu();
-  document.getElementById('playAudio').onclick=()=>{if(plays>=maxPlays)return;plays++;speak(task.speech,true,.76);document.getElementById('playCount').textContent=examMode?`${plays}/${maxPlays} Wiedergaben`:'Training · beliebig oft';if(plays>=maxPlays)document.getElementById('playAudio').disabled=true;};
-  document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{if(answered)return;answered=true;const chosen=+btn.dataset.o,ok=chosen===task.a;if(ok){if(!state.masteredListening.includes(task.id)){state.masteredListening.push(task.id);save();}}document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===task.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('hearFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(task.o[task.a])}</div>${examMode?'':`<div class="transcript"><strong>Transkript:</strong><br>${esc(task.speech)}</div>`}<div class="spacer"></div><button class="primary-btn" id="nextHear">${onDone?'Weiter':'Neue Aufgabe'}</button>`;document.getElementById('nextHear').onclick=()=>onDone?onDone(ok):renderListeningTask(part,false);});
+  document.getElementById('playAudio').onclick=()=>{if(plays>=maxPlays)return;plays++;speakListening(task.speech,.76);document.getElementById('playCount').textContent=examMode?`${plays}/${maxPlays} Wiedergaben`:'Training · beliebig oft';if(plays>=maxPlays)document.getElementById('playAudio').disabled=true;};
+  document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{if(answered)return;answered=true;const chosen=+btn.dataset.o,ok=chosen===task.a;if(ok){if(!state.masteredListening.includes(task.id)){state.masteredListening.push(task.id);save();}}if(!examMode){recordMistake(0,'extra-listening:'+part,'Hörtraining',{q:task.q,o:task.o,a:task.a,speech:task.speech,turns:dialogueTurns(task.speech)},ok);save();}document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===task.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('hearFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(task.o[task.a])}</div>${examMode?'':`<div class="transcript"><strong>Transkript:</strong><br>${esc(task.speech)}</div>`}<div class="spacer"></div><button class="primary-btn" id="nextHear">${onDone?'Weiter':'Neue Aufgabe'}</button>`;document.getElementById('nextHear').onclick=()=>onDone?onDone(ok):renderListeningTask(part,false);});
 }
 
 function renderReadingMenu(){
@@ -276,7 +303,7 @@ function renderReadingTask(part,onDone=null,forced=null,progressLabel='',examMod
   const task=randomizedChoices(forced||rand(D.reading['part'+part]));
   view.innerHTML=`${timerText?`<div class="notice" style="margin-bottom:10px">⏱ ${esc(timerText)}</div>`:''}<div class="between"><button class="tiny-btn" id="backRead">← ${examMode?'Prüfung':'Lesen'}</button><span class="pill">${progressLabel||'Tarea '+part}</span></div><section class="card" style="margin-top:12px"><div class="reading-text">${esc(task.text).replace(/\n/g,'<br>')}</div><div class="quiz-q">${esc(task.q)}</div><div class="options">${task.o.map((o,i)=>`<button class="option-btn" data-o="${i}">${esc(o)}</button>`).join('')}</div><div id="readFeedback"></div></section>`;
   document.getElementById('backRead').onclick=()=>examMode?renderExam():renderReadingMenu();
-  document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{const chosen=+btn.dataset.o,ok=chosen===task.a;if(ok){if(!state.masteredReading.includes(task.id)){state.masteredReading.push(task.id);save();}}document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===task.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('readFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtige Antwort: '+esc(task.o[task.a])}</div><div class="spacer"></div><button class="primary-btn" id="nextRead">${onDone?'Weiter':'Neue Aufgabe'}</button>`;window.A1AnswerFeedback?.mount(document.querySelector('#readFeedback .feedback'),{text:task.audio||task.o[task.a],lang:'es'});document.getElementById('nextRead').onclick=()=>onDone?onDone(ok):renderReadingTask(part);});
+  document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{const chosen=+btn.dataset.o,ok=chosen===task.a;if(ok){if(!state.masteredReading.includes(task.id)){state.masteredReading.push(task.id);save();}}if(!examMode){recordMistake(0,'extra-reading:'+part,'Lesetraining',{q:task.q,o:task.o,a:task.a,context:task.text},ok);save();}document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===task.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('readFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtige Antwort: '+esc(task.o[task.a])}</div><div class="spacer"></div><button class="primary-btn" id="nextRead">${onDone?'Weiter':'Neue Aufgabe'}</button>`;window.A1AnswerFeedback?.mount(document.querySelector('#readFeedback .feedback'),{text:task.audio||task.o[task.a],lang:'es'});document.getElementById('nextRead').onclick=()=>onDone?onDone(ok):renderReadingTask(part);});
 }
 
 function renderWritingMenu(){
@@ -375,6 +402,8 @@ function startQuickMock(){
   next();
 }
 
+// Small read-only handle for tests and shared modules; the course state itself stays in this file.
+window.ES_A1_APP={state:()=>state,save,renderLesson,renderHome};
 A1Voice.mount({lang:'es-ES',uiLang:'de'});
 audioToggle.onclick=()=>{audioEnabled=!audioEnabled;localStorage.setItem('esA1AudioEnabled',String(audioEnabled));updateAudioButton();if(audioEnabled)speak('¡Hola! La lectura automática está activada.',true);else A1Voice.cancel();};
 document.getElementById('resetBtn').onclick=()=>{if(confirm('Fortschritt für Spanisch A1 in diesem Profil zurücksetzen?')){localStorage.removeItem(stateKey);state=loadState();save();setRoute(currentRoute);}};

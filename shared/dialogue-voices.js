@@ -5,6 +5,7 @@
     el:{female:/\b(melina|athina|athena)\b|μελίνα|μελινα|αθηνά|αθηνα/iu,male:/\b(nikos|nestoras|stefanos|alexandros)\b|νίκος|νικος|νέστορας|νεστορας|στέφανος|στεφανος|αλέξανδρος|αλεξανδρος/iu},
     en:{female:/\b(samantha|karen|moira|tessa|serena|susan|zira|aria|jenny|sonia|libby|shelley|flo|grandma)\b/i,male:/\b(daniel|alex|fred|david|mark|george|guy|ryan|thomas|eddy|reed|grandpa)\b/i},
     fr:{female:/\b(audrey|aurélie|aurelie|amélie|amelie|marie|denise|julie|hortense|céline|celine|léa|lea|sylvie|vivienne)\b/i,male:/\b(thomas|nicolas|henri|paul|mathieu|jean|claude|martin|daniel|rémy|remy|alain)\b/i},
+    es:{female:/\b(m[oó]nica|paulina|marisol|elvira|helena|laura|luc[ií]a|dalia|elena|sabina|ximena|carmen|paloma|esperanza|irene|soledad|angelica|ang[eé]lica|isabel|francisca)\b/i,male:/\b(jorge|diego|juan|carlos|pablo|[aá]lvaro|alvaro|ra[uú]l|enrique|jos[eé]|gonzalo|tom[aá]s|andr[eé]s|dar[ií]o|alonso|arnau|jaime)\b/i},
     de:{female:/\b(anna|petra|katja|hedda|marlene|vicki|klara|seraphina|louisa|helena|amala|elke|gisela|klarissa|tanja)\b/i,male:/\b(markus|hans|stefan|conrad|killian|christoph|florian|michael|yannick|martin|bernd|klaus|ralf|felix|jonas)\b/i}
   };
   function gender(voice,lang){
