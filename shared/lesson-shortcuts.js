@@ -29,9 +29,11 @@
     const arcade=!!window.A1_GAME_HARD?.arcadeUnlocked?.(course,state,id);
     return {tasks,open:tasks.filter(t=>!t.done),ready,passed,arcade};
   }
-  // arcade:false hides the arcade entry for courses without an arcade (only the finale is offered).
-  function html(lesson,state,{course='fr',ui='de',grammarCheck=false,arcade=true}={}){
+  // arcade:false hides the arcade entry for courses without an arcade (only the finale is offered);
+  // arcadeReady overrides the unlock check for courses with their own arcade (English B1).
+  function html(lesson,state,{course='fr',ui='de',grammarCheck=false,arcade=true,arcadeReady}={}){
     const L=TEXT[lang(ui,course)],s=summary(lesson,state,{course,grammarCheck}),id=Number(lesson.id);
+    if(arcadeReady!==undefined)s.arcade=!!arcadeReady;
     const btn=(cls,start,label,extra='')=>`<button type="button" class="lesson-shortcut ${cls}" data-shortcut-lesson="${id}" data-shortcut-start='${esc(JSON.stringify(start))}'${extra}>${label}</button>`;
     let note,buttons='';
     if(s.passed){

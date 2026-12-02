@@ -46,3 +46,44 @@ test('recap: rules of the finished lessons come from the course topics, opened f
   for(const a of ['recap-content.js','../shared/recap-sheet.js','../shared/recap-sheet.css']){const m=html.match(new RegExp('"('+a.replace(/[.\/]/g,'\\$&')+'\\?v=[^"]+)"'));assert(m,a);assert(sw.includes(m[1]),a);}
   assert.deepEqual(f.errors,[]);f.close();
 });
+
+test('lesson overview shortcuts open the next step, the finale or the B1 arcade directly',()=>{
+  const f=fixture(),{w,view}=f,s=w.EN_A1_APP.state;
+  s.doneLessons=[1];s.lessonMasteryBest={1:90};s.lessonQuizBest={2:80};
+  s.lessonWork[2]={heardPhrases:w.EN_A1_DATA.lessons[1].phrases.map(p=>p[0]),grammarTopics:{done:1,total:2},comprehension:{done:true}};
+  w.EN_A1_APP.setRoute('learn');
+  assert.equal(view.querySelectorAll('.lesson-entry').length,24);
+  const arcade=view.querySelector('[data-shortcut-lesson="1"].is-arcade');assert(arcade&&!arcade.disabled,'arcade is open after the lesson check');
+  assert(!view.querySelector('[data-shortcut-lesson="2"].is-arcade'));
+  arcade.click();assert(view.querySelector('#b1QuizTower'),'arcade menu');
+  w.EN_A1_APP.setRoute('learn');view.querySelector('[data-shortcut-lesson="2"].is-secondary').click();
+  assert.equal(view.querySelector('.lesson-step.active').dataset.lessonStep,'grammar');
+  assert.match(view.querySelector('.lesson-step-header')?.textContent||'',/2\./);
+  assert.deepEqual(f.errors,[]);f.close();
+});
+
+test('skill training counts progress per skill without losing saved data',()=>{
+  const old={lastLessonId:3,doneLessons:[1],lessonWork:{2:{deepening:{t0:{best:80}},comprehension:{done:true},writingDone:true}},training:{'read-2':{best:100}},bestMock:55};
+  const key=(FR?'anglaisB1State_v1':'englischB1State_v1')+'::profile:test';
+  const f=fixture({[key]:JSON.stringify(old)}),{w,view}=f,s=w.EN_A1_APP.state;
+  for(const [k,v] of Object.entries(old))assert.deepEqual(JSON.parse(JSON.stringify(s[k])),v,k);
+  w.EN_A1_APP.renderTraining();
+  const c=k=>view.querySelector(`[data-progress-key="${k}"]`).textContent;
+  const n=w.EN_A1_DATA.lessons[1].topics[0].practice.length;
+  assert.match(c('grammar'),new RegExp('^'+n+' '));
+  assert.match(c('messages'),/^1 /);assert.match(c('reading'),/^[1-9]/);
+  assert(view.querySelector('.practice-readiness'));
+  assert.deepEqual(f.errors,[]);f.close();
+});
+
+test('the B1 audio guide shows the mini player while reading and stops from it',()=>{
+  const f=fixture(),{w,view}=f;
+  w.EN_A1_APP.renderLesson(2,{step:'grammar'});
+  view.querySelector('[data-guided-play]').click();
+  const dock=w.A1AudioDock.element();assert(dock,'dock created');assert.equal(w.A1AudioDock.current().state.active,true);
+  dock.querySelector('[data-dock-toggle]').click();assert.match(view.querySelector('[data-guided-play]').textContent,FR?/Reprendre/:/Fortsetzen/);
+  dock.querySelector('[data-dock-stop]').click();assert.equal(w.A1AudioDock.current(),null);
+  const html=read(COURSE+'/index.html'),sw=read(COURSE+'/service-worker.js');
+  for(const a of ['../shared/audio-dock.js','../shared/lesson-shortcuts.js','../shared/practice-progress.js','../shared/english-practice-progress.js','guided-audio.js']){const m=html.match(new RegExp('"('+a.replace(/[.\/]/g,'\\$&')+'\\?v=[^"]+)"'));assert(m,a);assert(sw.includes(m[1]),a);}
+  assert.deepEqual(f.errors,[]);f.close();
+});
