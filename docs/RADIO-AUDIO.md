@@ -50,3 +50,15 @@ through the end (194 exercise mappings), with zero calls to system speech
 synthesis. The focused audio/guide suite passed 76 checks. The wider suite's
 23 existing failures were reproduced on the unchanged `d3202b3` baseline.
 Firefox was tested on Windows; the user's MacBook was not directly accessible.
+
+## English A1 (anglais/) – prepared, recordings still to generate
+
+`anglais/` loads `radio-recordings.js` and `radio-audio.js`, and its Hard Mode
+plays a recording even when the browser has no English voice. The build script
+already exports its 48 listening dialogues (`node tools/build-radio-recordings.cjs
+--dry-run` shows `"anglais":48`). The MP3s have not been generated yet because the
+build environment used for this change could not reach the TTS service
+(WebSocket connections are not allowed through its proxy). Until they exist, no
+entry for English A1 is written to `radio-recordings.js` and the course keeps
+using the system voice. To add them, run the two commands above (without
+`--dry-run`), then the validation steps.

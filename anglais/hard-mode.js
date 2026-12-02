@@ -311,7 +311,9 @@
     }
     function play(b){
       if(playing!==null||(!isSubmitted()&&a.plays[b]>=AUDIO_PLAYS))return;
-      if(!window.speechSynthesis||typeof window.SpeechSynthesisUtterance==='undefined'||!window.A1Voice?.speakDialogue){
+      // A pre-produced recording plays even when the browser has no English voice (shared/radio-audio.js).
+      const recorded=!!window.A1RadioAudio?.recording?.(window.EN_A1_HARD_AUDIO.turns(lesson.id,data,b),'en-GB');
+      if(!recorded&&(!window.speechSynthesis||typeof window.SpeechSynthesisUtterance==='undefined')||!window.A1Voice?.speakDialogue){
         error=t('L’audio n’est pas disponible dans ce navigateur. Utilise un navigateur avec une voix anglaise.','Audio is unavailable in this browser. Use a browser with English speech synthesis.');updateAudio();return;
       }
       const reviewed=isSubmitted(),currentAttempt=a,run=++audioRun;let finished=false;
