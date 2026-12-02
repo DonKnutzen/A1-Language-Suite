@@ -156,5 +156,11 @@
     }
     if(direct)start();else intro();
   }
-  window.ES_A1_PRACTICE={recordAnswer,drawTask,runSequence,topicDone,topicHtml,checkSummaryHtml,checkStarted:(state,id)=>!!state.lessonWork?.[id]?.check?.session,deepeningTopics,checkTasks,deepeningProgress,checkBest,checkPassed,deepeningHtml,wireDeepening,runCheck,PASS,_grade:{plain,noAccent}};
+  // Listening comprehension per lesson (spanisch/comprehension-content.js). Graded answers go to the mistake collection.
+  const comprehension=id=>window.A1_COMPREHENSION_CONTENT?.[id]||null;
+  function onComprehensionGraded(state,lesson,data,results){
+    const R=window.ES_A1_REVIEW;if(!R)return;
+    for(const {field,ok} of results)R.record(state,R.task(lesson.id,'listening','Hörverstehen',{q:field.label,answer:field.answer,o:field.options,turns:data.turns,audio:field.audio||''}),ok);
+  }
+  window.ES_A1_PRACTICE={comprehension,onComprehensionGraded,recordAnswer,drawTask,runSequence,topicDone,topicHtml,checkSummaryHtml,checkStarted:(state,id)=>!!state.lessonWork?.[id]?.check?.session,deepeningTopics,checkTasks,deepeningProgress,checkBest,checkPassed,deepeningHtml,wireDeepening,runCheck,PASS,_grade:{plain,noAccent}};
 })();

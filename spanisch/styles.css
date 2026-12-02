@@ -866,3 +866,6 @@ html.dark-mode .select-input:focus{
 .lesson-step-header~.lesson-completion,#lessonCompletion:not(:empty){margin:14px 2px 0;font-weight:650}
 .lesson-core-phrase.is-heard strong::after{content:' ✓';color:var(--success);font-size:.85em}
 .primary-btn:disabled,.secondary-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;filter:saturate(.4)}
+
+/* Listening comprehension: the replay button of a solution sits on its own line under the feedback text. */
+.comprehension-field>small .answer-audio-repeat{display:flex;width:auto;margin-top:6px}

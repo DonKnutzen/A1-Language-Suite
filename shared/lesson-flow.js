@@ -20,7 +20,7 @@
     const checkOk=!practice||practice.checkPassed(state,lesson.id);
     const complete=state.doneLessons?.includes(lesson.id)||(best>=70&&checkOk&&application===2);
     const step=(label,value,done)=>`<span class="lesson-list-step ${done?'done':''}"><small>${esc(label)}</small><strong>${esc(value)}</strong></span>`;
-    return `<div class="lesson-list-progress" aria-label="${esc(L.plan)}">${step(L.listenStep,audioDone?'✓':`${heard}/${total}`,audioDone)}${practice?(()=>{const d=practice.deepeningProgress(state,lesson.id);return step(L.deepenStep,d.done>=d.total&&d.total?'✓':`${d.done}/${d.total}`,d.total>0&&d.done>=d.total);})():''}${step(L.quizStep,`${quizScore}/10`,best>=70)}${practice?step(L.checkStep,practice.checkBest(state,lesson.id)?practice.checkBest(state,lesson.id)+' %':'—',checkOk):''}${step(L.practiceStep,application===2?'✓':`${application}/2`,application===2)}${complete?'<span class="lesson-list-complete" aria-label="'+esc(L.complete)+'">✓</span>':''}</div>`;
+    return `<div class="lesson-list-progress" aria-label="${esc(L.plan)}">${step(L.listenStep,audioDone?'✓':`${heard}/${total}`,audioDone)}${practice?(()=>{const d=practice.deepeningProgress(state,lesson.id);return step(L.deepenStep,d.done>=d.total&&d.total?'✓':`${d.done}/${d.total}`,d.total>0&&d.done>=d.total);})():''}${practice?.comprehension?.(lesson.id)?(()=>{const c=p.comprehension;return step('Hörverstehen',c?.done?`${c.best||0}/${practice.comprehension(lesson.id).fields.length}`:'—',c?.done===true);})():''}${step(L.quizStep,`${quizScore}/10`,best>=70)}${practice?step(L.checkStep,practice.checkBest(state,lesson.id)?practice.checkBest(state,lesson.id)+' %':'—',checkOk):''}${step(L.practiceStep,application===2?'✓':`${application}/2`,application===2)}${complete?'<span class="lesson-list-complete" aria-label="'+esc(L.complete)+'">✓</span>':''}</div>`;
   }
   function render(opts){
     const {lesson:l,content:c,view,state}=opts,L={...UI.de,...(UI[opts.uiLang]||{})},practice=opts.practice||null;
@@ -121,7 +121,8 @@
     }
     function drawCheck(){practice.runCheck({view,lesson:l,state,save,speak:opts.speak,direct:true,onBack:()=>{activeStep='check';drawSteps();},onContinue:()=>{activeStep='apply';drawSteps();}});}
     // ---- Step layout (as in Français A1): one learning step per page, with a step bar and Weiter/Zurück. ----
-    const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],['check','Lektions-Check'],['apply','Sprechen & Schreiben']];
+    const comprehensionData=practice?.comprehension?.(l.id)||null;
+    const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],...(comprehensionData?[['comprehension','Hörverstehen']]:[]),['check','Lektions-Check'],['apply','Sprechen & Schreiben']];
     const PHRASES_PER_PAGE=5;
     let activeStep=STEPS.some(([k])=>k===p.resume?.step)?p.resume.step:'listen',grammarIndex=Number(p.resume?.grammarIndex)||0,audioPage=0,applyTab=p.resume?.applyTab==='write'?'write':'speak';
     const topicCount=()=>practice?practice.deepeningTopics(l.id).length:0;
@@ -129,7 +130,7 @@
     function grammarPageTitle(i){return i===0?(c.grammar.title||'Grammatik & Satzmuster'):practice.deepeningTopics(l.id)[i-1]?.title||'';}
     function grammarPageDone(i){return i===0?p.grammarRead===true:practice.topicDone(state,l.id,i-1);}
     function stepDone(key){
-      return {listen:audioTargets().length>0&&heardCount()>=audioTargets().length&&passed(),grammar:Array.from({length:grammarPageCount()},(_,i)=>grammarPageDone(i)).every(Boolean),check:checkOk(),apply:p.speakingDone===true&&p.writingDone===true}[key];
+      return {listen:audioTargets().length>0&&heardCount()>=audioTargets().length&&passed(),grammar:Array.from({length:grammarPageCount()},(_,i)=>grammarPageDone(i)).every(Boolean),comprehension:p.comprehension?.done===true,check:checkOk(),apply:p.speakingDone===true&&p.writingDone===true}[key];
     }
     function remember(){p.resume={step:activeStep,grammarIndex,applyTab};save();}
     function stepHead(){
@@ -175,6 +176,7 @@
         const n=grammarPageCount();
         body=`<section class="card lesson-step-content"><div class="lesson-grammar-position"><nav class="lesson-grammar-progress" aria-label="Fortschritt der Vertiefung">${Array.from({length:n},(_,i)=>`<button type="button" class="lesson-grammar-segment ${i===grammarIndex?'active':''} ${grammarPageDone(i)?'done':''}" data-grammar-progress="${i}" aria-label="${esc(grammarPageTitle(i))}${grammarPageDone(i)?' · erledigt':''}" ${i===grammarIndex?'aria-current="step"':''}></button>`).join('')}</nav><small>${grammarIndex+1} / ${n}</small></div><div id="lessonGrammarPage">${grammarPageHtml()}</div></section>`;
       }
+      if(activeStep==='comprehension')body=`<div id="lessonComprehension"></div>`;
       if(activeStep==='check'){
         const ready=p.quizDone===true||best()>0;
         body=`<section class="card lesson-step-content">${practice.checkSummaryHtml(l.id,state)}${ready?'':`<p class="notice">Bearbeite zuerst die ${esc(L.quiz)} im Schritt „Hören & Verstehen“, um den Lektions-Check zu starten.</p>`}<button class="primary-btn lesson-finale-btn" id="startCheck" ${ready?'':'disabled'}>${practice.checkStarted(state,l.id)?'Lektions-Check fortsetzen':practice.checkBest(state,l.id)?'Lektions-Check wiederholen':'Lektions-Check starten'}</button></section>`;
@@ -194,6 +196,7 @@
       document.getElementById('startCheck')?.addEventListener('click',drawCheck);
       document.getElementById('audioPrev')?.addEventListener('click',()=>{audioPage--;drawSteps();});
       document.getElementById('audioNext')?.addEventListener('click',()=>{audioPage++;drawSteps();});
+      if(activeStep==='comprehension')window.A1Comprehension?.render({root:view.querySelector('#lessonComprehension'),data:comprehensionData,work:p,lessonId:l.id,targetLang:opts.targetLang,uiLang:opts.uiLang,nextLabel:'Weiter zum Lektions-Check →',save:completed=>save(completed),onUpdate:refreshStepMarks,onGraded:results=>practice.onComprehensionGraded?.(state,l,comprehensionData,results),onContinue:()=>goStep('check')});
       if(activeStep==='grammar'&&grammarIndex>0)practice.wireDeepening(view,{lesson:l,state,save,speak:opts.speak,onUpdate:refreshStepMarks});
       opts.wireSpeakButtons();window.A1Pronunciation?.wire(view);
       view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>{

@@ -7,8 +7,8 @@
     fr:{title:'Compréhension orale',intro:'Écoute le dialogue et choisis les bonnes informations.',play:'Écouter le dialogue',stop:'Arrêter',answered:'réponses choisies',check:'Vérifier les réponses',next:'Continuer : bilan de la leçon →',retry:'Réessayer',help:'Lire le dialogue',unavailable:'Audio indisponible. Tu peux lire le dialogue ci-dessous.',correct:'Correct',solution:'Bonne réponse',result:'réponses correctes',tempo:'Vitesse de lecture',normal:'Vitesse normale',slower:'Vitesse réduite'},
     en:{title:'Listening comprehension',intro:'Listen to the dialogue and match the information.',play:'Play dialogue',stop:'Stop',answered:'answers selected',check:'Check answers',next:'Continue to lesson check →',retry:'Try again',help:'Read the dialogue',unavailable:'Audio is unavailable. You can read the dialogue below.',correct:'Correct',solution:'Correct answer',result:'correct',tempo:'Playback speed',normal:'Normal speed',slower:'Slower speed'}
   };
-  function render({root,data,work,lessonId,targetLang,uiLang,save,onUpdate,onContinue}){
-    const L=words[uiLang]||words.de;
+  function render({root,data,work,lessonId,targetLang,uiLang,save,onUpdate,onContinue,onGraded,nextLabel}){
+    const L={...(words[uiLang]||words.de),...(nextLabel?{next:nextLabel}:{})};
     if(!data||!root)return;
     const valid=work.comprehension;
     const p=work.comprehension=valid&&typeof valid==='object'&&!Array.isArray(valid)?valid:{};
@@ -37,6 +37,7 @@
         feedback.hidden=!p.graded;feedback.innerHTML=correct?'✓ '+esc(L.correct):esc(L.solution)+': <span data-i18n-ignore>'+esc(f.answer)+'</span>';
       });
       if(targetLang==='de'&&p.graded)data.fields.forEach((f,i)=>window.DE_A1_ANSWER_AUDIO?.mount(root.querySelector(`[data-comprehension-feedback="${i}"]`),{text:f.audio||f.answer,autoplay:false}));
+      if(targetLang==='es'&&p.graded)data.fields.forEach((f,i)=>{const t=f.audio||(window.ES_A1_ANSWER_AUDIO?.looksSpanish(f.answer)?f.answer:'');if(t)window.ES_A1_ANSWER_AUDIO?.mount(root.querySelector(`[data-comprehension-feedback="${i}"]`),{text:t});});
       root.querySelector('#dialogueResult').textContent=p.graded?`${p.score} / ${data.fields.length} ${L.result}`:'';
     };
     inputs.forEach(input=>{
@@ -48,7 +49,7 @@
       if(p.graded){window.A1Voice?.cancel();onContinue();return;}
       if(!p.answers.every(Boolean))return;
       p.score=data.fields.filter((f,i)=>f.answer===p.answers[i]).length;p.best=Math.max(p.best||0,p.score);p.done=true;p.graded=true;
-      save(true);update();if(targetLang==='de'){window.A1Voice?.cancel();window.DE_A1_ANSWER_AUDIO?.play(data.fields.map(f=>f.audio||f.answer).join('. '));}inputs.filter(input=>input.checked&&input.value===data.fields[Number(input.dataset.comprehensionAnswer)].answer).forEach(input=>input.nextElementSibling.classList.add('answer-success'));onUpdate?.();
+      save(true);update();if(targetLang==='de'){window.A1Voice?.cancel();window.DE_A1_ANSWER_AUDIO?.play(data.fields.map(f=>f.audio||f.answer).join('. '));}onGraded?.(data.fields.map((f,i)=>({field:f,value:p.answers[i],ok:f.answer===p.answers[i]})));inputs.filter(input=>input.checked&&input.value===data.fields[Number(input.dataset.comprehensionAnswer)].answer).forEach(input=>input.nextElementSibling.classList.add('answer-success'));onUpdate?.();
     };
     root.querySelector('#dialogueRetry').onclick=()=>{p.answers=data.fields.map(()=>'');p.graded=false;save();update();};
     const stopped=()=>{playing=false;play.textContent='🔊 '+L.play;speaker.textContent='';};
@@ -62,7 +63,7 @@
       if(playing){window.A1Voice?.cancel();stopped();return;}
       playing=true;play.textContent='■ '+L.stop;root.querySelector('#dialogueStatus').hidden=true;
       const unavailable=()=>{stopped();const status=root.querySelector('#dialogueStatus');status.hidden=false;status.textContent=L.unavailable;};
-      const started=window.A1Voice?.speakDialogue(data.turns,{lang:targetLang==='en'?'en-GB':targetLang==='de'?'de-DE':'fr-FR',rate:p.rate,onTurn:s=>{speaker.textContent=' · '+s;},onEnd:stopped,onError:unavailable});
+      const started=window.A1Voice?.speakDialogue(data.turns,{lang:targetLang==='en'?'en-GB':targetLang==='de'?'de-DE':targetLang==='es'?'es-ES':'fr-FR',rate:p.rate,onTurn:s=>{speaker.textContent=' · '+s;},onEnd:stopped,onError:unavailable});
       if(!started)unavailable();
     };
     update();
