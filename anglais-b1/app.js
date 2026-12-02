@@ -25,7 +25,8 @@
   };
   const lessons=EN_A1_DATA.lessons,view=document.getElementById('view');
   const baseKey='anglaisB1State_v1',stateKey=A1Profile.namespacedKey(baseKey);
-  const defaults={lastLessonId:0,doneLessons:[],lessonWork:{},lessonQuizBest:{},lessonMasteryBest:{},lessonMasteryLast:{},courseMasteryBest:{},lessonCheckProgress:{},courseCheckProgress:{},grammarBest:{},reviewPractice:{},vocabularyTrainer:{version:2,items:{},settings:{},session:null},training:{},masteredListening:[],masteredReading:[],writingDone:[],speakingDone:[],bestMock:0,examScores:{}};
+  const defaults={lastLessonId:0,doneLessons:[],lessonWork:{},lessonQuizBest:{},lessonMasteryBest:{},lessonMasteryLast:{},courseMasteryBest:{},lessonCheckProgress:{},courseCheckProgress:{},grammarBest:{},reviewPractice:{},vocabularyTrainer:{version:2,items:{},settings:{},session:null},training:{},masteredListening:[],masteredReading:[],writingDone:[],speakingDone:[],bestMock:0,examScores:{},practiceDone:{grammar:[],listening:[],reading:[]},vocabKnown:[]};
+  let practiceProgress=null;
   let state=A1Learning.loadState(stateKey,defaults),route='home',homeCleanup=[],audioEnabled=localStorage.getItem('anglaisB1AudioEnabled')==='true';
   let cloudStatePending=false;
   window.A1ApplyCloudProgress=()=>{cloudStatePending=true;if(route==='home'){cleanup();state=A1Learning.loadState(stateKey,defaults);cloudStatePending=false;renderHome();}};
@@ -37,6 +38,7 @@
     A1Profile.saveProgress('anglais-b1',state,percent());
     if(completed)A1Streak.completeExercise();
   }
+  function createPractice(){practiceProgress=window.A1EnglishPracticeProgress?.create({lang:'fr',lessons,getState:()=>state,save:()=>save(),view:()=>view})||null;}
   function speak(text,force=false,rate=.82){if(text&&(force||audioEnabled))A1Voice.speak(text,{lang:'en-GB',rate});}
   function speakBtn(text){return `<button type="button" class="speak-btn" data-speak="${encodeURIComponent(text)}" aria-label="Écouter la prononciation anglaise">🔊</button>`;}
   function wireSpeakButtons(){view.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.speak),true));}
@@ -60,8 +62,10 @@
   function renderRecap(){cleanup();A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'en',ui:'fr',target:'en',rules:window.EN_B1_RECAP||{},speak,search:'Chercher, p. ex. « since » ou « passif »',onBack:()=>setRoute('home')});}
   function openReview(initialMode){cleanup();EN_A1_REVIEW.render({view,lessons,state,save,onBack:()=>setRoute('home'),speak,grammarHtml:EN_A1_DEEPENING.grammarHtml,initialMode});}
   function renderLearn(){
-    view.innerHTML=`<div class="between"><h2>Ton cours d’anglais B1</h2><span class="pill">${percent()} %</span></div><p class="muted">Choisis une leçon. Ta progression reste enregistrée.</p><div class="lesson-grid">${lessons.map(l=>{const award=EN_A1_HARD_MODE.achievement(state,l.id),done=state.doneLessons.includes(l.id);return `<button class="card lesson-card ${done?'done':''} ${EN_A1_HARD_MODE.achievementClass(award)}" data-lesson="${l.id}"><span class="lesson-number">${l.id}</span><h3>${esc(l.title)}</h3><p>${esc(l.goals[0])}</p>${A1LessonFlow.listProgress(l,state,'fr')}${award?EN_A1_HARD_MODE.achievementBadge(award):''}</button>`;}).join('')}</div>`;
+    view.innerHTML=`<div class="between"><h2>Ton cours d’anglais B1</h2><span class="pill">${percent()} %</span></div><p class="muted">Choisis une leçon. Ta progression reste enregistrée.</p><div class="lesson-grid">${lessons.map(l=>{const award=EN_A1_HARD_MODE.achievement(state,l.id),done=state.doneLessons.includes(l.id);return `<div class="lesson-entry"><button class="card lesson-card ${done?'done':''} ${EN_A1_HARD_MODE.achievementClass(award)}" data-lesson="${l.id}"><span class="lesson-number">${l.id}</span><h3>${esc(l.title)}</h3><p>${esc(l.goals[0])}</p>${A1LessonFlow.listProgress(l,state,'fr')}${award?EN_A1_HARD_MODE.achievementBadge(award):''}</button>${A1LessonShortcuts.html(l,state,{course:'en',ui:'fr',arcadeReady:EN_A1_HARD_MODE.unlocked(state,l.id)})}</div>`;}).join('')}</div>`;
     view.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(+b.dataset.lesson));
+    // the arcade has its own menu; every other shortcut opens the lesson at the given step
+    A1LessonShortcuts.wire(view,(id,startAt)=>{const l=lessons.find(x=>x.id===id);if(startAt.arcade&&l&&window.EN_B1_ARCADE){cleanup();return EN_B1_ARCADE.menu({lesson:l,view,state,save:completed=>save(completed),onBack:()=>renderLearn()});}renderLesson(id,startAt);});
   }
   function renderLesson(id,position){
     cleanup();const l=lessons.find(l=>l.id===Number(id));if(!l)return renderLearn();
@@ -96,6 +100,7 @@
     cleanup();view.innerHTML=`<div class="between"><h2>S’entraîner par compétence</h2><button class="tiny-btn" id="trainingBack">← Accueil</button></div><section class="card"><label for="trainingLesson">Thème</label><select id="trainingLesson">${lessons.map(l=>`<option value="${l.id}">${l.id}. ${esc(l.title)}</option>`).join('')}</select><div class="en-skill-grid">${[['grammar','Grammaire'],['listening','Écoute'],['reading','Lecture'],['speaking','Oral'],['writing','Écrit']].map(([key,label])=>`<button class="secondary-btn" data-skill="${key}">${label}</button>`).join('')}</div></section>`;
     view.querySelector('#trainingBack').onclick=()=>setRoute('home');
     view.querySelector('#trainingLesson').value=String(state.lastLessonId||1);
+    practiceProgress?.decorateTraining(view,{onVocab:()=>renderVocab()});
     view.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{
       const id=+view.querySelector('#trainingLesson').value,l=lessons[id-1];
       if(b.dataset.skill==='grammar')return renderLesson(id,{step:'grammar'});
@@ -128,10 +133,10 @@
   const audioToggle=document.getElementById('audioToggle');
   function audioLabel(){audioToggle.textContent=audioEnabled?'🔊 Auto':'🔇 Auto';audioToggle.setAttribute('aria-pressed',String(audioEnabled));}
   audioToggle.onclick=()=>{audioEnabled=!audioEnabled;localStorage.setItem('anglaisB1AudioEnabled',String(audioEnabled));audioLabel();if(!audioEnabled)A1Voice.cancel();};
-  A1Voice.mount({lang:'en-GB',uiLang:'fr'});audioLabel();
+  A1Voice.mount({lang:'en-GB',uiLang:'fr'});audioLabel();createPractice();
   window.EN_A1_OPEN_LESSON=renderLesson;
   window.A1CourseProgressPercent=percent;
-  window.A1ResetCourseProgress=async()=>{const fresh=JSON.parse(JSON.stringify(defaults));await A1Profile.resetProgress('anglais-b1',fresh);state=fresh;setRoute('home');};
+  window.A1ResetCourseProgress=async()=>{const fresh=JSON.parse(JSON.stringify(defaults));await A1Profile.resetProgress('anglais-b1',fresh);state=fresh;createPractice();setRoute('home');};
   window.EN_A1_APP={save,get state(){return state;},renderLesson,renderLearn,renderTraining,renderExam,setRoute};
   setRoute('home');
   if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));

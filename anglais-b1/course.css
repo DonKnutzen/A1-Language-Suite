@@ -79,3 +79,4 @@ html.dark-mode .primary-btn.lesson-next-ready{
 html.dark-mode .en-rule .en-ex{color:#9cc9ff;background:#1c3350}
 html.dark-mode .en-rule .en-wrong{color:#ff8a80}
 html.dark-mode .en-rule-list li::marker{color:#9cc9ff}
+.lesson-grid>.lesson-entry>.lesson-card{flex:1;margin:0}.en-skill-grid .practice-progress{display:block;margin-top:6px;font-size:.78rem;font-weight:600;color:var(--muted,#64748b)}.en-skill-grid .practice-progress .progress{display:block;height:5px;margin-top:4px}

@@ -69,7 +69,9 @@
     const play=host.querySelector('[data-guided-play]'),stop=host.querySelector('[data-guided-stop]'),status=host.querySelector('[data-guided-status]');
     const panel=host.querySelector('[data-guide-panel]'),toggle=host.querySelector('[data-guide-toggle]');
     function closePanel(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');}
-    function controls(){play.dataset.icon=playing?'Ⅱ':'▶';play.setAttribute('aria-label',play.textContent);play.title=play.textContent;toggle.hidden=stop.disabled;if(toggle.hidden)closePanel();}
+    // Mini player: Pause/Resume and Stop stay reachable while the page is scrolled during reading.
+    const dock=window.A1AudioDock?.attach({anchor:host,label:'Guide audio',pause:'Ⅱ Pause',resume:'▶ Reprendre',stop:'■ Arrêter',onToggle:()=>play.click(),onStop:()=>stop.click()});
+    function controls(){play.dataset.icon=playing?'Ⅱ':'▶';play.setAttribute('aria-label',play.textContent);play.title=play.textContent;toggle.hidden=stop.disabled;if(toggle.hidden)closePanel();dock?.update({active:!stop.disabled,playing});}
     toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));};
     host.onkeydown=e=>{if(e.key==='Escape'){closePanel();toggle.focus();}};
     const reader=window.A1GuideFollow?.create(view,{targetLang:'en-GB'});
@@ -99,11 +101,11 @@
     };
     stop.onclick=()=>reset();
     // Stop before any other audio, exercise, or navigation action takes ownership.
-    const externalClick=e=>{if(!host.contains(e.target)){closePanel();if(e.target.closest('button,a'))reset();}};
+    const externalClick=e=>{if(!host.contains(e.target)&&!e.target.closest?.('.a1-audio-dock')){closePanel();if(e.target.closest('button,a'))reset();}};
     const leave=()=>reset();
     doc.addEventListener('click',externalClick,true);window.addEventListener('pagehide',leave);
     const observer=new MutationObserver(()=>{if(!host.isConnected)dispose();});observer.observe(view,{childList:true,subtree:true});
-    function dispose(){if(disposed)return;disposed=true;reset();observer.disconnect();doc.removeEventListener('click',externalClick,true);window.removeEventListener('pagehide',leave);host.remove();}
+    function dispose(){if(disposed)return;disposed=true;reset();dock?.detach();observer.disconnect();doc.removeEventListener('click',externalClick,true);window.removeEventListener('pagehide',leave);host.remove();}
     disposeCurrent=dispose;
     if(!synth||!window.SpeechSynthesisUtterance||!voice?.playUtterance){play.disabled=true;status.textContent='La lecture à voix haute n’est pas disponible dans ce navigateur.';}
   }
