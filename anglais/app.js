@@ -4,30 +4,7 @@
   const baseKey='anglaisA1State_v1',stateKey=A1Profile.namespacedKey(baseKey);
   const defaults={lastLessonId:0,doneLessons:[],lessonWork:{},lessonQuizBest:{},lessonMasteryBest:{},lessonMasteryLast:{},courseMasteryBest:{},lessonCheckProgress:{},courseCheckProgress:{},grammarBest:{},reviewPractice:{},vocabularyTrainer:{version:2,items:{},settings:{},session:null},training:{},masteredListening:[],masteredReading:[],writingDone:[],speakingDone:[],bestMock:0,examScores:{},practiceDone:{grammar:[],listening:[],reading:[]},vocabKnown:[]};
   let state=A1Learning.loadState(stateKey,defaults),route='home',homeCleanup=[],audioEnabled=localStorage.getItem('anglaisA1AudioEnabled')==='true';
-  // Progress per skill (shared A1PracticeProgress): derived from what the course already saves.
-  const vocabLessons=lessons.map(l=>({id:l.id,phrases:(window.A1_VOCABULARY_CONTENT||[]).filter(v=>(v.enLessons||[]).includes(l.id)).map(v=>[v.en,v.de])}));
-  const grammarSets=lessons.flatMap(l=>l.topics.map(t=>({id:l.id+'-'+t.key,lesson:l.id,key:t.key,questions:t.practice||[]})));
-  const listenIds=id=>(A1_COMPREHENSION_CONTENT[id]?.fields||[]).map((_,i)=>`L${id}-${i}`),readIds=id=>(EN_A1_READING[id-1]?.fields||[]).map((_,i)=>`R${id}-${i}`);
   let practiceProgress=null;
-  function syncPractice(){
-    if(!practiceProgress)return;
-    const s=state,P=practiceProgress,add=(list,ids)=>{for(const id of ids)if(!list.includes(id))list.push(id);};
-    for(const set of grammarSets)if(s.lessonWork?.[set.lesson]?.deepening?.[set.key]?.best!=null)set.questions.forEach(q=>P.recordGrammar(set,q));
-    s.masteredListening=Array.isArray(s.masteredListening)?s.masteredListening:[];s.masteredReading=Array.isArray(s.masteredReading)?s.masteredReading:[];
-    s.writingDone=Array.isArray(s.writingDone)?s.writingDone:[];s.speakingDone=Array.isArray(s.speakingDone)?s.speakingDone:[];
-    for(const l of lessons){
-      const work=s.lessonWork?.[l.id]||{},listen=s.training?.['listen-'+l.id],read=s.training?.['read-'+l.id];
-      if(work.comprehension?.done||listen?.best!=null)listenIds(l.id).forEach(id=>P.record('listening',id));
-      const lp=Math.max(work.comprehension?.done?100:0,Number(listen?.best||0)),li=listenIds(l.id);add(s.masteredListening,li.slice(0,Math.round(lp/100*li.length)));
-      if(read?.best!=null){const ri=readIds(l.id);ri.forEach(id=>P.record('reading',id));add(s.masteredReading,ri.slice(0,Math.round(Number(read.best)/100*ri.length)));}
-      if(work.writingDone===true)add(s.writingDone,['W'+l.id]);
-      if(work.speakingDone===true)add(s.speakingDone,['S'+l.id]);
-    }
-    if(s.training?.form?.checked)add(s.writingDone,['form']);
-    // vocabulary trainer: a word counts as known after two correct answers in a row
-    const known=new Set(Object.entries(s.vocabularyTrainer?.items||{}).filter(([,v])=>Number(v?.streak)>=2).map(([id])=>{try{return String(JSON.parse(id)[1]).toLowerCase();}catch{return '';}}));
-    for(const l of vocabLessons)for(const [en,fr] of l.phrases)if(known.has(String(en).toLowerCase()))P.markVocab(l.id,en,fr,true);
-  }
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const percent=()=>Math.round(state.doneLessons.length/lessons.length*100);
   function save(completed=false){
@@ -36,13 +13,7 @@
     A1Profile.saveProgress('anglais-a1',state,percent());
     if(completed)A1Streak.completeExercise();
   }
-  function createPractice(){
-    practiceProgress=window.A1PracticeProgress?.create({lang:'fr',lessons:vocabLessons,grammarSets,
-      listening:lessons.flatMap(l=>listenIds(l.id).map(id=>({id}))),reading:lessons.flatMap(l=>readIds(l.id).map(id=>({id}))),
-      forms:[{id:'form'}],writing:lessons.map(l=>({id:'W'+l.id})),speaking:{lessons:lessons.map(l=>'S'+l.id)},
-      bindings:{'[data-skill="grammar"]':'grammar','[data-skill="listening"]':'listening','[data-skill="reading"]':'reading','[data-skill="speaking"]':'speaking','[data-skill="writing"]':'messages','[data-skill="form"]':'forms','#trainingVocab':'vocab'},
-      getState:()=>state,save:()=>save(),view:()=>view})||null;
-  }
+  function createPractice(){practiceProgress=window.A1EnglishPracticeProgress?.create({lang:'fr',lessons,getState:()=>state,save:()=>save(),view:()=>view})||null;}
   function speak(text,force=false,rate=.82){if(text&&(force||audioEnabled))A1Voice.speak(text,{lang:'en-GB',rate});}
   function speakBtn(text){return `<button type="button" class="speak-btn" data-speak="${encodeURIComponent(text)}" aria-label="Écouter la prononciation anglaise">🔊</button>`;}
   function wireSpeakButtons(){view.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.speak),true));}
@@ -112,7 +83,7 @@
     cleanup();view.innerHTML=`<div class="between"><h2>S’entraîner par compétence</h2><button class="tiny-btn" id="trainingBack">← Accueil</button></div><section class="card"><label for="trainingLesson">Thème</label><select id="trainingLesson">${lessons.map(l=>`<option value="${l.id}">${l.id}. ${esc(l.title)}</option>`).join('')}</select><div class="en-skill-grid">${[['grammar','Grammaire'],['listening','Écoute'],['reading','Lecture'],['speaking','Oral'],['writing','Écrit'],['form','Remplir un formulaire']].map(([key,label])=>`<button class="secondary-btn" data-skill="${key}">${label}</button>`).join('')}</div></section>`;
     view.querySelector('#trainingBack').onclick=()=>setRoute('home');
     view.querySelector('#trainingLesson').value=String(state.lastLessonId||1);
-    if(practiceProgress){syncPractice();view.querySelector('section.card').insertAdjacentHTML('beforebegin',practiceProgress.readiness());view.querySelector('.en-skill-grid').insertAdjacentHTML('afterend','<div class="en-skill-grid"><button class="secondary-btn" id="trainingVocab">Vocabulaire</button></div>');view.querySelector('#trainingVocab').onclick=()=>renderVocab();practiceProgress.decorate();}
+    practiceProgress?.decorateTraining(view,{onVocab:()=>renderVocab()});
     view.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{
       const id=+view.querySelector('#trainingLesson').value,l=lessons[id-1];
       if(b.dataset.skill==='grammar')return renderLesson(id,{step:'grammar'});
