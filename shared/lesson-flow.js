@@ -124,7 +124,8 @@
     const comprehensionData=practice?.comprehension?.(l.id)||null;
     const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],...(comprehensionData?[['comprehension','Hörverstehen']]:[]),['check','Lektions-Check'],['apply','Sprechen & Schreiben']];
     const PHRASES_PER_PAGE=5;
-    let activeStep=STEPS.some(([k])=>k===p.resume?.step)?p.resume.step:'listen',grammarIndex=Number(p.resume?.grammarIndex)||0,audioPage=0,applyTab=p.resume?.applyTab==='write'?'write':'speak';
+    const startAt=opts.startAt&&STEPS.some(([k])=>k===opts.startAt.step)?opts.startAt:null;
+    let activeStep=startAt?startAt.step:STEPS.some(([k])=>k===p.resume?.step)?p.resume.step:'listen',grammarIndex=Number(p.resume?.grammarIndex)||0,audioPage=0,applyTab=p.resume?.applyTab==='write'?'write':'speak';
     const topicCount=()=>practice?practice.deepeningTopics(l.id).length:0;
     const grammarPageCount=()=>1+topicCount();
     function grammarPageTitle(i){return i===0?(c.grammar.title||'Grammatik & Satzmuster'):practice.deepeningTopics(l.id)[i-1]?.title||'';}
@@ -153,14 +154,14 @@
       const from=audioPage*PHRASES_PER_PAGE,rows=l.phrases.slice(from,from+PHRASES_PER_PAGE);
       return `<div class="lesson-core-phrases"><div class="between"><h3 class="lesson-content-heading">${esc(L.audioExamples)}</h3><small class="lesson-audio-page" id="heardCounter">${heardCount()} / ${audioTargets().length} gehört</small></div>${rows.map(([target,native],k)=>{const i=from+k;return `<div class="phrase-row lesson-core-phrase ${heardSet.has(target)?'is-heard':''}" data-core-row="${i}"><div><strong>${esc(target)}</strong><small>${esc(native)}</small></div>${opts.speakBtn(target).replace('<button ',`<button data-core-phrase-index="${i}" `)}</div>`;}).join('')}${pages>1?`<div class="lesson-audio-pager"><button type="button" class="tiny-btn" id="audioPrev" ${audioPage?'':'disabled'} aria-label="Vorherige Seite">‹</button><small>Seite ${audioPage+1} / ${pages}</small><button type="button" class="tiny-btn" id="audioNext" ${audioPage<pages-1?'':'disabled'} aria-label="Nächste Seite">›</button></div>`:''}</div>`;
     }
-    function grammarPageHtml(){
-      if(grammarIndex===0){
+    function grammarPageHtml(index=grammarIndex){
+      if(index===0){
         const raw=String(opts.grammarHtml||'');
         // Show the lesson's grammar explanation as an open page instead of a collapsed block.
         const body=raw.replace(/^\s*<details[^>]*>\s*<summary>[\s\S]*?<\/summary>/,'').replace(/<\/details>\s*$/,'').replace(/<div class="lesson-deepening-title">[\s\S]*?<\/div>/,'');
         return `<div class="es-grammar-page"><h3 class="lesson-content-heading">${esc(grammarPageTitle(0))}</h3>${body}</div>`;
       }
-      return practice.topicHtml(l.id,state,opts.speakBtn,grammarIndex-1);
+      return practice.topicHtml(l.id,state,opts.speakBtn,index-1);
     }
     function exerciseCardHtml(){
       const tried=p.quizDone===true||p.quizLast!=null||best()>0;
@@ -199,13 +200,32 @@
       if(activeStep==='comprehension')window.A1Comprehension?.render({root:view.querySelector('#lessonComprehension'),data:comprehensionData,work:p,lessonId:l.id,targetLang:opts.targetLang,uiLang:opts.uiLang,nextLabel:'Weiter zum Lektions-Check →',save:completed=>save(completed),onUpdate:refreshStepMarks,onGraded:results=>practice.onComprehensionGraded?.(state,l,comprehensionData,results),onContinue:()=>goStep('check')});
       if(activeStep==='grammar'&&grammarIndex>0)practice.wireDeepening(view,{lesson:l,state,save,speak:opts.speak,onUpdate:refreshStepMarks});
       opts.wireSpeakButtons();window.A1Pronunciation?.wire(view);
-      view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>{
-        const k=Number(btn.dataset.corePhraseIndex),key=l.phrases[k]?.[0];if(!key)return;
-        const row=view.querySelector(`.lesson-core-phrase[data-core-row="${k}"]`);
-        if(!p.heardPhrases.includes(key)){p.heardPhrases.push(key);save();row?.classList.remove('just-heard');void row?.offsetWidth;row?.classList.add('just-heard');window.setTimeout(()=>row?.classList.remove('just-heard'),760);refreshStepMarks();}
-        row?.classList.add('is-heard');
-      }));
+      wireCorePhrases();
+      mountGuide();
       window.scrollTo({top:0,behavior:'instant'});
+    }
+    function markHeard(k){
+      const key=l.phrases[k]?.[0];if(!key)return;
+      const row=view.querySelector(`.lesson-core-phrase[data-core-row="${k}"]`);
+      if(!p.heardPhrases.includes(key)){p.heardPhrases.push(key);save();row?.classList.remove('just-heard');void row?.offsetWidth;row?.classList.add('just-heard');window.setTimeout(()=>row?.classList.remove('just-heard'),760);refreshStepMarks();}
+      row?.classList.add('is-heard');
+    }
+    function wireCorePhrases(){
+      view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>markHeard(Number(btn.dataset.corePhraseIndex))));
+    }
+    // Optional lesson audio guide (shared/lesson-audio-guide.js) on the listening and deepening pages.
+    function mountGuide(){
+      if(!opts.guidedAudio||!['listen','grammar'].includes(activeStep))return;
+      opts.guidedAudio.mount({
+        view,lesson:l,content:c,grammarIndex,goalsHtml:opts.goalsHtml,dialogueHtml:opts.dialogueHtml,introHtml:opts.pronunciationHtml||'',finaleHtml:'',
+        showPage:page=>{activeStep=page.step;if(page.index!==undefined)grammarIndex=page.index;drawSteps();},
+        grammarPages:Array.from({length:grammarPageCount()},(_,i)=>({title:grammarPageTitle(i),html:grammarPageHtml(i)})),
+        step:activeStep,title:activeStep==='grammar'?`Vertiefung. ${grammarPageTitle(grammarIndex)}`:STEPS[0][1],
+        root:view.querySelector(activeStep==='grammar'?'#lessonGrammarPage':'.lesson-step-content'),goals:view.querySelector('.lesson-goals'),
+        // The guide pages through the audio examples without redrawing the page (that would stop playback).
+        onPhraseStart:index=>{const page=Math.floor(index/PHRASES_PER_PAGE),box=view.querySelector('.lesson-core-phrases');if(page===audioPage||!box)return;audioPage=page;box.outerHTML=corePhrasesHtml();opts.wireSpeakButtons();wireCorePhrases();document.getElementById('audioPrev')?.addEventListener('click',()=>{audioPage--;drawSteps();});document.getElementById('audioNext')?.addEventListener('click',()=>{audioPage++;drawSteps();});},
+        onPhraseEnd:index=>markHeard(index)
+      });
     }
     // Update the step bar and counters without redrawing a running mini-test.
     function refreshStepMarks(){
@@ -266,7 +286,9 @@
       opts.wireSpeakButtons();window.A1Pronunciation?.wire(view);count();refresh();
       window.scrollTo({top:0,behavior:'instant'});
     }
+    if(practice&&startAt?.step==='grammar'&&startAt.nextIncomplete){const open=Array.from({length:grammarPageCount()},(_,i)=>i).find(i=>!grammarPageDone(i));grammarIndex=open??0;}
     drawOverview();
+    if(practice&&startAt?.mode==='exercise')drawQuiz();
   }
   window.A1LessonFlow={render,listProgress};
 })();

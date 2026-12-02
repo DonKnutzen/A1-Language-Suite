@@ -48,6 +48,14 @@ const normalize=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/
 const totalListening=()=>Object.values(D.listening).reduce((s,a)=>s+a.length,0);
 const totalReading=()=>Object.values(D.reading).reduce((s,a)=>s+a.length,0);
 
+// Practice progress per area: distinct tasks, independent of scores (shared/practice-progress.js).
+const practiceProgress=window.A1PracticeProgress?.create({
+  lang:'de',lessons,grammarSets:D.grammarSets,listening:D.listening,reading:D.reading,forms:D.forms,writing:D.writing,
+  speaking:{interview:D.interview.map(x=>'int-'+x.q),info:D.oralTopics.map(t=>'topic-'+t.id),conversation:D.oralTopics.map(t=>'conv-'+t.id),roleplays:D.roleplays.map(x=>'role-'+x.cue)},
+  bindings:{'#pGrammar':'grammar','#pListen':'listening','#pRead':'reading','#pWrite':'writing','#pSpeak':'speaking','[data-lp="1"]':'listening:1','[data-lp="2"]':'listening:2','[data-lp="3"]':'listening:3','[data-lp="4"]':'listening:4','[data-rp="1"]':'reading:1','[data-rp="2"]':'reading:2','[data-rp="3"]':'reading:3','[data-rp="4"]':'reading:4','#formPractice':'forms','#msgPractice':'messages','#sp1':'speaking:interview','#sp2':'speaking:info','#sp3':'speaking:conversation','#sp4':'speaking:roleplays'},
+  getState:()=>state,save,view:()=>view
+});
+window.ES_A1_GUIDED_AUDIO=window.A1LessonAudioGuide?.create({targetLang:'es-ES',nativeLang:'de-DE'});
 function speak(text,force=false,rate=.82){
   if((!audioEnabled&&!force)||!text)return;
   A1Voice.speak(text,{lang:'es-ES',rate});
@@ -117,10 +125,7 @@ function renderHome(){
       ${window.A1LearningOak?A1LearningOak.render({percent:lessonPct(),lang:'de',course:'spanisch-a1'}):`<div class="progress"><div style="width:${lessonPct()}%"></div></div>`}
       ${A1Streak.render('de',{showEmpty:true})}
     </section>
-    <section class="card">
-      <div class="between"><h3>Prüfungsreife</h3><span class="pill gray">${state.bestMock}% bester Schnelltest</span></div>
-      ${['Hören','Lesen','Schreiben','Sprechen'].map(skillBar).join('')}
-    </section>`;
+    ${practiceProgress?practiceProgress.readiness():`<section class="card"><div class="between"><h3>Prüfungsreife</h3><span class="pill gray">${state.bestMock}% bester Schnelltest</span></div>${['Hören','Lesen','Schreiben','Sprechen'].map(skillBar).join('')}</section>`}`;
   document.getElementById('continueLesson').onclick=()=>renderLesson(next.id);
   const openReview=initialMode=>{stopHomeMotion();ES_A1_REVIEW.render({view,lessons,state,save,onBack:renderHome,speak,initialMode});};
   document.getElementById('homeReview')?.addEventListener('click',()=>openReview(completed.length?'mixed':'mistakes'));
@@ -146,14 +151,15 @@ function renderLearn(){
       <div class="progress"><div style="width:${lessonPct()}%"></div></div>
     </section>
     <div class="list">
-      ${lessons.map(l=>`<button class="lesson ${state.doneLessons.includes(l.id)?'done':''}" data-lesson="${l.id}">
+      ${lessons.map(l=>`<div class="lesson-entry"><button class="lesson ${state.doneLessons.includes(l.id)?'done':''}" data-lesson="${l.id}">
         <div><span class="num">${l.id}</span><strong>${esc(l.title)}</strong></div>
         <p class="lesson-goal-preview">${A1LessonGuide.goal(l.id,esc)}</p>
         <div class="lesson-meta lesson-progress-meta">${A1LessonFlow.listProgress(l,state,'de',window.ES_A1_PRACTICE)}</div>
-      </button>${l.id%6===0&&window.ES_A1_MODULES?ES_A1_MODULES.cardHtml(state,l.id/6):''}`).join('')}
+      </button>${window.A1LessonShortcuts?A1LessonShortcuts.html(l,state,{course:'es',ui:'de'}):''}</div>${l.id%6===0&&window.ES_A1_MODULES?ES_A1_MODULES.cardHtml(state,l.id/6):''}`).join('')}
     </div>`;
   document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(+b.dataset.lesson));
   window.ES_A1_MODULES?.wire(view,{state,save,speak,onBack:renderLearn});
+  window.A1LessonShortcuts?.wire(view,(id,startAt)=>renderLesson(id,startAt));
 }
 
 
@@ -166,7 +172,7 @@ const LESSON_WRITING_SUPPORT={
   6:{helpText:'Ordne deinen Tagesablauf mit drei klaren Zeitmarkern.',hints:[['Primero, …','Zuerst …'],['Después, …','Danach …'],['Por la noche, …','Abends …']],model:'Primero, me levanto a las siete.\nDespués, me ducho y desayuno.\nPor la noche, ceno con mi familia y me acuesto a las once.',placeholder:'Schreibe fünf Sätze über deinen Tagesablauf…'}
 };
 
-function renderLesson(id){
+function renderLesson(id,startAt=null){
   const l=lessons.find(x=>x.id===id),c=window.A1_COURSE_CONTENT.find(x=>x.id===id);
   const goalsHtml=A1LessonGuide.goals(id,'de',esc);
   const grammarHtml=A1LessonGuide.grammar(id,'de',esc,speakBtn,{referencesHtml:lessonGrammarReferenceHtml(id)});
@@ -178,6 +184,7 @@ function renderLesson(id){
     goalsHtml,grammarHtml,dialogueHtml,pronunciationHtml:A1Pronunciation.render(c,'es','de'),
     model,writingModel:writingSupport.model,placeholder:writingSupport.placeholder,writingHints:writingSupport.hints,writingHelpText:writingSupport.helpText,recorderHtml:recorderHtml,
     repeatHint:'Höre die Beispiele an und sprich sie laut nach.',practice:window.ES_A1_PRACTICE,
+    startAt,guidedAudio:window.ES_A1_GUIDED_AUDIO,
     exerciseOptions:{review:true,answerAudioAfterResponse:true,onAnswer:(q,status)=>{recordMistake(id,'lesson','Lektionsübungen',{...q,o:['choice','listening'].includes(q.type)?q.o:null},status==='ok');save();}},speak,speakBtn,wireSpeakButtons,playFeedbackAudio:playCorrectAudio,renderLesson,renderLearn
   });
 }
@@ -199,6 +206,7 @@ function renderPractice(){
   document.getElementById('pRead').onclick=renderReadingMenu;
   document.getElementById('pWrite').onclick=renderWritingMenu;
   document.getElementById('pSpeak').onclick=renderSpeakingMenu;
+  practiceProgress?.decorate();
 }
 
 function renderVocab(initialLesson=null,onBack=null){
@@ -252,6 +260,7 @@ function renderGrammarMenu(){
   view.innerHTML=`<div class="between"><button class="tiny-btn" id="backP">← Üben</button><span class="pill">GRAMMATIK & SPRACHBAUSTEINE</span></div><section class="card" style="margin-top:12px"><h2>A1 Grammatik & Sprachbausteine</h2><p class="muted">Je Set 10 Fragen zu zentralen spanischen A1-Strukturen.</p></section><div class="list">${D.grammarSets.map(s=>`<button class="practice-card" data-gset="${esc(s.id)}"><strong>${esc(s.title)}</strong><small>${esc(s.subtitle)} · Bestwert ${state.grammarBest[s.id]||0}%</small></button>`).join('')}</div>`;
   document.getElementById('backP').onclick=renderPractice;
   document.querySelectorAll('[data-gset]').forEach(b=>b.onclick=()=>renderGrammarIntro(b.dataset.gset));
+  practiceProgress?.decorate();
 }
 function startGrammarSet(id){
   const set=D.grammarSets.find(x=>x.id===id),qs=shuffle(set.questions).slice(0,10).map(randomizedChoices);let i=0,score=0;
@@ -259,7 +268,7 @@ function startGrammarSet(id){
     if(i>=qs.length){const pct=Math.round(score/qs.length*100);state.grammarBest[id]=Math.max(state.grammarBest[id]||0,pct);save(true);view.innerHTML=`<section class="card center"><span class="pill ${pct>=70?'green':'amber'}">${esc(set.title)}</span><div class="score">${pct}%</div><h2>${score}/${qs.length}</h2><p class="muted">Audio wird nur abgespielt, wenn es eindeutig zur spanischen Aufgabe gehört.</p><div class="button-row"><button class="secondary-btn" id="againGrammar">Noch einmal</button><button class="primary-btn" id="backGrammar">Alle Sets</button></div></section>`;document.getElementById('againGrammar').onclick=()=>startGrammarSet(id);document.getElementById('backGrammar').onclick=renderGrammarMenu;return;}
     const q=qs[i];view.innerHTML=`<div class="between"><button class="tiny-btn" id="backGrammar">← Grammatik</button><span class="pill">${i+1}/${qs.length}</span></div><section class="card" style="margin-top:12px"><div class="eyebrow">${esc(set.title)}</div><div class="quiz-q">${esc(q.q)}</div><div class="options">${q.o.map((o,j)=>`<button class="option-btn" data-o="${j}">${esc(o)}</button>`).join('')}</div><div id="grammarFeedback"></div></section>`;
     document.getElementById('backGrammar').onclick=renderGrammarMenu;
-    document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{const chosen=+btn.dataset.o,ok=chosen===q.a;if(ok)score++;recordMistake(0,'extra-grammar:'+id,set.title,q,ok);save();if(q.audio)playCorrectAudio(q.audio);document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('grammarFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(q.o[q.a])}${q.explanation?`<p class="grammar-answer-explanation">${esc(q.explanation)}</p>`:''}</div><div class="spacer"></div><button class="primary-btn" id="nextGrammar">${i<qs.length-1?'Weiter':'Ergebnis'}</button>`;window.A1AnswerFeedback?.mount(document.querySelector('#grammarFeedback .feedback'),{text:q.audio||q.o[q.a],lang:'es',autoplay:!q.audio});document.getElementById('nextGrammar').onclick=()=>{i++;draw();};});
+    document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{const chosen=+btn.dataset.o,ok=chosen===q.a;if(ok)score++;recordMistake(0,'extra-grammar:'+id,set.title,q,ok);practiceProgress?.recordGrammar(set,set.questions.find(x=>x.q===q.q&&[...x.o].sort().join('|')===[...q.o].sort().join('|'))||q);save();if(q.audio)playCorrectAudio(q.audio);document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('grammarFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(q.o[q.a])}${q.explanation?`<p class="grammar-answer-explanation">${esc(q.explanation)}</p>`:''}</div><div class="spacer"></div><button class="primary-btn" id="nextGrammar">${i<qs.length-1?'Weiter':'Ergebnis'}</button>`;window.A1AnswerFeedback?.mount(document.querySelector('#grammarFeedback .feedback'),{text:q.audio||q.o[q.a],lang:'es',autoplay:!q.audio});document.getElementById('nextGrammar').onclick=()=>{i++;draw();};});
   }
   draw();
 }
@@ -272,6 +281,7 @@ function renderListeningMenu(){
   <button class="practice-card" data-lp="4"><strong>Tarea 4 · Gespräch ergänzen</strong><small>Schlüsselinfos verstehen · Pool ${D.listening.part4.length}</small></button></div>`;
   document.getElementById('backP').onclick=renderPractice;
   document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>startListeningPractice(+b.dataset.lp));
+  practiceProgress?.decorate();
 }
 function startListeningPractice(part){
   const tasks=shuffle(D.listening['part'+part]).slice(0,10);let i=0,score=0;
@@ -283,7 +293,7 @@ function renderListeningTask(part,examMode=false,onDone=null,forced=null,progres
   view.innerHTML=`${timerText?`<div class="notice" style="margin-bottom:10px">⏱ ${esc(timerText)}</div>`:''}<div class="between"><button class="tiny-btn" id="backListen">← ${examMode?'Prüfung':'Hören'}</button><span class="pill">${progressLabel||'Tarea '+part}</span></div><section class="card" style="margin-top:12px"><div class="audio-panel"><button class="speak-btn large" id="playAudio">▶️</button><div><strong>Audio abspielen</strong></div><div class="play-count" id="playCount">${examMode?`0/${maxPlays} Wiedergaben`:'Training · beliebig oft'}</div></div><div class="quiz-q">${esc(task.q)}</div><div class="options">${task.o.map((x,j)=>`<button class="option-btn" data-o="${j}">${esc(x)}</button>`).join('')}</div><div id="hearFeedback"></div></section>`;
   document.getElementById('backListen').onclick=()=>examMode?renderExam():renderListeningMenu();
   document.getElementById('playAudio').onclick=()=>{if(plays>=maxPlays)return;plays++;speakListening(task.speech,.76);document.getElementById('playCount').textContent=examMode?`${plays}/${maxPlays} Wiedergaben`:'Training · beliebig oft';if(plays>=maxPlays)document.getElementById('playAudio').disabled=true;};
-  document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{if(answered)return;answered=true;const chosen=+btn.dataset.o,ok=chosen===task.a;if(ok){if(!state.masteredListening.includes(task.id)){state.masteredListening.push(task.id);save();}}if(!examMode){recordMistake(0,'extra-listening:'+part,'Hörtraining',{q:task.q,o:task.o,a:task.a,speech:task.speech,turns:dialogueTurns(task.speech)},ok);save();}document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===task.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('hearFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(task.o[task.a])}</div>${examMode?'':`<div class="transcript"><strong>Transkript:</strong><br>${esc(task.speech)}</div>`}<div class="spacer"></div><button class="primary-btn" id="nextHear">${onDone?'Weiter':'Neue Aufgabe'}</button>`;document.getElementById('nextHear').onclick=()=>onDone?onDone(ok):renderListeningTask(part,false);});
+  document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{if(answered)return;answered=true;const chosen=+btn.dataset.o,ok=chosen===task.a;if(ok){if(!state.masteredListening.includes(task.id)){state.masteredListening.push(task.id);save();}}practiceProgress?.record('listening',task.id);if(!examMode){recordMistake(0,'extra-listening:'+part,'Hörtraining',{q:task.q,o:task.o,a:task.a,speech:task.speech,turns:dialogueTurns(task.speech)},ok);save();}document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===task.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('hearFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(task.o[task.a])}</div>${examMode?'':`<div class="transcript"><strong>Transkript:</strong><br>${esc(task.speech)}</div>`}<div class="spacer"></div><button class="primary-btn" id="nextHear">${onDone?'Weiter':'Neue Aufgabe'}</button>`;document.getElementById('nextHear').onclick=()=>onDone?onDone(ok):renderListeningTask(part,false);});
 }
 
 function renderReadingMenu(){
@@ -294,6 +304,7 @@ function renderReadingMenu(){
   <button class="practice-card" data-rp="4"><strong>Tarea 4 · Agenda & praktische Daten</strong><small>Zeiten, Preise, Programme · Pool ${D.reading.part4.length}</small></button></div>`;
   document.getElementById('backP').onclick=renderPractice;
   document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>startReadingPractice(+b.dataset.rp));
+  practiceProgress?.decorate();
 }
 function startReadingPractice(part){
   const tasks=shuffle(D.reading['part'+part]).slice(0,10);let i=0,score=0;
@@ -304,12 +315,13 @@ function renderReadingTask(part,onDone=null,forced=null,progressLabel='',examMod
   const task=randomizedChoices(forced||rand(D.reading['part'+part]));
   view.innerHTML=`${timerText?`<div class="notice" style="margin-bottom:10px">⏱ ${esc(timerText)}</div>`:''}<div class="between"><button class="tiny-btn" id="backRead">← ${examMode?'Prüfung':'Lesen'}</button><span class="pill">${progressLabel||'Tarea '+part}</span></div><section class="card" style="margin-top:12px"><div class="reading-text">${esc(task.text).replace(/\n/g,'<br>')}</div><div class="quiz-q">${esc(task.q)}</div><div class="options">${task.o.map((o,i)=>`<button class="option-btn" data-o="${i}">${esc(o)}</button>`).join('')}</div><div id="readFeedback"></div></section>`;
   document.getElementById('backRead').onclick=()=>examMode?renderExam():renderReadingMenu();
-  document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{const chosen=+btn.dataset.o,ok=chosen===task.a;if(ok){if(!state.masteredReading.includes(task.id)){state.masteredReading.push(task.id);save();}}if(!examMode){recordMistake(0,'extra-reading:'+part,'Lesetraining',{q:task.q,o:task.o,a:task.a,context:task.text},ok);save();}document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===task.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('readFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtige Antwort: '+esc(task.o[task.a])}</div><div class="spacer"></div><button class="primary-btn" id="nextRead">${onDone?'Weiter':'Neue Aufgabe'}</button>`;window.A1AnswerFeedback?.mount(document.querySelector('#readFeedback .feedback'),{text:task.audio||task.o[task.a],lang:'es'});document.getElementById('nextRead').onclick=()=>onDone?onDone(ok):renderReadingTask(part);});
+  document.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=()=>{const chosen=+btn.dataset.o,ok=chosen===task.a;if(ok){if(!state.masteredReading.includes(task.id)){state.masteredReading.push(task.id);save();}}practiceProgress?.record('reading',task.id);if(!examMode){recordMistake(0,'extra-reading:'+part,'Lesetraining',{q:task.q,o:task.o,a:task.a,context:task.text},ok);save();}document.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(j===task.a)b.classList.add('correct');else if(j===chosen)b.classList.add('wrong');});document.getElementById('readFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtige Antwort: '+esc(task.o[task.a])}</div><div class="spacer"></div><button class="primary-btn" id="nextRead">${onDone?'Weiter':'Neue Aufgabe'}</button>`;window.A1AnswerFeedback?.mount(document.querySelector('#readFeedback .feedback'),{text:task.audio||task.o[task.a],lang:'es'});document.getElementById('nextRead').onclick=()=>onDone?onDone(ok):renderReadingTask(part);});
 }
 
 function renderWritingMenu(){
   view.innerHTML=`<div class="between"><button class="tiny-btn" id="backP">← Üben</button><span class="pill">PRUEBA 3 · EXPRESIÓN ESCRITA</span></div><section class="card" style="margin-top:12px"><h2>Schreiben</h2><p class="muted">DELE A1: Aufgabe 1 ist ein Formular mit persönlichen Angaben und kurzen Antworten. Aufgabe 2 ist ein kurzer Text mit empfohlenen 30–40 Wörtern.</p></section><div class="grid"><button class="practice-card" id="formPractice"><span class="icon">📝</span><strong>Formulare</strong><small>${D.forms.length} Szenarien</small></button><button class="practice-card" id="msgPractice"><span class="icon">✉️</span><strong>Kurze Texte</strong><small>${D.writing.length} Themen · Ziel 30–40 Wörter</small></button></div>`;
   document.getElementById('backP').onclick=renderPractice;document.getElementById('formPractice').onclick=()=>renderFormTask();document.getElementById('msgPractice').onclick=()=>renderMessageTask();
+  practiceProgress?.decorate();
 }
 function renderFormTask(onDone=null,forced=null,timerText=''){
   const task=forced||rand(D.forms);
@@ -338,6 +350,7 @@ function wireRecorder(id,onRecorded){return A1Learning.wireRecorder(id,()=>{A1St
 function renderSpeakingMenu(){
   view.innerHTML=`<div class="between"><button class="tiny-btn" id="backP">← Üben</button><span class="pill">EXPRESIÓN E INTERACCIÓN ORALES</span></div><section class="card" style="margin-top:12px"><h2>Sprechen</h2><p class="muted">DELE A1: persönliche Präsentation, kurzer Themenmonolog und Gespräch mit dem Prüfer. Zusätzlich kannst du typische Alltagssituationen trainieren.</p></section><div class="list"><button class="practice-card" id="sp1"><strong>1 · Persönliche Präsentation</strong><small>Name, Alter, Nationalität, Wohnort, Beruf/Studium, Persönlichkeit, Sprachen</small></button><button class="practice-card" id="sp2"><strong>2 · Thema vorstellen</strong><small>Wähle 3 von 5 Aspekten und sprich 2–3 Minuten</small></button><button class="practice-card" id="sp3"><strong>3 · Gespräch</strong><small>Fragen beantworten und selbst zwei Fragen stellen</small></button><button class="practice-card" id="sp4"><strong>Alltag · Rollenspiele</strong><small>${D.roleplays.length} Situationen mit Modellantwort und Aufnahme</small></button></div>`;
   document.getElementById('backP').onclick=renderPractice;document.getElementById('sp1').onclick=startInterviewSession;document.getElementById('sp2').onclick=startInfoSession;document.getElementById('sp3').onclick=renderRoleplay;document.getElementById('sp4').onclick=renderEverydayRoleplay;
+  practiceProgress?.decorate();
 }
 function startInterviewSession(){
   const cards=shuffle(D.interview).slice(0,10);let i=0;

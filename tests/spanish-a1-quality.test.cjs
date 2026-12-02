@@ -120,9 +120,9 @@ test('Spanish lessons require the lesson check before completion and offline cac
   for(const f of ['deepening-content.js','check-content.js','lesson-practice.js'])assert(assets.some(a=>a.startsWith(f)),f);
 });
 
-test('Spanish lessons are split into four steps like Français A1',()=>{
+test('Spanish lessons are split into steps like Français A1, with Hörverstehen before the lesson check',()=>{
   const flow=read('shared/lesson-flow.js');
-  assert(flow.includes("const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],['check','Lektions-Check'],['apply','Sprechen & Schreiben']]"));
+  assert(flow.includes("const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],...(comprehensionData?[['comprehension','Hörverstehen']]:[]),['check','Lektions-Check'],['apply','Sprechen & Schreiben']]"));
   assert(flow.includes('function drawOverview(){if(practice)drawSteps();else drawClassicOverview();}'));
   assert(flow.includes('PHRASES_PER_PAGE=5'),'audio examples are paged');
   const css=read('spanisch/styles.css');

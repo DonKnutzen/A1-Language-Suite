@@ -13,6 +13,9 @@
     fr:'être avoir aller faire venir prendre mettre pouvoir vouloir devoir savoir voir dire lire écrire boire manger parler habiter travailler s’appeler épeler répéter comprendre apprendre entendre attendre choisir finir partir sortir dormir servir ouvrir offrir recevoir préférer acheter payer commencer changer voyager se lever se coucher se réveiller se préparer je j’ tu il elle on nous vous ils elles me m’ te t’ se s’ ne n’ pas jamais plus rien personne que qui quoi où quand comment pourquoi combien quel quelle quels quelles ce cet cette ces c’ ça ceci cela le la les l’ un une des du de d’ à au aux en y mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs moi toi lui eux elles et ou mais donc car parce que puisque bien que même si alors que afin que pour que avant de après avoir il y a depuis pendant pour dans avant après près loin chez sans avec c’est ce sont il est elle est il faut il y a est-ce que qu’est-ce que ne … pas ne … plus ne … jamais ne … rien ne … personne plus … que moins … que aussi … que autant … que e accent aigu e accent grave e accent circonflexe c cédille passé composé imparfait futur proche futur simple conditionnel présent subjonctif présent passé récent',
     de:'sein haben werden kommen wohnen heißen sprechen arbeiten lernen machen gehen fahren nehmen geben essen trinken lesen schreiben sehen hören wissen können müssen dürfen sollen wollen mögen möchten aufstehen einkaufen anrufen mitbringen kennenlernen sich freuen sich interessieren sich treffen ich du er sie es wir ihr Sie mein meine meinen meiner dein deine seinen sein seine unser unsere euer eure Ihr Ihre ihren dieser diese dieses der die das den dem des ein eine einen einem einer kein keine keinen nicht nie nichts niemand immer schon noch erst seit vor nach mit ohne für gegen durch um aus bei von zu zum zur in im ins am an auf unter über neben hinter zwischen weil dass wenn ob denn aber oder sondern und trotzdem deshalb deswegen dann danach zuerst zuletzt heute morgen gestern vorgestern übermorgen hätte wäre würde bin bist ist sind seid war waren hatte hatten habe hast hat habt werde wirst wird werden werdet kann kannst können könnt muss musst müssen müsst darf darfst dürfen dürft möchte möchtest möchten möchtet',
   };
+  nativeWords.es=nativeWords.fr;
+  // Spanish course (German explanations): verbs and function words of the A1 course.
+  terms.es='ser estar haber tener ir hacer poder querer venir decir saber llamarse vivir hablar trabajar estudiar comer beber escribir abrir aprender leer escuchar levantarse ducharse acostarse desayunar cenar volver gustar preferir empezar salir llegar buscar pagar costar llevar necesitar reservar tomar firmar enviar mandar llamar nadar descansar alquilar visitar cambiar girar rellenar soy eres es somos son estoy estás está estamos están hay tengo tienes tiene voy vas va vamos me te se nos el la los las un una unos unas mi mis tu tus su sus de del al en con por para y o pero porque que qué cómo dónde cuándo cuánto quién cuál no sí hola adiós gracias perdón';
   function create({targetLang,nativeLang,lesson,roots=[]}){
     const base=targetLang.split('-')[0],words=new Set(),phrases=new Set(),ambiguous=nativeWords[base];
     function learn(value){
@@ -21,12 +24,12 @@
       for(const token of tokens(s)){const t=norm(token[0]);if(t.length>1||/[^\x00-\x7f]/u.test(t))words.add(t);}
     }
     for(const term of terms[base].split(' '))learn(term);
-    for(const term of (base==='fr'?['e accent aigu','e accent grave','e accent circonflexe','c cédille','Faire connaissance','Échanger des informations','Se mettre d’accord','Éléments langagiers','Compréhension orale','Compréhension écrite','Expression écrite','Rester','il y a','il est','elle est','tu es','je suis','c’est','ce sont','est-ce que','qu’est-ce que','ne … pas','de la','de l’','il faut','a','y']:['zuhause','ä','ö','ü','ß','du bist','du hast','du kommst','du wohnst','du arbeitest','du heißt','du sprichst','du kannst','du musst','du darfst','es gibt','es ist'])){learn(term);if(term.length===1)words.add(term);}
+    for(const term of (base==='fr'?['e accent aigu','e accent grave','e accent circonflexe','c cédille','Faire connaissance','Échanger des informations','Se mettre d’accord','Éléments langagiers','Compréhension orale','Compréhension écrite','Expression écrite','Rester','il y a','il est','elle est','tu es','je suis','c’est','ce sont','est-ce que','qu’est-ce que','ne … pas','de la','de l’','il faut','a','y']:base==='es'?['me llamo','se llama','hay que','por favor','buenos días','buenas noches','mucho gusto','a la','a las','por la mañana','por la tarde','por la noche']:['zuhause','ä','ö','ü','ß','du bist','du hast','du kommst','du wohnst','du arbeitest','du heißt','du sprichst','du kannst','du musst','du darfst','es gibt','es ist'])){learn(term);if(term.length===1)words.add(term);}
     function pairs(items){for(const pair of items||[])if(Array.isArray(pair)&&typeof pair[0]==='string')learn(pair[0]);}
     // Only target-language fields are used, never translations or quiz answers.
     const lessons=base==='fr'?window.FR_A1_DATA?.lessons:[lesson];
     for(const l of lessons||[]){if(!l)continue;pairs(l.phrases);pairs(l.grammar?.examples);for(const line of l.dialogue||[])learn(Array.isArray(line)?line[0]:line);}
-    const units=base==='fr'?window.FR_A1_DEEPENING_CONTENT:window.DE_A1_STUDY?.content;
+    const units=base==='fr'?window.FR_A1_DEEPENING_CONTENT:base==='es'?window.ES_A1_DEEPENING_CONTENT:window.DE_A1_STUDY?.content;
     for(const group of Object.values(units||{}))for(const unit of group){pairs(unit.pairs);pairs(unit.rows);pairs(unit.extra);pairs(unit.vocabulary);if(unit.table)for(const row of unit.table){learn(row[1]);if(unit.conjugation)learn(row[0].split(' (')[0]+' '+row[1]);}}
     for(const root of roots)if(root){
       for(const node of root.querySelectorAll('[lang="'+base+'"],[lang="'+targetLang+'"],.phrase-row strong'))learn(node.textContent);
@@ -35,7 +38,7 @@
     // German words from the course's own translations end a French run, so a
     // German verb such as „sorgt“ or „kennst“ is not read with the French voice.
     const native=new Set();
-    if(base==='fr'){
+    if(base==='fr'||base==='es'){
       const add=s=>{for(const token of tokens(String(s||'')))native.add(norm(token[0]));};
       for(const l of lessons||[])for(const pair of l?.phrases||[])if(Array.isArray(pair))add(pair[1]);
       for(const group of Object.values(units||{}))for(const unit of group)for(const pair of unit.pairs||[])if(Array.isArray(pair))add(pair[1]);
@@ -103,7 +106,7 @@
       return out.map(p=>({...p,text:clean(p.text)})).filter(p=>/[\p{L}\p{N}]/u.test(p.text));
     }
     function annotate(root){
-      const targetColumns=base==='fr'?/^(Person|Form|Französisch|Beispiel|Verb|Wort|Plural|aller|avoir|habiter|parler|pouvoir|venir|je|tu|nous|vous|il\/elle|ils\/elles)$/i:/^(Personne|Pers\.|forme|Allemand|Exemple|Expression|Dans la phrase|Infinitif|Masc\. \/ neutre|Masc\. acc\.|Fém\. \/ plur\.|Masc\. sujet \/ neutre|Masc\. objet direct|Fém\. \/ pluriel|masculin|féminin|neutre|pluriel|arbeiten|heißen|kommen|sprechen|wohnen|dürfen|können|möchten|müssen|ich|du|er\/sie\/es|wir|ihr|sie\/Sie)$/i;
+      const targetColumns=base==='es'?/^(Form|Spanisch|Beispiel|Verb|Wort|yo|tú|él\/ella\/usted|él\/ella|nosotros\/as|nosotros|vosotros\/as|vosotros|ellos\/ellas\/ustedes|ellos|-ar: hablar|-er: comer|-ir: vivir|maskulin|feminin|Singular|Plural|Präposition|Zusammenziehung|Pronomen)$/i:base==='fr'?/^(Person|Form|Französisch|Beispiel|Verb|Wort|Plural|aller|avoir|habiter|parler|pouvoir|venir|je|tu|nous|vous|il\/elle|ils\/elles)$/i:/^(Personne|Pers\.|forme|Allemand|Exemple|Expression|Dans la phrase|Infinitif|Masc\. \/ neutre|Masc\. acc\.|Fém\. \/ plur\.|Masc\. sujet \/ neutre|Masc\. objet direct|Fém\. \/ pluriel|masculin|féminin|neutre|pluriel|arbeiten|heißen|kommen|sprechen|wohnen|dürfen|können|möchten|müssen|ich|du|er\/sie\/es|wir|ihr|sie\/Sie)$/i;
       root.querySelectorAll('.phrase-row strong,.lesson1-pronoun-grid b').forEach(n=>n.lang=base);
       root.querySelectorAll('.phrase-row small,.lesson1-pronoun-grid small,.lesson-foundation-example>span').forEach(n=>n.lang=nativeLang);
       root.querySelectorAll('.study-conjugation th,.study-conjugation td,.study-number-table td').forEach(n=>n.lang=base);

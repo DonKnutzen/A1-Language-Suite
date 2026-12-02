@@ -38,7 +38,7 @@ test('a module test runs from the course overview, resumes, scores and records m
   const e=load();const state=e.w.ES_A1_APP.state();
   e.w.renderLearn();
   const cards=[...e.view.querySelectorAll('[data-module-test]')];assert.equal(cards.length,4);
-  assert(cards[0].previousElementSibling.dataset.lesson==='6','module 1 follows lesson 6');
+  assert.equal(cards[0].previousElementSibling.querySelector('[data-lesson]').dataset.lesson,'6','module 1 follows lesson 6');
   cards[0].click();
   const M=e.w.ES_A1_MODULES,total=M.count(M.module(1));
   assert.equal(e.view.querySelector('.es-check-stage small').textContent.trim(),`Modultest 1 · 1 / ${total}`);

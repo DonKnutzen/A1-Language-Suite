@@ -290,6 +290,8 @@ applyTheme();
     if(META.course==='deutsch-a1')return 'fr';
     // Français A2 is explained in German only until an English layer exists.
     if(META.course==='francais-a2')return 'de';
+    // Spanisch A1 is explained in German only.
+    if(META.course==='spanisch-a1')return 'de';
     const p = getCurrent();
     return cleanLang(p?.uiLang || localStorage.getItem(UI_LANG_KEY) || browserLang());
   }
