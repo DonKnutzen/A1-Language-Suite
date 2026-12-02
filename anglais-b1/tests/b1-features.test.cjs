@@ -29,3 +29,20 @@ test('💡 explanation scripts are loaded and cached',()=>{
     const m=html.match(new RegExp('"('+a.replace(/[.\/]/g,'\\$&')+'\\?v=[^"]+)"'));assert(m,a);assert(sw.includes(m[1]),a);
   }
 });
+
+test('recap: rules of the finished lessons come from the course topics, opened from home and the exam page',()=>{
+  const f=fixture(),{w,view}=f,s=w.EN_A1_APP.state,R=w.EN_B1_RECAP;
+  assert.equal(Object.keys(R).length,24);
+  for(const l of w.EN_A1_DATA.lessons){assert.equal(R[l.id].length,l.topics.length);R[l.id].forEach((r,i)=>assert(r.html.length>40&&r.t.includes(l.topics[i].title.replace(/&/g,'&amp;').slice(0,8)),l.id+' '+i));}
+  s.doneLessons=[1,2];const before=JSON.stringify(s);
+  w.EN_A1_APP.setRoute('home');view.querySelector('#homeRecap').click();
+  assert.equal(view.querySelectorAll('[data-rx-pane="rules"] .rx-lesson').length,2);
+  assert(view.querySelector('.rx-rule ul li'),'bullet points stay a list');
+  const word=view.querySelector('[data-rx-pane="words"] .rx-row .rx-t');assert(word&&/^[a-z]/i.test(word.textContent));
+  assert.equal(JSON.stringify(s),before,'read-only');
+  w.EN_A1_APP.renderExam();view.querySelector('#examRecap').click();assert(view.querySelector('.rx'));
+  assert(w.EN_B1_PRACTICE&&read(COURSE+'/b1-practice.js').includes("id:'email'"),'writing exam stays the B1 email/story training');
+  const html=read(COURSE+'/index.html'),sw=read(COURSE+'/service-worker.js');
+  for(const a of ['recap-content.js','../shared/recap-sheet.js','../shared/recap-sheet.css']){const m=html.match(new RegExp('"('+a.replace(/[.\/]/g,'\\$&')+'\\?v=[^"]+)"'));assert(m,a);assert(sw.includes(m[1]),a);}
+  assert.deepEqual(f.errors,[]);f.close();
+});
