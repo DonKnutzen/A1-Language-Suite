@@ -886,6 +886,8 @@ applyTheme();
     'de-c1-tr':{flag:'🇩🇪',title:'Deutsch C1 · Türkçe',level:'C1'}
   };
   const LEADERBOARD_ORDER=Object.keys(LEADERBOARD_COURSES);
+  // Courses currently hidden from the suite: not shown in the leaderboard either.
+  const HIDDEN_COURSES=new Set(['el','de-tr','de-c1-tr']);
 
   // All of the signed-in learner's course percentages, read from their own
   // private storage: the de row, the fr row and its _suiteCourses slots.
@@ -954,7 +956,7 @@ applyTheme();
     for(const x of own)if(x.percent>0)learner(p.userId).courses.set(x.course,x);
 
     return [...learners.values()].map(l=>{
-      const courses=[...l.courses.values()].filter(c=>c.percent>0)
+      const courses=[...l.courses.values()].filter(c=>c.percent>0&&!HIDDEN_COURSES.has(c.course))
         .sort((a,b)=>b.percent-a.percent||LEADERBOARD_ORDER.indexOf(a.course)-LEADERBOARD_ORDER.indexOf(b.course));
       const total=courses.reduce((sum,c)=>sum+c.percent,0);
       const updatedAt=courses.map(c=>String(c.updatedAt)).sort().pop()||'';

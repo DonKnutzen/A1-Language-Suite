@@ -24,7 +24,14 @@
 .flag{font-size:32px;line-height:1}
 .course-title{flex:1;min-width:0}
 .course h3{margin:0;font-size:18px}
-.expl{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#64748b}
+.route{display:flex;align-items:center;gap:6px;flex:none;background:#f1f5f9;border-radius:14px;padding:6px 10px}
+.route-from{display:flex;gap:4px}
+.flag-sm{font-size:22px;line-height:1}
+.route-arrow{font-size:16px;font-weight:900;color:#94a3b8}
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:700;color:#64748b}
+.legend .route{padding:4px 8px}
+.legend .flag-sm,.legend .flag{font-size:18px}
+html.dark-mode .route{background:#1e293b}
 .level{flex:none;font-size:12px;font-weight:900;border-radius:10px;padding:5px 9px;background:#e2e8f0;color:#334155}
 .level-a1{background:#dcfce7;color:#166534}
 .level-a2{background:#d1fae5;color:#065f46}
@@ -58,7 +65,7 @@ html.dark-mode .course{
 }
 
 html.dark-mode .course p,
-html.dark-mode .expl,
+
 html.dark-mode .group-title{
   color:#94a3b8;
 }
@@ -124,6 +131,7 @@ html.dark-mode .theme-toggle{
   <div class="hero">
     <h2 id="heroTitle">Ein Profil. Vier A1-Kurse, zwei B1-Kurse und ein A2-Kurs.</h2>
     <p id="heroText"></p>
+    <div class="legend"><div class="route" aria-hidden="true"><span class="route-from"><span class="flag-sm">🇩🇪</span></span><span class="route-arrow">➜</span><span class="flag">🇫🇷</span></div><span id="legendText"></span></div>
   </div>
 
   <section class="group">
@@ -131,21 +139,12 @@ html.dark-mode .theme-toggle{
     <div class="grid">
       <a class="course" href="deutsch/">
         <div class="course-head">
-          <span class="flag">🇩🇪</span>
-          <div class="course-title"><h3>Deutsch A1</h3><span class="expl" data-expl="fr"></span></div>
+          <div class="route" data-from="fr"><span class="route-from"><span class="flag-sm">🇫🇷</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇩🇪</span></div>
+          <div class="course-title"><h3>Deutsch A1</h3></div>
           <span class="level level-a1">A1</span>
         </div>
         <p id="deCourseText"></p>
         <span class="pill" id="deCoursePill"></span>
-      </a>
-      <a class="course" href="turkisch-deutsch/?v=c1-4-dtb" hidden>
-        <div class="course-head">
-          <span class="flag">🇩🇪</span>
-          <div class="course-title"><h3>Deutsch C1</h3><span class="expl" data-expl="tr"></span></div>
-          <span class="level level-c1">C1</span>
-        </div>
-        <p id="trDeCourseText"></p>
-        <span class="pill" id="trDeCoursePill"></span>
       </a>
     </div>
   </section>
@@ -155,8 +154,8 @@ html.dark-mode .theme-toggle{
     <div class="grid">
       <a class="course" href="anglais/">
         <div class="course-head">
-          <span class="flag">🇬🇧</span>
-          <div class="course-title"><h3>English A1</h3><span class="expl" data-expl="fr"></span></div>
+          <div class="route" data-from="fr"><span class="route-from"><span class="flag-sm">🇫🇷</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇬🇧</span></div>
+          <div class="course-title"><h3>English A1</h3></div>
           <span class="level level-a1">A1</span>
         </div>
         <p id="enFrCourseText"></p>
@@ -164,8 +163,8 @@ html.dark-mode .theme-toggle{
       </a>
       <a class="course" href="englisch/">
         <div class="course-head">
-          <span class="flag">🇬🇧</span>
-          <div class="course-title"><h3>English B1</h3><span class="expl" data-expl="de"></span></div>
+          <div class="route" data-from="de"><span class="route-from"><span class="flag-sm">🇩🇪</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇬🇧</span></div>
+          <div class="course-title"><h3>English B1</h3></div>
           <span class="level level-b1">B1</span>
         </div>
         <p id="enCourseText"></p>
@@ -173,8 +172,8 @@ html.dark-mode .theme-toggle{
       </a>
       <a class="course" href="anglais-b1/">
         <div class="course-head">
-          <span class="flag">🇬🇧</span>
-          <div class="course-title"><h3>English B1</h3><span class="expl" data-expl="fr"></span></div>
+          <div class="route" data-from="fr"><span class="route-from"><span class="flag-sm">🇫🇷</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇬🇧</span></div>
+          <div class="course-title"><h3>English B1</h3></div>
           <span class="level level-b1">B1</span>
         </div>
         <p id="enB1FrCourseText"></p>
@@ -188,8 +187,8 @@ html.dark-mode .theme-toggle{
     <div class="grid">
       <a class="course" href="francais/">
         <div class="course-head">
-          <span class="flag">🇫🇷</span>
-          <div class="course-title"><h3>Français A1</h3><span class="expl" data-expl="de-en"></span></div>
+          <div class="route" data-from="de-en"><span class="route-from"><span class="flag-sm">🇩🇪</span><span class="flag-sm">🇬🇧</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇫🇷</span></div>
+          <div class="course-title"><h3>Français A1</h3></div>
           <span class="level level-a1">A1</span>
         </div>
         <p id="frCourseText"></p>
@@ -197,8 +196,8 @@ html.dark-mode .theme-toggle{
       </a>
       <a class="course" href="francais-a2/">
         <div class="course-head">
-          <span class="flag">🇫🇷</span>
-          <div class="course-title"><h3>Français A2</h3><span class="expl" data-expl="de"></span></div>
+          <div class="route" data-from="de"><span class="route-from"><span class="flag-sm">🇩🇪</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇫🇷</span></div>
+          <div class="course-title"><h3>Français A2</h3></div>
           <span class="level level-a2">A2</span>
         </div>
         <p id="frA2CourseText"></p>
@@ -212,8 +211,8 @@ html.dark-mode .theme-toggle{
     <div class="grid">
       <a class="course" href="spanisch/">
         <div class="course-head">
-          <span class="flag">🇪🇸</span>
-          <div class="course-title"><h3>Español A1</h3><span class="expl" data-expl="de"></span></div>
+          <div class="route" data-from="de"><span class="route-from"><span class="flag-sm">🇩🇪</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇪🇸</span></div>
+          <div class="course-title"><h3>Español A1</h3></div>
           <span class="level level-a1">A1</span>
         </div>
         <p id="esCourseText"></p>
@@ -222,27 +221,13 @@ html.dark-mode .theme-toggle{
     </div>
   </section>
 
-  <section class="group" hidden>
-    <h2 class="group-title" data-group="el"></h2>
-    <div class="grid">
-      <a class="course" href="griechisch/">
-        <div class="course-head">
-          <span class="flag">🇬🇷</span>
-          <div class="course-title"><h3>Ελληνικά A1</h3><span class="expl" data-expl="de"></span></div>
-          <span class="level level-a1">A1</span>
-        </div>
-        <p id="elCourseText"></p>
-        <span class="pill" id="elCoursePill"></span>
-      </a>
-    </div>
-  </section>
 
   <div class="note" id="profileNote"></div>
 </div>
 
 <script>window.A1_APP_META={};</script>
 <script src="shared/config.js"></script><script src="shared/text-size.js?v=text-size-103"></script>
-<script src="shared/profile.js?v=leaderboard-courses-275"></script>
+<script src="shared/profile.js?v=hide-courses-276"></script>
 <script>
 const UI={
   en:{
@@ -315,9 +300,6 @@ function renderUi(){
   document.getElementById('deCoursePill').textContent=t.dePill;
   document.getElementById('frCourseText').textContent=t.frText;
   document.getElementById('frCoursePill').textContent=t.frPill;
-  const greek={de:['Griechisch von Grund auf: Schrifttrainer, 24 Lektionen und Alltagssprache mit deutschen Erklärungen.','Griechisch lernen'],en:['Greek from scratch: alphabet practice and 24 lessons, with German explanations.','Learn Greek'],fr:['Grec pour débutants : alphabet et 24 leçons, avec des explications en allemand.','Apprendre le grec'],tr:['Almanca açıklamalarla sıfırdan Yunanca: alfabe ve 24 ders.','Yunanca öğren']}[l];
-  document.getElementById('elCourseText').textContent=greek[0];
-  document.getElementById('elCoursePill').textContent=greek[1];
   document.getElementById('frA2CourseText').textContent=t.frA2Text;
   document.getElementById('frA2CoursePill').textContent=t.frA2Pill;
   const english={de:['Englisch B1 für Erwachsene mit deutschen Erklärungen, 24 Lektionen und Cambridge-orientiertem B1-Training.','Englisch lernen'],en:['Adult B1 English with German explanations, listening practice and everyday situations.','Learn English'],fr:['Anglais B1 pour adultes, avec des explications en allemand et des situations quotidiennes.','Apprendre l’anglais'],tr:['Almanca açıklamalar ve günlük durumlarla yetişkinler için İngilizce B1.','İngilizce öğren']}[l]||['Englisch B1','Englisch lernen'];
@@ -331,12 +313,11 @@ function renderUi(){
   document.getElementById('enB1FrCoursePill').textContent=englishB1Fr[1];
   document.getElementById('esCourseText').textContent=t.esText;
   document.getElementById('esCoursePill').textContent=t.esPill;
-  document.getElementById('trDeCourseText').textContent=t.trDeText;
-  document.getElementById('trDeCoursePill').textContent=t.trDePill;
   const groups={de:{de:'Deutsch',en:'Englisch',fr:'Französisch',es:'Spanisch',el:'Griechisch'},en:{de:'German',en:'English',fr:'French',es:'Spanish',el:'Greek'},fr:{de:'Allemand',en:'Anglais',fr:'Français',es:'Espagnol',el:'Grec'},tr:{de:'Almanca',en:'İngilizce',fr:'Fransızca',es:'İspanyolca',el:'Yunanca'}}[l];
   document.querySelectorAll('[data-group]').forEach(el=>el.textContent=groups[el.dataset.group]);
-  const expl={de:{label:'Erklärungen auf',de:'Deutsch',fr:'Französisch',tr:'Türkisch','de-en':'Deutsch oder Englisch'},en:{label:'Explanations in',de:'German',fr:'French',tr:'Turkish','de-en':'German or English'},fr:{label:'Explications en',de:'allemand',fr:'français',tr:'turc','de-en':'allemand ou anglais'},tr:{label:'Açıklama dili',de:'Almanca',fr:'Fransızca',tr:'Türkçe','de-en':'Almanca veya İngilizce'}}[l];
-  document.querySelectorAll('[data-expl]').forEach(el=>el.textContent=expl.label+(l==='tr'?': ':' ')+expl[el.dataset.expl]);
+  const expl={de:{label:'Erklärungen auf',or:' oder ',de:'Deutsch',en:'Englisch',fr:'Französisch',tr:'Türkisch',legend:'= Erklärungen auf Deutsch, du lernst Französisch'},en:{label:'Explanations in',or:' or ',de:'German',en:'English',fr:'French',tr:'Turkish',legend:'= explanations in German, you learn French'},fr:{label:'Explications en',or:' ou ',de:'allemand',en:'anglais',fr:'français',tr:'turc',legend:'= explications en allemand, vous apprenez le français'},tr:{label:'Açıklama dili',or:' veya ',de:'Almanca',en:'İngilizce',fr:'Fransızca',tr:'Türkçe',legend:'= Almanca açıklamalar, Fransızca öğrenirsin'}}[l];
+  document.querySelectorAll('.course .route').forEach(el=>{const from=el.dataset.from.split('-').map(k=>expl[k]).join(expl.or);el.title=el.parentElement.querySelector('h3').textContent+' · '+expl.label+(l==='tr'?': ':' ')+from;el.setAttribute('aria-label',el.title);});
+  document.getElementById('legendText').textContent=expl.legend;
   document.getElementById('profileNote').innerHTML=A1Profile.cloudConfigured?t.noteCloud:t.noteLocal;
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
 }
