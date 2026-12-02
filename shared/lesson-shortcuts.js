@@ -8,8 +8,9 @@
     fr:{audio:'Exemples audio',quiz:'10 exercices',grammar:'Approfondir',grammarCheck:'Test final',comprehension:'Compréhension orale',open:(n,t)=>`Encore ${n} sur ${t} ${t===1?'tâche':'tâches'} avant le bilan`,openReady:n=>`Bilan prêt · encore ${n} ${n===1?'tâche':'tâches'} à faire`,ready:'Bilan prêt',passed:'Bilan réussi',go:'Continuer',check:'Bilan',finale:'Finale',arcade:'Arcade',arcadeLocked:'L’arcade s’ouvre après la finale',jump:'Aller à'},
     en:{audio:'Audio examples',quiz:'10 exercises',grammar:'Deepening',grammarCheck:'Final test',comprehension:'Listening',open:(n,t)=>`${n} of ${t} ${t===1?'task':'tasks'} left before the lesson check`,openReady:n=>`Lesson check ready · ${n} ${n===1?'task':'tasks'} still open`,ready:'Lesson check ready',passed:'Lesson check passed',go:'Continue',check:'Lesson check',finale:'Finale',arcade:'Arcade',arcadeLocked:'The arcade opens after the finale',jump:'Go to'}
   };
-  const lang=ui=>window.A1Profile?.getUiLang?.()==='en'?'en':(TEXT[ui]?ui:'de');
-  // course: 'fr' (French course, German UI) or 'de' (German course, French UI).
+  // English courses keep their fixed explanation language (French or German) for the whole interface.
+  const lang=(ui,course)=>course!=='en'&&window.A1Profile?.getUiLang?.()==='en'?'en':(TEXT[ui]?ui:'de');
+  // course: 'fr' (French course, German UI), 'de' (German course, French UI) or 'en' (English courses).
   function summary(lesson,state,{course='fr',grammarCheck=false}={}){
     const id=lesson.id,work=state.lessonWork?.[id],p=work&&typeof work==='object'&&!Array.isArray(work)?work:{};
     const targets=[...new Set((lesson.phrases||[]).map(x=>x?.[0]).filter(Boolean))],heard=new Set(Array.isArray(p.heardPhrases)?p.heardPhrases:[]);
@@ -28,13 +29,14 @@
     const arcade=!!window.A1_GAME_HARD?.arcadeUnlocked?.(course,state,id);
     return {tasks,open:tasks.filter(t=>!t.done),ready,passed,arcade};
   }
-  function html(lesson,state,{course='fr',ui='de',grammarCheck=false}={}){
-    const L=TEXT[lang(ui)],s=summary(lesson,state,{course,grammarCheck}),id=Number(lesson.id);
+  // arcade:false hides the arcade entry for courses without an arcade (only the finale is offered).
+  function html(lesson,state,{course='fr',ui='de',grammarCheck=false,arcade=true}={}){
+    const L=TEXT[lang(ui,course)],s=summary(lesson,state,{course,grammarCheck}),id=Number(lesson.id);
     const btn=(cls,start,label,extra='')=>`<button type="button" class="lesson-shortcut ${cls}" data-shortcut-lesson="${id}" data-shortcut-start='${esc(JSON.stringify(start))}'${extra}>${label}</button>`;
     let note,buttons='';
     if(s.passed){
       note=`✓ ${esc(L.passed)}`;
-      buttons=btn('is-finale',{step:'hard'},`🏆 ${esc(L.finale)}`)+(s.arcade?btn('is-arcade',{step:'hard',arcade:true},`🕹️ ${esc(L.arcade)}`):`<button type="button" class="lesson-shortcut is-arcade" disabled title="${esc(L.arcadeLocked)}" aria-label="${esc(L.arcade)} · ${esc(L.arcadeLocked)}">🔒 ${esc(L.arcade)}</button>`);
+      buttons=btn('is-finale',{step:'hard'},`🏆 ${esc(L.finale)}`)+(!arcade?'':s.arcade?btn('is-arcade',{step:'hard',arcade:true},`🕹️ ${esc(L.arcade)}`):`<button type="button" class="lesson-shortcut is-arcade" disabled title="${esc(L.arcadeLocked)}" aria-label="${esc(L.arcade)} · ${esc(L.arcadeLocked)}">🔒 ${esc(L.arcade)}</button>`);
     }else if(s.ready){
       note=s.open.length?esc(L.openReady(s.open.length)):esc(L.ready);
       buttons=btn('is-check',{step:'check'},`${esc(L.check)} →`)+(s.open.length?btn('is-next is-secondary',s.open[0].start,esc(L[s.open[0].key]),` aria-label="${esc(L.jump)}: ${esc(L[s.open[0].key])}"`):'');
