@@ -869,3 +869,9 @@ html.dark-mode .select-input:focus{
 
 /* Listening comprehension: the replay button of a solution sits on its own line under the feedback text. */
 .comprehension-field>small .answer-audio-repeat{display:flex;width:auto;margin-top:6px}
+
+/* Module test cards in the course overview and the exam page. */
+.es-module-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border-style:dashed;border-color:var(--accent)}
+.es-module-card.is-passed{border-style:solid;border-color:#86efac}
+.es-module-list .es-module-card{width:100%}
+.list>.es-module-card{margin:4px 0 14px}

@@ -2,7 +2,7 @@ const D=window.ES_A1_DATA;
 const lessons=D.lessons;
 
 const defaultState={
-  reviewPractice:{},
+  reviewPractice:{},moduleTests:{},
   doneLessons:[],lessonWork:{},
   lessonQuizBest:{},
   grammarBest:{},
@@ -141,9 +141,10 @@ function renderLearn(){
         <div><span class="num">${l.id}</span><strong>${esc(l.title)}</strong></div>
         <p class="lesson-goal-preview">${A1LessonGuide.goal(l.id,esc)}</p>
         <div class="lesson-meta lesson-progress-meta">${A1LessonFlow.listProgress(l,state,'de',window.ES_A1_PRACTICE)}</div>
-      </button>`).join('')}
+      </button>${l.id%6===0&&window.ES_A1_MODULES?ES_A1_MODULES.cardHtml(state,l.id/6):''}`).join('')}
     </div>`;
   document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(+b.dataset.lesson));
+  window.ES_A1_MODULES?.wire(view,{state,save,speak,onBack:renderLearn});
 }
 
 
@@ -367,6 +368,12 @@ function minsLeft(start,minutes){return Math.max(0,minutes-Math.floor((Date.now(
 function renderExam(){
   view.innerHTML=`<section class="card hero"><span class="pill">DELE A1 · MODELO 2020</span><h2 style="margin-top:12px">Prüfungstraining</h2><p class="muted">Die Simulation folgt Aufbau und Zeitrahmen des bereitgestellten offiziellen DELE-A1-Modells. Die Aufgaben sind neu erstellt und keine Kopie des Modelltests.</p></section><section class="card"><h3>Offizielle Struktur</h3><div class="exam-structure"><div class="exam-line"><strong>Lesen</strong><small>4 tareas · 25 Fragen · 45 Min.</small><span>/25</span></div><div class="exam-line"><strong>Hören</strong><small>4 tareas · 25 Fragen · 25 Min. · Texte 2×</small><span>/25</span></div><div class="exam-line"><strong>Schreiben</strong><small>2 tareas · 25 Min. · Formular + 30–40 Wörter</small><span>2 Aufgaben</span></div><div class="exam-line"><strong>Sprechen</strong><small>3 tareas · 10 Min. Vorbereitung für 1 & 2</small><span>3 tareas</span></div></div></section><div class="grid"><button class="practice-card" id="examRead"><span class="icon">📖</span><strong>Lesen Simulation</strong><small>25 Fragen · 45 Min.</small></button><button class="practice-card" id="examListen"><span class="icon">🎧</span><strong>Hören Simulation</strong><small>25 Fragen · 25 Min. · max. 2×</small></button><button class="practice-card" id="examWrite"><span class="icon">✍️</span><strong>Schreiben Simulation</strong><small>Formular + 30–40 Wörter · 25 Min.</small></button><button class="practice-card" id="examSpeak"><span class="icon">🎤</span><strong>Sprechen Simulation</strong><small>Präsentation · Thema · Gespräch</small></button></div><section class="card quick-test-card"><div class="between"><h3>Schnelltest</h3><span class="pill gray">Bestwert ${state.bestMock}%</span></div><p class="muted">32 zufällige Hören-/Lesen-Aufgaben für eine schnelle Standortbestimmung.</p><button class="primary-btn" id="quickMock">Schnelltest starten</button></section>`;
   document.getElementById('examRead').onclick=startReadingExam;document.getElementById('examListen').onclick=startListeningExam;document.getElementById('examWrite').onclick=startWritingExam;document.getElementById('examSpeak').onclick=startSpeakingExam;document.getElementById('quickMock').onclick=startQuickMock;
+  if(window.ES_A1_MODULES){
+    const box=document.createElement('section');box.className='card';
+    box.innerHTML=`<div class="between"><div><div class="eyebrow">ÜBER MEHRERE LEKTIONEN</div><h3>Modultests</h3></div><span class="pill ${[1,2,3,4].every(n=>ES_A1_MODULES.passed(state,n))?'green':'gray'}">${[1,2,3,4].filter(n=>ES_A1_MODULES.passed(state,n)).length}/4 sicher</span></div><p class="muted">Vier Tests zu je sechs Lektionen: neue Situationen, Hörfragen und Formen zum Eintippen.</p><button class="secondary-btn" id="moduleTests">Modultests öffnen</button>`;
+    view.append(box);
+    document.getElementById('moduleTests').onclick=()=>ES_A1_MODULES.renderMenu({view,state,save,speak,onBack:renderExam});
+  }
 }
 function startListeningExam(){
   const counts=[5,5,8,7],tasks=[];counts.forEach((n,idx)=>shuffle(D.listening['part'+(idx+1)]).slice(0,n).forEach(t=>tasks.push([idx+1,t])));let i=0,score=0,start=Date.now();

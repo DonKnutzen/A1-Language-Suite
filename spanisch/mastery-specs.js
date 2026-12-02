@@ -1,0 +1,65 @@
+/* Spanish A1 module tests: new tasks that combine the lessons of one module.
+   Same row format as check-content.js:
+   ['c', situation, correct, [wrong, wrong], audio ('=' speaks the answer, '' none, or Spanish text), explanation]
+   ['l', Spanish audio, German question, correct, [wrong, wrong], explanation]
+   ['t', German task, sentence with ___, [accepted answers], explanation, strictAccent] */
+window.ES_A1_MODULE_SPECS=[
+{n:1,title:'Ich und mein Alltag',lessons:[1,2,3,4,5,6],tasks:[
+['c','Eine neue Kollegin sagt: „Me llamo Marta Sanz.“ Du möchtest wissen, wie man den Nachnamen schreibt.','¿Cómo se escribe?',['¿Cómo te llamas?','¿De dónde eres?'],'=','¿Cómo se escribe? fragt nach der Schreibweise. ¿Cómo te llamas? fragt nach dem Namen, ¿De dónde eres? nach der Herkunft.'],
+['c','Du sagst, dass deine Schwester 25 Jahre alt ist.','Mi hermana tiene veinticinco años.',['Mi hermana es veinticinco años.','Mi hermana está veinticinco años.'],'=','Das Alter steht im Spanischen mit tener: tiene … años (wörtlich „hat … Jahre“), nicht mit ser oder estar.'],
+['c','Du erzählst, dass deine Eltern in Berlin wohnen.','Mis padres viven en Berlín.',['Mis padres vive en Berlín.','Mi padres viven en Berlín.'],'=','Mehrere Personen: mis (Plural) und viven (3. Person Plural). Vive passt nur zu einer Person, mi nur zu einem Nomen im Singular.'],
+['c','Du sagst, dass du um sieben Uhr aufstehst.','Me levanto a las siete.',['Me levanto a la siete.','Levanto a las siete.'],'=','Uhrzeiten stehen mit a las (Plural, außer a la una). Levantarse ist reflexiv: me levanto.'],
+['c','Du fragst, ob es in der Nähe eine Apotheke gibt.','¿Hay una farmacia cerca?',['¿Está una farmacia cerca?','¿Es una farmacia cerca?'],'=','Ob es etwas gibt, fragst du mit hay. Estar brauchst du für den Ort einer bestimmten Sache: ¿Dónde está la farmacia?'],
+['c','Du sagst, dass Madrid in Spanien liegt.','Madrid está en España.',['Madrid es en España.','Madrid hay en España.'],'=','Die Lage eines Ortes steht mit estar: está en España.'],
+['l','Me llamo Pablo, soy de España y tengo treinta años.','Wie alt ist Pablo?','30',['13','33'],'Treinta = 30. Trece wäre 13, treinta y tres 33.'],
+['l','Mi número es el seis, cuatro, cero; dos, dos, uno.','Welche Nummer hörst du?','640 221',['604 221','640 212'],'Die Ziffern kommen einzeln: seis, cuatro, cero – dos, dos, uno.'],
+['l','Me ducho por la mañana y desayuno café y pan.','Was macht die Person morgens?','Sie duscht und frühstückt Kaffee und Brot.',['Sie frühstückt und geht ins Bett.','Sie duscht abends.'],'Me ducho = ich dusche, por la mañana = morgens, desayuno = ich frühstücke.'],
+['t','Ergänze: Ich bin müde.','Estoy ___.',['cansado','cansada'],'Ein Zustand steht mit estar: estoy cansado (Mann) oder estoy cansada (Frau).'],
+['t','Ergänze: Ich habe einen Bruder.','___ un hermano.',['Tengo'],'Tener (haben) in der ich-Form ist unregelmäßig: tengo.'],
+['t','Ergänze: Wir sind verheiratet.','___ casados.',['Estamos'],'Der Familienstand steht hier mit estar: estamos casados.'],
+['t','Ergänze das Datum: Ich bin am 17. April geboren.','Nací el diecisiete de ___.',['abril'],'Monatsnamen schreibt man im Spanischen klein: abril.']]},
+{n:2,title:'Unterwegs, Einkaufen & Arbeit',lessons:[7,8,9,10,11,12],tasks:[
+['c','Du fragst nach der Uhrzeit.','¿Qué hora es?',['¿Cuándo tienes tiempo?','¿A qué te dedicas?'],'=','¿Qué hora es? = Wie spät ist es? ¿Cuándo tienes tiempo? fragt nach einem Termin, ¿A qué te dedicas? nach dem Beruf.'],
+['c','Im Restaurant möchtest du bezahlen.','La cuenta, por favor.',['La caja, por favor.','Para mí, agua, por favor.'],'=','La cuenta ist die Rechnung im Restaurant. La caja ist die Kasse im Geschäft.'],
+['c','Du sagst, dass du keinen Fisch magst.','No me gusta el pescado.',['No me gustan el pescado.','No gusto el pescado.'],'=','Gustar richtet sich nach der Sache: el pescado ist Singular, also gusta. Davor steht me.'],
+['c','Im Geschäft ist dir die Jacke zu klein.','¿Tiene una talla más grande?',['¿Cuánto cuesta?','¿Dónde está la caja?'],'=','Talla = Kleidergröße. Más grande = größer.'],
+['c','Du fragst, wann du die Wohnung besichtigen kannst.','¿Cuándo puedo visitar el piso?',['¿Dónde está el piso?','¿Cuánto es el alquiler?'],'=','Cuándo = wann. Dónde fragt nach dem Ort, cuánto nach dem Preis.'],
+['c','Du erklärst den Weg: geradeaus und dann rechts abbiegen.','Siga todo recto y gire a la derecha.',['Gire a la derecha y tome el autobús.','Está a cinco minutos a pie.'],'=','Siga todo recto = gehen Sie geradeaus, gire a la derecha = biegen Sie rechts ab.'],
+['c','Du sagst, dass du in einem Büro arbeitest.','Trabajo en una oficina.',['Trabajo de una oficina.','Estudio en una oficina.'],'=','Den Arbeitsort nennst du mit en: trabajo en una oficina. Estudio heißt „ich studiere“.'],
+['l','Son las cuatro y media.','Wie spät ist es?','4:30',['4:15','5:30'],'Y media = halb, also halb nach vier: 4:30.'],
+['l','La chaqueta cuesta treinta y cinco euros.','Wie viel kostet die Jacke?','35 Euro',['25 Euro','53 Euro'],'Treinta y cinco = 35. Veinticinco wäre 25.'],
+['l','El piso tiene dos dormitorios y un balcón, pero la cocina es pequeña.','Was stimmt?','Die Küche ist klein.',['Die Wohnung hat drei Schlafzimmer.','Es gibt keinen Balkon.'],'La cocina es pequeña = die Küche ist klein. Es gibt zwei Schlafzimmer und einen Balkon.'],
+['l','Tome el autobús número ocho y baje en la próxima parada.','Was sollst du tun?','Bus 8 nehmen und an der nächsten Haltestelle aussteigen',['Bus 8 nehmen und umsteigen','zu Fuß gehen'],'Baje en la próxima parada = steigen Sie an der nächsten Haltestelle aus.'],
+['t','Ergänze: Wir sehen uns um zehn.','Nos vemos a las ___.',['diez'],'Diez = zehn. Uhrzeit mit a las.'],
+['t','Ergänze: Ich möchte mit Karte bezahlen.','Quiero pagar con ___.',['tarjeta'],'Tarjeta = Karte (Bank- oder Kreditkarte).'],
+['t','Ergänze: Ich fange um acht an.','___ a las ocho.',['Empiezo'],'Empezar ändert den Stamm: e → ie. Ich-Form: empiezo.']]},
+{n:3,title:'Freizeit, Reisen & Dienste',lessons:[13,14,15,16,17,18],tasks:[
+['c','Du erzählst, dass du samstags mit Freunden ausgehst.','Los sábados salgo con amigos.',['Los sábados sale con amigos.','Los sábados salgo de amigos.'],'=','Salgo ist die ich-Form von salir, sale wäre „er/sie geht aus“. Mit jemandem = con.'],
+['c','Es ist kalt und windig. Wie sagst du das?','Hace frío y viento.',['Está frío y viento.','Hay frío y viento.'],'Hace frío y viento.','Wetter beschreibst du mit hace: hace frío, hace viento, hace sol.'],
+['c','Du rätst einem Freund, einen Regenschirm mitzunehmen.','Lleva un paraguas.',['Llevo un paraguas.','Necesito un abrigo.'],'=','Lleva ist die Aufforderung mit tú: nimm mit. Llevo heißt „ich nehme mit“.'],
+['c','Im Hotel möchtest du ein Zimmer für zwei Nächte reservieren.','Quiero reservar una habitación para dos noches.',['¿Cuánto dura el viaje?','El desayuno está incluido.'],'=','Reservar = reservieren, para dos noches = für zwei Nächte.'],
+['c','Beim Arzt: Du hast Kopfschmerzen.','Me duele la cabeza.',['Me duelo la cabeza.','Tengo la cabeza.'],'=','Doler funktioniert wie gustar: me duele la cabeza = mir tut der Kopf weh.'],
+['c','Am Telefon verstehst du nichts. Du bittest, langsamer zu sprechen.','¿Puede hablar más despacio?',['¿Puede repetirlo?','Llámame esta tarde.'],'=','Más despacio = langsamer. ¿Puede repetirlo? bittet um Wiederholung.'],
+['c','Auf der Post brauchst du eine Briefmarke.','Necesito un sello.',['Quiero enviar este paquete.','Necesito mi documento de identidad.'],'=','Sello = Briefmarke. Paquete ist ein Paket, documento de identidad der Ausweis.'],
+['l','Mañana hace sol, pero hace frío.','Wie ist das Wetter morgen?','sonnig, aber kalt',['regnerisch und kalt','sonnig und warm'],'Hace sol = es ist sonnig, hace frío = es ist kalt.'],
+['l','El tren sale a las nueve y llegamos el viernes.','Wann fährt der Zug ab?','um 9 Uhr',['um 10 Uhr','um 19 Uhr'],'Sale a las nueve = fährt um neun ab.'],
+['l','Tome estas pastillas y beba mucha agua.','Was rät die Ärztin?','Tabletten nehmen und viel Wasser trinken',['nur Wasser trinken','ins Krankenhaus gehen'],'Tome estas pastillas = nehmen Sie diese Tabletten, beba mucha agua = trinken Sie viel Wasser.'],
+['l','La oficina abre a las ocho y media.','Wann öffnet das Büro?','8:30',['8:00','9:30'],'Abre = öffnet, a las ocho y media = um halb neun.'],
+['t','Ergänze: Ich gehe ins Fitnessstudio.','Voy al ___.',['gimnasio'],'Gimnasio = Fitnessstudio. A + el wird zu al.'],
+['t','Ergänze: Ich habe Fieber.','Tengo ___.',['fiebre'],'Fieber haben = tener fiebre.'],
+['t','Ergänze: Unterschreiben Sie hier, bitte.','___ aquí, por favor.',['Firme'],'Firme ist die höfliche Aufforderung (usted) von firmar.']]},
+{n:4,title:'Grammatik & DELE-Prüfung',lessons:[19,20,21,22,23,24],tasks:[
+['c','Du sagst: Wir essen um zwei.','Comemos a las dos.',['Comen a las dos.','Como a las dos.'],'=','Wir = nosotros: Endung -emos bei Verben auf -er. Comen heißt „sie essen“, como „ich esse“.'],
+['c','Du sagst: Ich komme aus Deutschland.','Vengo de Alemania.',['Voy de Alemania.','Vengo a Alemania.'],'=','Venir de = kommen aus. Voy (ir) heißt „ich gehe/fahre“, a zeigt das Ziel.'],
+['c','Welche Verbindung ist richtig?','las calles largas',['las calles largos','los calles largas'],'=','Calle ist feminin: las calles, und das Adjektiv passt sich an: largas.'],
+['c','Welcher Satz ist richtig?','El problema es difícil.',['La problema es difícil.','El problema es difíciles.'],'=','Problema endet auf -a, ist aber maskulin: el problema. Difícil steht hier im Singular.'],
+['c','Du fragst, mit wem jemand ins Kino geht.','¿Con quién vas al cine?',['¿Por qué vas al cine?','¿Cuándo vas al cine?'],'=','Con quién = mit wem. Por qué fragt nach dem Grund, cuándo nach der Zeit.'],
+['c','In der Prüfung steht: „Marque la opción correcta.“ Was tust du?','die richtige Antwort markieren',['den Text zweimal hören','30 bis 40 Wörter schreiben'],'Marque la opción correcta.','Marque = markieren Sie, la opción correcta = die richtige Möglichkeit.'],
+['l','Hago deporte los martes y voy al trabajo en autobús.','Wie kommt die Person zur Arbeit?','mit dem Bus',['mit dem Zug','zu Fuß'],'Voy al trabajo en autobús = ich fahre mit dem Bus zur Arbeit.'],
+['l','Mis amigos viven en Valencia y trabajan en un hotel.','Wo wohnen die Freunde?','in Valencia',['in Madrid','in Halifax'],'Viven en Valencia = sie wohnen in Valencia.'],
+['l','Lea primero la pregunta y escuche dos veces.','Was sollst du zuerst tun?','die Frage lesen',['die Notizen lesen','30 Wörter schreiben'],'Lea primero la pregunta = lesen Sie zuerst die Frage.'],
+['t','Ergänze: Ich kann mit Karte bezahlen.','___ pagar con tarjeta.',['Puedo'],'Poder ändert den Stamm: o → ue. Ich-Form: puedo.'],
+['t','Ergänze: ein neues Buch','un libro ___',['nuevo'],'Libro ist maskulin, das Adjektiv steht nach dem Nomen: un libro nuevo.'],
+['t','Ergänze: Wo wohnst du?','¿___ vives?',['Dónde'],'Fragewörter tragen einen Akzent: ¿Dónde? Ohne Akzent ist donde ein Relativwort („wo“ im Nebensatz).',true],
+['t','Ergänze: Ich fahre nach Madrid.','Voy ___ Madrid.',['a'],'Das Ziel steht mit a: voy a Madrid.']]}
+];

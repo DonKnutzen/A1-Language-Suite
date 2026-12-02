@@ -162,5 +162,5 @@
     const R=window.ES_A1_REVIEW;if(!R)return;
     for(const {field,ok} of results)R.record(state,R.task(lesson.id,'listening','Hörverstehen',{q:field.label,answer:field.answer,o:field.options,turns:data.turns,audio:field.audio||''}),ok);
   }
-  window.ES_A1_PRACTICE={comprehension,onComprehensionGraded,recordAnswer,drawTask,runSequence,topicDone,topicHtml,checkSummaryHtml,checkStarted:(state,id)=>!!state.lessonWork?.[id]?.check?.session,deepeningTopics,checkTasks,deepeningProgress,checkBest,checkPassed,deepeningHtml,wireDeepening,runCheck,PASS,_grade:{plain,noAccent}};
+  window.ES_A1_PRACTICE={comprehension,onComprehensionGraded,recordAnswer,drawTask,runSequence,runReview,topicDone,topicHtml,checkSummaryHtml,checkStarted:(state,id)=>!!state.lessonWork?.[id]?.check?.session,deepeningTopics,checkTasks,deepeningProgress,checkBest,checkPassed,deepeningHtml,wireDeepening,runCheck,PASS,_grade:{plain,noAccent}};
 })();
