@@ -18,9 +18,11 @@
   };
   const clean=s=>String(s??'').replace(/\|/g,'').trim();
   function words(course,id){
-    const field={fr:'frLessons','fr-a2':'frA2Lessons',de:'deLessons'}[course];
+    const field={fr:'frLessons','fr-a2':'frA2Lessons',de:'deLessons',en:'enLessons'}[course];
+    // English courses: v.en is the target word, v.de the meaning in the explanation language
     return (window.A1_VOCABULARY_CONTENT||[]).filter(v=>(v[field]||[]).includes(id)).map(v=>course==='de'
       ?{t:clean(v.de),n:clean(v.fr),pl:v.dePlural?clean(v.dePlural):''}
+      :course==='en'?{t:clean(v.en),n:clean(v.de),pl:''}
       :{t:clean(v.fr),n:clean(v.de),pl:''});
   }
   // A first row starting with an empty cell (or th:1 on the rule) is the header; hl marks body rows.
@@ -29,10 +31,10 @@
     const thead=hasHead?`<thead><tr>${rows[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead>`:'';
     return `<div class="gx-table-wrap"><table class="gx-table rx-table">${thead}<tbody>${body.map((r,i)=>`<tr${marks.has(i)?' class="gx-hl"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
-  function ruleHtml(r){
+  function ruleHtml(r,target){
     return `<article class="rx-rule" data-rx-text="${esc(fold([r.t,r.p,JSON.stringify(r.tab||''),JSON.stringify(r.ex||'')].join(' ')))}">
       <h4>${r.t}</h4>${r.p?`<p>${r.p}</p>`:''}${r.tab?table(r.tab,r.hl,r.th):''}
-      ${(r.ex||[]).map(([a,b])=>`<p class="rx-ex"><span lang="x-target">${a}</span><small>${b}</small></p>`).join('')}
+      ${(r.ex||[]).map(([a,b])=>`<p class="rx-ex"><span lang="${esc(target||'x-target')}">${a}</span><small>${b}</small></p>`).join('')}
     </article>`;
   }
   function render(o){
@@ -41,7 +43,7 @@
     if(!['rules','words','phrases'].includes(tab))tab='rules';
     const head=l=>`<h3 class="rx-lesson-head"><span class="rx-num">${l.id}</span><span>${esc(l.title)}</span></h3>`;
     const sections={
-      rules:done.map(l=>{const rs=(o.rules||{})[l.id]||[];return `<section class="rx-lesson" data-rx-lesson="${l.id}">${head(l)}${rs.length?`<div class="rx-rules">${rs.map(ruleHtml).join('')}</div>`:`<p class="rx-muted">${T.noRules}</p>`}</section>`;}).join(''),
+      rules:done.map(l=>{const rs=(o.rules||{})[l.id]||[];return `<section class="rx-lesson" data-rx-lesson="${l.id}">${head(l)}${rs.length?`<div class="rx-rules">${rs.map(r=>ruleHtml(r,o.target)).join('')}</div>`:`<p class="rx-muted">${T.noRules}</p>`}</section>`;}).join(''),
       words:done.map(l=>{const ws=words(o.course,l.id);if(!ws.length)return '';return `<section class="rx-lesson" data-rx-lesson="${l.id}">${head(l)}<ul class="rx-list">${ws.map(w=>`<li data-rx-text="${esc(fold(w.t+' '+w.n+' '+w.pl))}"><button type="button" class="rx-row" data-rx-speak="${esc(w.t)}" aria-label="${T.listen}: ${esc(w.t)}"><span class="rx-t">${esc(w.t)}${w.pl?` <small>· ${esc(w.pl)}</small>`:''}</span><span class="rx-n">${esc(w.n)}</span></button></li>`).join('')}</ul></section>`;}).join(''),
       phrases:done.map(l=>{const ps=l.phrases||[];if(!ps.length)return '';return `<section class="rx-lesson" data-rx-lesson="${l.id}">${head(l)}<ul class="rx-list rx-list-phrases">${ps.map(([a,b])=>`<li data-rx-text="${esc(fold(a+' '+b))}"><button type="button" class="rx-row" data-rx-speak="${esc(a)}" aria-label="${T.listen}: ${esc(a)}"><span class="rx-t">${esc(a)}</span><span class="rx-n">${esc(b)}</span></button></li>`).join('')}</ul></section>`;}).join('')
     };
@@ -50,7 +52,7 @@
       <header class="rx-header"><h2>${T.title}</h2><p>${T.sub(done.length)}</p></header>
       ${done.length?`<div class="rx-toolbar">
         <div class="rx-tabs" role="tablist">${['rules','words','phrases'].map(k=>`<button type="button" role="tab" class="rx-tab" data-rx-tab="${k}" aria-selected="${k===tab}">${T[k]}</button>`).join('')}</div>
-        <input class="rx-search" type="search" placeholder="${esc(T.search)}" aria-label="${esc(T.search)}" autocomplete="off">
+        <input class="rx-search" type="search" placeholder="${esc(o.search||T.search)}" aria-label="${esc(o.search||T.search)}" autocomplete="off">
         <nav class="rx-jump">${done.map(l=>`<button type="button" data-rx-jump="${l.id}" title="${T.lesson} ${l.id}">${l.id}</button>`).join('')}</nav>
       </div>
       ${Object.entries(sections).map(([k,html])=>`<div class="rx-pane" data-rx-pane="${k}"${k===tab?'':' hidden'}>${html}<p class="rx-muted rx-none" hidden>${T.none}</p></div>`).join('')}`
