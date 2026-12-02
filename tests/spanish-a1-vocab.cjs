@@ -27,7 +27,15 @@ function taughtUpTo(id,w=course()){
 // A regular plural (-s/-es) or the other gender/number ending (-o/-a/-os/-as) of a taught word counts as taught.
 function knows(set,t){
   if(set.has(t))return true;
-  const variants=[t.replace(/es$/,''),t.replace(/s$/,''),t.replace(/a$/,'o'),t.replace(/o$/,'a'),t.replace(/as$/,'os'),t.replace(/os$/,'as'),t.replace(/as$/,'o'),t.replace(/os$/,'a')];
+  const variants=[t.replace(/es$/,''),t.replace(/s$/,''),t.replace(/a$/,'o'),t.replace(/o$/,'a'),t.replace(/as$/,'os'),t.replace(/os$/,'as'),t.replace(/as$/,'o'),t.replace(/os$/,'a'),t+'s',t+'es',t.replace(/a$/,'os'),t.replace(/ora$/,'or')];
   return variants.some(v=>v!==t&&v.length>1&&set.has(v));
 }
-module.exports={course,tokens,taughtUpTo,lessonText,knows};
+// Dictionary form of a verb: taught when a conjugated form occurred (regular stem, or the listed irregular form).
+const IRREGULAR={ser:'soy',estar:'estoy',tener:'tengo',salir:'salgo',decir:'digo',saber:'sé',volver:'vuelvo',acostarse:'acuesto',empezar:'empiezo',preferir:'prefiero',querer:'quiero',costar:'cuesta',entender:'entiendo',ir:'voy',poder:'puedo',venir:'vengo',hacer:'hago',llover:'llueve',jugar:'juego',doler:'duele',marcar:'marque',presentarse:'preséntese'};
+function knowsEntry(set,t){
+  if(knows(set,t)||['el','la','los','las','un','una'].includes(t))return true;
+  if(IRREGULAR[t])return set.has(IRREGULAR[t]);
+  const m=t.match(/^(.{3,}?)(ar|er|ir)(se)?$/);
+  return !!m&&[...set].some(k=>k.startsWith(m[1])&&k!==t);
+}
+module.exports={course,tokens,taughtUpTo,lessonText,knows,knowsEntry};
