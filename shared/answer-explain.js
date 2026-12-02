@@ -40,15 +40,25 @@
       if(n<100)return two(n);
       if(n<1000)return (Math.floor(n/100)===1?'cent':u[Math.floor(n/100)]+' cent'+(n%100?'':'s'))+(n%100?' '+two(n%100):'');
       return '';
+    },
+    en(n){
+      const u=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+      const t=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+      const two=x=>x<20?u[x]:t[Math.floor(x/10)]+(x%10?'-'+u[x%10]:'');
+      if(n<100)return two(n);
+      if(n<1000)return u[Math.floor(n/100)]+' hundred'+(n%100?' and '+two(n%100):'');
+      return '';
     }
   };
+  // English courses explain in French (en-fr) or German (en-de); numbers and times are always English.
+  const numLang=lang=>String(lang||'').startsWith('en')?'en':lang;
   // Picks the passage sentence that proves the answer: answer words count three times as much as question words.
   function bestSentence(text,answer,question,lang){
     const words=s=>String(s||'').toLowerCase().replace(/[’']/g,"'").split(/[^a-zäöüßàâçéèêëîïôûùüÿœ0-9]+/).filter(w=>w.length>2||/^\d+$/.test(w));
     const expand=list=>list.flatMap(w=>{
       if(!/^\d+$/.test(w))return [w];
-      const n=Number(w),said=NUMBER_WORDS[lang]?.(n)||'';
-      return [w,...words(said),...[...w].map(d=>NUMBER_WORDS[lang]?.(Number(d))||d)];
+      const n=Number(w),said=NUMBER_WORDS[numLang(lang)]?.(n)||'';
+      return [w,...words(said),...[...w].map(d=>NUMBER_WORDS[numLang(lang)]?.(Number(d))||d)];
     });
     const yesNo=/^(richtig|falsch|vrai|faux|true|false|ja|nein|oui|non)$/;
     const a=new Set(expand(words(answer)).filter(w=>!yesNo.test(w))),q=new Set(words(question).filter(w=>w.length>3));
@@ -66,11 +76,38 @@
   /* ---------- listening: spoken numbers, times and the sentence that answers the question ---------- */
   // Small numbers (0–99) as word sequences: "quatre vingt deux" → 82.
   const SMALL={};
-  for(const lang of ['de','fr']){
+  for(const lang of ['de','fr','en']){
     const map=SMALL[lang]={};
     for(let n=0;n<100;n++)map[NUMBER_WORDS[lang](n).toLowerCase().replace(/-/g,' ')]=n;
     if(lang==='fr'){map['une']=1;map['quatre vingts']=80;}
-    else{map['ein']=1;map['eine']=1;map['eins']=1;}
+    else if(lang==='de'){map['ein']=1;map['eine']=1;map['eins']=1;}
+    else map['oh']=0;
+  }
+  // English: "twenty-one", "one hundred and five", "three four seven" (digit by digit) → separate numbers.
+  function englishNumbers(src,toks,out){
+    const glued=(a,b)=>/^[\s-]*$/.test(src.slice(toks[a].end,toks[b].start));
+    for(let k=0;k<toks.length;){
+      const t=toks[k];
+      if(/^\d+$/.test(t.w)){out.push({start:t.start,end:t.end,said:t.w,digits:t.w});k++;continue;}
+      let total=0,part=0,any=false,j=k,last=k;
+      while(j<toks.length&&(j===k||glued(j-1,j))){
+        const w=toks[j].w;
+        if(w==='hundred'&&any){part*=100;j++;last=j;continue;}
+        if(w==='thousand'&&any){total+=(part||1)*1000;part=0;j++;last=j;continue;}
+        if(w==='and'&&any&&j+1<toks.length&&toks[j+1].w in SMALL.en&&glued(j,j+1)&&(part>=100||total)){j++;continue;}
+        if(!(w in SMALL.en))break;
+        const v=SMALL.en[w];
+        // a new unit after a unit or a teen starts a new number (phone numbers: "three four")
+        if(any&&!(part%100>=20&&part%10===0&&v<10&&v>0)&&!(part%100===0&&part>=100))break;
+        part+=v;any=true;j++;last=j;
+        if(v===0)break;
+      }
+      if(!any){k++;continue;}
+      const said=src.slice(t.start,toks[last-1].end);
+      if(!/^one$/i.test(said))out.push({start:t.start,end:toks[last-1].end,said,digits:String(total+part)});
+      k=last;
+    }
+    return out;
   }
   const deWord=w=>{
     if(w in SMALL.de)return SMALL.de[w];
@@ -83,7 +120,9 @@
   };
   // Every number said in a sentence with its position: [{start,end,said,digits}].
   function spokenNumbers(text,lang){
+    lang=numLang(lang);
     const src=String(text||''),toks=[...src.matchAll(/\d+|[a-zäöüßàâçéèêëîïôûùœ]+/gi)].map(m=>({w:m[0].toLowerCase(),start:m.index,end:m.index+m[0].length}));
+    if(lang==='en')return englishNumbers(src,toks,[]);
     const glued=(a,b)=>/^[\s-]*$/.test(src.slice(toks[a].end,toks[b].start));
     const out=[];
     for(let k=0;k<toks.length;){
@@ -119,8 +158,28 @@
   const digitsOf=s=>String(s||'').replace(/\D/g,'');
   // Clock times said in a sentence: [{start,end,said,h,m}] – "neuf heures moins le quart" → 8:45, "halb neun" → 8:30.
   function spokenTimes(text,lang){
+    lang=numLang(lang);
     const src=String(text||''),nums=spokenNumbers(src,lang),out=[];
     const after=n=>src.slice(n.end);
+    if(lang==='en'){
+      // "half past seven", "quarter to nine", "ten past eight", "seven o'clock", "seven thirty", "7.30"
+      for(const m of src.matchAll(/\b(half|quarter|twenty[\s-]five|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|\d+)\s+(?:minutes\s+)?(past|to)\s+([a-z]+|\d+)\b/gi)){
+        const hour=spokenNumbers(m[3],lang)[0];if(!hour)continue;
+        const k=m[1].toLowerCase(),mins=k==='half'?30:k==='quarter'?15:Number(spokenNumbers(m[1],lang)[0]?.digits);
+        if(!Number.isFinite(mins)||mins<1||mins>30)continue;
+        const h=Number(hour.digits),to=m[2].toLowerCase()==='to';
+        out.push({start:m.index,end:m.index+m[0].length,said:m[0],h:to?h-1:h,m:to?60-mins:mins});
+      }
+      for(const n of nums){
+        if(out.some(x=>n.start>=x.start&&n.start<x.end))continue;
+        const oc=after(n).match(/^\s+o['’]clock/i);
+        if(oc){out.push({start:n.start,end:n.end+oc[0].length,said:src.slice(n.start,n.end+oc[0].length),h:Number(n.digits),m:0});continue;}
+        const next=nums.find(x=>x.start>n.end&&/^\s+$/.test(src.slice(n.end,x.start)));
+        const h=Number(n.digits),mm=next?Number(next.digits):-1;
+        if(next&&h>=1&&h<=12&&mm>=10&&mm<60&&!/^\s+(minutes?|euros?|pounds?|dollars?|years?|people|kilometres?|km)/i.test(src.slice(next.end)))out.push({start:n.start,end:next.end,said:src.slice(n.start,next.end),h,m:mm});
+      }
+      return out;
+    }
     if(lang==='fr'){
       for(const n of nums){
         const m=after(n).match(/^\s+heures?(?:\s+(et quart|et demie|moins le quart|moins\s+([a-zé-]+)|([a-zé-]+(?:\s+et\s+[a-z]+)?|\d+)))?/i);
@@ -168,7 +227,29 @@
       time:'<b>L’heure en allemand :</b> Viertel nach acht = 8:15, halb neun = 8:30 (« à moitié vers neuf » – attention !), Viertel vor neun = 8:45. Officiellement : vierzehn Uhr fünfzehn = 14:15.',
       statement:'Compare phrase par phrase avec l’enregistrement : souvent un seul détail change – un nombre, un lieu, une personne, un jour ou l’ordre.',
       tip:'Astuce : lis la question avant d’écouter et guette le mot-clé (nombre, lieu, nom, jour …). Tu peux réécouter l’enregistrement plus haut – cela ne compte plus.',
-      whole:'L’enregistrement'}
+      whole:'L’enregistrement'},
+    'en-fr':{target:'en',heard:'Ce que tu entends',said:'Prononcé',written:'En chiffres',numbers:'Les nombres de l’enregistrement',clock:'L’heure',together:'À la suite',
+      why:a=>`C’est ce passage qui montre pourquoi <b>${esc(a)}</b> est juste.`,
+      last:n=>`On demande seulement les <b>${n} derniers chiffres</b> – la fin du numéro.`,
+      yours:'Ta réponse',youTyped:(c,a)=>`Tu as répondu <b>${esc(c)}</b>, la bonne réponse est <b>${esc(a)}</b>.`,
+      diff:(a,c)=>`Dans l’enregistrement, on entend <b>${a}</b> – pas <b>${c}</b>.`,
+      digitDiff:'Les caractères marqués ne correspondent pas à l’enregistrement.',
+      big:'<b>Nombres anglais :</b> attention à <i>thirteen</i> (13) / <i>thirty</i> (30), <i>fifteen</i> (15) / <i>fifty</i> (50) : dans -teen, l’accent est sur la fin, dans -ty sur le début. Les numéros de téléphone se disent chiffre par chiffre ; 0 se dit souvent « oh ».',
+      time:'<b>L’heure en anglais :</b> <i>quarter past seven</i> = 7:15, <i>half past seven</i> = 7:30 (« la moitié après sept » – l’heure ne change pas !), <i>quarter to eight</i> = 7:45, <i>ten past eight</i> = 8:10. On dit aussi simplement <i>seven thirty</i> = 7:30. a.m. = le matin, p.m. = l’après-midi et le soir.',
+      statement:'Compare phrase par phrase avec l’enregistrement : souvent un seul détail change – un nombre, un lieu, une personne, un jour ou l’ordre.',
+      tip:'Astuce : lis la question avant d’écouter et guette le mot-clé (nombre, lieu, nom, jour …). Tu peux réécouter l’enregistrement plus haut – cela ne compte plus.',
+      whole:'L’enregistrement'},
+    'en-de':{target:'en',heard:'Das hörst du',said:'Gesprochen',written:'In Ziffern',numbers:'Die Zahlen im Hörtext',clock:'Die Uhrzeit',together:'Hintereinander geschrieben',
+      why:a=>`An dieser Stelle hörst du, warum <b>${esc(a)}</b> richtig ist.`,
+      last:n=>`Gefragt sind nur die <b>letzten ${n} Ziffern</b> – also das Ende der Nummer.`,
+      yours:'Deine Antwort',youTyped:(c,a)=>`Du hast <b>${esc(c)}</b> geantwortet, richtig ist <b>${esc(a)}</b>.`,
+      diff:(a,c)=>`Im Hörtext heißt es <b>${a}</b> – nicht <b>${c}</b>.`,
+      digitDiff:'Die markierten Zeichen stimmen nicht mit dem Hörtext überein.',
+      big:'<b>Englische Zahlen:</b> Achte auf <i>thirteen</i> (13) / <i>thirty</i> (30) und <i>fifteen</i> (15) / <i>fifty</i> (50): Bei -teen liegt die Betonung hinten, bei -ty vorne. Anders als im Deutschen kommt der Zehner zuerst: <i>twenty-one</i> = 21 (nicht „one-and-twenty“). Telefonnummern werden Ziffer für Ziffer gesprochen, 0 oft als „oh“.',
+      time:'<b>Uhrzeit:</b> <i>quarter past seven</i> = 7:15, <i>half past seven</i> = 7:30 – Vorsicht: Das ist <b>nicht</b> „halb sieben“ (6:30)! <i>quarter to eight</i> = 7:45, <i>ten past eight</i> = 8:10. Man sagt auch einfach <i>seven thirty</i> = 7:30. a.m. = vormittags, p.m. = nachmittags/abends.',
+      statement:'Vergleiche Satz für Satz mit dem Hörtext: Meist unterscheidet sich nur ein Detail – Zahl, Ort, Person, Tag oder Reihenfolge.',
+      tip:'Tipp: Lies vor dem Hören die Frage und achte auf das Schlüsselwort (Zahl, Ort, Name, Tag …). Oben kannst du dir die Aufnahme jetzt noch einmal anhören – das zählt nicht mehr.',
+      whole:'Der Hörtext'}
   };
   const wordsOf=s=>String(s||'').toLowerCase().replace(/[’']/g,' ').split(/[^a-zäöüßàâçéèêëîïôûùüÿœ0-9]+/).filter(w=>w.length>2||/^\d+$/.test(w));
   const STOP=new Set('les des une est sont pas que qui pour avec dans sur elle ils elles nous vous der die das und ist sind nicht mit ein eine den dem auf für von zum zur'.split(' '));
@@ -236,7 +317,7 @@
       const keep=new Set(hl);
       const rows=nums.map(n=>[`<span lang="${L.target}">${esc(n.said)}</span>`,`<b>${esc(n.digits)}</b>`]);
       const count=/derniers|letzten|last/i.test(ctx.question||'')?want.length:0;
-      cards.push(card('🔢 '+L.numbers,`${table([L.said,L.written],rows,nums.map((n,i)=>keep.has(n)?i:-1).filter(i=>i>=0))}${nums.length>1?`<p>${L.together}: <b>${esc(nums.map(n=>n.digits).join(' '))}</b></p>`:''}${count?`<p>${L.last(count)} → <b>${esc(want)}</b></p>`:''}${lang==='fr'&&wordy.some(n=>/soixante|quatre.vingt/i.test(n.said))||lang==='de'&&wordy.some(n=>/und/i.test(n.said))?`<p><small>${L.big}</small></p>`:''}`));
+      cards.push(card('🔢 '+L.numbers,`${table([L.said,L.written],rows,nums.map((n,i)=>keep.has(n)?i:-1).filter(i=>i>=0))}${nums.length>1?`<p>${L.together}: <b>${esc(nums.map(n=>n.digits).join(' '))}</b></p>`:''}${count?`<p>${L.last(count)} → <b>${esc(want)}</b></p>`:''}${lang==='fr'&&wordy.some(n=>/soixante|quatre.vingt/i.test(n.said))||lang==='de'&&wordy.some(n=>/und/i.test(n.said))||numLang(lang)==='en'&&wordy.some(n=>/teen|ty\b|ty-/i.test(n.said))?`<p><small>${L.big}</small></p>`:''}`));
     }
     if(time&&said)cards.push(card('🕘 '+L.clock,`<p><span lang="${L.target}"><b>${esc(said.said)}</b></span> = <b>${clock(said.h,said.m)}</b>${said.h<12&&Number(time[1])>12?' / '+clock(said.h+12,said.m):''}</p><p><small>${L.time}</small></p>`));
     else if(time&&sentence)cards.push(card('🕘 '+L.clock,`<p><small>${L.time}</small></p>`));
@@ -273,13 +354,20 @@
     const course=String(window.A1_APP_META?.course||'');
     if(course.startsWith('francais'))return 'fr';
     if(course.startsWith('deutsch'))return 'de';
+    // English: anglais-* explains in French, englisch-* in German
+    if(course.startsWith('anglais'))return 'en-fr';
+    if(course.startsWith('englisch'))return 'en-de';
     return '';
   }
   const UI={
     fr:{button:'Warum?',label:'Erklärung zur Antwort anzeigen',none:'Zu dieser Antwort gibt es keine besondere Grammatikregel – präge dir die Lösung als festen Ausdruck ein.',
       yours:'Deine Antwort',typed:(c,a)=>`Du hast <b>${esc(c)}</b> eingesetzt – richtig ist <b>${esc(a)}</b>.`,hint:'Hinweis in der Aufgabe'},
     de:{button:'Pourquoi ?',label:'Afficher l’explication de la réponse',none:'Pas de règle de grammaire particulière ici : retiens la solution comme expression toute faite.',
-      yours:'Ta réponse',typed:(c,a)=>`Tu as mis <b>${esc(c)}</b> – la bonne réponse est <b>${esc(a)}</b>.`,hint:'Indice de l’exercice'}
+      yours:'Ta réponse',typed:(c,a)=>`Tu as mis <b>${esc(c)}</b> – la bonne réponse est <b>${esc(a)}</b>.`,hint:'Indice de l’exercice'},
+    'en-fr':{button:'Pourquoi ?',label:'Afficher l’explication de la réponse',none:'Pas de règle de grammaire particulière ici : retiens la solution comme expression toute faite.',
+      yours:'Ta réponse',typed:(c,a)=>`Tu as mis <b>${esc(c)}</b> – la bonne réponse est <b>${esc(a)}</b>.`,hint:'Indice de l’exercice'},
+    'en-de':{button:'Warum?',label:'Erklärung zur Antwort anzeigen',none:'Zu dieser Antwort gibt es keine besondere Grammatikregel – präge dir die Lösung als festen Ausdruck ein.',
+      yours:'Deine Antwort',typed:(c,a)=>`Du hast <b>${esc(c)}</b> eingesetzt – richtig ist <b>${esc(a)}</b>.`,hint:'Hinweis in der Aufgabe'}
   };
 
   function explain(ctx){
