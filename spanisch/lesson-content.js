@@ -946,7 +946,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Regelmäßige Verben im Präsens",
-      "explanation": "Streiche die Infinitivendung -ar, -er oder -ir und hänge die Personenendung an: habl-o, com-emos, viv-imos. Die Endung zeigt die Person, deshalb kann das Pronomen meist wegfallen. -er- und -ir-Verben unterscheiden sich nur bei nosotros und vosotros: comemos / vivimos, coméis / vivís. Übe die Formen immer in kurzen ganzen Sätzen.",
+      "explanation": "So bildest du das Präsens (die Gegenwart): Streiche die Endung der Grundform (**-ar**, **-er** oder **-ir**) und hänge die Endung der Person an: habl**o** (ich spreche), com**emos** (wir essen), viv**imos** (wir wohnen). Die Endung zeigt die Person, deshalb lässt du yo, tú und nosotros meist weg. Verben auf -er und -ir unterscheiden sich nur bei wir und ihr: com**emos**, aber viv**imos**. Das kennst du schon von hablo, trabajo und vivo aus den ersten Lektionen.",
       "examples": [
         [
           "Hablo español, como pan y vivo en Halifax.",
@@ -956,7 +956,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Betonung der Verbformen",
-      "explanation": "Sprich die Formen mit ihren Endungen deutlich aus. Bei hablo liegt der Akzent auf ha, bei hablamos auf bla. Höre die unterschiedlichen Formen im Zusammenhang.",
+      "explanation": "Sprich die Formen mit ihren Endungen deutlich aus. Bei hablo liegt die Betonung auf ha, bei hablamos auf bla. Höre die unterschiedlichen Formen im Zusammenhang.",
       "samples": [
         "hablo",
         "hablamos"
@@ -988,7 +988,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kenne die yo- und tú-Endungen.",
       "Ich unterscheide comemos und vivimos."
     ],
-    "tip": "hablo = ich, hablas = du, habla = er/sie/Sie, hablamos = wir, hablan = sie/Sie (Plural)."
+    "tip": "habl**o** = ich, habl**as** = du, habl**a** = er/sie/Sie, habl**amos** = wir, habl**áis** = ihr, habl**an** = sie/Sie (Plural)."
   },
   {
     "id": 20,

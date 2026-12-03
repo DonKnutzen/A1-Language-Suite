@@ -290,14 +290,14 @@ tasks:[['¿A qué hora ___ la oficina?','abre',['abren','abro'],'Wann öffnet da
 ['___ aquí, por favor.','Firme',['Firmo','Firmar'],'Unterschreiben Sie bitte hier.','Firme = unterschreiben Sie.']]}
 ],
 19:[
-{title:'Verben auf -ar',rule:'Infinitivendung -ar weg, Personenendung dazu: hablo, hablas, habla, hablamos, habláis, hablan. So gehen auch trabajar, estudiar, cenar und escuchar.',
+{title:'Verben auf -ar',rule:'Streiche -ar und hänge die Endung der Person an:\nPerson | hablar (sprechen)\nyo (ich) | habl**o**\ntú (du) | habl**as**\nél, ella, usted | habl**a**\nnosotros (wir) | habl**amos**\nvosotros (ihr) | habl**áis**\nellos, ellas, ustedes | habl**an**\nSo gehen auch trabajar (arbeiten), estudiar (lernen), cenar (zu Abend essen) und escuchar (hören).',
 pairs:[['Hablo, hablas, habla.','Ich spreche, du sprichst, er/sie spricht.'],['Trabajamos en casa.','Wir arbeiten zu Hause.'],['¿Estudiáis español?','Lernt ihr Spanisch?']],
 tasks:[['Tú ___ muy bien español.','hablas',['hablo','habla'],'Du sprichst sehr gut Spanisch.','Tú: -as.'],
 ['Ellos ___ en un hotel.','trabajan',['trabajamos','trabaja'],'Sie arbeiten in einem Hotel.','Ellos: -an.'],
 ['Nosotros ___ en casa.','cenamos',['cenemos','cenan'],'Wir essen zu Hause zu Abend.','Nosotros bei -ar: -amos.'],
 ['¿Vosotros ___ inglés?','estudiáis',['estudian','estudiamos'],'Lernt ihr Englisch?','Vosotros bei -ar: -áis.'],
 ['Mi madre ___ la radio.','escucha',['escuchas','escuchan'],'Meine Mutter hört Radio.','Él/ella: -a.']]},
-{title:'Verben auf -er und -ir',rule:'Comer: como, comes, come, comemos, coméis, comen. Vivir: vivo, vives, vive, vivimos, vivís, viven. Nur bei nosotros und vosotros unterscheiden sich -er und -ir.',
+{title:'Verben auf -er und -ir',rule:'Verben auf -er und -ir haben fast dieselben Endungen:\nPerson | comer (essen) | vivir (wohnen)\nyo (ich) | com**o** | viv**o**\ntú (du) | com**es** | viv**es**\nél, ella, usted | com**e** | viv**e**\nnosotros (wir) | com**emos** | viv**imos**\nvosotros (ihr) | com**éis** | viv**ís**\nellos, ellas, ustedes | com**en** | viv**en**\nMerke: Nur bei wir und ihr unterscheiden sie sich.',
 pairs:[['Comemos a las dos.','Wir essen um zwei.'],['Vivimos en Sevilla.','Wir wohnen in Sevilla.'],['Ellos beben agua y escriben.','Sie trinken Wasser und schreiben.']],
 tasks:[['Nosotros ___ a las dos.','comemos',['comen','comes'],'Wir essen um zwei.','-er bei nosotros: -emos.'],
 ['Nosotros ___ en Sevilla.','vivimos',['vivemos','viven'],'Wir wohnen in Sevilla.','-ir bei nosotros: -imos, nicht -emos.'],
