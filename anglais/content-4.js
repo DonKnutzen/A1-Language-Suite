@@ -14,10 +14,10 @@ This is the biggest bag.|C’est le plus grand sac.|C’est le plus petit sac.|C
 It is the best day.|C’est le meilleur jour.|C’est un meilleur jour.|C’est le pire jour.
 This is the most expensive hotel.|C’est l’hôtel le plus cher.|Cet hôtel est plus cher.|C’est l’hôtel le moins cher.
 I like summer best.|C’est l’été que je préfère.|C’est l’hiver que je préfère.|Je n’aime pas l’été.`,
-    [topic('La météo avec it, les choses avec there','La météo se dit avec **it is** (le français dit « il fait ») : `It is cold.` `It is sunny.`\n• Météo en ce moment : **is + -ing** – `It is raining.`\n• Ce qui existe : **there is / there are** – `There are clouds.`\n• Saisons sans the : `in summer`, `in winter`',
+    [topic('La météo avec it, les choses avec there','La météo se dit avec **it is** (le français dit « il fait ») : `It is cold.` (il fait froid), `It is sunny.` (il y a du soleil)\n• Météo en ce moment : **is + -ing** – `It is raining.` (il pleut)\n• Ce qui existe : **there is / there are** – `There are clouds.` (il y a des nuages)\n• Saisons sans the : `in summer` (en été), `in winter` (en hiver)',
       `It is cloudy.|C’est nuageux.
 It is raining now.|Il pleut en ce moment.
-There are clouds in the sky.|Il y a des nuages dans le ciel. Sky = ciel.`,
+There are clouds in the sky.|Il y a des nuages dans le ciel (sky = ciel).`,
       `___ is sunny.|It|There|They|Il fait beau.
 It ___ cold.|is|are|does|Il fait froid.
 It is ___.|raining|rain|rains|Il pleut en ce moment.
@@ -34,7 +34,7 @@ It ___ raining now.|is|does|are|Il pleut en ce moment.
 It is warm ___ spring.|in|on|at|Au printemps, il fait doux.
 It is ___ outside.|wet|a wet|wets|Dehors, c’est mouillé.
 What is the weather ___?|like|likes|liking|Quel temps fait-il ?`),
-    topic('Superlatifs : the smallest et the best','Le premier d’un groupe : **the + -est** – `the smallest` = le plus petit.\n• Même orthographe que le comparatif : `big → the biggest`, `happy → the happiest`\n• Adjectifs longs : **the most** – `the most expensive`\n• Irréguliers : **good → the best**, **bad → the worst**\n\nDeux choses : -er + than. Tout un groupe : the -est.',
+    topic('Superlatifs : the smallest et the best','Le premier d’un groupe : **the + -est** – `the smallest` = le plus petit.\n• Même orthographe que le comparatif : `big → the biggest` (le plus grand), `happy → the happiest` (le plus heureux)\n• Adjectifs longs : **the most** – `the most expensive` (le plus cher)\n• Irréguliers : **good → the best** (le meilleur), **bad → the worst** (le pire)\n\nDeux choses : -er + than. Tout un groupe : the -est.',
       `small → smaller → the smallest|petit → plus petit → le plus petit
 expensive → more expensive → the most expensive|cher → plus cher → le plus cher
 good → better → the best|bon → meilleur → le meilleur`,
