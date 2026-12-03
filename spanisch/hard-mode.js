@@ -80,12 +80,14 @@
   }
   function achievement(state,id){
     const progress=state.lessonWork?.[id]?.hardMode;
-    return [progress?.attempt,...(progress?.history||[])].filter(achievedResult).sort((a,b)=>b.result.correct/b.result.total-a.result.correct/a.result.total)[0]||null;
+    return [progress?.attempt,...(progress?.history||[]),progress?.games?.attempt,...(progress?.games?.history||[])].filter(achievedResult).sort((a,b)=>b.result.correct/b.result.total-a.result.correct/a.result.total)[0]||null;
   }
   // School grade of a completed, passed attempt from raw counts: A+ (gold) from 90 %, A 80, B 70, C 60, D 50.
   function grade(attempt){
     if(!achievedResult(attempt))return null;
     const r=attempt.result,p=r.correct*100;
+    // Game Finale (shared/game-hard-mode.js) as in the French course: gold from 90 % without hints.
+    if(attempt.kind==='hard-games')return p>=r.total*90&&attempt.hintsUsed===0?'A+':p>=r.total*80?'A':p>=r.total*70?'B':p>=r.total*60?'C':'D';
     return p>=r.total*95?'A+':p>=r.total*80?'A':p>=r.total*70?'B':p>=r.total*60?'C':'D';
   }
   const goldResult=attempt=>grade(attempt)==='A+';
@@ -97,7 +99,10 @@
   }
   let redraw=null,redrawEntry=null,checkDetached=null;
   window.addEventListener('a1suite:languagechange',()=>{redraw?.();redrawEntry?.();document.querySelectorAll('[data-hard-achievement-badge]').forEach(el=>{el.outerHTML=badgeMarkup(el.dataset.grade);});});
+  // All 24 lessons: the Finale as mini-games (shared/game-hard-mode.js); the exam-style test stays reachable from there.
+  const games=id=>!!window.A1_GAME_HARD?.supports('es',id);
   function entryHtml(lesson,state){
+    if(games(lesson.id))return window.A1_GAME_HARD.entryHtml({course:'es',lesson,state,unlocked:unlocked(state,lesson.id)});
     const open=unlocked(state,lesson.id),p=state.lessonWork?.[lesson.id]?.hardMode,data=window.ES_A1_HARD_CONTENT[lesson.id];
     const done=!!p?.passedAt&&(p.passedVersion===data.version||data.compatibleVersions?.includes(p.passedVersion));
     const lock=`<svg class="hard-lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0${open?'':'v3'}"/><path d="M12 14v3"/></svg>`;
@@ -112,9 +117,13 @@
     function update(){host.innerHTML=entryHtml(lesson,state);host.querySelector('[data-hard-start]').onclick=onStart;}
     redrawEntry=()=>{if(host.isConnected)update();};update();
   }
-  function render({lesson,view,state,save,onBack}){
+  function render({lesson,view,state,save,onBack,legacy=false,arcade=false}){
     const latestData=window.ES_A1_HARD_CONTENT[lesson.id];
     if(!latestData)return onBack();
+    if(!legacy&&games(lesson.id)&&unlocked(state,lesson.id)){
+      redraw=null;checkDetached=null;
+      return window.A1_GAME_HARD.render({course:'es',lesson,view,state,save,onBack,arcade,onLegacy:()=>render({lesson,view,state,save,onBack,legacy:true})});
+    }
     if(!unlocked(state,lesson.id)){
       view.innerHTML=`<section class="card" data-i18n-ignore><h2>🔒 ${t('Finale & Arcade','Finale & Arcade')}</h2><p>${t(byLang('Bestehe zuerst den Lektionscheck mit mindestens 80 %.','Réussis d’abord le test de leçon avec au moins 80 %.'),'Pass the lesson check with at least 80% first.')}</p><button class="secondary-btn" id="hardLockedBack">${t(byLang('Zur Lektion','Retour à la leçon'),'Back to lesson')}</button></section>`;
       view.querySelector('button').onclick=onBack;return;

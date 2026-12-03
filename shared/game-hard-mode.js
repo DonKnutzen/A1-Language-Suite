@@ -9,18 +9,28 @@ const norm=s=>String(s??'').normalize('NFC').trim().toLowerCase();
 const calm=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const COURSES={
  fr:{content:()=>window.FR_A1_HARD_CONTENT,mode:()=>window.FR_A1_HARD_MODE,audio:()=>window.FR_A1_HARD_AUDIO,target:'fr',meaning:'de',lessons:'frLessons',voice:'fr-FR',ui:'de',first:window.A1_APP_META?.course==='francais-a2'?1:2,accents:['é','è','ê','à','ç','’','î','ô','û']},
- de:{content:()=>window.DE_A1_HARD_CONTENT,mode:()=>window.DE_A1_HARD_MODE,audio:()=>window.DE_A1_HARD_AUDIO,target:'de',meaning:'fr',lessons:'deLessons',voice:'de-DE',ui:'fr',first:1,accents:['ä','ö','ü','ß','Ä','Ö','Ü']}
+ de:{content:()=>window.DE_A1_HARD_CONTENT,mode:()=>window.DE_A1_HARD_MODE,audio:()=>window.DE_A1_HARD_AUDIO,target:'de',meaning:'fr',lessons:'deLessons',voice:'de-DE',ui:'fr',first:1,accents:['ä','ö','ü','ß','Ä','Ö','Ü']},
+ // Spanish A1: all 24 lessons. Numeric answer choices of the radio quiz become keypad answers; the arcade is the Spanish one.
+ es:{content:()=>window.ES_A1_HARD_CONTENT,mode:()=>window.ES_A1_HARD_MODE,audio:()=>window.ES_A1_HARD_AUDIO,arcade:()=>window.ES_A1_ARCADE_ENGINE,openArcade:opts=>window.ES_A1_ARCADE?.menu?.(opts),target:'es',meaning:'de',lessons:'esLessons',voice:'es-ES',ui:'de',germanOnly:true,first:1,numericChoices:true,accents:['á','é','í','ó','ú','ñ','ü','¿','¡']}
 };
+const arcadeOf=cfg=>(cfg.arcade?cfg.arcade():window.FR_A1_ARCADE);
 let course='fr';
 const C=()=>COURSES[course];
-const en=()=>window.A1Profile?.getUiLang?.()==='en';
+// The Spanish course has a German interface only.
+const en=()=>!C().germanOnly&&window.A1Profile?.getUiLang?.()==='en';
 // Interface text: German for the French course, French for the German course, English when chosen.
 const T=(de,english,fr)=>en()?english:C().ui==='fr'?fr:de;
 const LEARN=new Set(['memory','numbers','spell','clock']);
 // Magic gaps: two sheets with two gaps each. Radio quiz: at most three questions per recording.
 const MAX_MAGIC_GAPS=4,MAX_RADIO_QUESTIONS=3,MAX_PLAYS=3;
 // Radio quiz without typing: numbers and times use an on-screen keypad (no phone keyboard), everything else answer cards.
-const keypadKind=q=>q.type!=='listen-text'?null:q.policy?.format==='time'?'time':['number','phone'].includes(q.policy?.format)||q.answers.every(x=>/^\d+$/.test(String(x).trim()))?'digits':null;
+const keypadKind=q=>q.type!=='listen-text'?null:q.policy?.format==='time'?'time':q.answers.some(x=>/^\d+,\d+$/.test(String(x).trim()))?'decimal':['number','phone'].includes(q.policy?.format)||q.answers.every(x=>/^\d+$/.test(String(x).trim()))?'digits':null;
+// Answer choices that are only a number, price or time ("22", "35 €", "um 6:30", "bis 18 Uhr", "Nummer 12") are typed on the keypad instead.
+const NUMERIC_CHOICE=/^(um |bis |Nummer )?(\d{1,2}:\d{2}|\d+(?:,\d{1,2})?)( Uhr| €(?: im Monat)?| Stunden)?$/;
+function radioTask(courseKey,q,b){const base={block:b,q:q.q,title:[q.q],skills:q.skills||[]};
+ if(q.options&&COURSES[courseKey]?.numericChoices&&q.options.every(o=>NUMERIC_CHOICE.test(String(o).trim()))){const m=String(q.answers[0]).trim().match(NUMERIC_CHOICE),value=m[2],prefix=(m[1]||'').trim(),suffix=(m[3]||'').trim(),time=value.includes(':')||suffix==='Uhr';
+  return {...base,type:'listen-text',answers:[value],policy:{format:time?'time':'number'},unit:{prefix,suffix}};}
+ return q.options?{...base,type:'choice',options:q.options,answers:q.answers}:{...base,type:'listen-text',answers:q.answers,policy:{format:q.format,strictAccents:!!q.strictAccents}};}
 const GAMES={
  memory:{icon:'🃏',name:()=>T('Karten-Memory','Card memory','Memory des cartes'),rule:()=>T('Decke Paare auf: Wort und Bedeutung gehören zusammen.','Flip pairs: word and meaning belong together.','Retourne des paires : le mot et son sens vont ensemble.')},
  numbers:{icon:'🔐',name:()=>T('Zahlen-Tresor','Number safe','Le coffre aux nombres'),rule:()=>T('Hör die Zahl und tipp sie in den Tresor – dann springt er auf.','Listen to the number and key it into the safe – then it opens.','Écoute le nombre et tape-le sur le coffre – il s’ouvre.')},
@@ -31,8 +41,8 @@ const GAMES={
  text:{icon:'🪄',name:()=>T('Zauber-Lücken','Magic gaps','Les trous magiques'),rule:()=>T('Fülle die leuchtenden Lücken und repariere die Sätze.','Fill the glowing gaps and repair the sentences.','Remplis les trous lumineux et répare les phrases.')},
  listening:{icon:'🎧',name:()=>T('Radio-Quiz','Radio quiz','Le quiz radio'),rule:()=>T('Tipp: Lies dir zuerst die Fragen durch! Dann hör dir das Gespräch an – aber Vorsicht: Du kannst es dir insgesamt nur 3× anhören.','Tip: Read the questions first! Then listen to the recording – but careful: you can only play it 3 times in total.','Astuce : lis d’abord les questions ! Ensuite, écoute l’enregistrement – mais attention : tu ne peux l’écouter que 3 fois au total.')}
 };
-const SPECIAL={fr:{2:'spell',3:'numbers',4:'clock'},de:{2:'spell',3:'numbers',4:'clock'}};
-const cheers={fr:['Bravo !','Super !','Génial !','Parfait !'],de:['Super!','Klasse!','Prima!','Genau!']};
+const SPECIAL={fr:{2:'spell',3:'numbers',4:'clock'},de:{2:'spell',3:'numbers',4:'clock'},es:{2:'spell',3:'numbers',7:'clock'}};
+const cheers={fr:['Bravo !','Super !','Génial !','Parfait !'],de:['Super!','Klasse!','Prima!','Genau!'],es:['¡Muy bien!','¡Genial!','¡Perfecto!','¡Bravo!']};
 
 /* ---------- Words for the special games ---------- */
 const FR_UNITS=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
@@ -44,12 +54,19 @@ function numberFr(n){if(n<=16)return FR_UNITS[n];if(n<20)return 'dix-'+FR_UNITS[
 const DE_UNITS=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'];
 const DE_TENS={20:'zwanzig',30:'dreißig',40:'vierzig',50:'fünfzig',60:'sechzig',70:'siebzig',80:'achtzig',90:'neunzig'};
 function numberDe(n){if(n<20)return DE_UNITS[n];if(n===100)return 'hundert';const t=Math.floor(n/10)*10,u=n%10;return u===0?DE_TENS[t]:(u===1?'ein':DE_UNITS[u])+'und'+DE_TENS[t];}
-const NUMBERS={fr:[16,17,21,30,41,57,66,70,71,75,80,81,90,96,99,100],de:[13,16,17,21,30,32,45,57,60,66,71,77,89,93,99,100]};
-const SPELL={fr:['LÉA','MARTIN','HUGO','CHLOÉ','DUPONT','NANTES','ZOÉ','FRANÇOIS','BERNARD','LYON'],de:['MEIER','ANNA','MÜLLER','JÜRGEN','SCHULZ','KÖLN','LENA','BÄCKER','ZIEGLER','WAGNER']};
-const DECOYS={fr:'ABCDEFGHILMNOPRSTUVÉÈ',de:'ABCDEFGHIKLMNOPRSTUWZÄÖÜ'};
+const ES_UNITS=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const ES_TENS={30:'treinta',40:'cuarenta',50:'cincuenta',60:'sesenta',70:'setenta',80:'ochenta',90:'noventa'};
+function numberEs(n){if(n<30)return ES_UNITS[n];if(n===100)return 'cien';const t=Math.floor(n/10)*10,u=n%10;return ES_TENS[t]+(u?' y '+ES_UNITS[u]:'');}
+const numberWord=(courseKey,n)=>courseKey==='fr'?numberFr(n):courseKey==='es'?numberEs(n):numberDe(n);
+const NUMBERS={fr:[16,17,21,30,41,57,66,70,71,75,80,81,90,96,99,100],de:[13,16,17,21,30,32,45,57,60,66,71,77,89,93,99,100],es:[12,15,16,17,22,26,30,38,40,45,57,60,66,70,77,89,99,100]};
+const SPELL={fr:['LÉA','MARTIN','HUGO','CHLOÉ','DUPONT','NANTES','ZOÉ','FRANÇOIS','BERNARD','LYON'],de:['MEIER','ANNA','MÜLLER','JÜRGEN','SCHULZ','KÖLN','LENA','BÄCKER','ZIEGLER','WAGNER'],es:['MARTA','PABLO','RUIZ','SEVILLA','JAVIER','PEÑA','VEGA','TOLEDO','HUGO','BELÉN']};
+const DECOYS={fr:'ABCDEFGHILMNOPRSTUVÉÈ',de:'ABCDEFGHIKLMNOPRSTUWZÄÖÜ',es:'ABCDEFGHIJLMNOPRSTUVZÑ'};
 const FR_HOURS=['','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'];
 const DE_HOURS=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
 function timeFr(h,m){const next=h%12+1,hours=x=>x===1?'une heure':FR_HOURS[x]+' heures';return 'Il est '+(m===0?hours(h):m===15?hours(h)+' et quart':m===30?hours(h)+' et demie':hours(next)+' moins le quart')+'.';}
+const ES_HOURS=['','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'];
+function timeEs(h,m){const hour=x=>(x===1?'Es la una':'Son las '+ES_HOURS[x]);return (m===0?hour(h):m===15?hour(h)+' y cuarto':m===30?hour(h)+' y media':hour(h%12+1)+' menos cuarto')+'.';}
+const timeWord=courseKey=>courseKey==='fr'?timeFr:courseKey==='es'?timeEs:timeDe;
 function timeDe(h,m){const next=h%12+1;return 'Es ist '+(m===0?(h===1?'ein':DE_HOURS[h])+' Uhr':m===15?'Viertel nach '+DE_HOURS[h]:m===30?'halb '+DE_HOURS[next]:'Viertel vor '+DE_HOURS[next])+'.';}
 
 /* ---------- Building the games from the lesson's Hard Mode content ---------- */
@@ -63,7 +80,7 @@ function distance(a,b){a=norm(a);b=norm(b);const d=Array.from({length:b.length+1
    A group is [kind, 'clue|form', …]; every attempt takes six pairs of one group. Clues are digits, symbols or the course language. */
 const STRING_KINDS={n:['Zahl und Wort verbinden','Connect number and word','Relie le nombre et le mot'],t:['Uhrzeit und Ausdruck verbinden','Connect time and phrase','Relie l’heure et l’expression'],
  s:['Bild und Ausdruck verbinden','Connect picture and phrase','Relie l’image et l’expression'],p:['Paare verbinden','Connect the pairs','Relie les paires'],
- q:['Frage und Antwort verbinden','Connect question and answer','Relie la question et la réponse'],f:['Grundform und Form verbinden','Connect base and form','Relie la base et la forme']};
+ q:['Frage und Antwort verbinden','Connect question and answer','Relie la question et la réponse'],m:['Bedeutung und Ausdruck verbinden','Connect meaning and phrase','Relie le sens et l’expression'],f:['Grundform und Form verbinden','Connect base and form','Relie la base et la forme']};
 const STRINGS={
  fr:{
   2:[['p','G|gé','J|ji','H|ache','W|double vé','Y|i grec','Z|zède'],['p','é|e accent aigu','è|e accent grave','ê|e accent circonflexe','ç|c cédille','ë|e tréma','ll|deux l']],
@@ -157,9 +174,9 @@ function vocabulary(courseKey,id){const cfg=COURSES[courseKey],V=window.A1_VOCAB
  for(const v of V){if(!(v[cfg.lessons]||[]).includes(Number(id)))continue;const t=String(v[cfg.target]||'').trim(),m=String(v[cfg.meaning]||'').trim();if(!t||!m||t.length>26||m.length>30||/[()…]/.test(t+m)||seenT.has(norm(t))||seenM.has(norm(m)))continue;seenT.add(norm(t));seenM.add(norm(m));out.push([t,m]);}
  return out;}
 function special(courseKey,id){const kind=SPECIAL[courseKey]?.[Number(id)];
- if(kind==='numbers'){const rounds=shuffle(NUMBERS[courseKey]).slice(0,6).map(n=>({n,word:courseKey==='fr'?numberFr(n):numberDe(n)}));return {type:'numbers',rounds,title:['Zahlen hören und eintippen','Hear and key in numbers','Écouter et taper les nombres'],skills:['nombres']};}
+ if(kind==='numbers'){const rounds=shuffle(NUMBERS[courseKey]).slice(0,6).map(n=>({n,word:numberWord(courseKey,n)}));return {type:'numbers',rounds,title:['Zahlen hören und eintippen','Hear and key in numbers','Écouter et taper les nombres'],skills:['nombres']};}
  if(kind==='spell'){const rounds=shuffle(SPELL[courseKey]).slice(0,5).map(word=>{const letters=[...word],decoys=shuffle([...DECOYS[courseKey]].filter(c=>!letters.includes(c))).slice(0,3);return {word,tiles:shuffle([...letters,...decoys])};});return {type:'spell',rounds,title:['Namen buchstabieren','Spell names','Épeler des noms'],skills:['alphabet']};}
- if(kind==='clock'){const used=new Set(),rounds=[];while(rounds.length<6){const h=1+Math.floor(Math.random()*12),m=[0,15,30,45][Math.floor(Math.random()*4)];if(used.has(h+':'+m))continue;used.add(h+':'+m);const say=courseKey==='fr'?timeFr:timeDe;rounds.push({h,m,answer:say(h,m),options:shuffle([0,15,30,45].map(x=>say(h,x)))});}return {type:'clock',rounds,title:['Wie spät ist es?','What time is it?','Quelle heure est-il ?'],skills:['heure']};}
+ if(kind==='clock'){const used=new Set(),rounds=[];while(rounds.length<6){const h=1+Math.floor(Math.random()*12),m=[0,15,30,45][Math.floor(Math.random()*4)];if(used.has(h+':'+m))continue;used.add(h+':'+m);const say=timeWord(courseKey);rounds.push({h,m,answer:say(h,m),options:shuffle([0,15,30,45].map(x=>say(h,x)))});}return {type:'clock',rounds,title:['Wie spät ist es?','What time is it?','Quelle heure est-il ?'],skills:['heure']};}
  const pairs=shuffle(vocabulary(courseKey,id)).slice(0,6);return pairs.length>=4?{type:'memory',pairs,title:['Vokabel-Memory','Vocabulary memory','Memory du vocabulaire'],skills:['vocabulaire']}:null;}
 function build(courseKey,id){course=courseKey;const data=COURSES[courseKey].content()[id],tasks=[],pages=[];
  const warm=special(courseKey,id);if(warm){pages.push({key:warm.type,ids:[tasks.length]});tasks.push(warm);}
@@ -178,7 +195,7 @@ function build(courseKey,id){course=courseKey;const data=COURSES[courseKey].cont
  const textIds=[];data.gaps.forEach((g,n)=>{if(!picked.has(n))return;const s=sentences.find(x=>gapIds(x).includes(n));if(!s)return;textIds.push(tasks.length);tasks.push({type:'text',sentence:fill(s,data,n),hint:g.hint||'',answers:g.answers,policy:{strictAccents:!!g.strictAccents},gaps:[n],title:['Lücke füllen','Fill the gap','Complète le trou'],skills:[g.hint].filter(Boolean)});});
  for(let k=0;k<textIds.length;k+=2)pages.push({key:'text',ids:textIds.slice(k,k+2)});
  // Radio quiz: all recordings on one page.
- const listenIds=[];(data.listening||[]).forEach((block,b)=>block.questions.slice(0,MAX_RADIO_QUESTIONS).forEach(q=>{listenIds.push(tasks.length);tasks.push(q.options?{type:'choice',block:b,q:q.q,options:q.options,answers:q.answers,title:[q.q],skills:q.skills||[]}:{type:'listen-text',block:b,q:q.q,answers:q.answers,policy:{format:q.format,strictAccents:!!q.strictAccents},title:[q.q],skills:q.skills||[]});}));
+ const listenIds=[];(data.listening||[]).forEach((block,b)=>block.questions.slice(0,MAX_RADIO_QUESTIONS).forEach(q=>{listenIds.push(tasks.length);tasks.push(radioTask(courseKey,q,b));}));
  if(listenIds.length)pages.push({key:'listening',ids:listenIds,blocks:(data.listening||[]).map((_,b)=>b)});
  return {tasks,pages,version:data.version};}
 
@@ -193,11 +210,11 @@ function entryHtml({course:courseKey,lesson,state,unlocked}){course=courseKey;co
 let redraw=null;
 window.addEventListener('a1suite:languagechange',()=>redraw?.());
 // Course overview shortcut: the arcade opens once a finale round has been completed.
-function arcadeUnlocked(courseKey,state,id){const g=state?.lessonWork?.[id]?.hardMode?.games;return supports(courseKey,id)&&!!window.FR_A1_ARCADE?.lessonGames&&!!g&&(!!g.arcadeUnlocked||done(g.attempt)||(Array.isArray(g.history)&&g.history.some(done)));}
-function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=false}){
+function arcadeUnlocked(courseKey,state,id){const g=state?.lessonWork?.[id]?.hardMode?.games;return supports(courseKey,id)&&!!arcadeOf(COURSES[courseKey])?.lessonGames&&!!g&&(!!g.arcadeUnlocked||done(g.attempt)||(Array.isArray(g.history)&&g.history.some(done)));}
+function render(args){const {course:courseKey,lesson,view,state,save,onBack,onLegacy}=args,arcadeStart=!!args.arcade;
  course=courseKey;const cfg=C(),id=Number(lesson.id),mode=cfg.mode();
  const hard=((state.lessonWork||={})[id]||={}).hardMode||={},p=hard.games||={history:[]};p.history||=[];p.arcade||={best:{},stars:{}};
- let a=p.attempt,root=null,playing=null,run=0,timer=null,error='',notice='',storageError='',arcadeView=arcade?'hub':null,stopGame=null,memoryDismiss=null,resize=null;
+ let a=p.attempt,root=null,playing=null,run=0,timer=null,error='',notice='',storageError='',arcadeView=arcadeStart?'hub':null,stopGame=null,memoryDismiss=null,resize=null;
  // Saved attempts: a string game not yet checked that still pairs pieces of the cloze text gets the lesson's own pairs.
  (a?.content?.tasks||[]).forEach((q,i)=>{if(q.type!=='match'||!q.gaps?.length||a.checked?.[i])return;const fresh=stringGame(courseKey,id);if(!fresh)return;Object.assign(q,fresh);a.answers[i]=fresh.labels.map(()=>'');a.orders[i]=shuffle(fresh.answers);});
  if(a?.content?.tasks&&a.phase==='running'){
@@ -212,7 +229,7 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=
    a.content.pages=a.content.pages.map(pg=>({...pg,ids:pg.ids.filter(i=>i!==k).map(i=>i>k?i-1:i)})).filter(pg=>pg.ids.length);}
   const data=cfg.content()[id],seen={};
   T0.forEach((q,i)=>{if(q.block===undefined)return;const n=seen[q.block]=(seen[q.block]??-1)+1,fresh=data?.listening?.[q.block]?.questions?.[n];
-   if(q.type!=='listen-text'||a.checked?.[i]||!fresh?.options)return;
+   if(q.type!=='listen-text'||a.checked?.[i]||!fresh?.options||radioTask(courseKey,fresh,q.block).type!=='choice')return;
    Object.assign(q,{type:'choice',q:fresh.q,options:fresh.options,answers:fresh.answers,title:[fresh.q]});delete q.policy;a.orders[i]=shuffle(fresh.options);a.answers[i]='';});}
  if(a?.content?.pages){const old=a.content.pages,anchor=old[a.page]?.ids[0],ids=old.filter(pg=>pg.key==='text').flatMap(pg=>pg.ids);let inserted=false;
   a.content.pages=old.flatMap(pg=>{if(pg.key!=='text')return [pg];if(inserted)return [];inserted=true;return Array.from({length:Math.ceil(ids.length/2)},(_,n)=>({key:'text',ids:ids.slice(n*2,n*2+2)}));});
@@ -220,7 +237,7 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=
  const tasks=()=>a.content.tasks,pages=()=>a.content.pages;
  const persist=(complete=false)=>{try{save(complete);storageError='';}catch{storageError=T('Speichern fehlgeschlagen. Lass diese Seite offen.','Saving failed. Keep this page open.','Échec de l’enregistrement. Garde cette page ouverte.');}const el=root?.querySelector('[data-games-save]');if(el)el.textContent=storageError||T('Zwischenstand gespeichert','Progress saved','Progression enregistrée');};
  const matches=(v,answers,policy={})=>mode?.matches?mode.matches(v,answers,policy):answers.some(x=>norm(x)===norm(v));
- const arcadeOpen=()=>!!window.FR_A1_ARCADE?.lessonGames&&(!!p.arcadeUnlocked||done(a)||p.history.some(done));
+ const arcadeOpen=()=>!!arcadeOf(cfg)?.lessonGames&&(!!p.arcadeUnlocked||done(a)||p.history.some(done));
  function cancel(){run++;if(timer)clearTimeout(timer);timer=null;playing=null;window.A1Voice?.cancel?.();}
  function cleanup(){stopGame?.();stopGame=null;if(memoryDismiss)document.removeEventListener('click',memoryDismiss,true);memoryDismiss=null;if(resize)window.removeEventListener('resize',resize);resize=null;}
  function leave(){cleanup();cancel();redraw=null;onBack();}
@@ -228,7 +245,8 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=
  function confetti(target,count=18){if(!target||calm())return;const box=document.createElement('div');box.className='game-confetti';box.setAttribute('aria-hidden','true');const colors=['#ff5d8f','#ffd166','#06d6a0','#4cc9f0','#b388ff','#ff9f1c'];for(let n=0;n<count;n++){const i=document.createElement('i');i.style.cssText=`left:${Math.random()*100}%;background:${colors[n%colors.length]};animation-delay:${Math.random()*.25}s;transform:rotate(${Math.random()*360}deg)`;box.append(i);}target.append(box);setTimeout(()=>box.remove(),1600);}
  function mount(body){cleanup();view.innerHTML=`<div class="hard-mode lesson-challenge hard-pilot game-hard" data-i18n-ignore data-bug-lesson="${id}"><div class="between"><button class="tiny-btn" data-games-back>← ${T('Zur Lektion','Back to lesson','Retour à la leçon')}</button><span class="hard-eyebrow">${T('FINALE & ARCADE','FINALE & ARCADE','FINALE & ARCADE')} · ${id}</span></div><h2 data-games-heading tabindex="-1">${T('Lektions-Challenge','Lesson challenge','Défi de la leçon')}</h2>${a&&!done(a)?`<p data-games-save class="hard-save-status" role="status">${E(storageError)||T('Zwischenstand gespeichert','Progress saved','Progression enregistrée')}</p><div class="game-restart" data-games-restart-box><button type="button" class="tiny-btn" data-games-restart>↺ ${T('Finale neu starten','Restart the finale','Recommencer la finale')}</button></div>`:''}${body}</div>`;
   root=view.firstElementChild;root.querySelector('[data-games-back]').onclick=leave;
-  root.querySelectorAll('[data-games-arcade]').forEach(el=>el.onclick=()=>{cancel();arcadeView='hub';draw();window.scrollTo?.({top:0,behavior:'instant'});});
+  // A course with its own arcade menu (Spanish: Millionen-Turm and action games with their records) opens that menu; "back" returns to the finale.
+  root.querySelectorAll('[data-games-arcade]').forEach(el=>el.onclick=()=>{cancel();if(cfg.openArcade){cleanup();redraw=null;cfg.openArcade({lesson,view,state,save:(c=false)=>save(c),onBack:()=>render({...args,arcade:false})});return;}arcadeView='hub';draw();window.scrollTo?.({top:0,behavior:'instant'});});
   root.querySelector('[data-games-legacy]')?.addEventListener('click',()=>{cleanup();cancel();redraw=null;onLegacy?.();});
   root.querySelector('[data-games-restart]')?.addEventListener('click',()=>{const box=root.querySelector('[data-games-restart-box]');box.innerHTML=`<p>${T('Von vorn beginnen? Dein bisheriger Versuch bleibt gespeichert.','Start again? Your current attempt stays saved.','Recommencer ? Ta tentative actuelle reste enregistrée.')}</p><div class="game-restart-actions"><button type="button" class="hard-start" data-games-confirm-restart>${T('Neu starten','Restart','Recommencer')}</button><button type="button" class="secondary-btn" data-games-cancel-restart>${T('Abbrechen','Cancel','Annuler')}</button></div>`;box.querySelector('[data-games-confirm-restart]').onclick=start;box.querySelector('[data-games-cancel-restart]').onclick=draw;});}
  function start(){cancel();if(a)p.history.push(JSON.parse(JSON.stringify(a)));const content=build(courseKey,id);a=p.attempt={version:1,kind:'hard-games',content,phase:'running',page:0,round:0,retryIds:[],
@@ -261,11 +279,11 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=
   if(q.type==='text'){const [before,...rest]=q.sentence.split('___');return `<div class="game-bubble"><span class="game-speaker" aria-hidden="true">${['🧑‍🎓','👩‍🏫','🧑‍🍳','👩‍🎨','🧑‍✈️'][i%5]}</span><div><label class="pilot-field game-gap-line"><span lang="${cfg.target}">${E(before)}<input type="text" class="game-gap" data-games-input="${i}" value="${E(a.answers[i])}" lang="${cfg.target}" ${locked?'readonly':''} aria-label="${E(q.hint||T('Lücke','Gap','Trou'))}" autocomplete="off" spellcheck="false" autocapitalize="off">${E(rest.join('___'))}</span></label>${q.hint?`<p class="game-gap-hint">💡 ${E(q.hint)}</p>`:''}</div></div>${locked?'':accentKeys(i)}`;}
   if(q.type==='choice')return `<fieldset class="challenge-options game-quiz" ${locked?'disabled':''}><legend class="challenge-sr">${E(q.q)}</legend>${a.orders[i].map((v,n)=>`<label class="hard-option game-quiz-card ${locked&&q.answers.includes(v)?'is-answer':''}" style="--hue:${[330,200,45,150][n%4]}"><input type="radio" name="games-${i}" data-games-choice="${i}" value="${E(v)}" ${a.answers[i]===v?'checked':''}><b class="game-letter" aria-hidden="true">${'ABCD'[n]||n+1}</b><span lang="${cfg.target}">${E(v)}</span></label>`).join('')}</fieldset>`;
   const kind=keypadKind(q);
-  if(kind)return `<div class="game-radio-keys" data-games-keys="${i}"><span class="game-keys-label">${T('Deine Antwort','Your answer','Ta réponse')}</span><output class="games-safe-display game-keys-display" data-games-keys-display="${i}" aria-live="polite" lang="${cfg.target}">${E(a.answers[i])||'&nbsp;'}</output>${locked?'':`<div class="games-keypad">${['1','2','3','4','5','6','7','8','9',kind==='time'?':':'','0','⌫'].map(k=>k?`<button type="button" data-games-radio-key="${i}" data-key="${k}" ${k==='⌫'?`class="is-back" aria-label="${T('Löschen','Delete','Effacer')}"`:''}>${k}</button>`:'<span aria-hidden="true"></span>').join('')}</div>`}</div>`;
+  if(kind){const out=`<output class="games-safe-display game-keys-display" data-games-keys-display="${i}" aria-live="polite" lang="${cfg.target}">${E(a.answers[i])||'&nbsp;'}</output>`;return `<div class="game-radio-keys" data-games-keys="${i}"><span class="game-keys-label">${T('Deine Antwort','Your answer','Ta réponse')}</span>${q.unit?.prefix||q.unit?.suffix?`<div class="game-keys-unit">${q.unit.prefix?`<span>${E(q.unit.prefix)}</span>`:''}${out}${q.unit.suffix?`<span>${E(q.unit.suffix)}</span>`:''}</div>`:out}${locked?'':`<div class="games-keypad">${['1','2','3','4','5','6','7','8','9',kind==='time'?':':kind==='decimal'?',':'','0','⌫'].map(k=>k?`<button type="button" data-games-radio-key="${i}" data-key="${k}" ${k==='⌫'?`class="is-back" aria-label="${T('Löschen','Delete','Effacer')}"`:''}>${k}</button>`:'<span aria-hidden="true"></span>').join('')}</div>`}</div>`;}
   if(q.type==='listen-text')return `<label class="pilot-field game-wand">${T('Deine Antwort','Your answer','Ta réponse')}<input type="${q.policy.format==='number'?'text" inputmode="numeric':'text'}" data-games-input="${i}" value="${E(a.answers[i])}" lang="${cfg.target}" ${locked?'readonly':''} autocomplete="off" spellcheck="false" autocapitalize="off"></label>`;
   return '';}
  const shown=(q,i)=>q.type==='order'?a.answers[i].map(n=>q.tokens[n]).join(' '):Array.isArray(a.answers[i])?a.answers[i].join(' / '):a.answers[i];
- const solution=q=>q.type==='order'?q.answer:q.type==='match'?q.labels.map((l,n)=>l+' → '+q.answers[n]).join(' · '):q.type==='text'?q.sentence.replace('___',q.answers[0]):q.answers[0];
+ const solution=q=>q.unit?[q.unit.prefix,q.answers[0],q.unit.suffix].filter(Boolean).join(' '):q.type==='order'?q.answer:q.type==='match'?q.labels.map((l,n)=>l+' → '+q.answers[n]).join(' · '):q.type==='text'?q.sentence.replace('___',q.answers[0]):q.answers[0];
  function card(i){const q=tasks()[i],learn=LEARN.has(q.type),checked=a.checked[i];return `<section class="card pilot-task game-card game-${learn?q.type:q.type==='choice'||q.type==='listen-text'?'listening':q.type} ${checked?(a.solved[i]?'is-won':'is-retry'):''}" data-games-task="${i}"><h3 ${q.title.length===1?`lang="${cfg.target}"`:''}>${E(q.title.length===3?T(...q.title):q.title[0])}</h3>${body(i)}${checked&&!learn?`<div class="challenge-feedback ${a.solved[i]?'is-correct':'is-practice'}" role="status"${explainData(q,i)}><strong>${a.solved[i]?`<span class="game-cheer" lang="${cfg.target}">${cheers[course][i%4]}</span> ✓`:`<span class="game-cheer" aria-hidden="true">💪</span> ${T('Das üben wir noch einmal.','We will practise this again.','On s’entraîne encore.')}`}</strong>${a.solved[i]?'':`<p>${T('Richtig ist','The right answer is','La bonne réponse est')}: <b lang="${cfg.target}">${E(solution(q))}</b></p>`}${q.type==='text'||q.type==='order'?`<button type="button" class="tiny-btn" data-games-say="${i}">🔊 ${T('Anhören','Listen','Écouter')}</button>`:''}${q.block!==undefined&&!a.solved[i]?replayButton(q.block):''}${q.type==='match'?stringWhy(q,i):''}</div>`:''}</section>`;}
  // String game: one 💡 button for the whole game – every pair with a short translation or explanation, wrong links marked.
  function stringWhy(q,i){const notes=stringNotes(courseKey,id,q);if(!notes)return '';const panel='games-why-'+i,v=a.answers[i]||[];
@@ -334,7 +352,7 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=
   if(q.type==='clock')box.innerHTML=`${head}<div class="games-clock-wrap">${clockSvg(r.h,r.m)}<div class="games-clock-options">${r.options.map((o,k)=>`<button type="button" class="game-quiz-card games-clock-option ${g.wrong.includes(k)?'is-wrong':''}" data-games-time="${k}" style="--hue:${[330,200,45,150][k]}" lang="${cfg.target}" ${g.wrong.includes(k)?'disabled':''}><b class="game-letter" aria-hidden="true">${'ABCD'[k]}</b> ${E(o)}</button>`).join('')}</div></div>${msg}`;
   const advance=()=>{g.round++;g.input='';g.picks=[];g.wrong=[];g.hint=false;g.msg='ok';persist();if(g.round>=total)return finishGame(i);scene();};
   const miss=()=>{g.tries++;g.msg='wrong';persist();scene();};
-  box.querySelector('[data-games-hear]')?.addEventListener('click',()=>{if(q.type==='numbers')speak(r.word);else try{window.A1Voice?.speak?.([...r.word].join('-'),{lang:cfg.voice,rate:.7});}catch{}});
+  box.querySelector('[data-games-hear]')?.addEventListener('click',()=>{if(q.type==='numbers')speak(r.word);else try{const parts=cfg.target==='es'&&window.A1Pronunciation?.spellParts?.(r.word,'es');if(parts&&window.A1Voice?.speakSequence)window.A1Voice.speakSequence(parts,{lang:cfg.voice,rate:.7});else window.A1Voice?.speak?.([...r.word].join('-'),{lang:cfg.voice,rate:.7});}catch{}});
   box.querySelector('[data-games-hint]')?.addEventListener('click',()=>{g.hint=true;a.hints[i]=true;persist();scene();});
   box.querySelectorAll('[data-games-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.gamesKey;g.msg='';if(k==='⌫')g.input=g.input.slice(0,-1);else if(k==='✓'){if(!g.input)return;if(Number(g.input)===r.n)return advance();g.input='';return miss();}else if(g.input.length<3)g.input+=k;persist();box.querySelector('[data-games-display]').textContent=g.input||'· · ·';});
   box.querySelectorAll('[data-games-tile]').forEach(b=>b.onclick=()=>{const k=Number(b.dataset.gamesTile);if(g.picks.includes(k)||g.picks.length>=r.word.length)return;g.picks.push(k);g.msg='';persist();scene();});
@@ -365,14 +383,14 @@ function render({course:courseKey,lesson,view,state,save,onBack,onLegacy,arcade=
   root.querySelector('[data-games-new]')?.addEventListener('click',start);}
 
  /* ----- arcade ----- */
- function arcade(){const A=window.FR_A1_ARCADE,games=A.lessonGames(courseKey,id),ar=p.arcade;ar.best||={};ar.stars||={};
+ function arcade(){const A=arcadeOf(cfg),games=A.lessonGames(courseKey,id),ar=p.arcade;ar.best||={};ar.stars||={};
   if(arcadeView==='hub'){const total=games.reduce((n,g)=>n+(ar.stars[g.id]||0),0);mount(`<section class="arcade-hub" data-arcade-hub><div class="arcade-hub-head"><span class="arcade-hub-icon" aria-hidden="true">🕹️</span><div><p class="hard-eyebrow">${T('SPIELHALLE','ARCADE','SALLE DE JEUX')} · ${T('LEKTION','LESSON','LEÇON')} ${id}</p><h3>${T('Deine Belohnung: Action-Spiele','Your reward: action games','Ta récompense : des jeux d’action')}</h3><p>${T('Mit den Wörtern und Formen dieser Lektion. Bonus-Spiele: deine Wertung im Finale bleibt unverändert.','With this lesson’s words and forms. Bonus games: your finale score is not affected.','Avec les mots et les formes de cette leçon. Jeux bonus : ton score de la finale ne change pas.')}</p><p class="arcade-total">⭐ ${total}/${games.length*3}</p></div></div><div class="arcade-grid">${games.map(g=>`<button type="button" class="arcade-tile game-${g.theme}" data-arcade-game="${g.id}"><span class="arcade-tile-icon" aria-hidden="true">${g.icon}</span><strong>${E(g.title)}</strong><small>${E(g.tagline)}</small><span class="arcade-tile-stars">${[1,2,3].map(k=>k<=(ar.stars[g.id]||0)?'★':'☆').join('')}</span><span class="arcade-tile-best">${ar.best[g.id]?`🏆 ${ar.best[g.id]}`:T('Noch nicht gespielt','Not played yet','Pas encore joué')}</span></button>`).join('')}</div><button type="button" class="secondary-btn" data-arcade-back>← ${T('Zurück','Back','Retour')}</button></section>`);
    root.querySelectorAll('[data-arcade-game]').forEach(el=>el.onclick=()=>{arcadeView=el.dataset.arcadeGame;draw();focusTop();});root.querySelector('[data-arcade-back]').onclick=()=>{arcadeView=null;draw();focusTop();};return;}
   const gid=arcadeView;mount(`<section class="arcade-host" data-arcade-host></section>`);
   stopGame=A.mount(root.querySelector('[data-arcade-host]'),gid,{course:courseKey,lesson:id,best:ar.best[gid]||0,onEnd:({score,stars})=>{if(score>(ar.best[gid]||0))ar.best[gid]=score;ar.stars[gid]=Math.max(ar.stars[gid]||0,stars);persist();},onExit:()=>{stopGame=null;arcadeView='hub';draw();focusTop();}});}
- function draw(){if(arcadeView&&arcadeOpen())return arcade();if(!a)return intro();if(a.phase==='running')return scene();return summary();}
+ function draw(){if(arcadeView&&arcadeOpen()&&!cfg.openArcade)return arcade();if(!a)return intro();if(a.phase==='running')return scene();return summary();}
  redraw=()=>{if(root?.isConnected&&!stopGame)draw();};
  draw();}
-window.A1_GAME_HARD={supports,arcadeUnlocked,build,entryHtml,render,numberFr,numberDe,timeFr,timeDe,sentencesOf,STRINGS};
+window.A1_GAME_HARD={supports,arcadeUnlocked,build,entryHtml,render,numberFr,numberDe,numberEs,timeFr,timeDe,timeEs,sentencesOf,STRINGS};
 })();
 

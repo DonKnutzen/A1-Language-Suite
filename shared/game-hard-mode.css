@@ -48,3 +48,6 @@
 .game-keys-label{font-size:.85rem;opacity:.85}
 .game-keys-display{display:block;min-height:50px;font-size:1.6rem}
 .hard-pilot .game-radio-keys .games-keypad button{min-height:44px;font-size:1.2rem}
+/* Radio quiz keypad with a unit around the answer (Spanish: "um [6:30]", "[35] €") */
+.game-keys-unit{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.game-keys-unit .game-keys-display{flex:1;min-width:0}

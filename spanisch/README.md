@@ -28,3 +28,15 @@ Neu hinzugefuegt: `spanisch/` (Deutsch -> Spanisch, DELE A1).
 - Bestenlisten-Flagge: 🇪🇸
 
 Die bestehende `shared/profile.js` wurde fuer `es` erweitert und die Startseite enthaelt jetzt die dritte Kurskarte.
+
+## Finale als Spielwelt
+
+Schritt 4 jeder Lektion („Finale & Arcade“) nutzt dieselbe Spiel-Engine wie Français A1 (`shared/game-hard-mode.js`):
+
+- Aufwärmspiel: 🔤 Buchstabier-Box (L2), 🔐 Zahlen-Tresor (L3), ⏰ Uhr-Stellen (L7), sonst 🃏 Vokabel-Memory
+- 🧵 Fadenspiel mit sechs Paaren pro Runde – Paare und 💡-Erklärungen in `game-strings.js`
+- 🚂 Wörter-Zug, 🪄 Zauber-Lücken (höchstens 4 Freitext-Lücken auf 2 Blättern)
+- 🎧 Radio-Quiz: höchstens 3 Fragen pro Hörtext, 3× anhören, kein Freitext – Zahlen, Preise und Uhrzeiten werden über ein Nummernpad eingegeben
+- Wer alle Spiele schafft, öffnet die Spielhalle (Millionen-Turm und Action-Spiele). Der bisherige Prüfungs-Test bleibt über „Bisherigen Abschlusstest öffnen“ erreichbar.
+
+Tests: `node --test tests/spanish-game-finale.test.cjs`
