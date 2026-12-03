@@ -119,7 +119,7 @@ Schmerzen nennst du mit **doler** (wehtun). Es funktioniert wie gustar aus Lekti
 - Ich kann einen Anruf beginnen und eine Nachricht hinterlassen.
 - Ich kann eine einfache E-Mail schreiben.
 
-« ¿Puedes llamarme? » ist informell, « ¿Puede llamarme? » höflich. Puede kann auch „er/sie kann“ bedeuten: Im Dialog bittet Ana darum, dass Luis sie zurückruft. Bei einem Infinitiv kann das Pronomen angehängt werden: llamarme. In einer normalen Aussage steht es davor: « Te llamo mañana ».
+Um einen Rückruf bittest du mit **¿Puedes llamarme?** (Kannst du mich anrufen?) oder höflich mit **¿Puede llamarme?** (Können Sie mich anrufen?). Puede kann auch „er/sie kann“ heißen: ¿Puede Luis llamarme? = Kann Luis mich anrufen? Kleine Wörter wie me (mich) und te (dich) hängst du an die Grundform an: llamar**me**. Sonst stehen sie vor dem Verb: **Te llamo** mañana (Ich rufe dich morgen an).
 
 ## 18. Am Schalter: Wunsch und Öffnungszeit
 

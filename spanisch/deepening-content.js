@@ -258,14 +258,14 @@ tasks:[['Necesito algo ___ el dolor de cabeza.','para',['por','de'],'Ich brauche
 ['¿Tiene una ___ para mañana?','cita',['cuenta','carta'],'Haben Sie einen Termin für morgen?','Cita = Termin.']]}
 ],
 17:[
-{title:'Pronomen beim Verb',rule:'Vor dem konjugierten Verb: te llamo mañana. An den Infinitiv angehängt: ¿puedes llamarme? An die Aufforderung angehängt: llámame, escríbeme.',
+{title:'Pronomen beim Verb',rule:'Me (mich, mir) und te (dich, dir) stehen je nach Verbform an anderer Stelle:\nVerbform | Stellung | Beispiel\nnormale Form | **vor** dem Verb | **te** llamo mañana\nGrundform | **angehängt** | ¿puedes llamar**me**?\nAufforderung | **angehängt** | llám**ame**, escríb**eme**\nAchtung: Bei der Aufforderung kommt ein Akzent dazu: llámame.',
 pairs:[['Te llamo esta tarde.','Ich rufe dich heute Nachmittag an.'],['¿Puedes llamarme mañana?','Kannst du mich morgen anrufen?'],['Escríbeme un mensaje.','Schreib mir eine Nachricht.']],
 tasks:[['___ llamo mañana.','Te',['Ti','Tú'],'Ich rufe dich morgen an.','Te = dich; es steht vor dem Verb.'],
 ['¿Puedes ___ esta tarde?','llamarme',['me llamar','llamame'],'Kannst du mich heute Nachmittag anrufen?','Das Pronomen hängt am Infinitiv: llamarme.'],
 ['___ un mensaje, por favor.','Escríbeme',['Me escribe','Escribirme'],'Schreib mir bitte eine Nachricht.','Aufforderung an tú mit angehängtem me: escríbeme.'],
-['¿Me ___ tu número?','das',['dar','doy'],'Gibst du mir deine Nummer?','Me das = du gibst mir.'],
+['¿Me ___ tu número?','das',['dar','doy'],'Gibst du mir deine Nummer?','Me das = du gibst mir (dar = geben, tú das).'],
 ['Le doy ___ mensaje.','el',['la','lo'],'Ich richte ihm die Nachricht aus.','Mensaje ist maskulin: el mensaje.']]},
-{title:'Telefon und E-Mail',rule:'Am Telefon: Hola, soy … (hier ist …), ¿Está …? (ist … da?). Eine E-Mail beginnt mit Hola, … oder Querido/Querida … und endet mit Un saludo oder Un abrazo.',
+{title:'Telefon und E-Mail',rule:'Am Telefon sagst du **Hola, soy** … (Hallo, hier ist …) und fragst **¿Está** …? (Ist … da?).\nEine E-Mail beginnt mit Hola, … oder **Querido** … (Lieber …) bzw. **Querida** … (Liebe …).\nAm Ende steht **Un saludo** (Viele Grüße) oder **Un abrazo** (Liebe Grüße, wörtlich „eine Umarmung“).',
 pairs:[['¿Está Luis?','Ist Luis da?'],['Ahora no está. ¿Quiere dejar un mensaje?','Er ist gerade nicht da. Möchten Sie eine Nachricht hinterlassen?'],['Un saludo, Ana','Viele Grüße, Ana']],
 tasks:[['Hola, ___ Ana.','soy',['estoy','es'],'Hallo, hier ist Ana.','Am Telefon: soy + Name.'],
 ['¿___ Luis?','Está',['Es','Hay'],'Ist Luis da?','Ob jemand da ist, fragst du mit estar.'],

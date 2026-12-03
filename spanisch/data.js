@@ -2600,7 +2600,7 @@ window.ES_A1_DATA = {
           ],
           "a": 0,
           "audio": "He recibido tu correo.",
-          "explanation": "He recibido = ich habe erhalten (recibir). Tu correo = deine E-Mail; schicken = mandar, schreiben = escribir."
+          "explanation": "He recibido = ich habe erhalten. Lerne es als feste Wendung, die Vergangenheit kommt erst später. Tu correo = deine E-Mail; schicken = mandar, schreiben = escribir."
         },
         {
           "q": "Was bedeutet „Mi móvil no funciona.“?",

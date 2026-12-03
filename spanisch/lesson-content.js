@@ -842,7 +842,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Anrufen und Nachricht hinterlassen",
-      "explanation": "« ¿Puedes llamarme? » ist informell, « ¿Puede llamarme? » höflich. Puede kann auch „er/sie kann“ bedeuten: Im Dialog bittet Ana darum, dass Luis sie zurückruft. Bei einem Infinitiv kann das Pronomen angehängt werden: llamarme. In einer normalen Aussage steht es davor: « Te llamo mañana ».",
+      "explanation": "Um einen Rückruf bittest du mit **¿Puedes llamarme?** (Kannst du mich anrufen?) oder höflich mit **¿Puede llamarme?** (Können Sie mich anrufen?). Puede kann auch „er/sie kann“ heißen: ¿Puede Luis llamarme? = Kann Luis mich anrufen? Kleine Wörter wie me (mich) und te (dich) hängst du an die Grundform an: llamar**me**. Sonst stehen sie vor dem Verb: **Te llamo** mañana (Ich rufe dich morgen an).",
       "examples": [
         [
           "¿Puedes llamarme mañana?",
@@ -852,7 +852,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Frageintonation",
-      "explanation": "Bei kurzen Entscheidungsfragen steigt die Stimme häufig am Ende. Fragewörter können einen anderen Verlauf haben. Höre ganze Sätze, ohne jedes Wort einzeln zu betonen.",
+      "explanation": "Bei Ja-Nein-Fragen wie ¿Está Luis? steigt die Stimme am Ende. Fragen mit einem Fragewort wie ¿Dónde está? fallen am Ende eher. Höre ganze Sätze, ohne jedes Wort einzeln zu betonen.",
       "samples": [
         "¿Puedes llamarme?",
         "¿Cuándo puedes venir?"
@@ -861,7 +861,7 @@ window.A1_COURSE_CONTENT=[
     "dialogue": [
       [
         "Hola, soy Ana. ¿Está Luis?",
-        "Hallo, ich bin Ana. Ist Luis da?"
+        "Hallo, hier ist Ana. Ist Luis da?"
       ],
       [
         "No, ahora no está.",
@@ -884,7 +884,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann um einen Rückruf bitten.",
       "Meine Nachricht enthält alle nötigen Angaben."
     ],
-    "tip": "Bleibe in einer Nachricht bei tú oder usted und mische die Anrede nicht."
+    "tip": "Bleibe in einer Nachricht bei **tú** oder **usted**: Llámame (ruf mich an) passt zu tú, llámeme (rufen Sie mich an) zu usted."
   },
   {
     "id": 18,
