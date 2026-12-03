@@ -14,7 +14,7 @@ Yes, I do.|Oui, je le fais.|Non, je ne le fais pas.|Oui, elle le fait.
 No, she doesn't.|Non, elle ne le fait pas.|Oui, elle le fait.|Non, ils ne le font pas.
 We don't study on Saturday.|Nous n’étudions pas le samedi.|Nous n’étudions pas le dimanche.|Ils n’étudient pas le samedi.
 Why do you study English?|Pourquoi est-ce que tu apprends l’anglais ?|Quand est-ce que tu apprends l’anglais ?|Où est-ce que tu apprends l’anglais ?`,
-    [topic('Do et does dans les questions','Les questions au présent simple ont besoin de **do / does** (un peu comme « est-ce que »).\n• **do** avec I / you / we / they – `Do you work here?`\n• **does** avec he / she / it – `Does she work here?`\n• Après do/does : forme de base – `Does she work?`, jamais ~~Does she works?~~\n• Mot interrogatif devant : `Where does she work?`\n\nAvec **be**, pas de do : `Is she here?`\nJours : **on Monday** = lundi / le lundi.',
+    [topic('Do et does dans les questions','Les questions au présent simple ont besoin de **do / does** (un peu comme « est-ce que »).\n• **do** avec I / you / we / they – `Do you work here?` (tu travailles ici ?)\n• **does** avec he / she / it – `Does she work here?` (elle travaille ici ?)\n• Après do/does : forme de base – `Does she work?`, jamais ~~Does she works?~~\n• Mot interrogatif devant : `Where does she work?` (où travaille-t-elle ?)\n\nAvec **be**, pas de do : `Is she here?` (elle est ici ?)\nJours : **on Monday** = lundi / le lundi.',
       `Do you live here?|Tu habites ici ?
 Does she work here?|Elle travaille ici ?
 Where does he live?|Où habite-t-il ?`,
@@ -34,7 +34,7 @@ Does Mia ___ television?|watch|watches|watching|Mia regarde la télévision ?
 When ___ Ben and Emma work?|do|does|are|Quand est-ce que Ben et Emma travaillent ?
 ___ you from Germany?|Are|Do|Does|Tu viens d’Allemagne ?
 Does your sister ___ in Canada?|live|lives|living|Ta sœur habite au Canada ?`),
-    topic('Don’t et doesn’t','Négation au présent simple :\n• **I / you / we / they don\'t** + forme de base – `I don\'t drink coffee.`\n• **he / she / it doesn\'t** + forme de base – `He doesn\'t drink coffee.` (le -s est déjà dans does)\n\nRéponses courtes : `Yes, she does.` / `No, she doesn\'t.`\nAvec **be**, on garde not : `She isn\'t here.`',
+    topic('Don’t et doesn’t','Négation au présent simple :\n• **I / you / we / they don\'t** + forme de base – `I don\'t drink coffee.` (je ne bois pas de café)\n• **he / she / it doesn\'t** + forme de base – `He doesn\'t drink coffee.` (le -s est déjà dans does)\n\nRéponses courtes : `Yes, she does.` (oui) / `No, she doesn\'t.` (non)\nAvec **be**, on garde not : `She isn\'t here.` (elle n’est pas ici)',
       `I don't drink coffee.|Je ne bois pas de café.
 She doesn't drink tea.|Elle ne boit pas de thé.
 Does he work here? Yes, he does.|Il travaille ici ? Oui.`,
@@ -75,7 +75,7 @@ The shirts are white.|Les chemises sont blanches.|Les chemises sont noires.|La c
 This table is small.|Cette table-ci est petite.|Cette table-ci est grande.|Cette table-là est petite.
 That is a red chair.|Voilà une chaise rouge. (là-bas)|Voilà une chaise bleue. (là-bas)|Voici des chaises rouges. (ici)
 What colour is it?|C’est de quelle couleur ?|C’est de quelle taille ?|Ça a quel âge ?`,
-    [topic('This, that, these et those','Le mot dépend de la **distance** et du **nombre** (pas du genre comme ce/cette).\n• Proche, singulier : **this is** – `This is my bag.`\n• Loin, singulier : **that is** – `That is your chair.`\n• Proche, pluriel : **these are** – `These are my keys.`\n• Loin, pluriel : **those are**\n\nC’est comme « -ci » et « -là » en français.',
+    [topic('This, that, these et those','Le mot dépend de la **distance** et du **nombre** (pas du genre comme ce/cette).\n• Proche, singulier : **this is** – `This is my bag.` (voici mon sac)\n• Loin, singulier : **that is** – `That is your chair.` (ça, c’est ta chaise)\n• Proche, pluriel : **these are** – `These are my keys.` (voici mes clés)\n• Loin, pluriel : **those are**\n\nC’est comme « -ci » et « -là » en français.',
       `This is a key.|Voici une clé. (ici)
 These are keys.|Voici des clés. (ici)
 Those are books.|Voilà des livres. (là-bas)`,
@@ -95,7 +95,7 @@ ___ chairs are red.|These|This|That|Ces plusieurs chaises-ci.
 ___ is his phone.|That|Those|These|Ce seul téléphone, là-bas.
 These keys ___ new.|are|is|am|Ces clés sont neuves.
 That bag ___ old.|is|are|am|Ce sac-là est vieux.`),
-    topic('Adjectifs et articles','L’adjectif se place **devant** le nom – toujours : `a blue bag` (un sac bleu).\n• Pas de pluriel sur l’adjectif : `blue bags`\n• Après be, sans article : `The bag is blue.`\n• **the** ne change jamais : `the bag`, `the bags`\n• **a / an** dépend du son qui suit directement : `an old phone`, `a new phone`',
+    topic('Adjectifs et articles','L’adjectif se place **devant** le nom – toujours : `a blue bag` (un sac bleu).\n• Pas de pluriel sur l’adjectif : `blue bags` (des sacs bleus), pas ~~blues bags~~\n• Après be, sans article : `The bag is blue.` (le sac est bleu)\n• **the** ne change jamais : `the bag`, `the bags` (le sac, les sacs)\n• **a / an** dépend du son qui suit directement : `an old phone` (un vieux téléphone), `a new phone` (un nouveau téléphone)',
       `a blue bag / blue bags|un sac bleu / des sacs bleus
 an old phone|un vieux téléphone
 A pen is here. The pen is blue.|Un stylo est ici. Le stylo est bleu.`,
@@ -136,7 +136,7 @@ The bed is in the bedroom.|Le lit est dans la chambre.|Le lit est dans le salon.
 The chair is behind the door.|La chaise est derrière la porte.|La chaise est devant la porte.|La chaise est à côté de la porte.
 The table is in front of the window.|La table est devant la fenêtre.|La table est derrière la fenêtre.|La table est à côté de la fenêtre.
 Our flat is near the school.|Notre appartement est près de l’école.|Notre appartement est en face de l’école.|Notre appartement est près du magasin.`,
-    [topic('There is et there are','**There is / there are** = il y a. La forme change avec le nombre.\n• Singulier : **there is** – `There is a kitchen.`\n• Pluriel : **there are** – `There are two bedrooms.`\n• Question : **Is there …? / Are there …?**\n• Négation : **There isn\'t … / There aren\'t …**\n\nNe confonds pas **there** (il y a / là) et **their** (leur) : même prononciation.',
+    [topic('There is et there are','**There is / there are** = il y a. La forme change avec le nombre.\n• Singulier : **there is** – `There is a kitchen.` (il y a une cuisine)\n• Pluriel : **there are** – `There are two bedrooms.` (il y a deux chambres)\n• Question : **Is there …? / Are there …?**\n• Négation : **There isn\'t … / There aren\'t …**\n\nNe confonds pas **there** (il y a / là) et **their** (leur) : même prononciation.',
       `There is a kitchen.|Il y a une cuisine.
 There are two rooms.|Il y a deux pièces.
 Is there a bathroom?|Est-ce qu’il y a une salle de bains ?`,
@@ -156,7 +156,7 @@ ___ there a window?|Is|Are|Am|Est-ce qu’il y a une fenêtre ?
 ___ there two beds?|Are|Is|Am|Est-ce qu’il y a deux lits ?
 There ___ a phone in the room.|isn't|aren't|don't|Il n’y a pas de téléphone dans la pièce.
 Are there three rooms? No, there ___.|aren't|isn't|don't|Non, il n’y a pas trois pièces.`),
-    topic('Les prépositions de lieu','Prépositions de lieu :\n• **in** = dans, **on** = sur, **under** = sous\n• **next to** = à côté de, **behind** = derrière, **in front of** = devant\n• **opposite** = en face de\n• **between** = entre : `between the kitchen and the bathroom`',
+    topic('Les prépositions de lieu','Prépositions de lieu :\n• **in** = dans, **on** = sur, **under** = sous\n• **next to** = à côté de, **behind** = derrière, **in front of** = devant\n• **opposite** = en face de\n• **between** = entre : `between the kitchen and the bathroom` (entre la cuisine et la salle de bains), ou avec un pluriel : `between the bedrooms` (entre les chambres)',
       `The phone is on the table.|Le téléphone est sur la table.
 The bag is under the bed.|Le sac est sous le lit.
 The kitchen is between the bedrooms.|La cuisine est entre les chambres.`,
@@ -197,7 +197,7 @@ Are you free on Friday?|Tu es libre vendredi ?|Tu es libre jeudi ?|Tu n’es pas
 At half past two, please.|À deux heures et demie, s’il vous plaît.|À une heure et demie, s’il vous plaît.|À deux heures et quart, s’il vous plaît.
 What time is it?|Quelle heure est-il ?|Quel jour sommes-nous ?|Quand est-ce que tu travailles ?
 See you on Tuesday!|À mardi !|À jeudi !|À demain !`,
-    [topic('Bien comprendre l’heure','L’heure en anglais :\n• **seven o\'clock** = 7 h 00\n• **quarter past seven** = 7 h 15 (**past** = « et »)\n• **half past seven** = 7 h 30\n• **quarter to eight** = 7 h 45 (**to** = « moins »)\n\nOn dit aussi `seven thirty`. Au quotidien, pas de 13 h, 14 h : **am** = avant midi, **pm** = après midi.',
+    [topic('Bien comprendre l’heure','L’heure en anglais :\n• **seven o\'clock** = 7 h 00\n• **quarter past seven** = 7 h 15 (**past** = « et »)\n• **half past seven** = 7 h 30\n• **quarter to eight** = 7 h 45 (**to** = « moins »)\n\nOn dit aussi `seven thirty` (sept heures trente). Au quotidien, pas de 13 h, 14 h : **am** = avant midi, **pm** = après midi.',
       `half past eight = eight thirty|8 h 30, huit heures et demie
 quarter to six = five forty-five|5 h 45, six heures moins le quart
 ten past three = three ten|3 h 10, trois heures dix`,
@@ -217,7 +217,7 @@ Quarter past one is ___.|1:15|12:45|1:45|Choisis l’heure numérique.
 Twenty past eight is ___.|8:20|7:40|8:40|Choisis l’heure numérique.
 Ten past four is ___.|4:10|3:50|4:50|Choisis l’heure numérique.
 Three thirty is ___.|3:30|3:13|2:30|Choisis l’heure numérique.`),
-    topic('At, on et in pour le temps','Trois prépositions de temps :\n• **at** + heure : `at ten`, `at 9:30`, aussi `at night`\n• **on** + jour ou date : `on Monday`, `on 12 May` (le français ne met rien : « lundi »)\n• **in** + mois, année, moment de la journée : `in May`, `in 2026`, `in the morning`\n\nÀ l’oral, `on 12 May` se dit « on the twelfth of May ».',
+    topic('At, on et in pour le temps','Trois prépositions de temps :\n• **at** + heure : `at ten` (à dix heures), `at 9:30`, aussi `at night` (la nuit)\n• **on** + jour ou date : `on Monday` (lundi), `on 12 May` (le 12 mai) – le français ne met rien devant le jour\n• **in** + mois, année, moment de la journée : `in May` (en mai), `in 2026`, `in the morning` (le matin)\n\nÀ l’oral, `on 12 May` se dit « on the twelfth of May ».',
       `at nine / on Friday / in June|à neuf heures / vendredi / en juin
 on 12 May|le 12 mai
 in the evening / at night|le soir / la nuit`,
@@ -258,7 +258,7 @@ What do you do in your free time?|Qu’est-ce que tu fais pendant ton temps libr
 I listen to music.|J’écoute de la musique.|Je fais de la musique.|Je lis sur la musique.
 We visit our friends on Sunday.|Nous rendons visite à nos amis le dimanche.|Nous rendons visite à nos amis le samedi.|Nos amis nous rendent visite le dimanche.
 Why do you cook at home?|Pourquoi est-ce que tu cuisines à la maison ?|Quand est-ce que tu cuisines à la maison ?|Combien de fois est-ce que tu cuisines à la maison ?`,
-    [topic('Les adverbes de fréquence','**always** = toujours, **usually** = d’habitude, **often** = souvent, **sometimes** = parfois, **never** = jamais.\n• Place : **devant** le verbe d’action – `She often swims.` (le français dit « elle nage souvent »)\n• Avec be : **après** be – `She is often here.`\n• **never** suffit pour la négation : `I never drink coffee.`, pas ~~I don\'t never~~\n\n**once a week** = une fois par semaine, **twice a week** = deux fois par semaine.',
+    [topic('Les adverbes de fréquence','Du plus fréquent au plus rare :\n• **always** = toujours, **usually** = d’habitude, **often** = souvent\n• **sometimes** = parfois, **never** = jamais\n\nPlace dans la phrase :\n• **devant** le verbe d’action – `She often swims.` (elle nage souvent)\n• **après** be – `She is often here.` (elle est souvent ici)\n• **never** suffit pour la négation : `I never drink coffee.` (je ne bois jamais de café), pas ~~I don\'t never~~\n\n**once a week** = une fois par semaine, **twice a week** = deux fois par semaine.',
       `I often cook.|Je cuisine souvent.
 He is always early.|Il est toujours en avance.
 We swim twice a week.|Nous nageons deux fois par semaine.`,
@@ -278,7 +278,7 @@ They ___ cook together.|sometimes|always|never|Ils cuisinent parfois ensemble.
 I go to the park ___ a week.|once|twice|never|Je vais au parc une fois par semaine.
 He swims ___ a week.|twice|once|always|Il nage deux fois par semaine.
 We ___ tea.|never drink|don't never drink|never drinks|Nous ne buvons jamais de thé.`),
-    topic('Les mots interrogatifs du quotidien','Mots interrogatifs :\n• **what** = quoi / quel, **where** = où, **when** = quand\n• **why** = pourquoi (réponse avec **because**)\n• **how often** = à quelle fréquence\n• Avec un verbe d’action : **do/does** – `Where do you swim?` Avec be : `Where is she?`\n\nPronoms compléments : **me** = me/moi, **us** = nous, **them** = les/leur/eux – `We visit them.`',
+    topic('Les mots interrogatifs du quotidien','Mots interrogatifs :\n• **what** = quoi / quel, **where** = où, **when** = quand\n• **why** = pourquoi (réponse avec **because**)\n• **how often** = à quelle fréquence\n• Avec un verbe d’action : **do/does** – `Where do you swim?` (où nages-tu ?). Avec be : `Where is she?` (où est-elle ?)\n\nPronoms après le verbe : **me** = me/moi, **us** = nous, **them** = les/leur/eux – `We visit them.` (nous leur rendons visite)',
       `Where do you play tennis? In the park.|Où est-ce que tu joues au tennis ? Au parc.
 When do you cook? On Sunday.|Quand est-ce que tu cuisines ? Le dimanche.
 How often do you read? Every day.|Tu lis combien de fois ? Tous les jours.`,
@@ -319,7 +319,7 @@ Can I use your phone?|Je peux utiliser ton téléphone ?|Tu peux utiliser mon t�
 Yes, of course.|Oui, bien sûr.|Non, malheureusement pas.|Oui, parfois.
 Sorry, I can't.|Désolé, je ne peux pas.|Désolé, je ne sais pas.|Désolé, je peux.
 Can you carry this bag?|Tu peux porter ce sac ?|Tu peux porter cette valise ?|Je peux porter ce sac ?`,
-    [topic('Can : la même forme pour tous','**can** = pouvoir **et** savoir (capacité apprise) : `I can swim.` = je sais nager.\n• Même forme pour toutes les personnes, sans -s : `She can drive.`\n• Ensuite la forme de base sans to : `can swim`, pas ~~can to swim~~\n• Négation : **cannot / can\'t** – `He can\'t dance.`\n\nSelon la situation, can\'t = « ne peut pas », « ne sait pas » ou « n’a pas le droit ».',
+    [topic('Can : la même forme pour tous','**can** = pouvoir **et** savoir (capacité apprise) : `I can swim.` = je sais nager.\n• Même forme pour toutes les personnes, sans -s : `She can drive.` (elle sait conduire)\n• Ensuite la forme de base sans to : `can swim`, pas ~~can to swim~~\n• Négation : **cannot / can\'t** – `He can\'t dance.` (il ne sait pas danser)\n\nSelon la situation, can\'t = « ne peut pas », « ne sait pas » ou « n’a pas le droit ».',
       `I can swim. She can swim.|Je sais nager. Elle sait nager.
 He cannot drive.|Il ne sait pas conduire.
 We can speak English.|Nous savons parler anglais.`,
@@ -339,7 +339,7 @@ Our parents can ___ English.|speak|speaks|to speak|Nos parents savent parler ang
 I ___ drive.|can't|don't can|am not can|Je ne sais pas conduire.
 He can ___ the window.|open|opens|to open|Il peut ouvrir la fenêtre.
 They can ___ here.|sit|sits|to sit|Ils peuvent s’asseoir ici.`),
-    topic('Questions et demandes avec can','Dans une question, **can** se place devant le sujet – sans do/does : `Can you help me?`\n• **Can I …?** = demander la permission : `Can I use your phone?`\n• **Can you …?** = demander un service : `Can you close the door, please?`\n• **please** rend la demande plus polie\n• Réponses courtes : `Yes, I can.` / `No, I can\'t.`',
+    topic('Questions et demandes avec can','Dans une question, **can** se place devant le sujet – sans do/does : `Can you help me?` (tu peux m’aider ?)\n• **Can I …?** = demander la permission : `Can I use your phone?` (je peux utiliser ton téléphone ?)\n• **Can you …?** = demander un service : `Can you close the door, please?` (tu peux fermer la porte, s’il te plaît ?)\n• **please** rend la demande plus polie\n• Réponses courtes : `Yes, I can.` (oui) / `No, I can\'t.` (non)',
       `Can I use your phone?|Je peux utiliser ton téléphone ?
 Can you open the door, please?|Tu peux ouvrir la porte, s’il te plaît ?
 Can she swim? Yes, she can.|Elle sait nager ? Oui.`,

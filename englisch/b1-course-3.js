@@ -8,7 +8,7 @@
   Could you hold on a moment?|Könntest du kurz dranbleiben?
   Can I leave a message?|Kann ich eine Nachricht hinterlassen?
   She said she was busy.|Sie sagte, sie sei beschäftigt.
-  Please ask him to call me back.|Bitte bitte ihn, mich zurückzurufen.`,
+  Please ask him to call me back.|Bitte ihn bitte, mich zurückzurufen.`,
   [topic('Used to und vergangene Gewohnheiten',`**used to** + Grundform = früher war es so, heute nicht mehr.\n• \`We used to own a landline.\`\n• Frage und Verneinung mit **did … use to** (ohne -d): \`Did you use to play outside?\` \`I didn't use to have a computer.\`\n• **would** + Grundform nur für wiederholte Handlungen: \`We would visit Grandma every Sunday.\`\n• Einmaliges Ereignis: **past simple** – \`Last Tuesday I bought a phone.\`\n\nNicht verwechseln: **be used to** + -ing = an etwas gewöhnt sein – \`I'm used to getting up early.\``,
   `We ___ own a landline, but now we don't.|used to|are used to|use to|Früher hatten wir einen Festnetzanschluss, jetzt nicht mehr.
   Did you ___ play outside after school?|use to|used to|using to|Hast du früher nach der Schule draußen gespielt?
@@ -20,7 +20,7 @@
   Did he use ___ send postcards?|to|for|at|Hat er früher Postkarten geschickt?
   We didn't use to ___ online.|shop|shopping|shopped|Früher kauften wir nicht online ein.
   I'm not used to ___ so early.|getting up|get up|got up|Ich bin nicht daran gewöhnt, so früh aufzustehen.`),
-  topic('Reported speech: Aussagen',`Wenn du später berichtet, was jemand gesagt hat, rückt die Zeitform oft eine Stufe zurück.\n• **am/is → was**, **are → were**: "I am busy." → \`She said she was busy.\`\n• **present simple → past simple**: "I work at home." → \`She said she worked at home.\`\n• **will → would**, **can → could**\n• Pronomen anpassen: "I need help." → \`Jo said she needed help.\`\n\n**say** ohne Person: \`He said that …\` – **tell** mit Person: \`He told me that …\``,
+  topic('Reported speech: Aussagen',`Wenn du später berichtest, was jemand gesagt hat, rückt die Zeitform oft eine Stufe zurück.\n• **am/is → was**, **are → were**: "I am busy." → \`She said she was busy.\`\n• **present simple → past simple**: "I work at home." → \`She said she worked at home.\`\n• **will → would**, **can → could**\n• Pronomen anpassen: "I need help." → \`Jo said she needed help.\`\n\n**say** ohne Person: \`He said that …\` – **tell** mit Person: \`He told me that …\``,
   `Yesterday she said, "I am busy." → She said she ___ busy. (mit Zeitverschiebung)|was|is|has|Gestern sagte sie, sie sei beschäftigt.
   He ___ me that the connection was weak.|told|said|spoke|Er sagte mir, die Verbindung sei schwach.
   She said, "I can help." → She said she ___ help. (mit Zeitverschiebung)|could|can|may|Sie sagte, sie könne helfen.
@@ -56,7 +56,7 @@
   I would support it if I ___ more information.|had|will have|would have|Ich würde es unterstützen, wenn ich mehr Informationen hätte.
   If she ___ today, we'll discuss it tomorrow.|replies|will reply|would reply|Wenn sie heute antwortet, besprechen wir es morgen.
   If I didn't need a car, I ___ sell it.|would|will|did|Wenn ich kein Auto bräuchte, würde ich es verkaufen.`),
-  topic('Argumente klar verknüpfen',`Verbindungswörter machen Argumente klar.\n• Gegensatz: **although** + Satz, **despite** + Nomen/-ing – \`Despite the rain, the event continued.\`\n• Zwei Fakten gegenüberstellen: **whereas**\n• Neuer Satz mit Gegensatz: **However,** – Folge: **Therefore,**\n• Meinung: **In my view / In my opinion**\n• Beispiel: **for example / for instance**\n• Höflich widersprechen: **I see your point, but …**\n• Berücksichtigen: **take something into account**`,
+  topic('Argumente klar verknüpfen',`Verbindungswörter machen Argumente klar.\n• Gegensatz: **although** + Satz, **despite** + Nomen/-ing – \`Despite the rain, the event continued.\`\n• Zwei Fakten gegenüberstellen: **whereas** (während, wohingegen)\n• Neuer Satz mit Gegensatz: **However,** – Folge: **Therefore,** (deshalb)\n• Meinung: **In my view / In my opinion**\n• Beispiel: **for example / for instance**\n• Höflich widersprechen: **I see your point, but …**\n• Berücksichtigen: **take something into account**`,
   `___ it costs more, it lasts longer.|Although|Despite|Because of|Obwohl es mehr kostet, hält es länger.
   Despite ___ expensive, it sells well.|being|it is|be|Obwohl es teuer ist, verkauft es sich gut.
   Cars are convenient, ___ buses use less space.|whereas|because of|despite|Autos sind praktisch, während Busse weniger Platz brauchen.
@@ -155,7 +155,7 @@
   Can you confirm what happened?|Kannst du bestätigen, was passiert ist?`,
   [topic('Past perfect: vorher in der Vergangenheit',`**had + Partizip** zeigt, was noch **vor** einem anderen Ereignis in der Vergangenheit passiert war.\n• \`When I arrived, the train had already left.\` (erst Abfahrt, dann Ankunft)\n• \`I recognised him because I had met him before.\`\n• Verneinung: **hadn't** + Partizip – Frage: **Had you** + Partizip …?\n\nBei **before / after** ist die Reihenfolge oft schon klar; dort geht auch das past simple.`,
   `When I arrived, the train ___ already left.|had|has|was|Als ich ankam, war der Zug bereits abgefahren.
-  She was upset because she had ___ her bag.|lost|lose|losing|Sie war aufgeregt, weil sie ihre Tasche verloren hatte.
+  She was upset because she had ___ her bag.|lost|lose|losing|Sie war verärgert, weil sie ihre Tasche verloren hatte.
   By the time we got there, the shop ___ closed.|had|has|is|Als wir ankamen, hatte der Laden geschlossen.
   I recognised him because I ___ met him before.|had|have|am|Ich erkannte ihn, weil ich ihn schon getroffen hatte.
   They hadn't ___ the news before our call.|heard|hear|hearing|Vor unserem Anruf hatten sie die Neuigkeit nicht gehört.

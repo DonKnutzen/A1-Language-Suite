@@ -1,4 +1,5 @@
 require('./b1-content-regressions.test.cjs');
+require('./b1-learner-audit.test.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const {fixture,root}=require('./b1-fixture.cjs');
 const fixtures=[];const open=s=>{const f=fixture(s);fixtures.push(f);return f;};
