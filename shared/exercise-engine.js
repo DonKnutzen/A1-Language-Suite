@@ -105,6 +105,8 @@
     return {type:'listening',q:(UI[uiLang]||UI.de).listenMeaning,o,a,audio:clean(pair[0]),answer};
   }
   const esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  // Course data may mark key forms with **…**: escape first, then only that markup becomes <strong>.
+  const rich=s=>esc(s).replace(/\*\*([^*]+?)\*\*/g,'<strong>$1</strong>');
   function pattern(id){
     if(id<=6)return ['choice','choice','gap','choice','choice','gap','choice','order','choice','choice'];
     if(id<=12)return ['choice','gap','choice','listening','gap','choice','order','gap','choice','text'];
@@ -276,7 +278,7 @@
       const ok=status==='ok',near=status==='near';
       if(!restoring){if(ok)score++;else if(near)score+=0.5;response={status,answer,audio,explanation};persist();if(audio&&ex[i].type!=='listening')play(audio);}
       const message=ok?L.correct:near?`${L.near} ${L.nearAnswer} ${esc(answer)}`:L.wrong+' '+esc(answer);
-      document.getElementById('mixedFeedback').innerHTML=`<div class="feedback ${ok?'good':near?'near':'bad'}" role="status">${message}${explanation?`<p>${esc(explanation)}</p>`:''}</div><div class="spacer"></div><button class="primary-btn" id="mixedNext">${i<ex.length-1?L.next:esc(opts.finishLabel||L.result)}</button>`;
+      document.getElementById('mixedFeedback').innerHTML=`<div class="feedback ${ok?'good':near?'near':'bad'}" role="status">${message}${explanation?`<p>${rich(explanation)}</p>`:''}</div><div class="spacer"></div><button class="primary-btn" id="mixedNext">${i<ex.length-1?L.next:esc(opts.finishLabel||L.result)}</button>`;
       germanAudio?.mount(document.getElementById('mixedFeedback').querySelector('.feedback'),{text:audio,autoplay:false,playAudio:play});
       frenchAudio?.mount(document.getElementById('mixedFeedback').querySelector('.feedback'),{text:audio,playAudio:play});
       if(!germanAudio&&!frenchAudio)window.A1AnswerFeedback?.mount(document.querySelector('#mixedFeedback .feedback'),{text:audio,lang:opts.targetLang,uiLang:opts.uiLang,autoplay:false,playAudio:play});

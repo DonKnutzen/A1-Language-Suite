@@ -23,7 +23,7 @@
       .replaceAll('bzw.','bzw§')
       .replaceAll('etc.','etc§');
     return protectedText
-      .replace(/([.!?])\s+(?=[A-ZÀ-ÖØ-ÞÄÖÜİÇÉÈÊÂÎÔÛ«„“¿¡])/g,'$1\n')
+      .replace(/([.!?])\s+(?=(?:\*\*)?[A-ZÀ-ÖØ-ÞÄÖÜİÇÉÈÊÂÎÔÛ«„“¿¡])/g,'$1\n')
       .split('\n')
       .map(x=>x.replaceAll('z§B§','z. B.').replaceAll('d§h§','d. h.').replaceAll('bzw§','bzw.').replaceAll('etc§','etc.').trim())
       .filter(Boolean);
