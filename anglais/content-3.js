@@ -75,7 +75,7 @@ Can I have the menu, please?|Je peux avoir la carte, s’il vous plaît ?|Je peu
 It is twelve pounds.|Ça coûte douze livres.|Ça coûte vingt livres.|Ça coûte douze euros.
 I'd like some soup.|Je voudrais de la soupe.|J’aime la soupe.|Je voudrais de la salade.
 Can I pay by card?|Je peux payer par carte ?|Je peux payer en espèces ?|Je peux payer plus tard ?`,
-    [topic('Would like pour exprimer un souhait','**I would like / I\'d like** = je voudrais – la façon polie de commander.\n• `I\'d like a coffee, please.`\n• Question : **Would you like …?** – `Would you like some water?`\n• **would** est identique pour toutes les personnes\n\nNe confonds pas : **I like** = j’aime (en général) – **I\'d like** = je voudrais (maintenant).',
+    [topic('Would like pour exprimer un souhait','**I would like / I\'d like** = je voudrais – la façon polie de commander.\n• `I\'d like a coffee, please.` (je voudrais un café, s’il vous plaît)\n• Question : **Would you like …?** – `Would you like some water?` (tu veux de l’eau ?)\n• **would** est identique pour toutes les personnes\n\nNe confonds pas : **I like** = j’aime (en général) – **I\'d like** = je voudrais (maintenant).',
       `I'd like a sandwich, please.|Je voudrais un sandwich, s’il vous plaît.
 I like sandwiches.|J’aime les sandwichs en général.
 Would you like some tea?|Tu veux du thé ?`,
@@ -95,7 +95,7 @@ Leo would ___ some rice.|like|likes|to like|Leo voudrait du riz.
 I ___ coffee.|like|would like|am like|J’aime le café en général.
 We'd ___ the menu, please.|like|likes|to like|Nous voudrions la carte.
 Would your friends ___ some soup?|like|likes|to like|Tes amis veulent de la soupe ?`),
-    topic('How much et how many','Le français dit toujours « combien » ; l’anglais distingue.\n• **How many** + pluriel dénombrable : `How many eggs?`\n• **How much** + indénombrable : `How much water?`\n• Prix : `How much is it?` / `How much are they?`\n\nAu café, `two coffees` = deux cafés. **by card** = par carte, **in cash** = en espèces.',
+    topic('How much et how many','Le français dit toujours « combien » ; l’anglais distingue.\n• **How many** + pluriel dénombrable : `How many eggs?` (combien d’œufs ?)\n• **How much** + indénombrable : `How much water?` (combien d’eau ?)\n• Prix : `How much is it?` / `How much are they?` (combien ça coûte ?)\n\nAu café, `two coffees` = deux cafés. **by card** = par carte, **in cash** = en espèces.',
       `How many sandwiches?|Combien de sandwichs ?
 How much water?|Combien d’eau ?
 How much is the salad?|Combien coûte la salade ?`,
