@@ -9,7 +9,7 @@
   You'll probably need a ticket.|Du wirst wahrscheinlich eine Karte brauchen.
   I recommend visiting the market.|Ich empfehle einen Marktbesuch.
   It's within walking distance.|Es ist zu Fuß erreichbar.`,
-  [topic('Will, may und might',`Wie sicher bist du? Danach richtet sich das Hilfsverb.\n• Sicher: **will (definitely)** – \`We will definitely use less plastic.\`\n• Wahrscheinlich: **will probably** / **be likely to** – \`She's likely to travel by train.\`\n• Möglich: **may / might** – \`It might rain later.\`\n• Sichtbares Anzeichen oder Plan: **be going to** – \`Look at those clouds! It's going to rain.\`\n\nNach will, may, might steht die Grundform ohne **to** und ohne **-s**: \`The bus may be late.\``,
+  [topic('Will, may und might',`Wie sicher bist du? Danach richtet sich das Hilfsverb.\n• Sicher: **will (definitely)** – \`We will definitely use less plastic.\`\n• Wahrscheinlich: **will probably** / **be likely to** – \`She's likely to travel by train.\`\n• Möglich: **may / might** – \`It might rain later.\`\n• Sichtbares Anzeichen oder Plan: **be going to** – \`Look at those clouds! It's going to rain.\`\n\nNach will, may, might steht die Grundform ohne **to** und ohne **-s**: \`The bus may be late.\`\nAchtung: **will** = werden, nicht „wollen“. „Ich will gehen“ = \`I want to go.\``,
   `It ___ rain, but I'm not sure.|might|will|must|Es könnte regnen, aber ich bin unsicher.
   The city will probably ___ more cycle lanes.|build|building|to build|Die Stadt wird wahrscheinlich mehr Radwege bauen.
   Look at those clouds! It is ___ rain.|going to|go to|will to|Sieh die Wolken! Es wird gleich regnen.
@@ -20,7 +20,7 @@
   The museum might not ___ open on Monday.|be|is|being|Das Museum ist am Montag möglicherweise nicht geöffnet.
   She's likely ___ by train.|to travel|travelling|travel|Sie fährt wahrscheinlich mit dem Zug.
   There ___ be delays; it's possible.|may|must|will|Es kann Verspätungen geben; das ist möglich.`),
-  topic('First conditional und Zeitangaben der Zukunft',`Für eine realistische Bedingung in der Zukunft gilt: **if + present simple, will + Grundform**.\n• \`If it rains, we will take the bus.\`\n• Im if-Teil steht **kein will**: \`If you leave early, …\`, nicht ~~If you will leave~~\n• **unless** = if … not: \`Unless you hurry, you'll miss the train.\` (ohne zusätzliches not)\n• Dasselbe gilt nach **when, as soon as, until, as long as**: \`I'll call you when I arrive.\``,
+  topic('First conditional und Zeitangaben der Zukunft',`Für eine realistische Bedingung in der Zukunft gilt: **if + present simple, will + Grundform**.\n• \`If it rains, we will take the bus.\`\n• Im if-Teil steht **kein will**: \`If you leave early, …\`, nicht ~~If you will leave~~\n• **unless** = if … not: \`Unless you hurry, you'll miss the train.\` (ohne zusätzliches not)\n• Dasselbe gilt nach **when, as soon as, until, as long as** (wenn, sobald, bis, solange): \`I'll call you when I arrive.\``,
   `If it rains, we ___ the bus.|will take|took|would take|Wenn es regnet, nehmen wir den Bus.
   If you ___ early, you'll avoid traffic.|leave|will leave|left|Wenn du früh gehst, vermeidest du Verkehr.
   Unless you hurry, you ___ the train.|will miss|missed|would miss|Wenn du dich nicht beeilst, verpasst du den Zug.
