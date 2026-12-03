@@ -112,7 +112,7 @@ test('typed check answers tolerate case and missing accents only where the accen
 
 test('Spanish lessons require the lesson check before completion and offline cache covers the new files',()=>{
   const flow=read('shared/lesson-flow.js');
-  assert(flow.includes('passed()&&checkOk()&&p.speakingDone===true'));
+  assert(flow.includes('passed()&&checkOk()&&(finale||p.speakingDone===true&&p.writingDone===true)'));
   assert(read('spanisch/app.js').includes('practice:window.ES_A1_PRACTICE'));
   const html=read('spanisch/index.html'),sw=read('spanisch/service-worker.js');
   const assets=[...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css)[^"]*)"/g)].map(m=>m[1]);
@@ -123,7 +123,7 @@ test('Spanish lessons require the lesson check before completion and offline cac
 
 test('Spanish lessons are split into four steps like Français A1',()=>{
   const flow=read('shared/lesson-flow.js');
-  assert(flow.includes("const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],['check','Lektions-Check'],['apply','Sprechen & Schreiben']]"));
+  assert(flow.includes("const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],['check','Lektions-Check'],['apply',finale?'Finale & Arcade':'Sprechen & Schreiben']]"));
   assert(flow.includes('function drawOverview(){if(practice)drawSteps();else drawClassicOverview();}'));
   assert(flow.includes('PHRASES_PER_PAGE=5'),'audio examples are paged');
   const css=read('spanisch/styles.css');
@@ -181,4 +181,46 @@ test('Spanish lessons 1–24 offer writing help, early grammar links and safe bo
     assert(points.some(t=>t.startsWith('Ser sagt')),'a sentence that starts in bold gets its own point');
   }finally{page.dom.window.close();}
   for(const c of content())assert(!/\*\*/.test(c.pronunciation.explanation.replace(/\*\*[^*]+?\*\*/g,'')),'unbalanced ** in pronunciation of lesson '+c.id);
+});
+
+test('Spanish step 4 is Finale & Arcade with an exam-style Finale for all 24 lessons',()=>{
+  const ctx={window:{}};ctx.window.window=ctx.window;
+  new (require('vm').Script)(read('spanisch/hard-mode-content.js')).runInNewContext(ctx);
+  const H=ctx.window.ES_A1_HARD_CONTENT,words=t=>(String(t).match(/[\p{L}\p{N}]+/gu)||[]).length;
+  assert.equal(Object.keys(H).length,24);
+  for(let id=1;id<=24;id++){
+    const d=H[id];
+    assert.equal(d.version,2,'strict accent scoring needs version 2');
+    assert((d.text.match(/\{\{\d+\}\}/g)||[]).length===d.gaps.length&&d.gaps.length>=6,'L'+id+' gaps');
+    for(const g of d.gaps)assert(g.answers[0]&&g.hint&&g.strictAccents===true,'L'+id+' gap '+JSON.stringify(g));
+    assert.equal(d.listening.length,2);
+    for(const b of d.listening){
+      assert(b.turns.length&&b.turns.every(t=>t.text&&t.speaker),'L'+id+' turns');
+      assert.equal(b.questions.length,3);
+      for(const q of b.questions)assert(q.options.length===3&&q.options.includes(q.answers[0])&&new Set(q.options).size===3,'L'+id+' '+q.q);
+    }
+    assert.equal(d.writing.points.length,4,'L'+id+' points');
+    assert(words(d.writing.model)>=d.writing.minWords,'L'+id+' model too short');
+    assert.equal(d.taskCount,d.gaps.length+6+1);
+  }
+  const html=read('spanisch/index.html');
+  for(const f of ['hard-mode-content.js','hard-mode.js','es-quiz-show.js','es-arcade-engine.js','es-arcade.js','hard-mode.css','finale.css','../shared/quiz-show.css'])assert(html.includes(f+'?v='),f);
+  assert(html.indexOf('es-arcade.js')<html.indexOf('app.js?v='),'Finale must load before the app renders');
+  const {coursePage}=require('./helpers/course-guide-page.cjs');
+  const page=coursePage('spanisch');
+  try{
+    assert.deepEqual(page.errors,[]);
+    assert.equal(page.w.ES_A1_PRACTICE.finale,page.w.ES_A1_HARD_MODE);
+    page.w.renderLesson(1);
+    const step=page.view.querySelector('[data-lesson-step="apply"]');
+    assert.equal(step.getAttribute('title'),'Finale & Arcade');
+    step.click();
+    assert(page.view.querySelector('.es-finale-step [data-hard-start]'),'Finale entry is shown');
+    assert(page.view.querySelector('[data-hard-start]').disabled,'locked until the lesson check is passed');
+    assert(!page.view.querySelector('#lessonWriting'),'old speaking/writing step is replaced');
+    const M=page.w.ES_A1_HARD_MODE;
+    assert(M.matches('está',['está'],{strictAccents:true})&&!M.matches('esta',['está'],{strictAccents:true}));
+    const pool=page.w.A1_QUIZ_SHOW.generate('es',1);
+    assert(pool.length>=12&&pool.every(q=>q.o.length===3),'tower pool');
+  }finally{page.close?.();}
 });

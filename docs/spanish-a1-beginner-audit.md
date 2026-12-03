@@ -339,6 +339,33 @@ Nach dem ersten Merge habe ich die zuvor offenen Punkte ebenfalls umgesetzt.
 * `npm test`: 808 Tests, 784 bestanden, 24 fehlgeschlagen. Das sind dieselben 24 Fehlschläge wie auf `main` vor dem Nachtrag; sie betreffen andere Kurse. **Kein neuer Fehlschlag**, auch nicht in den Kursen, die die geänderten `shared/`-Dateien laden.
 * Playwright bei 390 px: In allen 24 Lektionen ist die Schreibhilfe vorhanden. Die Ausspracheerklärung zeigt Fett ohne sichtbare `**`. Es gibt keinen Überlauf und keine JavaScript-Fehler. Die 72 Vertiefungsseiten sind unverändert (höchste 784 px, keine `**`).
 
+## Nachtrag 2: Finale & Arcade statt „Sprechen & Schreiben“
+
+Schritt 4 jeder Lektion hieß bisher „Sprechen & Schreiben“. Das war noch der alte Aufbau. Die anderen Kurse haben an dieser Stelle schon länger **Finale & Arcade**. Spanisch hat jetzt denselben Aufbau.
+
+| Teil | Umsetzung |
+|---|---|
+| Schritt 4 | Heißt jetzt **Finale & Arcade**. Intern heißt der Schritt weiter `apply`, damit gespeicherte Fortschritte weiter funktionieren. Er zeigt den Zugang zum Finale und den Button „🎮 Arcade dieser Lektion“. |
+| Freischaltung | Finale und Arcade öffnen sich ab **80 % im Lektions-Check**. Vorher zeigt der Schritt ein Schloss mit Hinweis (`finale-L2-locked-390.png`). |
+| Finale (`spanisch/hard-mode.js`, `hard-mode-content.js`) | Für **jede der 24 Lektionen** gibt es eigene Aufgaben: <br>• ein Lückentext mit 6–10 Lücken und deutschen Hinweisen <br>• zwei Hörtexte (Dialog und Nachricht), dazu je 3 Fragen auf Deutsch, vorgelesen mit spanischer Browserstimme, je Text dreimal abspielbar <br>• eine eigene kurze Nachricht mit 4 Inhaltspunkten und einem spanischen Mustertext <br>Die Aufgaben nutzen nur Wörter und Formen bis zur jeweiligen Lektion. Beispiel: L1 verwendet „y“ statt „e inglés“, weil y → e erst in L24 kommt. |
+| Bewertung | Bestanden ist das Finale mit: <br>• mindestens 80 % im Lückentext <br>• mindestens 80 % im Hörverstehen <br>• der Mindestwortzahl (A1: 12–30 Wörter) <br>• mindestens 8/10 Punkten in der Selbstbewertung, kein Kriterium mit 0 <br>Die Noten gehen von A+ bis D. A+ zeigt ein goldenes Abzeichen, sonst gibt es ein Abzeichen in den Farben Spaniens (`finale-L7-result-390.png`). **Akzente zählen** (está ≠ esta). Eine Leiste mit á é í ó ú ñ ü ¿ ¡ erleichtert das Tippen auf deutschen Tastaturen. |
+| Arcade (`es-arcade.js`, `es-arcade-engine.js`, `es-quiz-show.js`) | 💎 Millionen-Turm (12 Fragen, 3 Antworten, Joker) und vier Actionspiele: Wurf-Arena, Ballon-Jagd, Wort-Fänger, Blitz-Sortierer. Die Inhalte kommen nur aus der jeweiligen Lektion: Lückensätze der Vertiefung, Situationen aus dem Lektions-Check, Kernphrasen und Beispielpaare. Die Rekorde stehen in `lessonWork[id].arcade`. Die Oberfläche ist komplett deutsch. |
+| Lektionsabschluss | Für den Abschluss zählen jetzt **Übungen (ab 70 %) und Lektions-Check (ab 80 %)**. Das Finale ist ein Bonus mit Note, wie in den anderen Kursen. Die Lektionsliste zeigt statt „Praxis 0/2“ die Finale-Note. |
+| Gemeinsame Datei | Die Änderungen in `shared/lesson-flow.js` greifen nur, wenn ein Kurs ein Finale-Modul anmeldet (`practice.finale`). Das tut nur Spanisch. Für die anderen fünf Kurse bleibt der Ablauf gleich. |
+| Unverändert | Lektions-, Seiten- und Aufgabenschlüssel, Aufgabenanzahlen und `spanischA1DeleState_v1`. Die freien Bereiche „Schreiben“ und „Sprechen“ im Übungsmenü bleiben. Die Schreibhilfen aus Nachtrag 1 werden im Lektionsablauf nicht mehr angezeigt, bleiben aber in `app.js`. |
+
+**Cache:** Alle Spanisch-Dateien und `shared/lesson-flow.js` laufen auf `?v=es-finale-280`. Die neuen Dateien sind im Service Worker vorgeladen.
+
+**Tests:**
+
+* `node --test tests/spanish-a1-quality.test.cjs`: 13 von 13 bestanden. Zwei Tests prüften die alte Bezeichnung von Schritt 4; sie prüfen jetzt die neue. Ein neuer Test prüft drei Dinge: <br>• die Inhalte aller 24 Finale-Aufgaben <br>• das Laden vor `app.js` <br>• den gesperrten Zustand, die strenge Akzentprüfung und den Fragenpool des Turms
+* `npm test`: 809 Tests, 785 bestanden. Es gibt dieselben **24 alten Fehlschläge** in anderen Kursen und keinen neuen.
+* Playwright bei 390 px: <br>• Ein komplettes Finale in L7 mit richtigen Antworten ergibt 100 %, „bestanden“ und die Note A+. <br>• Alle fünf Arcade-Spiele starten mit spanischen Inhalten. <br>• Es gibt keine JavaScript-Fehler.
+
+Screenshots: `finale-L1-step4-390.png`, `finale-L1-cloze-390.png`, `finale-L1-arcade-390.png`, `finale-L1-tower-390.png`, `finale-L2-locked-390.png` und `finale-L7-result-390.png` in `docs/assets/spanish-a1-audit/`.
+
+**Nicht geprüft:** Die Hörtexte laufen über die Sprachausgabe des Browsers. Wie natürlich die Stimmen klingen, hängt vom Gerät ab. Aufgenommene Audiodateien wie im Französischkurs gibt es für Spanisch nicht. Die Actionspiele habe ich gestartet und die Inhalte geprüft, aber nicht bis zum Ende durchgespielt.
+
 ## Weiterhin nicht geprüft
 
 * **Audio:** Ob die Sprachausgabe jedes Wort richtig betont, habe ich nicht beurteilt.
