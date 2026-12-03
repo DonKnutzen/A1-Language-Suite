@@ -164,7 +164,7 @@
   I would stay here if it ___ quieter.|were|will be|would be|Ich würde hierbleiben, wenn es ruhiger wäre.
   Would you buy it if it ___ less?|cost|would cost|will cost|Würdest du es kaufen, wenn es weniger kostete?
   If I didn't work here, I ___ to the coast.|would move|will move|moved|Wenn ich nicht hier arbeitete, würde ich an die Küste ziehen.`),
-  topic('Lage, Vor- und Nachteile',`Lage beschreiben:\n• **on the outskirts** = am Stadtrand, **in the suburbs** = in den Vororten, **in the city centre**\n• **near** ohne to: \`near our flat\` – **next to** mit to: \`next to a bakery\`\n• **opposite** = gegenüber\n\nAbwägen:\n• **the advantage of** + Nomen/-ing, **the problem with** + Nomen\n• **On the one hand … On the other hand …**\n• **despite** + Nomen/-ing – **although** + Satz: \`Despite being small, …\` / \`Although the rent is high, …\``,
+  topic('Lage, Vor- und Nachteile',`Lage beschreiben:\n• **on the outskirts** = am Stadtrand, **in the suburbs** = in den Vororten, **in the city centre** = im Stadtzentrum\n• **near** ohne to: \`near our flat\` – **next to** mit to: \`next to a bakery\`\n• **opposite** = gegenüber\n\nAbwägen:\n• **the advantage of** (der Vorteil von) + Nomen/-ing, **the problem with** (das Problem mit) + Nomen\n• **On the one hand … On the other hand …** = einerseits … andererseits\n• **despite** (trotz) + Nomen/-ing – **although** + Satz: \`Despite being small, …\` / \`Although the rent is high, …\``,
   `The house is on the ___ of town.|outskirts|suburbs|outside|Das Haus liegt am Stadtrand.
   We live next ___ a bakery.|to|at|of|Wir wohnen neben einer Bäckerei.
   The flat is ___ the station, just across the road.|opposite|next|behind|Die Wohnung liegt gegenüber dem Bahnhof auf der anderen Straßenseite.
