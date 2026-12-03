@@ -9,7 +9,7 @@
   Let's set up a local group.|Gründen wir eine lokale Gruppe.
   Don't give up.|Gib nicht auf.
   Would you like to take part?|Möchtest du teilnehmen?`,
-  [topic('Sich selbst oder einander?',`**Reflexivpronomen** (-self/-selves) = dieselbe Person. **each other** = gegenseitig.\n• **myself, yourself, himself, herself, itself, ourselves, yourselves, themselves**\n• \`I taught myself.\` = Ich brachte es mir selbst bei.\n• **by myself** = allein, ohne Hilfe: \`She organised it by herself.\`\n• \`We helped each other.\` = Wir halfen einander.\n• \`We helped ourselves.\` = Wir halfen uns selbst.`,
+  [topic('Sich selbst oder einander?',`**Reflexivpronomen** (-self/-selves) = dieselbe Person. **each other** = gegenseitig.\n• **myself, yourself, himself, herself, itself, ourselves, yourselves, themselves**\n• \`I taught myself.\` = Ich brachte es mir selbst bei.\n• **by myself** = allein, ohne Hilfe: \`She organised it by herself.\`\n• \`We helped each other.\` = Wir halfen einander.\n• \`We helped ourselves.\` = Wir halfen uns selbst.\n\nAchtung: Viele deutsche „sich“-Verben sind im Englischen nicht reflexiv: \`I relax\`, \`we meet\`, nicht ~~I relax myself~~.`,
   `I taught ___ to repair bikes.|myself|me|each other|Ich brachte mir selbst bei, Fahrräder zu reparieren.
   We send messages to ___ every week.|each other|ourselves|us|Wir schicken einander jede Woche Nachrichten.
   She organised the event by ___.|herself|himself|themselves|Sie organisierte die Veranstaltung allein.
@@ -20,7 +20,7 @@
   The two neighbours often help ___.|each other|himself|itself|Die beiden Nachbarn helfen oft einander.
   You two can choose for ___.|yourselves|yourself|ourselves|Ihr zwei könnt selbst entscheiden.
   The door closed by ___.|itself|himself|ourselves|Die Tür schloss sich von selbst.`),
-  topic('Phrasal verbs im Kontext',`Phrasal verbs bestehen aus Verb + Partikel und haben oft eine eigene Bedeutung.\n• **put off** = verschieben, **give up** = aufgeben, **find out** = herausfinden\n• **set up** = gründen, **carry on** = weitermachen, **run out of** = ausgehen\n• **look after** = sich kümmern um, **take part in** = teilnehmen an\n\nPronomen steht in der Mitte: \`turn it off\`, \`pick her up\`, nicht ~~turn off it~~.\n**look after** und **take part in** werden nicht getrennt.`,
+  topic('Phrasal verbs im Kontext',`Phrasal verbs bestehen aus Verb + Partikel und haben oft eine eigene Bedeutung.\n• **put off** = verschieben, **give up** = aufgeben, **find out** = herausfinden\n• **set up** = gründen, **carry on** = weitermachen, **run out of** = ausgehen\n• **look after** = sich kümmern um, **take part in** = teilnehmen an\n\nPronomen steht in der Mitte: \`turn it off\` (schalte es aus), \`pick her up\` (hol sie ab), nicht ~~turn off it~~.\n**look after** und **take part in** werden nicht getrennt.`,
   `Please turn ___ off when you leave. (the light)|it|them|her|Bitte schalte es beim Gehen aus.
   We had to put ___ the event because of rain.|off|up|after|Wir mussten die Veranstaltung wegen Regens verschieben.
   Who will look ___ the children?|after|off|up|Wer wird sich um die Kinder kümmern?
