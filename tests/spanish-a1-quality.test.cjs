@@ -156,3 +156,29 @@ test('Spanish explanation markup renders bold safely and no raw ** stays visible
     }
   }finally{page.dom.window.close();}
 });
+
+test('Spanish lessons 1–24 offer writing help, early grammar links and safe bold in shared renderers',()=>{
+  const app=read('spanisch/app.js');
+  const start=app.indexOf('const LESSON_WRITING_SUPPORT=');
+  const block=app.slice(start,app.indexOf('\n};',start)+3);
+  const support=vm.runInNewContext('('+block.slice('const LESSON_WRITING_SUPPORT='.length,-1)+')');
+  for(let id=1;id<=24;id++){
+    const s=support[id];
+    assert(s&&s.helpText&&s.model&&s.placeholder,'writing support for lesson '+id);
+    assert(s.hints.length>=3&&s.hints.every(h=>Array.isArray(h)&&h[0]&&h[1]),'translated hints for lesson '+id);
+  }
+  const window={};window.window=window;
+  vm.runInNewContext(read('shared/pronunciation.js'),window);
+  const pron=window.A1Pronunciation.render({pronunciation:{focus:'h',explanation:'**H** bleibt stumm <b>',samples:['hola']}},'es','de');
+  assert(pron.includes('<strong>H</strong> bleibt stumm &lt;b&gt;')&&!pron.includes('**'));
+  assert(read('shared/exercise-engine.js').includes('<p>${rich(explanation)}</p>'));
+  const {coursePage}=require('./helpers/course-guide-page.cjs');
+  const page=coursePage('spanisch');
+  try{
+    page.w.renderLesson(4);
+    page.view.querySelector('[data-lesson-step="grammar"]').click();
+    const points=[...page.view.querySelectorAll('#lessonGrammarPage .lesson-deepening-points li')].map(li=>li.textContent.trim());
+    assert(points.some(t=>t.startsWith('Ser sagt')),'a sentence that starts in bold gets its own point');
+  }finally{page.dom.window.close();}
+  for(const c of content())assert(!/\*\*/.test(c.pronunciation.explanation.replace(/\*\*[^*]+?\*\*/g,'')),'unbalanced ** in pronunciation of lesson '+c.id);
+});
