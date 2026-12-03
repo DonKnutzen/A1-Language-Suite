@@ -118,7 +118,7 @@
   Is breakfast included?|Le petit-déjeuner est-il compris ?
   Please confirm by Friday.|Merci de confirmer d’ici vendredi.`,
   [topic('Projets, arrangements et offres',`Pour parler du futur, la forme dépend de la situation.\n• Intention décidée à l’avance : **be going to** – \`I'm going to book a room.\`\n• Rendez-vous fixé (heure/lieu) : **present continuous** – \`We're meeting Jo at eight.\`\n• Décision spontanée, offre, promesse : **will** – \`It's heavy. I'll carry it.\`\n• Horaire : **present simple** – \`The train leaves at six.\``,
-  `It's heavy. I ___ carry it for you. (offre spontanée)|will|am going to|am carrying|C’est lourd. Je vais te le porter.
+  `It's heavy. I ___ carry it for you. (offre spontanée)|will|am going to|am carrying|C’est lourd. Je te le porte.
   According to the timetable, the train ___ at six.|leaves|leave|left|Selon l’horaire, le train part à six heures.
   We ___ meeting Jo at eight; it's confirmed.|are|do|have|Nous voyons Jo à huit heures, c’est confirmé.
   She's going ___ apply for a visa.|to|for|at|Elle a l’intention de demander un visa.
@@ -128,7 +128,7 @@
   We are ___ the guide tomorrow at the station.|meeting|meet|met|Nous retrouvons le guide demain à la gare.
   I've decided: I'm going ___ travel by train.|to|for|at|J’ai décidé : je vais voyager en train.
   The phone is ringing. I ___ answer it! (spontané)|will|am going to|do|Le téléphone sonne. Je réponds !`),
-  topic('Rendez-vous, délais et changements polis',`Pour les rendez-vous, la bonne préposition compte.\n• **by** = au plus tard : \`by Friday\`\n• **until** = jusqu’à (durée) : \`We're staying until Sunday.\`\n• **during** + nom : \`during the journey\` – **while** + phrase : \`while you are checking in\`\n• **instead of** + nom/-ing : \`instead of taking a taxi\`\n\nChanger poliment :\n• **Could we** + base verbale : \`Could we move the booking?\`\n• **Would it be possible to** + base verbale : \`Would it be possible to arrive later?\`\n• **postpone** = reporter, **cancel** = annuler`,
+  topic('Rendez-vous, délais et changements polis',`Pour les rendez-vous, la bonne préposition compte.\n• **by** = au plus tard : \`by Friday\`\n• **until** = jusqu’à (durée) : \`We're staying until Sunday.\`\n• **during** + nom : \`during the journey\` – **while** + phrase : \`while you are checking in\`\n• **instead of** (au lieu de) + nom/-ing : \`instead of taking a taxi\`\n\nChanger poliment :\n• **Could we** + base verbale : \`Could we move the booking?\`\n• **Would it be possible to** + base verbale : \`Would it be possible to arrive later?\`\n• **postpone** = reporter, **cancel** = annuler`,
   `Please send the form ___ Monday at the latest.|by|until|during|Envoie le formulaire lundi au plus tard.
   We are staying ___ Sunday.|until|by|during|Nous restons jusqu’à dimanche.
   Could we ___ the booking to next week?|move|moving|to move|Pourrions-nous décaler la réservation à la semaine prochaine ?
