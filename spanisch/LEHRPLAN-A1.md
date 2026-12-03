@@ -7,7 +7,7 @@
 - Ich kann mich mit Namen, Herkunft und Wohnort vorstellen.
 - Ich kann dieselben Informationen erfragen.
 
-Das Personalpronomen kann meist wegfallen, weil die Verbform die Person zeigt.
+Für die Vorstellung brauchst du drei Muster: **Me llamo** … (ich heiße …), **Soy de** … (ich komme aus …) und **Vivo en** … (ich wohne in …). Soy heißt wörtlich „ich bin“ und kommt vom Verb **ser** (sein). Das Wort für „ich“ (yo) lässt du meist weg, denn die Endung **-o** in vivo oder hablo zeigt schon, wer spricht. Fragen stehen zwischen **¿ … ?**, Ausrufe zwischen **¡ … !**: Das umgedrehte Zeichen steht am Satzanfang.
 
 ## 2. Buchstabieren und nachfragen
 

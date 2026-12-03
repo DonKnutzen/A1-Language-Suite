@@ -129,7 +129,7 @@ window.ES_A1_DATA = {
           ],
           "a": 2,
           "audio": "¿Cómo te llamas?",
-          "explanation": "¿Cómo te llamas? bedeutet „Wie heißt du?“ und ist informell. ¿Cómo se llama? kann die höfliche Anrede „Wie heißen Sie?“ oder eine Frage über eine dritte Person sein."
+          "explanation": "¿Cómo te llamas? bedeutet „Wie heißt du?“ und ist informell. ¿Cómo se llama? kann die höfliche Anrede „Wie heißen Sie?“ oder eine Frage über eine dritte Person sein. ¿Cómo estás? heißt „Wie geht es dir?“."
         },
         {
           "q": "Wie sagst du „Hallo!“ auf Spanisch?",

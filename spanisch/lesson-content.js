@@ -7,7 +7,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Sich vorstellen",
-      "explanation": "Das Personalpronomen kann meist wegfallen, weil die Verbform die Person zeigt.",
+      "explanation": "Für die Vorstellung brauchst du drei Muster: **Me llamo** … (ich heiße …), **Soy de** … (ich komme aus …) und **Vivo en** … (ich wohne in …). Soy heißt wörtlich „ich bin“ und kommt vom Verb **ser** (sein). Das Wort für „ich“ (yo) lässt du meist weg, denn die Endung **-o** in vivo oder hablo zeigt schon, wer spricht. Fragen stehen zwischen **¿ … ?**, Ausrufe zwischen **¡ … !**: Das umgedrehte Zeichen steht am Satzanfang.",
       "examples": [
         [
           "Soy de Alemania y vivo en Halifax.",
@@ -49,7 +49,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide soy de und vivo en.",
       "Ich kann mich ohne Vorlage vorstellen."
     ],
-    "tip": "Herkunft mit de, Wohnort mit en."
+    "tip": "Herkunft mit **de** (soy de Alemania), Wohnort mit **en** (vivo en Halifax)."
   },
   {
     "id": 2,

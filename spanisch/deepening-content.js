@@ -2,19 +2,19 @@
    Task rows: [sentence with ___, correct, [wrong, wrong], German meaning, explanation]. */
 window.ES_A1_DEEPENING_CONTENT={
 1:[
-{title:'Name, Herkunft und Wohnort',rule:'Mit me llamo nennst du deinen Namen, mit soy de die Herkunft und mit vivo en den Wohnort. Das Pronomen yo lässt du meist weg, weil die Verbendung die Person zeigt.',
+{title:'Name, Herkunft und Wohnort',rule:'Drei Muster reichen für die Vorstellung:\nMuster | Bedeutung\n**me llamo** + Name | ich heiße …\n**soy de** + Land oder Stadt | ich komme aus …\n**vivo en** + Ort | ich wohne in …\nDas Wort für „ich“ (yo) lässt du weg. Die Endung zeigt die Person: habl**o** = ich spreche.',
 pairs:[['Me llamo Pablo.','Ich heiße Pablo.'],['Soy de Austria.','Ich komme aus Österreich.'],['Vivo en Berlín.','Ich wohne in Berlin.']],
 tasks:[['Me ___ Laura.','llamo',['llama','soy'],'Ich heiße Laura.','Me llamo = ich heiße. Llama wäre „er/sie heißt“.'],
-['___ de Alemania.','Soy',['Estoy','Vivo'],'Ich komme aus Deutschland.','Die Herkunft nennst du mit ser: soy de + Land.'],
-['Vivo ___ Halifax.','en',['de','a'],'Ich wohne in Halifax.','Wohnort: vivo en + Ort. De nennt die Herkunft.'],
+['___ de Alemania.','Soy',['Estoy','Vivo'],'Ich komme aus Deutschland.','Soy = ich bin (Verb **ser**); soy de + Land = ich komme aus. **Estoy** heißt auch „ich bin“, aber für Befinden und Ort – das lernst du in Lektion 4.'],
+['Vivo ___ Halifax.','en',['de','a'],'Ich wohne in Halifax.','Wohnort: vivo **en** + Ort. De nennt die Herkunft, a eine Richtung (nach/zu).'],
 ['Soy ___ Austria.','de',['en','a'],'Ich komme aus Österreich.','Soy de = ich komme aus.'],
-['___ alemán y un poco de español.','Hablo',['Habla','Hablas'],'Ich spreche Deutsch und ein bisschen Spanisch.','Die Endung -o zeigt „ich“: hablo.']]},
-{title:'Fragen mit tú und usted',rule:'Freunde fragst du mit tú: ¿Cómo te llamas? ¿De dónde eres? Höflich fragst du mit usted und der Verbform der 3. Person: ¿Cómo se llama? ¿De dónde es? Mit ¿Y tú? gibst du eine Frage zurück.',
+['___ alemán y un poco de español.','Hablo',['Habla','Hablas'],'Ich spreche Deutsch und ein bisschen Spanisch.','Die Endung zeigt die Person: habl**o** = ich spreche, habl**as** = du sprichst, habl**a** = er/sie spricht.']]},
+{title:'Fragen mit tú und usted',rule:'Spanisch hat zwei Formen der Anrede: **tú** (du) für Freunde, Familie und Kinder, **usted** (Sie) für Fremde und ältere Menschen. Bei usted nimmst du dieselbe Verbform wie bei „er/sie“.\nFrage nach | tú (du) | usted (Sie)\nName | ¿Cómo **te llamas**? | ¿Cómo **se llama**?\nHerkunft | ¿De dónde **eres**? | ¿De dónde **es**?\nWohnort | ¿Dónde **vives**? | ¿Dónde **vive**?\nMit **¿Y tú?** (Und du?) gibst du eine Frage zurück.',
 pairs:[['¿De dónde eres?','Woher kommst du?'],['¿Dónde vives?','Wo wohnst du?'],['¿Cómo se llama usted?','Wie heißen Sie?']],
 tasks:[['¿Cómo te ___?','llamas',['llamo','llama'],'Wie heißt du?','Bei tú endet das Verb auf -s: te llamas.'],
-['¿De dónde ___?','eres',['soy','es'],'Woher kommst du?','Eres ist die tú-Form von ser.'],
+['¿De dónde ___?','eres',['soy','es'],'Woher kommst du?','Eres = du bist (tú-Form von ser). Soy = ich bin, es = er/sie ist oder Sie sind.'],
 ['¿Dónde ___?','vives',['vivo','vive'],'Wo wohnst du?','Vives = du wohnst, vivo = ich wohne.'],
-['¿Cómo se ___ usted?','llama',['llamas','llamo'],'Wie heißen Sie?','Usted nimmt die Verbform der 3. Person: se llama.'],
+['¿Cómo se ___ usted?','llama',['llamas','llamo'],'Wie heißen Sie?','Usted (Sie) nimmt dieselbe Form wie „er/sie“: se llama = Sie heißen. Te llamas ist die du-Form.'],
 ['Me llamo Laura. ¿Y ___?','tú',['yo','tu'],'Ich heiße Laura. Und du?','Tú mit Akzent ist das Pronomen „du“; tu ohne Akzent heißt „dein“.']]}
 ],
 2:[
