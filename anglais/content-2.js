@@ -197,7 +197,7 @@ Are you free on Friday?|Tu es libre vendredi ?|Tu es libre jeudi ?|Tu n’es pas
 At half past two, please.|À deux heures et demie, s’il vous plaît.|À une heure et demie, s’il vous plaît.|À deux heures et quart, s’il vous plaît.
 What time is it?|Quelle heure est-il ?|Quel jour sommes-nous ?|Quand est-ce que tu travailles ?
 See you on Tuesday!|À mardi !|À jeudi !|À demain !`,
-    [topic('Bien comprendre l’heure','L’heure en anglais :\n• **seven o\'clock** = 7 h 00\n• **quarter past seven** = 7 h 15 (**past** = « et »)\n• **half past seven** = 7 h 30\n• **quarter to eight** = 7 h 45 (**to** = « moins »)\n\nOn dit aussi `seven thirty`. Au quotidien, pas de 13 h, 14 h : **am** = avant midi, **pm** = après midi.',
+    [topic('Bien comprendre l’heure','L’heure en anglais :\n• **seven o\'clock** = 7 h 00\n• **quarter past seven** = 7 h 15 (**past** = « et »)\n• **half past seven** = 7 h 30\n• **quarter to eight** = 7 h 45 (**to** = « moins »)\n\nOn dit aussi `seven thirty` (sept heures trente). Au quotidien, pas de 13 h, 14 h : **am** = avant midi, **pm** = après midi.',
       `half past eight = eight thirty|8 h 30, huit heures et demie
 quarter to six = five forty-five|5 h 45, six heures moins le quart
 ten past three = three ten|3 h 10, trois heures dix`,
@@ -217,7 +217,7 @@ Quarter past one is ___.|1:15|12:45|1:45|Choisis l’heure numérique.
 Twenty past eight is ___.|8:20|7:40|8:40|Choisis l’heure numérique.
 Ten past four is ___.|4:10|3:50|4:50|Choisis l’heure numérique.
 Three thirty is ___.|3:30|3:13|2:30|Choisis l’heure numérique.`),
-    topic('At, on et in pour le temps','Trois prépositions de temps :\n• **at** + heure : `at ten`, `at 9:30`, aussi `at night`\n• **on** + jour ou date : `on Monday`, `on 12 May` (le français ne met rien : « lundi »)\n• **in** + mois, année, moment de la journée : `in May`, `in 2026`, `in the morning`\n\nÀ l’oral, `on 12 May` se dit « on the twelfth of May ».',
+    topic('At, on et in pour le temps','Trois prépositions de temps :\n• **at** + heure : `at ten` (à dix heures), `at 9:30`, aussi `at night` (la nuit)\n• **on** + jour ou date : `on Monday` (lundi), `on 12 May` (le 12 mai) – le français ne met rien devant le jour\n• **in** + mois, année, moment de la journée : `in May` (en mai), `in 2026`, `in the morning` (le matin)\n\nÀ l’oral, `on 12 May` se dit « on the twelfth of May ».',
       `at nine / on Friday / in June|à neuf heures / vendredi / en juin
 on 12 May|le 12 mai
 in the evening / at night|le soir / la nuit`,
