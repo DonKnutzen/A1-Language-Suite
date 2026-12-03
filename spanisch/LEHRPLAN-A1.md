@@ -147,7 +147,7 @@ Die wichtigsten Verben sind unregelmäßig. Du lernst sie am besten auswendig: t
 - Ich kann Artikel und Adjektive an ein Nomen anpassen.
 - Ich kann Einzahl und Mehrzahl unterscheiden.
 
-Lerne jedes Nomen mit Artikel: el/un für maskulin, la/una für feminin, im Plural los/unos und las/unas. Adjektive stehen meist hinter dem Nomen und passen sich an: un libro nuevo, una casa nueva, unos libros nuevos. Den Plural bildest du nach Vokal mit -s (casa → casas), nach Konsonant mit -es (ciudad → ciudades). Achte auf Ausnahmen wie el problema und la mano.
+Spanisch hat nur zwei Geschlechter: männlich (**el**, un) und weiblich (**la**, una). Lerne jedes Nomen mit Artikel. Den Plural bildest du nach Vokal mit **-s** (casa → casas), nach Konsonant mit **-es** (ciudad → ciudades). Adjektive stehen meist **hinter** dem Nomen und passen sich an: una casa nuev**a**, unos libros nuev**os**.
 
 ## 22. Gezielt fragen: dónde, de dónde, a dónde
 

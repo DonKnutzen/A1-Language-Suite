@@ -322,14 +322,14 @@ tasks:[['¿___ venir a mi fiesta?','Puedes',['Puedas','Podes'],'Kannst du zu mei
 ['Nosotros ___ ir mañana.','podemos',['puedemos','pueden'],'Wir können morgen gehen.','Bei nosotros kein ue: podemos.']]}
 ],
 21:[
-{title:'Genus und Artikel',rule:'El/un vor maskulinen, la/una vor femininen Nomen; im Plural los/unos, las/unas. Ausnahmen merkst du dir mit Artikel: el problema, el mapa, el día, la mano.',
+{title:'Genus und Artikel',rule:'Die Artikel im Überblick:\nArtikel | männlich | weiblich\nder/die/das | **el** libro | **la** casa\nein/eine | **un** libro | **una** casa\ndie (Plural) | **los** libros | **las** casas\neinige | **unos** libros | **unas** casas\nAchtung: Diese Wörter enden auf -a, sind aber männlich: **el** problema, **el** mapa (Stadtplan), **el** día (Tag). La mano (die Hand) ist weiblich.',
 pairs:[['el libro, la casa','das Buch, das Haus'],['el problema, la mano','das Problem, die Hand'],['los hoteles, las ciudades','die Hotels, die Städte']],
 tasks:[['___ ciudad es bonita.','La',['El','Lo'],'Die Stadt ist schön.','Ciudad ist feminin: la.'],
 ['___ problema es difícil.','El',['La','Los'],'Das Problem ist schwierig.','Problema ist trotz -a maskulin.'],
 ['Tengo ___ amigas españolas.','unas',['unos','una'],'Ich habe einige spanische Freundinnen.','Amigas ist feminin Plural: unas.'],
 ['___ hoteles son caros.','Los',['Las','El'],'Die Hotels sind teuer.','Hoteles ist maskulin Plural: los.'],
 ['Busco ___ mapa de la ciudad.','un',['una','unos'],'Ich suche einen Stadtplan.','Mapa ist trotz -a maskulin: un mapa.']]},
-{title:'Adjektive anpassen',rule:'Adjektive auf -o haben vier Formen: rojo, roja, rojos, rojas. Adjektive auf -e oder Konsonant haben nur Singular und Plural: grande, grandes; difícil, difíciles. Herkunftsadjektive: alemán, alemana, alemanes, alemanas.',
+{title:'Adjektive anpassen',rule:'Wie viele Formen ein Adjektiv hat, hängt von seiner Endung ab:\nEndung | männlich | weiblich\n-o | roj**o**, roj**os** | roj**a**, roj**as**\n-e | grand**e**, grand**es** | grand**e**, grand**es**\nKonsonant | difícil, difícil**es** | difícil, difícil**es**\nHerkunft | alemán, aleman**es** | aleman**a**, aleman**as**\nMerke: Herkunftswörter auf Konsonant bekommen eine weibliche Form, alle anderen nicht.',
 pairs:[['un coche rojo, una casa roja','ein rotes Auto, ein rotes Haus'],['unos chicos simpáticos','einige nette Jungs'],['una calle grande','eine große Straße']],
 tasks:[['una camisa ___','blanca',['blanco','blancas'],'ein weißes Hemd','Camisa ist feminin Singular: blanca.'],
 ['unos libros ___','interesantes',['interesante','interesantos'],'einige interessante Bücher','Adjektiv auf -e: Plural -es.'],

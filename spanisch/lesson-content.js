@@ -1052,7 +1052,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Artikel, Plural und Adjektiv",
-      "explanation": "Lerne jedes Nomen mit Artikel: el/un für maskulin, la/una für feminin, im Plural los/unos und las/unas. Adjektive stehen meist hinter dem Nomen und passen sich an: un libro nuevo, una casa nueva, unos libros nuevos. Den Plural bildest du nach Vokal mit -s (casa → casas), nach Konsonant mit -es (ciudad → ciudades). Achte auf Ausnahmen wie el problema und la mano.",
+      "explanation": "Spanisch hat nur zwei Geschlechter: männlich (**el**, un) und weiblich (**la**, una). Lerne jedes Nomen mit Artikel. Den Plural bildest du nach Vokal mit **-s** (casa → casas), nach Konsonant mit **-es** (ciudad → ciudades). Adjektive stehen meist **hinter** dem Nomen und passen sich an: una casa nuev**a**, unos libros nuev**os**.",
       "examples": [
         [
           "Una casa blanca y dos coches blancos.",
@@ -1062,7 +1062,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Endungen hörbar machen",
-      "explanation": "Höre blanca, blancos und blancas. Sprich die Endvokale und das Plural-s deutlich, damit die grammatische Übereinstimmung hörbar bleibt.",
+      "explanation": "Höre blanca, blancos und blancas. Sprich das a, das o und das s am Ende deutlich. Nur so hört man, ob das Adjektiv zu einem männlichen oder weiblichen Wort und zu einem oder mehreren Dingen gehört.",
       "samples": [
         "blanca",
         "blancos",
@@ -1095,7 +1095,7 @@ window.A1_COURSE_CONTENT=[
       "Ich stimme Artikel und Adjektiv ab.",
       "Ich kann den Plural häufiger Wörter bilden."
     ],
-    "tip": "Adjektive auf -e oder auf Konsonant haben für beide Geschlechter dieselbe Form: un coche grande, una casa grande, una calle difícil."
+    "tip": "Wörter auf **-dad** und **-ción** sind immer weiblich: **la** ciudad (die Stadt), **la** habitación (das Zimmer)."
   },
   {
     "id": 22,
