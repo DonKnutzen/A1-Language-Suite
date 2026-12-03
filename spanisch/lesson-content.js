@@ -165,7 +165,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Ser, estar und hay im Alltag",
-      "explanation": "Spanisch hat zwei Verben für „sein“. **Ser** sagt, wer oder was jemand ist: Name, Herkunft, Beruf, Eigenschaft (soy de Alemania, es médico). **Estar** sagt, wo jemand ist und wie es ihm gerade geht (estoy en casa, estoy cansado = ich bin müde). Dazu kommt **hay** = es gibt: hay una farmacia (es gibt eine Apotheke). Typischer Fehler: Soy cansado. Müde sein ist ein Zustand, also estoy cansado.",
+      "explanation": "Spanisch hat zwei Verben für „sein“. **Ser** sagt, wer oder was jemand ist: Name, Herkunft, Beruf, Eigenschaft (soy de Alemania, es médico). **Estar** sagt, wo jemand ist und wie es ihm gerade geht (estoy en casa, estoy cansado = ich bin müde). Dazu kommt **hay** = es gibt: hay una farmacia (es gibt eine Apotheke). Typischer Fehler: soy cansado – müde sein ist ein Zustand, also **estoy** cansado.",
       "examples": [
         [
           "Hay una farmacia. La farmacia está aquí.",
@@ -207,7 +207,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide es gibt von befindet sich.",
       "Ich kann einen Ort mit estar nennen."
     ],
-    "tip": "Hay steht ohne bestimmten Artikel: hay un banco aquí. Für einen bestimmten, schon bekannten Ort nimmst du estar: el banco está aquí."
+    "tip": "**Hay** steht ohne el oder la: hay un banco aquí (hier gibt es eine Bank). Für eine bestimmte, schon bekannte Bank nimmst du **estar**: el banco está aquí."
   },
   {
     "id": 5,
