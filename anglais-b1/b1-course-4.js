@@ -92,7 +92,7 @@
   We wanted to walk. ___, the rain changed our plans.|However|Therefore|Because of|Nous voulions marcher. Cependant, la pluie a changé nos projets.
   This route is shorter. ___ a result, it saves time.|As|In|For|Cet itinéraire est plus court. Par conséquent, il fait gagner du temps.
   The offer meets all three ___.|requirements|require|requiring|L’offre répond aux trois critères.`),
-  topic('Collocations et un mot par trou',`Beaucoup de noms vont avec un verbe fixe. Ne traduis pas mot à mot depuis le français.\n• **make** a decision (prendre une décision), **make** progress\n• **pay** attention (faire attention), **take** place (avoir lieu), **do** research\n\nPrépositions fixes :\n• **in** advance, **in** time, **look forward to**, **depend on**, **succeed in**\n\n**progress** et **advice** n’ont pas de pluriel.`,
+  topic('Collocations et un mot par trou',`Beaucoup de noms vont avec un verbe fixe. Ne traduis pas mot à mot depuis le français.\n• **make** a decision = prendre une décision\n• **make** progress = faire des progrès\n• **pay** attention = faire attention\n• **take** place = avoir lieu\n• **do** research = faire des recherches\n\nPrépositions fixes :\n• **in** advance = à l’avance, **in** time = à temps\n• **look forward to** = avoir hâte de, **depend on** = dépendre de, **succeed in** = réussir à\n\n**progress** et **advice** n’ont pas de pluriel.\nFaux amis : **library** = bibliothèque (pas librairie), **actually** = en fait (pas actuellement).`,
   `We need to ___ a decision today.|make|do|have|Nous devons prendre une décision aujourd’hui.
   Please ___ attention to the notice.|pay|spend|cost|Merci de faire attention à l’avis.
   The meeting will ___ place upstairs.|take|make|do|La réunion aura lieu à l’étage.
