@@ -25,7 +25,7 @@ You are Tom.|Tu es Tom.|Il est Tom.|Nous sommes Tom et Anna.
 She is from Canada.|Elle vient du Canada.|Il vient du Canada.|Elle vient d’Allemagne.
 We are Anna and Tom.|Nous sommes Anna et Tom.|Ils sont Anna et Tom.|Vous êtes Anna et Tom.
 Goodbye!|Au revoir !|Bonsoir !|Bonjour ! (le matin)`,
-    [topic('Les pronoms personnels','Les pronoms sujets anglais :\n• **I** = je – toujours avec une majuscule : `I am Anna.`\n• **you** = tu **ou** vous – la situation montre qui est visé\n• **he** = il, **she** = elle, **it** = il/elle pour une chose ou un animal\n• **we** = nous\n• **they** = ils **ou** elles – they ne change pas selon le genre : `They are Tom and Emma.`\n\nComme en français, une phrase a toujours un sujet. Dans `My name is Anna.`, **my** veut dire « mon » (leçon 4).',
+    [topic('Les pronoms personnels','Les pronoms sujets anglais :\n• **I** = je – toujours avec une majuscule : `I am Anna.` (je suis Anna)\n• **you** = tu **ou** vous – la situation montre qui est visé\n• **he** = il, **she** = elle, **it** = il/elle pour une chose ou un animal\n• **we** = nous\n• **they** = ils **ou** elles – they ne change pas selon le genre : `They are Tom and Emma.` (ils sont Tom et Emma)\n\nComme en français, une phrase a toujours un sujet. `My name is Anna.` = je m’appelle Anna (mot à mot : mon nom est Anna). **my** = mon/ma (leçon 4).',
       `I am Anna.|Je suis Anna.
 She is Emma.|Elle est Emma.
 They are Tom and Emma.|Ils sont Tom et Emma.`,
@@ -45,7 +45,7 @@ ___ are Mia and Leo.|They|She|He|Ils sont Mia et Leo.
 ___ are in Canada.|You|He|I|Vous êtes au Canada.
 ___ is in Germany.|She|I|They|Elle est en Allemagne.
 ___ are from London.|We|He|She|Nous venons de Londres.`),
-    topic('Be : am, is et are','**be** = être. La forme dépend du sujet (voir le tableau).\n• **I am** – `I am Anna.`\n• **he / she / it is** – un seul prénom aussi : `Anna is in Canada.`\n• **you / we / they are** – plusieurs personnes aussi : `Tom and Anna are in London.`\n\nLes formes contractées (**I\'m, she\'s, we\'re**) ont le même sens ; ici tu t’entraînes avec les formes complètes.\nAttention : pour l’origine, l’anglais dit **I am from …** là où le français dit « je viens de … » : `I am from Germany.`',
+    topic('Be : am, is et are','**be** = être. La forme dépend du sujet (voir le tableau).\n• **I am** – `I am Anna.` (je suis Anna)\n• **he / she / it is** – un seul prénom aussi : `Anna is in Canada.` (Anna est au Canada)\n• **you / we / they are** – plusieurs personnes aussi : `Tom and Anna are in London.` (Tom et Anna sont à Londres)\n\nLes formes contractées (**I\'m, she\'s, we\'re**) ont le même sens. Ici, tu t’entraînes avec les formes complètes.\n\nAttention : pour l’origine, l’anglais dit **I am from …** là où le français dit « je viens de … » : `I am from Germany.` (je viens d’Allemagne)',
       `I am from Germany.|Je viens d’Allemagne.
 He is Tom.|Il est Tom.
 We are in Canada.|Nous sommes au Canada.`,
