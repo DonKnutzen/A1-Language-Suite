@@ -1157,7 +1157,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Formular und kurzer Aufgabentext",
-      "explanation": "Bei einer Schreibaufgabe prüfst du zuerst die geforderten Punkte und beantwortest jeden mit einem kurzen Satz. Y verbindet Informationen, pero einen Gegensatz.",
+      "explanation": "Bei einer Schreibaufgabe liest du zuerst, welche Punkte gefordert sind. Zu jedem Punkt schreibst du einen kurzen Satz. Mit drei kleinen Wörtern verbindest du die Sätze: **y** = und (Hablo inglés y alemán), **pero** = aber (Es pequeño pero bonito), **porque** = weil (Busco piso porque trabajo aquí). Achtung: Nach porque bleibt die Wortstellung wie im Hauptsatz, das Verb wandert nicht ans Ende.",
       "examples": [
         [
           "Busco un piso pequeño y tranquilo.",
@@ -1199,7 +1199,7 @@ window.A1_COURSE_CONTENT=[
       "Mein Text enthält alle geforderten Informationen.",
       "Ich prüfe Anrede und Gruß, wenn die Aufgabe sie braucht."
     ],
-    "tip": "dirección im Formular bedeutet Adresse, nicht Wegbeschreibung."
+    "tip": "Falscher Freund: **dirección** im Formular heißt Adresse, nicht Direktion oder Wegbeschreibung."
   },
   {
     "id": 24,

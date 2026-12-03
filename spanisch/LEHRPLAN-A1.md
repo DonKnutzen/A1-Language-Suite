@@ -161,7 +161,7 @@ Das Deutsche hat wo, wohin und woher. Spanisch baut sie aus **dónde** (wo): **a
 - Ich kann ein einfaches Formular ausfüllen.
 - Ich kann einen kurzen Text passend zu einer konkreten Aufgabe schreiben.
 
-Bei einer Schreibaufgabe prüfst du zuerst die geforderten Punkte und beantwortest jeden mit einem kurzen Satz. Y verbindet Informationen, pero einen Gegensatz.
+Bei einer Schreibaufgabe liest du zuerst, welche Punkte gefordert sind. Zu jedem Punkt schreibst du einen kurzen Satz. Mit drei kleinen Wörtern verbindest du die Sätze: **y** = und (Hablo inglés y alemán), **pero** = aber (Es pequeño pero bonito), **porque** = weil (Busco piso porque trabajo aquí). Achtung: Nach porque bleibt die Wortstellung wie im Hauptsatz, das Verb wandert nicht ans Ende.
 
 ## 24. Wiederholen und gezielt antworten
 

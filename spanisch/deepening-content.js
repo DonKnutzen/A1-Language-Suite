@@ -361,7 +361,7 @@ tasks:[['___: Weber','Apellidos',['Nombre','Dirección'],'Nachname: Weber','Apel
 ['Nacionalidad (Anna): ___','alemana',['Alemania','alemán'],'Staatsangehörigkeit von Anna: deutsch','Für eine Frau: alemana. Alemania ist das Land.'],
 ['Correo ___: anna@mail.de','electrónico',['eléctrico','postal'],'E-Mail-Adresse: anna@mail.de','Correo electrónico = E-Mail.'],
 ['Profesión (Anna): ___','diseñadora',['diseño','diseñador'],'Beruf von Anna: Designerin','Für eine Frau: diseñadora.']]},
-{title:'Kurze Texte verbinden',rule:'Y verbindet (und), pero zeigt einen Gegensatz (aber), porque nennt einen Grund (weil). Eine Anzeige beginnt oft mit se alquila, se vende oder busco. Grüße an Freunde: un abrazo.',
+{title:'Kurze Texte verbinden',rule:'Drei Wörter verbinden Sätze:\nWort | Bedeutung | Beispiel\n**y** | und | Hablo inglés **y** alemán.\n**pero** | aber | Es pequeño **pero** bonito.\n**porque** | weil | Busco piso **porque** trabajo aquí.\nEine Anzeige beginnt oft mit **se alquila** (zu vermieten), **se vende** (zu verkaufen) oder **busco** (ich suche). An Freunde grüßt du mit un abrazo.',
 pairs:[['Busco piso porque trabajo en Madrid.','Ich suche eine Wohnung, weil ich in Madrid arbeite.'],['Es pequeño pero bonito.','Sie ist klein, aber schön.'],['Hablo inglés y alemán.','Ich spreche Englisch und Deutsch.']],
 tasks:[['El piso es pequeño ___ muy bonito.','pero',['porque','y que'],'Die Wohnung ist klein, aber sehr schön.','Gegensatz: pero.'],
 ['Estudio español ___ quiero vivir en México.','porque',['pero','por qué'],'Ich lerne Spanisch, weil ich in Mexiko leben möchte.','Grund: porque (zusammen, ohne Akzent).'],

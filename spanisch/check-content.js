@@ -317,7 +317,7 @@ window.ES_A1_CHECK_CONTENT={
 ['c','Du schreibst eine Anzeige: Du verkaufst ein Fahrrad.','Vendo bicicleta.',['Compro bicicleta.','Se alquila bicicleta.'],'=','Vender = verkaufen, comprar = kaufen.'],
 ['c','Du suchst ein Zimmer, weil du in Valencia studierst.','Busco habitación porque estudio en Valencia.',['Busco habitación pero estudio en Valencia.','Busco habitación por qué estudio en Valencia.'],'=','Grund: porque.'],
 ['c','Welche Anrede passt zu einer E-Mail an deinen Freund Pablo?','Hola, Pablo:',['Estimado señor:','Querida Pablo:'],'=','An Freunde: Hola, … oder Querido …; Pablo ist männlich.'],
-['l','Se alquila habitación en piso compartido. Trescientos euros al mes. Llame por las tardes.','Wann soll man anrufen?','nachmittags',['vormittags','am Wochenende'],'Por las tardes = nachmittags.'],
+['l','Se alquila habitación en piso compartido. Trescientos euros al mes. Llame por las tardes.','Wann soll man anrufen?','nachmittags',['vormittags','am Wochenende'],'Piso compartido = Wohngemeinschaft, llame = rufen Sie an. Por las tardes = nachmittags.'],
 ['l','Me llamo Sara, tengo veinticinco años y soy enfermera.','Was ist Sara von Beruf?','Krankenpflegerin',['Ärztin','Lehrerin'],'Enfermera = Krankenpflegerin.'],
 ['t','Nachname: Schmidt','___: Schmidt',['Apellidos','Apellido'],'Apellido(s) = Nachname.'],
 ['t','Ich suche eine Wohnung, weil ich in Madrid arbeite.','Busco piso ___ trabajo en Madrid.',['porque'],'Grund: porque.'],
