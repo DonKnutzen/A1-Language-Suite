@@ -197,7 +197,7 @@ I didn't watch television.|Je n’ai pas regardé la télévision.|Je ne regarde
 What did you do yesterday?|Qu’est-ce que tu as fait hier ?|Qu’est-ce que tu fais aujourd’hui ?|Où étais-tu hier ?
 We ate fish and drank water.|Nous avons mangé du poisson et bu de l’eau.|Nous mangeons du poisson et buvons de l’eau.|Nous avons mangé de la viande et bu de l’eau.
 She called her brother.|Elle a appelé son frère.|Son frère l’a appelée.|Elle est en train d’appeler son frère.`,
-    [topic('Prétérit : phrases affirmatives','Le **prétérit** correspond souvent au passé composé : `I worked` = j’ai travaillé. Même forme pour toutes les personnes.\n• Réguliers : **-ed** – `work → worked`, `live → lived`\n• Consonne + y → **-ied** – `study → studied` ; voyelle + y : `stay → stayed`\n• Irréguliers fréquents : **go → went**, **have → had**, **eat → ate**, **drink → drank**, **see → saw**, **buy → bought**',
+    [topic('Prétérit : phrases affirmatives','Le **prétérit** correspond souvent au passé composé : `I worked` = j’ai travaillé. Même forme pour toutes les personnes.\n• Réguliers : **-ed** – `work → worked`, `live → lived` (habiter)\n• Consonne + y → **-ied** – `study → studied` ; voyelle + y : `stay → stayed` (rester)\n\nIrréguliers fréquents, à apprendre par cœur :\n• go → **went** (aller), have → **had** (avoir)\n• eat → **ate** (manger), drink → **drank** (boire)\n• see → **saw** (voir), buy → **bought** (acheter)',
       `I worked. She worked.|J’ai travaillé. Elle a travaillé.
 We went to London.|Nous sommes allés à Londres.
 He bought a phone.|Il a acheté un téléphone.`,
@@ -217,7 +217,7 @@ My parents ___ to London last week.|went|goes|go|La semaine dernière, mes paren
 I ___ a sandwich yesterday.|ate|eats|eat|Hier, j’ai mangé un sandwich.
 We ___ some milk.|bought|buys|buy|Nous avons acheté du lait.
 He ___ in Berlin last year.|lived|live|lives|L’année dernière, il habitait à Berlin.`),
-    topic('Did et didn’t + forme de base','Dans les questions et les négations, c’est **did** qui porte le passé.\n• Question : `Did you go?`\n• Négation : `I didn\'t go.`\n• Après did : forme de base – pas ~~Did you went?~~\n• Réponses courtes : `Yes, I did.` / `No, I didn\'t.`\n\nAvec be, pas de did : `Was she at home?`',
+    topic('Did et didn’t + forme de base','Dans les questions et les négations, c’est **did** qui porte le passé.\n• Question : `Did you go?` (tu y es allé ?)\n• Négation : `I didn\'t go.` (je n’y suis pas allé)\n• Après did : forme de base – pas ~~Did you went?~~\n• Réponses courtes : `Yes, I did.` (oui) / `No, I didn\'t.` (non)\n\nAvec be, pas de did : `Was she at home?` (elle était à la maison ?)',
       `Did you work yesterday?|Tu as travaillé hier ?
 She didn't go to London.|Elle n’est pas allée à Londres.
 Where did he live?|Où habitait-il ?`,
