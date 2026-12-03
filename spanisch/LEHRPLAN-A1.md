@@ -56,7 +56,7 @@ Nach der Uhrzeit fragst du mit ¿Qué hora es? (Wie spät ist es?). Die Antwort 
 - Ich kann Essen bestellen und Vorlieben ausdrücken.
 - Ich kann um die Rechnung bitten.
 
-Zum Bestellen ist « Quisiera …, por favor » eine höfliche sichere Form. Bei gustar ist das, was dir gefällt, das grammatische Subjekt: Vor einem Singular oder Infinitiv steht gusta (me gusta el café, me gusta comer), vor einem Plural gustan (me gustan las manzanas). Die Verneinung steht davor: no me gusta.
+Höflich bestellst du mit **Quisiera** … (ich hätte gern …), por favor. Für „mögen“ sagt Spanisch **gustar**, und das funktioniert wie das deutsche „gefallen“: Me gusta el café heißt wörtlich „Der Kaffee gefällt mir“. Deshalb richtet sich das Verb nach der Sache: eine Sache oder eine Tätigkeit → **gusta** (me gusta comer = ich esse gern), mehrere Sachen → **gustan** (me gustan las manzanas = ich mag Äpfel). Verneint: **no** me gusta.
 
 ## 9. Preis, Menge und Größe
 

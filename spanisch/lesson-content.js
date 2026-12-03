@@ -373,7 +373,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Bestellen und Vorlieben",
-      "explanation": "Zum Bestellen ist « Quisiera …, por favor » eine höfliche sichere Form. Bei gustar ist das, was dir gefällt, das grammatische Subjekt: Vor einem Singular oder Infinitiv steht gusta (me gusta el café, me gusta comer), vor einem Plural gustan (me gustan las manzanas). Die Verneinung steht davor: no me gusta.",
+      "explanation": "Höflich bestellst du mit **Quisiera** … (ich hätte gern …), por favor. Für „mögen“ sagt Spanisch **gustar**, und das funktioniert wie das deutsche „gefallen“: Me gusta el café heißt wörtlich „Der Kaffee gefällt mir“. Deshalb richtet sich das Verb nach der Sache: eine Sache oder eine Tätigkeit → **gusta** (me gusta comer = ich esse gern), mehrere Sachen → **gustan** (me gustan las manzanas = ich mag Äpfel). Verneint: **no** me gusta.",
       "examples": [
         [
           "Me gustan las manzanas.",
@@ -383,7 +383,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "g und j",
-      "explanation": "G vor e oder i klingt ähnlich dem rauen j, etwa in gente. Vor a, o oder u klingt es anders, wie in gusta. Höre beide Gruppen getrennt.",
+      "explanation": "G vor e oder i klingt ähnlich dem rauen j, etwa in gente (Leute). Vor a, o oder u klingt es anders, wie in gusta. Höre beide Gruppen getrennt.",
       "samples": [
         "gente",
         "gusta"
@@ -415,7 +415,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide gusta und gustan.",
       "Ich kann die Rechnung verlangen."
     ],
-    "tip": "Für die Rechnung: « La cuenta, por favor. »"
+    "tip": "Für die Rechnung sagst du **La cuenta**, por favor. Falscher Freund: **la carta** ist die Speisekarte, nicht ein Brief für dich."
   },
   {
     "id": 9,

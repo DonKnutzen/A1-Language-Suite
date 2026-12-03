@@ -1252,7 +1252,7 @@ window.ES_A1_DATA = {
           ],
           "a": 2,
           "audio": "Me gusta el café.",
-          "explanation": "Bei gustar ist der Kaffee grammatisch das Subjekt: me gusta el café. Gustan steht nur vor einem Plural."
+          "explanation": "Gustar heißt wörtlich gefallen: Der Kaffee gefällt mir, also me gusta el café. Gustan steht nur, wenn mehrere Dinge gefallen."
         },
         {
           "q": "Wie sagst du „Ich mag Fleisch nicht.“ auf Spanisch?",

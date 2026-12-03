@@ -114,14 +114,14 @@ tasks:[['___ lunes tengo clase de español.','Los',['El','La'],'Montags (jede Wo
 ['¿___ qué hora es la cita?','A',['En','De'],'Um wie viel Uhr ist der Termin?','¿A qué hora…? = Um wie viel Uhr…?']]}
 ],
 8:[
-{title:'gusta oder gustan?',rule:'Bei gustar ist das, was gefällt, das Subjekt. Vor einem Singular oder Infinitiv steht gusta, vor einem Plural gustan. Die Person steht davor: me, te, le, nos, les. Verneinung: no me gusta.',
+{title:'gusta oder gustan?',rule:'Gustar heißt wörtlich „gefallen“. Die Sache bestimmt die Form: eine Sache oder Tätigkeit → **gusta**, mehrere Sachen → **gustan**. Wem es gefällt, steht davor:\nwem? | Beispiel | Bedeutung\n**me** (mir) | me gusta el té | ich mag Tee\n**te** (dir) | te gusta el té | du magst Tee\n**le** (ihm, ihr, Ihnen) | le gusta el té | er/sie mag Tee\n**nos** (uns) | nos gusta el té | wir mögen Tee\n**les** (ihnen, Ihnen) | les gusta el té | sie mögen Tee\nMit Namen: **a** mi hermana **le** gusta. Verneint: **no** me gusta.',
 pairs:[['Me gusta el pescado.','Ich mag Fisch.'],['Me gustan las verduras.','Ich mag Gemüse.'],['No me gusta cocinar.','Ich koche nicht gern.']],
 tasks:[['Me ___ el café.','gusta',['gustan','gusto'],'Ich mag Kaffee.','El café ist Singular: gusta.'],
 ['Me ___ las manzanas.','gustan',['gusta','gusto'],'Ich mag Äpfel.','Las manzanas ist Plural: gustan.'],
 ['¿Te ___ cocinar?','gusta',['gustan','gustas'],'Kochst du gern?','Vor einem Infinitiv steht gusta.'],
 ['A mi hermana ___ gusta el té.','le',['me','se'],'Meine Schwester mag Tee.','Für er/sie steht le: le gusta.'],
 ['___ me gusta la carne.','No',['Ni','Nada'],'Ich mag kein Fleisch.','No steht vor me.']]},
-{title:'Höflich bestellen',rule:'Höflich bestellst du mit Quisiera … oder Para mí …, por favor. Die Bedienung fragt ¿Qué desea? oder ¿Algo más? Am Ende: La cuenta, por favor.',
+{title:'Höflich bestellen',rule:'Höflich bestellst du mit **Quisiera** … (ich hätte gern …) oder **Para mí** … (für mich …), por favor.\nDie Bedienung fragt ¿Qué desea? (Was wünschen Sie?) oder ¿Algo más? (Noch etwas?).\nAm Ende sagst du: **La cuenta**, por favor (Die Rechnung, bitte).',
 pairs:[['Quisiera un café con leche.','Ich hätte gern einen Milchkaffee.'],['Para mí, una ensalada.','Für mich einen Salat.'],['¿Algo más? – No, gracias.','Noch etwas? – Nein, danke.']],
 tasks:[['___ un agua, por favor.','Quisiera',['Me gusta','Tengo'],'Ich hätte gern ein Wasser, bitte.','Quisiera = ich hätte gern (höflich).'],
 ['Para ___, una sopa.','mí',['me','mi'],'Für mich eine Suppe.','Nach para steht mí mit Akzent.'],
