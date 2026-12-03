@@ -28,7 +28,7 @@ Ein Datum baust du so: **el** + Zahl + **de** + Monat, zum Beispiel el diecisiet
 - Ich kann Personen beschreiben und sagen, wo sie sind.
 - Ich kann sagen, was an einem Ort vorhanden ist.
 
-Nutze ser für Identität/Herkunft und estar für Standort/Zustand.
+Spanisch hat zwei Verben für „sein“. **Ser** sagt, wer oder was jemand ist: Name, Herkunft, Beruf, Eigenschaft (soy de Alemania, es médico). **Estar** sagt, wo jemand ist und wie es ihm gerade geht (estoy en casa, estoy cansado = ich bin müde). Dazu kommt **hay** = es gibt: hay una farmacia (es gibt eine Apotheke). Typischer Fehler: Soy cansado. Müde sein ist ein Zustand, also estoy cansado.
 
 ## 5. Familie: tener und Possessivbegleiter
 

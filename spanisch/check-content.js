@@ -46,13 +46,13 @@ window.ES_A1_CHECK_CONTENT={
 ['t','Der Preis ist 70 Euro.','Son ___ euros.',['setenta'],'Setenta = 70, sesenta = 60.']
 ],
 4:[
-['c','Du willst sagen, dass du heute krank bist.','Hoy estoy enfermo.',['Hoy soy enfermo.','Hoy hay enfermo.'],'=','Ein momentaner Zustand steht mit estar.'],
-['c','Du fragst in einer fremden Stadt, ob es hier eine Bank gibt.','¿Hay un banco por aquí?',['¿Está un banco por aquí?','¿Es un banco por aquí?'],'=','Ob etwas vorhanden ist, fragst du mit hay + un/una.'],
+['c','Du willst sagen, dass du heute krank bist.','Hoy estoy enfermo.',['Hoy soy enfermo.','Hoy hay enfermo.'],'=','Enfermo = krank. Ein momentaner Zustand steht mit estar.'],
+['c','Du fragst in einer fremden Stadt, ob es hier eine Bank gibt.','¿Hay un banco por aquí?',['¿Está un banco por aquí?','¿Es un banco por aquí?'],'=','Por aquí = hier in der Nähe. Ob etwas vorhanden ist, fragst du mit hay + un/una.'],
 ['c','Du kennst das Hotel Sol und fragst, wo es liegt.','¿Dónde está el hotel Sol?',['¿Dónde hay el hotel Sol?','¿Dónde es el hotel Sol?'],'=','Ein bestimmtes Hotel: Ort mit estar.'],
 ['c','Du nennst deinen Beruf: Ingenieur.','Soy ingeniero.',['Estoy ingeniero.','Hay ingeniero.'],'=','Der Beruf steht mit ser.'],
 ['c','„La puerta está cerrada.“ – Was bedeutet das?','Die Tür ist geschlossen.',['Die Tür ist offen.','Es gibt eine Tür.'],'La puerta está cerrada.','Cerrada = geschlossen, abierta = offen; Zustand mit estar.'],
 ['l','En mi barrio hay un supermercado, pero no hay farmacia.','Was gibt es im Viertel nicht?','eine Apotheke',['einen Supermarkt','eine Bank'],'No hay farmacia = es gibt keine Apotheke.'],
-['l','Mi hermana es profesora y ahora está en Madrid.','Was erfährst du über die Schwester?','Sie ist Lehrerin und gerade in Madrid.',['Sie kommt aus Madrid.','Sie ist Studentin in Madrid.'],'Es profesora = Beruf (ser); está en Madrid = Ort (estar).'],
+['l','Mi hermana es profesora y ahora está en Madrid.','Was erfährst du über die Schwester?','Sie ist Lehrerin und gerade in Madrid.',['Sie kommt aus Madrid.','Sie ist Studentin in Madrid.'],'Es profesora = Beruf (ser); ahora (jetzt) está en Madrid = Ort (estar).'],
 ['t','Die Bank ist neben dem Hotel.','El banco ___ al lado del hotel.',['está'],'Lage einer bestimmten Sache: está – mit Akzent, sonst heißt esta „diese“.',true],
 ['t','Es gibt zwei Restaurants.','___ dos restaurantes.',['Hay'],'Hay = es gibt, auch im Plural.'],
 ['t','Ich bin Studentin.','___ estudiante.',['Soy'],'Tätigkeit/Beruf: ser.'],

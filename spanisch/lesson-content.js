@@ -165,7 +165,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Ser, estar und hay im Alltag",
-      "explanation": "Nutze ser für Identität/Herkunft und estar für Standort/Zustand.",
+      "explanation": "Spanisch hat zwei Verben für „sein“. **Ser** sagt, wer oder was jemand ist: Name, Herkunft, Beruf, Eigenschaft (soy de Alemania, es médico). **Estar** sagt, wo jemand ist und wie es ihm gerade geht (estoy en casa, estoy cansado = ich bin müde). Dazu kommt **hay** = es gibt: hay una farmacia (es gibt eine Apotheke). Typischer Fehler: Soy cansado. Müde sein ist ein Zustand, also estoy cansado.",
       "examples": [
         [
           "Hay una farmacia. La farmacia está aquí.",
@@ -175,7 +175,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "está und es",
-      "explanation": "Das Akzentzeichen in está markiert die Betonung auf der zweiten Silbe: es-tá. Ohne Akzent würde nach der Grundregel die erste Silbe betont. Vergleiche esta (diese) und está (er/sie/es ist). Höre beide Formen und sprich sie mit dem jeweiligen Satz.",
+      "explanation": "Das Akzentzeichen in está markiert die Betonung auf der zweiten Silbe: es-tá. Ohne Akzent würde die vorletzte Silbe betont, denn das ist die Grundregel für Wörter auf Vokal: ES-ta. Vergleiche esta (diese) und está (er/sie/es ist). Höre beide Formen und sprich sie mit dem jeweiligen Satz.",
       "samples": [
         "está",
         "es"

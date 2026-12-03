@@ -50,19 +50,19 @@ tasks:[['___ veinte años.','Tengo',['Soy','Estoy'],'Ich bin zwanzig Jahre alt.'
 ['¿Cuál es tu número de ___?','teléfono',['cumpleaños','años'],'Wie lautet deine Telefonnummer?','Número de teléfono = Telefonnummer.']]}
 ],
 4:[
-{title:'ser oder estar?',rule:'Ser nennt, wer oder was etwas ist: Beruf, Herkunft, Eigenschaft (soy estudiante, la casa es grande). Estar nennt, wo etwas ist und wie es jemandem gerade geht (estoy cansado, Madrid está en España).',
+{title:'ser oder estar?',rule:'Beide Verben heißen „sein“. Frag dich: Wer oder was? Oder: Wo und wie gerade?\nser (wer/was) | estar (wo/wie gerade)\nBeruf: **soy** estudiante | Ort: **estoy** en casa\nHerkunft: **es** de Perú | Lage: Madrid **está** en España\nEigenschaft: la casa **es** grande | Befinden: **estoy** cansado (müde)\nTypischer Fehler: Soy cansado. Müdigkeit ist ein Zustand, also **estoy** cansado.',
 pairs:[['Soy profesora.','Ich bin Lehrerin.'],['Estoy en casa.','Ich bin zu Hause.'],['La sopa está fría.','Die Suppe ist kalt.']],
 tasks:[['Ana ___ de Colombia.','es',['está','hay'],'Ana kommt aus Kolumbien.','Die Herkunft steht mit ser: es de.'],
 ['Hoy ___ muy cansada.','estoy',['soy','hay'],'Heute bin ich sehr müde.','Ein momentanes Befinden steht mit estar.'],
 ['Mi hermano ___ médico.','es',['está','hay'],'Mein Bruder ist Arzt.','Der Beruf steht mit ser.'],
 ['El hotel ___ en el centro.','está',['es','hay'],'Das Hotel liegt im Zentrum.','Die Lage eines bestimmten Ortes steht mit estar.'],
 ['La casa ___ grande.','es',['está','hay'],'Das Haus ist groß.','Eine Eigenschaft beschreibst du mit ser.']]},
-{title:'hay oder está?',rule:'Hay (es gibt) sagt, dass etwas vorhanden ist: hay un banco, hay dos bancos. Danach steht kein bestimmter Artikel. Für eine bestimmte, bekannte Sache fragst du mit estar: ¿Dónde está el banco?',
+{title:'hay oder está?',rule:'**Hay** (es gibt) sagt, dass etwas vorhanden ist: hay un banco, hay dos bancos. Danach steht nie el oder la.\nFür eine bestimmte, bekannte Sache nimmst du **estar**: ¿Dónde **está** el banco? (Wo ist die Bank?)\nMerke: **no** steht vor dem Verb und reicht auch für „kein“: **no hay** supermercado = es gibt keinen Supermarkt.',
 pairs:[['Hay una farmacia en esta calle.','In dieser Straße gibt es eine Apotheke.'],['La farmacia está al lado del banco.','Die Apotheke ist neben der Bank.'],['No hay supermercado.','Es gibt keinen Supermarkt.']],
 tasks:[['___ un supermercado cerca.','Hay',['Está','Es'],'In der Nähe gibt es einen Supermarkt.','Etwas Unbestimmtes ist vorhanden: hay + un/una.'],
 ['¿Dónde ___ el supermercado?','está',['hay','es'],'Wo ist der Supermarkt?','Ein bestimmter Supermarkt (el): Ort mit estar.'],
 ['En mi calle ___ dos bancos.','hay',['están','son'],'In meiner Straße gibt es zwei Banken.','Hay bleibt auch im Plural gleich.'],
-['No ___ farmacia aquí.','hay',['está','es'],'Hier gibt es keine Apotheke.','Verneint: no hay.'],
+['No ___ farmacia aquí.','hay',['está','es'],'Hier gibt es keine Apotheke.','Verneint: **no hay** = es gibt kein. No steht immer vor dem Verb.'],
 ['Los bancos ___ en la plaza.','están',['hay','son'],'Die Banken sind auf dem Platz.','Bestimmte Banken (los bancos): Ort mit estar, im Plural están.']]}
 ],
 5:[
