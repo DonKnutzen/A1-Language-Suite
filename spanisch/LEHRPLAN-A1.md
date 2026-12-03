@@ -126,7 +126,7 @@ Um einen Rückruf bittest du mit **¿Puedes llamarme?** (Kannst du mich anrufen?
 - Ich kann am Schalter einen einfachen Wunsch äußern.
 - Ich kann Öffnungszeiten und Formulare verstehen.
 
-Mit « Necesito … » brauchst du ein Nomen; mit « Quiero + Infinitiv » nennst du eine Handlung: Quiero enviar una carta. « ¿A qué hora abre/cierra? » fragt nach Öffnungs- oder Schließzeit.
+Was du brauchst, sagst du mit **Necesito** + Sache: Necesito un sello (Ich brauche eine Briefmarke). Was du tun möchtest, sagst du mit **Quiero** + Grundform: Quiero enviar una carta (Ich möchte einen Brief schicken). Nach den Öffnungszeiten fragst du mit ¿A qué hora **abre**? (Wann öffnet …?) und ¿A qué hora **cierra**? (Wann schließt …?).
 
 ## 19. Regelmäßige Verben im Präsens
 

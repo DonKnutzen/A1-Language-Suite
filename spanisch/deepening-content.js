@@ -274,14 +274,14 @@ tasks:[['Hola, ___ Ana.','soy',['estoy','es'],'Hallo, hier ist Ana.','Am Telefon
 ['___ Marta:','Querida',['Querido','Quiero'],'Liebe Marta,','Marta ist weiblich: querida.']]}
 ],
 18:[
-{title:'Wünsche am Schalter',rule:'Necesito + Nomen: necesito un sello. Quiero + Infinitiv: quiero abrir una cuenta. Ein Ziel nennst du mit a: una carta a Alemania.',
+{title:'Wünsche am Schalter',rule:'Zwei Muster für Wünsche:\nMuster | Bedeutung | Beispiel\n**necesito** + Sache | ich brauche | necesito un sello (eine Briefmarke)\n**quiero** + Grundform | ich möchte … tun | quiero abrir una cuenta (ein Konto eröffnen)\nDas Ziel nennst du mit **a**: una carta a Alemania (ein Brief nach Deutschland).',
 pairs:[['Necesito un sello para Alemania.','Ich brauche eine Briefmarke für Deutschland.'],['Quiero abrir una cuenta.','Ich möchte ein Konto eröffnen.'],['Quiero enviar este paquete.','Ich möchte dieses Paket schicken.']],
 tasks:[['Necesito ___ formulario.','un',['una','enviar'],'Ich brauche ein Formular.','Formulario ist maskulin: un.'],
 ['Quiero ___ una cuenta.','abrir',['abro','abre'],'Ich möchte ein Konto eröffnen.','Quiero + Infinitiv.'],
 ['___ enviar esta carta.','Quiero',['Quiere','Quieres'],'Ich möchte diesen Brief schicken.','Yo quiero.'],
 ['¿Cuánto cuesta una carta ___ Alemania?','a',['en','de'],'Wie viel kostet ein Brief nach Deutschland?','Ziel: a.'],
 ['Necesito ___ documento de identidad.','mi',['mí','me'],'Ich brauche meinen Ausweis.','Mi ohne Akzent = mein.']]},
-{title:'Öffnungszeiten und Formulare',rule:'Abrir ist regelmäßig (abre, abren), cerrar ändert den Stamm (cierra, cierran). Behörden fordern höflich auf: rellene (füllen Sie aus), firme (unterschreiben Sie).',
+{title:'Öffnungszeiten und Formulare',rule:'Abrir (öffnen) ist regelmäßig, cerrar (schließen) ändert e zu ie:\nwer? | abrir | cerrar\nes (ein Geschäft) | **abre** | c**ie**rra\nsie (mehrere) | **abren** | c**ie**rran\nBehörden fordern höflich auf: **rellene** (füllen Sie aus), **firme** (unterschreiben Sie).\nAchtung: la firma heißt die Unterschrift, nicht die Firma.',
 pairs:[['¿A qué hora abre el banco?','Wann öffnet die Bank?'],['Cierra a las dos.','Sie schließt um zwei.'],['Firme aquí, por favor.','Unterschreiben Sie bitte hier.']],
 tasks:[['¿A qué hora ___ la oficina?','abre',['abren','abro'],'Wann öffnet das Büro?','La oficina abre.'],
 ['Correos ___ a las ocho.','cierra',['cerra','cierran'],'Die Post schließt um acht.','Cerrar: e → ie, cierra.'],

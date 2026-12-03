@@ -894,7 +894,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Am Schalter: Wunsch und Öffnungszeit",
-      "explanation": "Mit « Necesito … » brauchst du ein Nomen; mit « Quiero + Infinitiv » nennst du eine Handlung: Quiero enviar una carta. « ¿A qué hora abre/cierra? » fragt nach Öffnungs- oder Schließzeit.",
+      "explanation": "Was du brauchst, sagst du mit **Necesito** + Sache: Necesito un sello (Ich brauche eine Briefmarke). Was du tun möchtest, sagst du mit **Quiero** + Grundform: Quiero enviar una carta (Ich möchte einen Brief schicken). Nach den Öffnungszeiten fragst du mit ¿A qué hora **abre**? (Wann öffnet …?) und ¿A qué hora **cierra**? (Wann schließt …?).",
       "examples": [
         [
           "Quiero enviar esta carta.",
@@ -936,7 +936,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann einen Wunsch am Schalter äußern.",
       "Ich verstehe abre und cierra."
     ],
-    "tip": "correo electrónico = E-Mail; correo kann auch Post bedeuten."
+    "tip": "**Correo electrónico** = E-Mail, **Correos** = die Post (das Amt). Falscher Freund: **la firma** ist die Unterschrift, nicht die Firma."
   },
   {
     "id": 19,
