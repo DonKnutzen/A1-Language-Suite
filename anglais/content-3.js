@@ -197,7 +197,7 @@ The station is on the right.|La gare est à droite.|La gare est à gauche.|L’a
 I go to work on foot.|Je vais au travail à pied.|Je vais au travail en bus.|Je vais au travail en train.
 Get off at the next stop.|Descends au prochain arrêt.|Monte au premier arrêt.|Attends au prochain arrêt.
 Is this bus for the airport?|Ce bus va à l’aéroport ?|Ce bus va à la gare ?|C’est l’aéroport ?`,
-    [topic('Consignes et interdictions','Pour une consigne (impératif), on utilise la **forme de base sans sujet** : `Go straight on.`\n• Interdiction : **Don\'t** + forme de base – `Don\'t cross here.`\n• **please** rend la consigne plus polie\n• **Let\'s** + forme de base = proposer ensemble : `Let\'s take the bus.`\n\n**get on** = monter (dans un véhicule), **get off** = descendre.',
+    [topic('Consignes et interdictions','Pour une consigne (impératif), on utilise la **forme de base sans sujet** : `Go straight on.` (va tout droit)\n• Interdiction : **Don\'t** + forme de base – `Don\'t cross here.` (ne traverse pas ici)\n• **please** rend la consigne plus polie\n• **Let\'s** + forme de base = proposer ensemble : `Let\'s take the bus.` (prenons le bus)\n\n**get on** = monter (dans un véhicule), **get off** = descendre.',
       `Turn right, please.|Tourne à droite, s’il te plaît.
 Don't cross here.|Ne traverse pas ici.
 Let's take the train.|Prenons le train.`,
@@ -217,7 +217,7 @@ ___ the next bus.|Take|Takes|To take|Prends le prochain bus.
 Let's ___ here.|wait|waits|to wait|Attendons ici.
 ___ on at this stop.|Get|Gets|To get|Monte à cet arrêt.
 Don't ___ the door.|open|opens|to open|N’ouvre pas la porte.`),
-    topic('Lieu, direction et moyens de transport','« À la gare » se traduit de deux façons :\n• Direction : **to** – `go to the station`\n• Lieu : **at** – `wait at the station`\n\nMoyens de transport :\n• **by** sans article : `by bus`, `by train`\n• À pied : **on foot**\n• Quai : `from platform three` – **Which …?** = quel / lequel',
+    topic('Lieu, direction et moyens de transport','« À la gare » se traduit de deux façons :\n• Direction : **to** – `go to the station` (aller à la gare)\n• Lieu : **at** – `wait at the station` (attendre à la gare)\n\nMoyens de transport :\n• **by** sans article : `by bus` (en bus), `by train` (en train)\n• À pied : **on foot**\n• Quai : `from platform three` (du quai trois) – **Which …?** = quel / lequel',
       `I go to work by bus.|Je vais au travail en bus.
 Wait at the station.|Attends à la gare.
 The train leaves from platform three.|Le train part du quai trois.`,
