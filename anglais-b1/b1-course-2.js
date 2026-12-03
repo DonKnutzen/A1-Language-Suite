@@ -45,7 +45,7 @@
   She's the person who repaired it.|C’est la personne qui l’a réparé.
   It's used for opening bottles.|Ça sert à ouvrir les bouteilles.
   Who does this bag belong to?|À qui appartient ce sac ?`,
-  [topic('Le passif au présent et au passé',`Le passif met l’accent sur la chose, pas sur la personne qui agit.\n• Présent : **am/is/are + participe** – \`English is spoken in many countries.\`\n• Passé : **was/were + participe** – \`The bridge was built in 1980.\`\n• La personne qui agit avec **by** : \`written by a local author\`\n• Participes irréguliers : **made, built, written, sent, broken**\n\n**made of** = matière visible : \`made of wood\`. **used for** + -ing = usage : \`used for cutting bread\`.`,
+  [topic('Le passif au présent et au passé',`Le passif met l’accent sur la chose, pas sur la personne qui agit.\n• Présent : **am/is/are + participe** – \`English is spoken in many countries.\`\n• Passé : **was/were + participe** – \`The bridge was built in 1980.\`\n• La personne qui agit avec **by** : \`written by a local author\`\n• Participes irréguliers : **made, built, written, sent, broken**\n\n**made of** = en (matière) : \`made of wood\` (en bois). **used for** + -ing = sert à : \`used for cutting bread\` (sert à couper le pain).`,
   `These bags ___ made of recycled material.|are|is|was|Ces sacs sont en matériau recyclé.
   The bridge ___ built in 1980.|was|is being|were|Le pont a été construit en 1980.
   The first email was ___ decades ago.|sent|send|sending|Le premier e-mail a été envoyé il y a des décennies.
