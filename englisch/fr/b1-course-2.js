@@ -20,7 +20,7 @@
   The museum might not ___ open on Monday.|be|is|being|Le musée ne sera peut-être pas ouvert lundi.
   She's likely ___ by train.|to travel|travelling|travel|Elle voyagera probablement en train.
   There ___ be delays; it's possible.|may|must|will|Il peut y avoir des retards ; c’est possible.`),
-  topic('First conditional et futur après when',`Condition réaliste dans le futur : **if + present simple, will + base verbale**.\n• \`If it rains, we will take the bus.\`\n• Pas de **will** après if (comme en français « s’il pleut ») : \`If you leave early, …\`, pas ~~If you will leave~~\n• **unless** = if … not : \`Unless you hurry, you'll miss the train.\` (sans not supplémentaire)\n• Pareil après **when, as soon as, until, as long as** – contrairement au français « quand j’arriverai » : \`I'll call you when I arrive.\``,
+  topic('First conditional et futur après when',`Condition réaliste dans le futur : **if + present simple, will + base verbale**.\n• \`If it rains, we will take the bus.\`\n• Pas de **will** après if (comme en français « s’il pleut ») : \`If you leave early, …\`, pas ~~If you will leave~~\n• **unless** = if … not : \`Unless you hurry, you'll miss the train.\` (sans not supplémentaire)\n• Pareil après **when, as soon as, until, as long as** (quand, dès que, jusqu’à ce que, tant que) – contrairement au français « quand j’arriverai » : \`I'll call you when I arrive.\``,
   `If it rains, we ___ the bus.|will take|took|would take|S’il pleut, nous prendrons le bus.
   If you ___ early, you'll avoid traffic.|leave|will leave|left|Si tu pars tôt, tu éviteras la circulation.
   Unless you hurry, you ___ the train.|will miss|missed|would miss|Si tu ne te dépêches pas, tu rateras le train.
@@ -45,7 +45,7 @@
   She's the person who repaired it.|C’est la personne qui l’a réparé.
   It's used for opening bottles.|Ça sert à ouvrir les bouteilles.
   Who does this bag belong to?|À qui appartient ce sac ?`,
-  [topic('Le passif au présent et au passé',`Le passif met l’accent sur la chose, pas sur la personne qui agit.\n• Présent : **am/is/are + participe** – \`English is spoken in many countries.\`\n• Passé : **was/were + participe** – \`The bridge was built in 1980.\`\n• La personne qui agit avec **by** : \`written by a local author\`\n• Participes irréguliers : **made, built, written, sent, broken**\n\n**made of** = matière visible : \`made of wood\`. **used for** + -ing = usage : \`used for cutting bread\`.`,
+  [topic('Le passif au présent et au passé',`Le passif met l’accent sur la chose, pas sur la personne qui agit.\n• Présent : **am/is/are + participe** – \`English is spoken in many countries.\`\n• Passé : **was/were + participe** – \`The bridge was built in 1980.\`\n• La personne qui agit avec **by** : \`written by a local author\`\n• Participes irréguliers : **made, built, written, sent, broken**\n\n**made of** = en (matière) : \`made of wood\` (en bois). **used for** + -ing = sert à : \`used for cutting bread\` (sert à couper le pain).`,
   `These bags ___ made of recycled material.|are|is|was|Ces sacs sont en matériau recyclé.
   The bridge ___ built in 1980.|was|is being|were|Le pont a été construit en 1980.
   The first email was ___ decades ago.|sent|send|sending|Le premier e-mail a été envoyé il y a des décennies.
@@ -92,7 +92,7 @@
   They ___ the match last Saturday.|won|have won|has won|Ils ont gagné le match samedi dernier.
   Has anyone ___ from Luis recently?|heard|hear|hearing|Quelqu’un a eu des nouvelles de Luis récemment ?
   I haven't ___ him since the accident.|seen|saw|see|Je ne l’ai pas vu depuis l’accident.`),
-  topic('Sentiments, réactions et excuses',`**-ed** décrit ce que ressent une personne. **-ing** décrit ce qui provoque le sentiment.\n• \`I was bored because the film was boring.\`\n• \`She felt exhausted.\` – \`The delay was annoying.\`\n\nPrépositions fixes :\n• **worried about**, **interested in**, **pleased with**\n• **apologise for** + -ing : \`I apologise for being late.\`\n• **congratulations on** : \`Congratulations on your new job!\`\n• **thank you for** + -ing : \`Thank you for helping me.\``,
+  topic('Sentiments, réactions et excuses',`**-ed** décrit ce que ressent une personne. **-ing** décrit ce qui provoque le sentiment.\n• \`I was bored because the film was boring.\`\n• \`She felt exhausted.\` – \`The delay was annoying.\`\n\nPrépositions fixes :\n• **worried about** (inquiet pour), **interested in** (intéressé par), **pleased with** (content de)\n• **apologise for** (s’excuser de) + -ing : \`I apologise for being late.\`\n• **congratulations on** (félicitations pour) : \`Congratulations on your new job!\`\n• **thank you for** + -ing : \`Thank you for helping me.\``,
   `I was ___ by the unexpected gift.|surprised|surprising|surprise|J’ai été surpris par le cadeau inattendu.
   The long delay was ___.|annoying|annoyed|annoy|Le long retard était agaçant.
   I'm worried ___ the interview.|about|of|at|Je suis inquiet pour l’entretien.
@@ -118,7 +118,7 @@
   Is breakfast included?|Le petit-déjeuner est-il compris ?
   Please confirm by Friday.|Merci de confirmer d’ici vendredi.`,
   [topic('Projets, arrangements et offres',`Pour parler du futur, la forme dépend de la situation.\n• Intention décidée à l’avance : **be going to** – \`I'm going to book a room.\`\n• Rendez-vous fixé (heure/lieu) : **present continuous** – \`We're meeting Jo at eight.\`\n• Décision spontanée, offre, promesse : **will** – \`It's heavy. I'll carry it.\`\n• Horaire : **present simple** – \`The train leaves at six.\``,
-  `It's heavy. I ___ carry it for you. (offre spontanée)|will|am going to|am carrying|C’est lourd. Je vais te le porter.
+  `It's heavy. I ___ carry it for you. (offre spontanée)|will|am going to|am carrying|C’est lourd. Je te le porte.
   According to the timetable, the train ___ at six.|leaves|leave|left|Selon l’horaire, le train part à six heures.
   We ___ meeting Jo at eight; it's confirmed.|are|do|have|Nous voyons Jo à huit heures, c’est confirmé.
   She's going ___ apply for a visa.|to|for|at|Elle a l’intention de demander un visa.
@@ -128,7 +128,7 @@
   We are ___ the guide tomorrow at the station.|meeting|meet|met|Nous retrouvons le guide demain à la gare.
   I've decided: I'm going ___ travel by train.|to|for|at|J’ai décidé : je vais voyager en train.
   The phone is ringing. I ___ answer it! (spontané)|will|am going to|do|Le téléphone sonne. Je réponds !`),
-  topic('Rendez-vous, délais et changements polis',`Pour les rendez-vous, la bonne préposition compte.\n• **by** = au plus tard : \`by Friday\`\n• **until** = jusqu’à (durée) : \`We're staying until Sunday.\`\n• **during** + nom : \`during the journey\` – **while** + phrase : \`while you are checking in\`\n• **instead of** + nom/-ing : \`instead of taking a taxi\`\n\nChanger poliment :\n• **Could we** + base verbale : \`Could we move the booking?\`\n• **Would it be possible to** + base verbale : \`Would it be possible to arrive later?\`\n• **postpone** = reporter, **cancel** = annuler`,
+  topic('Rendez-vous, délais et changements polis',`Pour les rendez-vous, la bonne préposition compte.\n• **by** = au plus tard : \`by Friday\`\n• **until** = jusqu’à (durée) : \`We're staying until Sunday.\`\n• **during** + nom : \`during the journey\` – **while** + phrase : \`while you are checking in\`\n• **instead of** (au lieu de) + nom/-ing : \`instead of taking a taxi\`\n\nChanger poliment :\n• **Could we** + base verbale : \`Could we move the booking?\`\n• **Would it be possible to** + base verbale : \`Would it be possible to arrive later?\`\n• **postpone** = reporter, **cancel** = annuler`,
   `Please send the form ___ Monday at the latest.|by|until|during|Envoie le formulaire lundi au plus tard.
   We are staying ___ Sunday.|until|by|during|Nous restons jusqu’à dimanche.
   Could we ___ the booking to next week?|move|moving|to move|Pourrions-nous décaler la réservation à la semaine prochaine ?
@@ -164,7 +164,7 @@
   I would stay here if it ___ quieter.|were|will be|would be|Je resterais ici si c’était plus calme.
   Would you buy it if it ___ less?|cost|would cost|will cost|Tu l’achèterais s’il coûtait moins cher ?
   If I didn't work here, I ___ to the coast.|would move|will move|moved|Si je ne travaillais pas ici, je m’installerais sur la côte.`),
-  topic('Situation, avantages et inconvénients',`Décrire la situation :\n• **on the outskirts** = en périphérie, **in the suburbs** = en banlieue, **in the city centre**\n• **near** sans to : \`near our flat\` – **next to** avec to : \`next to a bakery\`\n• **opposite** = en face de\n\nPeser le pour et le contre :\n• **the advantage of** + nom/-ing, **the problem with** + nom\n• **On the one hand … On the other hand …**\n• **despite** + nom/-ing – **although** + phrase : \`Despite being small, …\` / \`Although the rent is high, …\``,
+  topic('Situation, avantages et inconvénients',`Décrire la situation :\n• **on the outskirts** = en périphérie, **in the suburbs** = en banlieue, **in the city centre** = au centre-ville\n• **near** sans to : \`near our flat\` – **next to** avec to : \`next to a bakery\`\n• **opposite** = en face de\n\nPeser le pour et le contre :\n• **the advantage of** (l’avantage de) + nom/-ing, **the problem with** (le problème de) + nom\n• **On the one hand … On the other hand …** = d’un côté … de l’autre\n• **despite** (malgré) + nom/-ing – **although** + phrase : \`Despite being small, …\` / \`Although the rent is high, …\``,
   `The house is on the ___ of town.|outskirts|suburbs|outside|La maison est en périphérie de la ville.
   We live next ___ a bakery.|to|at|of|Nous habitons à côté d’une boulangerie.
   The flat is ___ the station, just across the road.|opposite|next|behind|L’appartement est en face de la gare, de l’autre côté de la rue.
@@ -189,7 +189,7 @@
   He moved there to study.|Il s’y est installé pour faire ses études.
   It's a city which attracts many visitors.|C’est une ville qui attire beaucoup de visiteurs.
   What would you like to achieve?|Qu’aimerais-tu accomplir ?`,
-  [topic('Verbe + infinitif ou gérondif',`Certains verbes veulent **to + base verbale**, d’autres **-ing**. Apprends-les par groupes.\n• **to** : **decide, hope, plan, manage, offer, promise, refuse** – \`She hopes to become a doctor.\`\n• **-ing** : **enjoy, avoid, consider, finish, mind** – \`I enjoy learning.\`\n• Après une préposition, toujours **-ing** : \`I look forward to meeting you.\`\n\nLe sens change :\n• \`He stopped smoking.\` = il a arrêté – \`We stopped to take a photo.\` = on s’est arrêtés pour …\n• \`Remember to lock the door.\` = n’oublie pas – \`I remember locking it.\` = je me souviens de l’avoir fait`,
+  [topic('Verbe + infinitif ou gérondif',`Certains verbes veulent **to + base verbale**, d’autres **-ing**. Apprends-les par groupes.\n• **to** + base verbale : decide (décider de), hope (espérer), plan (prévoir de), manage (réussir à), offer (proposer de), promise (promettre de), refuse (refuser de) – \`She hopes to become a doctor.\`\n• **-ing** : enjoy (aimer), avoid (éviter de), consider (envisager de), finish (finir de), mind (voir un inconvénient à) – \`I enjoy learning.\`\n• Après une préposition, toujours **-ing** : \`I look forward to meeting you.\` (avoir hâte de)\n\nLe sens change :\n• \`He stopped smoking.\` = il a arrêté – \`We stopped to take a photo.\` = on s’est arrêtés pour …\n• \`Remember to lock the door.\` = n’oublie pas – \`I remember locking it.\` = je me souviens de l’avoir fait`,
   `She hopes ___ a doctor.|to become|becoming|become|Elle espère devenir médecin.
   I enjoy ___ about different cultures.|learning|to learn|learn|J’aime découvrir d’autres cultures.
   He avoided ___ during the presentation.|interrupting|to interrupt|interrupt|Il a évité d’interrompre pendant la présentation.
@@ -200,7 +200,7 @@
   He stopped ___ because it was unhealthy.|smoking|to smoke|smoke|Il a arrêté de fumer parce que c’était mauvais pour la santé.
   We stopped ___ a photo on our way.|to take|taking|take|Nous nous sommes arrêtés en chemin pour prendre une photo.
   She promised ___ me the details.|to send|sending|send|Elle a promis de m’envoyer les détails.`),
-  topic('But et descriptions précises',`Exprimer le but (pour / pour que) :\n• **to** / **in order to** + base verbale : \`I moved abroad to improve my English.\` (pas ~~for improve~~)\n• **so that** + sujet + **can/could** : \`She spoke slowly so that everyone could understand.\`\n• **for** + -ing pour un objet : \`This app is for practising vocabulary.\`\n\nDécrire :\n• **be famous for** : \`famous for its music\`\n• Relatives avec **who, which, where, whose** : \`an athlete whose achievements inspire me\``,
+  topic('Le but et les descriptions précises',`Exprimer le but (pour / pour que) :\n• **to** / **in order to** + base verbale : \`I moved abroad to improve my English.\` (pas ~~for improve~~)\n• **so that** + sujet + **can/could** : \`She spoke slowly so that everyone could understand.\`\n• **for** + -ing pour un objet : \`This app is for practising vocabulary.\`\n\nDécrire :\n• **be famous for** : \`famous for its music\`\n• Relatives avec **who, which, where, whose** : \`an athlete whose achievements inspire me\``,
   `I moved abroad ___ improve my English.|to|for|because|Je suis parti à l’étranger pour améliorer mon anglais.
   She spoke slowly so that everyone ___ understand.|could|to|for|Elle a parlé lentement pour que tout le monde puisse comprendre.
   This town is famous ___ its music.|for|of|by|Cette ville est célèbre pour sa musique.

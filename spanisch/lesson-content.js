@@ -7,7 +7,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Sich vorstellen",
-      "explanation": "Das Personalpronomen kann meist wegfallen, weil die Verbform die Person zeigt.",
+      "explanation": "Für die Vorstellung brauchst du drei Muster: **Me llamo** … (ich heiße …), **Soy de** … (ich komme aus …) und **Vivo en** … (ich wohne in …). Soy heißt wörtlich „ich bin“ und kommt vom Verb **ser** (sein). Das Wort für „ich“ (yo) lässt du meist weg, denn die Endung **-o** in vivo oder hablo zeigt schon, wer spricht. Fragen stehen zwischen **¿ … ?**, Ausrufe zwischen **¡ … !**: Das umgedrehte Zeichen steht am Satzanfang.",
       "examples": [
         [
           "Soy de Alemania y vivo en Halifax.",
@@ -17,7 +17,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ll und h",
-      "explanation": "H wird im Spanischen nicht gesprochen. Ll klingt regional unterschiedlich, häufig ähnlich wie ein deutsches j. Höre hola und me llamo als ganze Ausdrücke.",
+      "explanation": "**H** wird im Spanischen nicht gesprochen: hola (hallo) klingt wie ola. **Ll** klingt regional unterschiedlich, häufig ähnlich wie ein deutsches j. Höre hola und me llamo als ganze Ausdrücke.",
       "samples": [
         "Hola.",
         "Me llamo Laura."
@@ -49,7 +49,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide soy de und vivo en.",
       "Ich kann mich ohne Vorlage vorstellen."
     ],
-    "tip": "Herkunft mit de, Wohnort mit en."
+    "tip": "Herkunft mit **de** (soy de Alemania), Wohnort mit **en** (vivo en Halifax)."
   },
   {
     "id": 2,
@@ -59,7 +59,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Buchstabieren und nachfragen",
-      "explanation": "« ¿Cómo se escribe? » heißt „Wie schreibt man das?“. Mit « ¿Puede repetir, por favor? » bittest du höflich um Wiederholung. Beim Buchstabieren zählt vor allem, die spanischen Buchstabennamen sicher zu erkennen.",
+      "explanation": "**¿Cómo se escribe?** heißt „Wie schreibt man das?“. Mit **¿Puede repetir, por favor?** (Können Sie das bitte wiederholen?) bittest du höflich um Wiederholung. Beim Buchstabieren nennst du die spanischen Buchstabennamen, zum Beispiel j = **jota** und h = hache. B und v klingen gleich, deshalb fragt man oft: ¿Con be o con uve? (Mit b oder mit v?)",
       "examples": [
         [
           "¿Puede repetir, por favor?",
@@ -69,7 +69,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Vokale, ñ und j",
-      "explanation": "A, e, i, o und u bleiben deutlich hörbar und werden nicht wie im Deutschen stark abgeschwächt. Ñ klingt wie nj in einem Zug. J ist ein rauer Laut ähnlich dem deutschen ch in Bach.",
+      "explanation": "A, e, i, o und u bleiben deutlich hörbar und werden nicht wie im Deutschen stark abgeschwächt. **Ñ** klingt wie nj in einem Zug: España. **J** ist ein rauer Laut ähnlich dem deutschen ch in Bach: José.",
       "samples": [
         "España",
         "José",
@@ -102,7 +102,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann ñ und n unterscheiden.",
       "Ich kann meinen Namen langsam buchstabieren."
     ],
-    "tip": "h wird nicht gesprochen: hola beginnt hörbar mit o."
+    "tip": "**h** wird nie gesprochen: hola klingt wie „ola“."
   },
   {
     "id": 3,
@@ -112,7 +112,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Zahlen, Telefonnummer und Datum",
-      "explanation": "Ein Datum folgt « el + Zahl + de + Monat ».",
+      "explanation": "Ein Datum baust du so: **el** + Zahl + **de** + Monat, zum Beispiel el diecisiete de abril (am siebzehnten April). Für „am“ steht also nur el. Die zwölf Monate heißen enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre. Das Alter sagst du mit **tener** (haben): Tengo veinte años heißt „ich bin zwanzig“, wörtlich „ich habe zwanzig Jahre“.",
       "examples": [
         [
           "Mi cumpleaños es el diecisiete de abril.",
@@ -122,7 +122,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Betonung bei Zahlen",
-      "explanation": "Ein Akzentzeichen markiert die betonte Silbe, etwa in veintidós. Sprich Telefonnummern zunächst Ziffer für Ziffer und vergleiche quince und cincuenta.",
+      "explanation": "Ein Akzentzeichen markiert die betonte Silbe, etwa in veintid**ó**s (22). Sprich Telefonnummern zunächst Ziffer für Ziffer und vergleiche quince (15) und cincuenta (50).",
       "samples": [
         "veintidós",
         "quince",
@@ -155,7 +155,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide Zehner und Einer.",
       "Ich kann meinen Geburtstag nennen."
     ],
-    "tip": "Monatsnamen werden normalerweise kleingeschrieben: abril, mayo, junio."
+    "tip": "Monatsnamen schreibt man **klein**: abril, mayo, junio."
   },
   {
     "id": 4,
@@ -165,7 +165,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Ser, estar und hay im Alltag",
-      "explanation": "Nutze ser für Identität/Herkunft und estar für Standort/Zustand.",
+      "explanation": "Spanisch hat zwei Verben für „sein“. **Ser** sagt, wer oder was jemand ist: Name, Herkunft, Beruf, Eigenschaft (soy de Alemania, es médico). **Estar** sagt, wo jemand ist und wie es ihm gerade geht (estoy en casa, estoy cansado = ich bin müde). Dazu kommt **hay** = es gibt: hay una farmacia (es gibt eine Apotheke). Typischer Fehler: soy cansado – müde sein ist ein Zustand, also **estoy** cansado.",
       "examples": [
         [
           "Hay una farmacia. La farmacia está aquí.",
@@ -175,7 +175,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "está und es",
-      "explanation": "Das Akzentzeichen in está markiert die Betonung auf der zweiten Silbe: es-tá. Ohne Akzent würde nach der Grundregel die erste Silbe betont. Vergleiche esta (diese) und está (er/sie/es ist). Höre beide Formen und sprich sie mit dem jeweiligen Satz.",
+      "explanation": "Das Akzentzeichen in está markiert die Betonung auf der zweiten Silbe: es-tá. Ohne Akzent würde die vorletzte Silbe betont, denn das ist die Grundregel für Wörter auf Vokal: ES-ta. Vergleiche **esta** (diese) und **está** (er/sie/es ist). Höre beide Formen und sprich sie mit dem jeweiligen Satz.",
       "samples": [
         "está",
         "es"
@@ -207,7 +207,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide es gibt von befindet sich.",
       "Ich kann einen Ort mit estar nennen."
     ],
-    "tip": "Hay steht ohne bestimmten Artikel: hay un banco aquí. Für einen bestimmten, schon bekannten Ort nimmst du estar: el banco está aquí."
+    "tip": "**Hay** steht ohne el oder la: hay un banco aquí (hier gibt es eine Bank). Für eine bestimmte, schon bekannte Bank nimmst du **estar**: el banco está aquí."
   },
   {
     "id": 5,
@@ -216,8 +216,8 @@ window.A1_COURSE_CONTENT=[
       "Ich kann ausdrücken, wem etwas gehört."
     ],
     "grammar": {
-      "title": "Familie: tener und Possessivbegleiter",
-      "explanation": "Mit tener sagst du, wen du in der Familie hast: « Tengo dos hermanos. ». Mi/mis und tu/tus richten sich nach dem Besitz: mi hermana, mis hermanos. Lerne Familienwörter am besten direkt mit dem passenden Possessiv.",
+      "title": "Familie: tener und Besitzwörter (mi, tu, su)",
+      "explanation": "Mit **tener** (haben) sagst du, wen du in der Familie hast: Tengo dos hermanos (Ich habe zwei Geschwister). Die Besitzwörter **mi** (mein), **tu** (dein) und **su** (sein, ihr) bekommen ein **-s**, wenn das Besessene mehrere sind: mi hermana, mis hermanos. Bei Familienwörtern zeigt meist die Endung das Geschlecht: -o ist männlich (hermano = Bruder), -a weiblich (hermana = Schwester). Lerne jedes Wort mit mi: mi padre, mi madre.",
       "examples": [
         [
           "Tengo dos hermanos.",
@@ -227,7 +227,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "r und rr",
-      "explanation": "Ein einfaches r wird nur kurz angetippt, etwa in hermano oder padre. Das doppelte rr wird kräftig gerollt, wie in perro (Hund). Übe langsam, ohne einen zusätzlichen Vokal einzuschieben.",
+      "explanation": "Ein einfaches **r** wird nur kurz angetippt, etwa in hermano (Bruder) oder padre (Vater). Das doppelte **rr** wird kräftig gerollt, wie in perro (Hund). Übe langsam, ohne einen zusätzlichen Vokal einzuschieben.",
       "samples": [
         "hermano",
         "perro"
@@ -259,7 +259,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide mi und mis.",
       "Ich kann tengo korrekt verwenden."
     ],
-    "tip": "mis padres = meine Eltern; das -s gehört zum pluralischen Besitz."
+    "tip": "mi**s** padres = meine Eltern: Das **-s** steht, weil es mehrere Eltern sind, nicht wegen des Besitzers."
   },
   {
     "id": 6,
@@ -269,7 +269,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Tagesablauf mit Reflexivverben",
-      "explanation": "Bei levantarse gehört das Reflexivpronomen dazu: me levanto, te levantas, se levanta. Im einfachen Aussagesatz steht es vor dem Verb. Nicht jedes Routineverb ist reflexiv: desayuno und trabajo stehen ohne me/te/se.",
+      "explanation": "Manche Verben brauchen ein kleines Rückbezugswort, wie im Deutschen „sich“. Du erkennst sie an **-se** in der Grundform: levantar**se** (aufstehen, wörtlich „sich erheben“). Das Wort passt zur Person: **me** levanto (ich stehe auf), **te** levantas (du stehst auf), **se** levanta (er/sie steht auf). Es steht vor dem Verb. Nicht jedes Verb im Tagesablauf braucht es: desayuno (ich frühstücke) und trabajo (ich arbeite) stehen ohne me.",
       "examples": [
         [
           "Me levanto a las siete.",
@@ -279,7 +279,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Wortbetonung",
-      "explanation": "Ohne Akzentzeichen werden Wörter auf Vokal, n oder s meist auf der vorletzten Silbe betont. In levanto liegt die Betonung auf van. Der Akzent in café zeigt eine andere Betonung.",
+      "explanation": "Ohne Akzentzeichen werden Wörter auf Vokal, n oder s meist auf der vorletzten Silbe betont. In levanto liegt die Betonung auf **van**. Der Akzent in caf**é** zeigt, dass hier die letzte Silbe betont wird.",
       "samples": [
         "me levanto",
         "café"
@@ -311,7 +311,7 @@ window.A1_COURSE_CONTENT=[
       "Ich verwende me bei meiner eigenen Routine.",
       "Ich kann nach einer Uhrzeit fragen."
     ],
-    "tip": "« Me levanto a las siete » = Ich stehe um sieben Uhr auf."
+    "tip": "Typischer Fehler: Levanto a las siete. Ohne **me** fehlt die Person, richtig ist **Me levanto** a las siete (Ich stehe um sieben auf)."
   },
   {
     "id": 7,
@@ -321,7 +321,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Uhrzeit und Termin",
-      "explanation": "« el lunes » meint diesen/am Montag, « los lunes » regelmäßig montags.",
+      "explanation": "Nach der Uhrzeit fragst du mit ¿Qué hora es? (Wie spät ist es?). Die Antwort beginnt mit **son las** + Zahl: son las tres (es ist drei Uhr). Nur bei ein Uhr steht **es la una**. „Um … Uhr“ heißt **a las** …: a las nueve. Bei Wochentagen zählt der Artikel: **el** lunes = am Montag (ein bestimmter Tag), **los** lunes = montags (jede Woche).",
       "examples": [
         [
           "La cita es el lunes a las dos.",
@@ -331,7 +331,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "y media und y cuarto",
-      "explanation": "Sprich die Zeit als Wortgruppe und betone die Stunde. Y media heißt und eine halbe Stunde; son las cuatro y media ist 4:30 Uhr.",
+      "explanation": "Sprich die Zeit als Wortgruppe und betone die **Stunde**. Y media heißt wörtlich „und halb“: son las cuatro y media ist 4:30 Uhr. Achtung, auf Deutsch sagt man dazu halb fünf, auf Spanisch zählst du von der vier aus.",
       "samples": [
         "las cuatro y media",
         "las cinco y cuarto"
@@ -373,7 +373,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Bestellen und Vorlieben",
-      "explanation": "Zum Bestellen ist « Quisiera …, por favor » eine höfliche sichere Form. Bei gustar ist das, was dir gefällt, das grammatische Subjekt: Vor einem Singular oder Infinitiv steht gusta (me gusta el café, me gusta comer), vor einem Plural gustan (me gustan las manzanas). Die Verneinung steht davor: no me gusta.",
+      "explanation": "Höflich bestellst du mit **Quisiera** … (ich hätte gern …), por favor. Für „mögen“ sagt Spanisch **gustar**, und das funktioniert wie das deutsche „gefallen“: Me gusta el café heißt wörtlich „Der Kaffee gefällt mir“. Deshalb richtet sich das Verb nach der Sache: eine Sache oder eine Tätigkeit → **gusta** (me gusta comer = ich esse gern), mehrere Sachen → **gustan** (me gustan las manzanas = ich mag Äpfel). Verneint: **no** me gusta.",
       "examples": [
         [
           "Me gustan las manzanas.",
@@ -383,7 +383,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "g und j",
-      "explanation": "G vor e oder i klingt ähnlich dem rauen j, etwa in gente. Vor a, o oder u klingt es anders, wie in gusta. Höre beide Gruppen getrennt.",
+      "explanation": "**G vor e oder i** klingt wie das raue j, etwa in gente (Leute). **Vor a, o oder u** klingt es wie ein deutsches g, wie in gusta. Höre beide Gruppen getrennt.",
       "samples": [
         "gente",
         "gusta"
@@ -415,7 +415,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide gusta und gustan.",
       "Ich kann die Rechnung verlangen."
     ],
-    "tip": "Für die Rechnung: « La cuenta, por favor. »"
+    "tip": "Für die Rechnung sagst du **La cuenta**, por favor. Falscher Freund: **la carta** ist die Speisekarte, nicht ein Brief für dich."
   },
   {
     "id": 9,
@@ -425,7 +425,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Preis, Menge und Größe",
-      "explanation": "Nach dem Preis fragst du mit « ¿Cuánto cuesta? » für eine Sache und « ¿Cuánto cuestan? » für mehrere. Zum Kaufen sagst du « Me llevo este/esta » (das nehme ich), passend zu einem maskulinen oder femininen Wort; « Me llevo esto » verwendest du, wenn du einfach auf etwas zeigst. Zum Ablehnen reicht « No, gracias ».",
+      "explanation": "Nach dem Preis fragst du mit ¿Cuánto **cuesta**? (Wie viel kostet …?) für eine Sache und ¿Cuánto **cuestan**? für mehrere. Zum Kaufen sagst du **Me llevo** … (Ich nehme …): me llevo este jersey (diesen Pullover), me llevo esta camiseta (dieses T-Shirt). Zeigst du nur auf etwas, sagst du me llevo esto. Ablehnen kannst du mit No, gracias.",
       "examples": [
         [
           "¿Cuánto cuestan estos zapatos?",
@@ -435,7 +435,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "c und z je nach Region",
-      "explanation": "C vor e/i und z werden in vielen Regionen Spaniens wie englisches th, in Lateinamerika und Teilen Spaniens wie s gesprochen. Beide Varianten sind üblich.",
+      "explanation": "**C vor e/i** und **z** werden in vielen Regionen Spaniens wie englisches th, in Lateinamerika und Teilen Spaniens wie s gesprochen. Beide Varianten sind üblich. Höre cinco (fünf) und zapatos (Schuhe).",
       "samples": [
         "cinco",
         "zapatos"
@@ -467,7 +467,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide cuesta und cuestan.",
       "Ich kann eine Größe erfragen."
     ],
-    "tip": "Direktes Fragewort: cuánto trägt einen Akzent."
+    "tip": "Fragewörter tragen einen **Akzent**: ¿cu**á**nto? (wie viel?), ¿qu**é**? (was?), ¿d**ó**nde? (wo?)."
   },
   {
     "id": 10,
@@ -477,7 +477,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Wohnung: hay und estar",
-      "explanation": "Mit hay nennst du, was es in der Wohnung gibt: « Hay un balcón ». Mit estar sagst du, wo sich etwas Bestimmtes befindet: « La cocina está al lado del salón » (neben dem Wohnzimmer). Für die Miete fragst du « ¿Cuánto cuesta al mes? ».",
+      "explanation": "Mit **hay** nennst du, was es in der Wohnung gibt: hay un balcón (es gibt einen Balkon). Mit **estar** sagst du, wo etwas Bestimmtes ist: la cocina está al lado del salón (die Küche ist neben dem Wohnzimmer). Mit **ser** beschreibst du, wie es ist: el baño es pequeño (das Bad ist klein). Nach der Miete fragst du: ¿Cuánto cuesta **al mes**? (Wie viel kostet sie im Monat?)",
       "examples": [
         [
           "En mi piso hay dos habitaciones.",
@@ -487,7 +487,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ll und einfache Vokale",
-      "explanation": "Ll in silla kann regional verschieden klingen. Sprich i und a klar, ohne sie zu deutschen Doppellauten zu verändern. Wiederhole ganze Gruppen wie una silla.",
+      "explanation": "**Ll** in silla (Stuhl) klingt meist wie das deutsche j in ja, in manchen Regionen wie sch. Sprich i und a kurz und klar, ohne ein ei oder ein langes ah daraus zu machen. Wiederhole ganze Gruppen wie una silla oder una cocina pequeña (eine kleine Küche).",
       "samples": [
         "silla",
         "una cocina pequeña"
@@ -529,7 +529,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Weg und Verkehrsmittel",
-      "explanation": "Höfliche Wegbeschreibungen verwenden die usted-Aufforderung: siga (gehen Sie weiter), gire (biegen Sie ab), tome (nehmen Sie). Unter Freunden hörst du sigue, gira, toma. Verkehrsmittel stehen mit en: en autobús, en metro; zu Fuß heißt a pie. A + el wird zu al: voy al banco.",
+      "explanation": "Fremden erklärt man den Weg höflich mit der usted-Form (Sie): **siga** recto (gehen Sie geradeaus), **gire** (biegen Sie ab), **tome** (nehmen Sie). Unter Freunden hörst du die tú-Form: sigue, gira, toma. Das Verkehrsmittel steht mit **en**: en autobús (mit dem Bus), en metro (mit der U-Bahn). Zu Fuß heißt **a pie**. Aus a + el wird **al**: voy al banco (ich gehe zur Bank).",
       "examples": [
         [
           "Voy al banco en autobús.",
@@ -539,7 +539,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "r in recto und calle",
-      "explanation": "R am Wortanfang wird gewöhnlich stärker gerollt. Ll in calle kann wie j klingen. Übe Richtungswörter zuerst einzeln und dann als Wegbeschreibung.",
+      "explanation": "**R am Wortanfang** wird kräftig gerollt wie rr, etwa in recto (geradeaus). Ll in calle (Straße) klingt meist wie das deutsche j. Übe Richtungswörter zuerst einzeln und dann als Wegbeschreibung.",
       "samples": [
         "recto",
         "calle"
@@ -571,7 +571,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide Ziel und Standort.",
       "Ich verstehe rechts und links."
     ],
-    "tip": "a + el wird al: voy al banco."
+    "tip": "Die höfliche Aufforderung erkennst du am Vokal: Aus -ar wird **-e** (girar → gire), aus -er und -ir wird **-a** (seguir → siga)."
   },
   {
     "id": 12,
@@ -581,7 +581,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Beruf, Studium und Arbeitsort",
-      "explanation": "Für den Beruf steht nach ser meist kein un/una: « Soy profesora. ». Für Studium und Arbeit helfen « Estudio … » und « Trabajo en … ».",
+      "explanation": "Den Beruf nennst du mit **ser** und ohne un/una: Soy profesora (Ich bin Lehrerin). Viele Berufe haben eine männliche und eine weibliche Form: profesor, profesora. Was du studierst, sagst du mit **Estudio** … (Ich studiere …), wo du arbeitest, mit **Trabajo en** … (Ich arbeite in …).",
       "examples": [
         [
           "Estudio español y trabajo en una oficina.",
@@ -591,7 +591,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Betonung bei -ar-Verben",
-      "explanation": "Höre trabajo und trabajar: Bei trabajo liegt die Betonung auf ba, beim Infinitiv trabajar auf jar. Der Wechsel hilft beim Erkennen der Formen.",
+      "explanation": "Höre trabajo und trabajar: Bei trabajo (ich arbeite) liegt die Betonung auf **ba**, bei der Grundform trabajar (arbeiten) auf **jar**. Der Wechsel hilft dir, die Formen zu unterscheiden.",
       "samples": [
         "trabajo",
         "trabajar"
@@ -623,7 +623,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann trabajo und estudio verwenden.",
       "Ich kann nach einem Beruf fragen."
     ],
-    "tip": "« Soy profesora », nicht normalerweise « Soy una profesora » bei bloßer Berufsangabe."
+    "tip": "Typischer Fehler: Soy una profesora. Beim Beruf fällt der Artikel weg, richtig ist **Soy profesora**."
   },
   {
     "id": 13,
@@ -633,7 +633,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Freizeit, Vorlieben und Pläne",
-      "explanation": "« Me gusta + Infinitiv » beschreibt eine Aktivität, die du gern machst: Me gusta nadar. « Voy a + Infinitiv » nennt einen Plan: Voy a jugar al tenis. « ¿Quieres …? » eignet sich für einen Vorschlag.",
+      "explanation": "Was du gern machst, sagst du mit **me gusta** + Grundform: Me gusta nadar (Ich schwimme gern). Einen Plan nennst du mit **voy a** + Grundform: Voy a jugar al tenis (Ich werde Tennis spielen). Einen Vorschlag machst du mit **¿Quieres** …? (Möchtest du …?): ¿Quieres ir al cine? (Möchtest du ins Kino gehen?)",
       "examples": [
         [
           "Me gusta jugar al tenis.",
@@ -642,8 +642,8 @@ window.A1_COURSE_CONTENT=[
       ]
     },
     "pronunciation": {
-      "focus": "Doppellaute",
-      "explanation": "In juego und quiero verbinden sich zwei Vokale innerhalb einer Silbe. Sprich die Wörter zusammenhängend und höre, wo die Betonung liegt.",
+      "focus": "ue und ie in einer Silbe",
+      "explanation": "In juego (ich spiele) und quiero (ich möchte) sprichst du **ue** und **ie** in einem Zug: jue-go, quie-ro. Das u und das i sind dabei ganz kurz, die Betonung liegt auf dem e.",
       "samples": [
         "juego",
         "quiero"
@@ -675,7 +675,7 @@ window.A1_COURSE_CONTENT=[
       "Ich nutze gusta vor einem Infinitiv.",
       "Ich kann einen Vorschlag beantworten."
     ],
-    "tip": "Nach me gusta steht bei Aktivitäten der Infinitiv: me gusta nadar."
+    "tip": "Für Pläne brauchst du nur **ir a** + Grundform: voy a descansar (ich werde mich ausruhen), vamos a jugar (wir werden spielen)."
   },
   {
     "id": 14,
@@ -685,7 +685,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Wetter und Kleidung",
-      "explanation": "Viele Wetterangaben bildest du mit hace: hace sol, hace frío, hace calor, hace viento. Regen und Schnee haben eigene Verben: llueve oder está lloviendo, nieva. Bei Kleidung heißt ponerse „anziehen“ (me pongo una chaqueta) und llevar „tragen“ oder „mitnehmen“. Farb- und Kleidungsadjektive passen sich an: una chaqueta roja, unos zapatos rojos.",
+      "explanation": "Das Wetter beschreibst du meist mit **hace** (wörtlich „es macht“): hace sol (es ist sonnig), hace frío (es ist kalt), hace calor (es ist heiß). Regen und Schnee haben eigene Verben: **llueve** (es regnet), **nieva** (es schneit). Anziehen heißt **ponerse**: me pongo una chaqueta (ich ziehe eine Jacke an). Tragen heißt **llevar**: llevo una falda (ich trage einen Rock). Farben passen sich an wie andere Adjektive: una chaqueta roj**a**, unos zapatos roj**os**.",
       "examples": [
         [
           "Hace frío y necesito una chaqueta.",
@@ -695,7 +695,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "h bleibt stumm",
-      "explanation": "Auch in hace und hay wird h nicht gesprochen. Ch in chaqueta klingt wie tsch. Vergleiche die Anfänge der drei Wörter.",
+      "explanation": "Auch in hace und hay wird **h** nicht gesprochen. **Ch** in chaqueta (Jacke) klingt wie tsch. Vergleiche die Anfänge der drei Wörter.",
       "samples": [
         "hace",
         "hay",
@@ -728,7 +728,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann hace frío sagen.",
       "Ich stimme Kleidungsadjektive ab."
     ],
-    "tip": "Wetter: hace frío. Persönliches Empfinden: tengo frío."
+    "tip": "Das Wetter: **hace** frío (es ist kalt). Dir selbst ist kalt: **tengo** frío (mir ist kalt). Nicht: estoy frío."
   },
   {
     "id": 15,
@@ -738,7 +738,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Hotel und Reisepläne",
-      "explanation": "Für eine Reservierung: « Quisiera reservar una habitación … ». Die Dauer nennst du mit para oder por: para dos noches / por dos noches – beides ist bei Reservierungen üblich. Die Personenzahl steht mit para: para dos personas. Mit « voy a + Infinitiv » kannst du einen Reiseplan ausdrücken.",
+      "explanation": "Ein Zimmer reservierst du mit **Quisiera reservar** una habitación (Ich möchte ein Zimmer reservieren). Die Dauer nennst du mit **para** oder **por**: para dos noches oder por dos noches (für zwei Nächte), beides ist üblich. Die Personenzahl steht immer mit **para**: para dos personas. Einen Reiseplan nennst du wie in Lektion 13 mit voy a + Grundform: voy a viajar (ich werde reisen).",
       "examples": [
         [
           "Quiero reservar una habitación por dos noches.",
@@ -748,7 +748,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Akzent in habitación",
-      "explanation": "In habitación zeigt ó die Betonung der letzten Silbe. Höre auch die Verbindung von unbetonten kleinen Wörtern mit dem folgenden Wort.",
+      "explanation": "In habitaci**ó**n zeigt ó die Betonung der letzten Silbe. Kleine Wörter wie por oder una sprichst du ohne Pause mit dem nächsten Wort zusammen: por dos noches klingt wie ein einziges Wort.",
       "samples": [
         "habitación",
         "por dos noches"
@@ -780,7 +780,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann einen Reservierungswunsch nennen.",
       "Ich kann nach Frühstück fragen."
     ],
-    "tip": "habitación ist feminin: una habitación doble."
+    "tip": "Wörter auf **-ción** sind weiblich: **una** habitación doble (ein Doppelzimmer), la estación (der Bahnhof)."
   },
   {
     "id": 16,
@@ -790,7 +790,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Beschwerden und Apotheke",
-      "explanation": "Doler richtet sich nach der schmerzenden Körperstelle: « Me duele la cabeza », aber « Me duelen los pies ». Andere Beschwerden stehen oft mit tener: tengo fiebre, tengo tos. In der Apotheke hilft « Necesito algo para … ».",
+      "explanation": "Schmerzen nennst du mit **doler** (wehtun). Es funktioniert wie gustar aus Lektion 8: Me duele la cabeza heißt wörtlich „Mir tut der Kopf weh“. Das Verb richtet sich nach dem Körperteil: ein Körperteil → **duele**, mehrere → **duelen** (me duelen los pies = mir tun die Füße weh). Andere Beschwerden stehen mit **tener**: tengo fiebre (ich habe Fieber), tengo tos (ich habe Husten). In der Apotheke sagst du: Necesito algo para … (Ich brauche etwas gegen …).",
       "examples": [
         [
           "Me duelen los pies.",
@@ -800,7 +800,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ue in duele",
-      "explanation": "In duele bleibt ue eine verbundene Lautfolge innerhalb einer Silbe. Vergleiche duele und duelen und sprich das n im Plural mit.",
+      "explanation": "In duele sprichst du **ue** in einem Zug, wie in juego: due-le. Vergleiche duele und duelen und sprich das n im Plural mit.",
       "samples": [
         "duele",
         "duelen"
@@ -832,7 +832,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide duele und duelen.",
       "Ich kann tengo fiebre verneinen."
     ],
-    "tip": "Bei Körperteilen steht oft der bestimmte Artikel: me duele la cabeza."
+    "tip": "Falsche Freunde: **constipado** heißt erkältet, nicht verstopft. **Embarazada** heißt schwanger, nicht verlegen."
   },
   {
     "id": 17,
@@ -842,7 +842,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Anrufen und Nachricht hinterlassen",
-      "explanation": "« ¿Puedes llamarme? » ist informell, « ¿Puede llamarme? » höflich. Puede kann auch „er/sie kann“ bedeuten: Im Dialog bittet Ana darum, dass Luis sie zurückruft. Bei einem Infinitiv kann das Pronomen angehängt werden: llamarme. In einer normalen Aussage steht es davor: « Te llamo mañana ».",
+      "explanation": "Um einen Rückruf bittest du mit **¿Puedes llamarme?** (Kannst du mich anrufen?) oder höflich mit **¿Puede llamarme?** (Können Sie mich anrufen?). Puede kann auch „er/sie kann“ heißen: ¿Puede Luis llamarme? = Kann Luis mich anrufen? Kleine Wörter wie me (mich) und te (dich) hängst du an die Grundform an: llamar**me**. Sonst stehen sie vor dem Verb: **Te llamo** mañana (Ich rufe dich morgen an).",
       "examples": [
         [
           "¿Puedes llamarme mañana?",
@@ -852,7 +852,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Frageintonation",
-      "explanation": "Bei kurzen Entscheidungsfragen steigt die Stimme häufig am Ende. Fragewörter können einen anderen Verlauf haben. Höre ganze Sätze, ohne jedes Wort einzeln zu betonen.",
+      "explanation": "Bei Ja-Nein-Fragen wie ¿Está Luis? **steigt** die Stimme am Ende. Fragen mit einem Fragewort wie ¿Dónde está? **fallen** am Ende eher. Höre ganze Sätze, ohne jedes Wort einzeln zu betonen.",
       "samples": [
         "¿Puedes llamarme?",
         "¿Cuándo puedes venir?"
@@ -861,7 +861,7 @@ window.A1_COURSE_CONTENT=[
     "dialogue": [
       [
         "Hola, soy Ana. ¿Está Luis?",
-        "Hallo, ich bin Ana. Ist Luis da?"
+        "Hallo, hier ist Ana. Ist Luis da?"
       ],
       [
         "No, ahora no está.",
@@ -884,7 +884,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann um einen Rückruf bitten.",
       "Meine Nachricht enthält alle nötigen Angaben."
     ],
-    "tip": "Bleibe in einer Nachricht bei tú oder usted und mische die Anrede nicht."
+    "tip": "Bleibe in einer Nachricht bei **tú** oder **usted**: Llámame (ruf mich an) passt zu tú, llámeme (rufen Sie mich an) zu usted."
   },
   {
     "id": 18,
@@ -894,7 +894,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Am Schalter: Wunsch und Öffnungszeit",
-      "explanation": "Mit « Necesito … » brauchst du ein Nomen; mit « Quiero + Infinitiv » nennst du eine Handlung: Quiero enviar una carta. « ¿A qué hora abre/cierra? » fragt nach Öffnungs- oder Schließzeit.",
+      "explanation": "Was du brauchst, sagst du mit **Necesito** + Sache: Necesito un sello (Ich brauche eine Briefmarke). Was du tun möchtest, sagst du mit **Quiero** + Grundform: Quiero enviar una carta (Ich möchte einen Brief schicken). Nach den Öffnungszeiten fragst du mit ¿A qué hora **abre**? (Wann öffnet …?) und ¿A qué hora **cierra**? (Wann schließt …?).",
       "examples": [
         [
           "Quiero enviar esta carta.",
@@ -904,7 +904,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "b und v",
-      "explanation": "B und v klingen im Spanischen gleich. Am Wortanfang und nach m oder n klingen beide wie ein deutsches b (banco, enviar), zwischen Vokalen weicher, fast ohne Lippenschluss. Deshalb fragt man beim Buchstabieren oft: ¿Con b o con v?",
+      "explanation": "**B** und **v** klingen im Spanischen gleich. Am Wortanfang und nach m oder n klingen beide wie ein deutsches b (banco, enviar), zwischen Vokalen weicher, fast ohne Lippenschluss. Deshalb fragt man beim Buchstabieren oft: ¿Con b o con v?",
       "samples": [
         "banco",
         "enviar"
@@ -936,7 +936,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann einen Wunsch am Schalter äußern.",
       "Ich verstehe abre und cierra."
     ],
-    "tip": "correo electrónico = E-Mail; correo kann auch Post bedeuten."
+    "tip": "**Correo electrónico** = E-Mail, **Correos** = die Post (das Amt). Falscher Freund: **la firma** ist die Unterschrift, nicht die Firma."
   },
   {
     "id": 19,
@@ -946,7 +946,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Regelmäßige Verben im Präsens",
-      "explanation": "Streiche die Infinitivendung -ar, -er oder -ir und hänge die Personenendung an: habl-o, com-emos, viv-imos. Die Endung zeigt die Person, deshalb kann das Pronomen meist wegfallen. -er- und -ir-Verben unterscheiden sich nur bei nosotros und vosotros: comemos / vivimos, coméis / vivís. Übe die Formen immer in kurzen ganzen Sätzen.",
+      "explanation": "So bildest du das Präsens (die Gegenwart): Streiche die Endung der Grundform (-ar, -er oder -ir) und hänge die Endung der Person an: habl**o** (ich spreche), com**emos** (wir essen), viv**imos** (wir wohnen). Die Endung zeigt die Person, deshalb lässt du yo, tú und nosotros meist weg. Verben auf -er und -ir unterscheiden sich nur bei wir und ihr: com**emos**, aber viv**imos**. Das kennst du schon von hablo, trabajo und vivo aus den ersten Lektionen.",
       "examples": [
         [
           "Hablo español, como pan y vivo en Halifax.",
@@ -956,7 +956,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Betonung der Verbformen",
-      "explanation": "Sprich die Formen mit ihren Endungen deutlich aus. Bei hablo liegt der Akzent auf ha, bei hablamos auf bla. Höre die unterschiedlichen Formen im Zusammenhang.",
+      "explanation": "Sprich die Formen mit ihren Endungen deutlich aus. Bei hablo liegt die Betonung auf **ha**, bei hablamos auf **bla**. Höre die unterschiedlichen Formen im Zusammenhang.",
       "samples": [
         "hablo",
         "hablamos"
@@ -988,7 +988,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kenne die yo- und tú-Endungen.",
       "Ich unterscheide comemos und vivimos."
     ],
-    "tip": "hablo = ich, hablas = du, habla = er/sie/Sie, hablamos = wir, hablan = sie/Sie (Plural)."
+    "tip": "habl**o** = ich, habl**as** = du, habl**a** = er/sie/Sie, habl**amos** = wir, habl**áis** = ihr, habl**an** = sie/Sie (Plural)."
   },
   {
     "id": 20,
@@ -998,7 +998,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Häufige unregelmäßige Verben",
-      "explanation": "Querer und poder stehen oft vor einem Infinitiv; ir a + Infinitiv beschreibt einen Plan.",
+      "explanation": "Die wichtigsten Verben sind unregelmäßig. Du lernst sie am besten auswendig: tengo (ich habe), voy (ich gehe), hago (ich mache), vengo (ich komme). Drei Verben stehen oft vor einer Grundform: **quiero** + Grundform (ich will), **puedo** + Grundform (ich kann), **tengo que** + Grundform (ich muss). Beispiel: Quiero viajar, pero tengo que trabajar (Ich will reisen, aber ich muss arbeiten). Einen Plan nennst du weiter mit **voy a** + Grundform.",
       "examples": [
         [
           "No puedo ir hoy, pero quiero ir mañana.",
@@ -1008,7 +1008,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ie und ue im Stamm",
-      "explanation": "Quiero enthält ie, puedo enthält ue. Sprich die Lautfolgen verbunden und vergleiche sie mit den Infinitiven querer und poder.",
+      "explanation": "Quiero enthält ie, puedo enthält ue. Sprich **ie** und **ue** in einem Zug: quie-ro, pue-do. In den Grundformen querer und poder steht nur e und o.",
       "samples": [
         "quiero",
         "puedo",
@@ -1052,7 +1052,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Artikel, Plural und Adjektiv",
-      "explanation": "Lerne jedes Nomen mit Artikel: el/un für maskulin, la/una für feminin, im Plural los/unos und las/unas. Adjektive stehen meist hinter dem Nomen und passen sich an: un libro nuevo, una casa nueva, unos libros nuevos. Den Plural bildest du nach Vokal mit -s (casa → casas), nach Konsonant mit -es (ciudad → ciudades). Achte auf Ausnahmen wie el problema und la mano.",
+      "explanation": "Spanisch hat nur zwei Geschlechter: männlich (**el**, un) und weiblich (**la**, una). Lerne jedes Nomen mit Artikel. Den Plural bildest du nach Vokal mit **-s** (casa → casas), nach Konsonant mit **-es** (ciudad → ciudades). Adjektive stehen meist **hinter** dem Nomen und passen sich an: una casa nuev**a**, unos libros nuev**os**.",
       "examples": [
         [
           "Una casa blanca y dos coches blancos.",
@@ -1062,7 +1062,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Endungen hörbar machen",
-      "explanation": "Höre blanca, blancos und blancas. Sprich die Endvokale und das Plural-s deutlich, damit die grammatische Übereinstimmung hörbar bleibt.",
+      "explanation": "Höre blanca, blancos und blancas. Sprich das **a**, das **o** und das **s** am Ende deutlich. Nur so hört man, ob das Adjektiv zu einem männlichen oder weiblichen Wort und zu einem oder mehreren Dingen gehört.",
       "samples": [
         "blanca",
         "blancos",
@@ -1095,7 +1095,7 @@ window.A1_COURSE_CONTENT=[
       "Ich stimme Artikel und Adjektiv ab.",
       "Ich kann den Plural häufiger Wörter bilden."
     ],
-    "tip": "Adjektive auf -e oder auf Konsonant haben für beide Geschlechter dieselbe Form: un coche grande, una casa grande, una calle difícil."
+    "tip": "Wörter auf **-dad** und **-ción** sind immer weiblich: **la** ciudad (die Stadt), **la** habitación (das Zimmer)."
   },
   {
     "id": 22,
@@ -1105,7 +1105,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Gezielt fragen: dónde, de dónde, a dónde",
-      "explanation": "Dónde fragt nach dem Ort (wo), a dónde nach dem Ziel (wohin) und de dónde nach der Herkunft (woher). Fragewörter tragen einen Akzent: qué, cuándo, cuánto, quién, por qué. Bei den Präpositionen zeigt a das Ziel und de die Herkunft; a + el wird zu al, de + el zu del.",
+      "explanation": "Das Deutsche hat wo, wohin und woher. Spanisch baut sie aus **dónde** (wo): **a dónde** = wohin, **de dónde** = woher. Alle Fragewörter tragen einen Akzent: qué (was), cuándo (wann), quién (wer), por qué (warum). Aus a + el wird **al**, aus de + el wird **del**.",
       "examples": [
         [
           "¿De dónde eres y dónde vives?",
@@ -1115,7 +1115,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Fragewörter betonen",
-      "explanation": "Akzente in qué, dónde und cuándo gehören zur Frageform. Höre den gesamten Satz und betone besonders die Information, die du erfragst.",
+      "explanation": "Der Akzent in qué, dónde und cuándo zeigt dir die betonte Silbe: DÓN-de, CUÁN-do. Betone im Satz besonders das **Fragewort**.",
       "samples": [
         "¿Dónde vives?",
         "¿A dónde vas?"
@@ -1147,7 +1147,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide dónde und a dónde.",
       "Ich verwende al und del."
     ],
-    "tip": "por qué = warum; porque = weil."
+    "tip": "**por qué** (getrennt, mit Akzent) = warum; **porque** (ein Wort) = weil."
   },
   {
     "id": 23,
@@ -1157,7 +1157,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Formular und kurzer Aufgabentext",
-      "explanation": "Bei einer Schreibaufgabe prüfst du zuerst die geforderten Punkte und beantwortest jeden mit einem kurzen Satz. Y verbindet Informationen, pero einen Gegensatz.",
+      "explanation": "Bei einer Schreibaufgabe liest du zuerst, welche Punkte gefordert sind. Zu jedem Punkt schreibst du einen kurzen Satz. Mit drei kleinen Wörtern verbindest du die Sätze: **y** = und (Hablo inglés y alemán), **pero** = aber (Es pequeño pero bonito), **porque** = weil (Busco piso porque trabajo aquí). Achtung: Nach porque bleibt die Wortstellung wie im Hauptsatz, das Verb wandert nicht ans Ende.",
       "examples": [
         [
           "Busco un piso pequeño y tranquilo.",
@@ -1167,7 +1167,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Lesen zum Überarbeiten",
-      "explanation": "Lies deinen Text einmal laut. So bemerkst du fehlende Verbformen oder überlange Sätze. Achte besonders auf Namen, Zahlen und Endungen.",
+      "explanation": "Lies deinen Text einmal **laut**. So bemerkst du fehlende Verbformen oder überlange Sätze. Achte besonders auf Namen, Zahlen und Endungen, etwa in Busco un piso (Ich suche eine Wohnung).",
       "samples": [
         "Busco un piso.",
         "Mi dirección es esta."
@@ -1199,7 +1199,7 @@ window.A1_COURSE_CONTENT=[
       "Mein Text enthält alle geforderten Informationen.",
       "Ich prüfe Anrede und Gruß, wenn die Aufgabe sie braucht."
     ],
-    "tip": "dirección im Formular bedeutet Adresse, nicht Wegbeschreibung."
+    "tip": "Falscher Freund: **dirección** im Formular heißt Adresse, nicht Direktion oder Wegbeschreibung."
   },
   {
     "id": 24,
@@ -1209,7 +1209,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Wiederholen und gezielt antworten",
-      "explanation": "Baue sichere A1-Sätze statt unnötig komplizierter Sätze. Prüfe bei jeder Aufgabe: richtige Verbform, passendes ser/estar/hay, passende Artikel/Adjektive und vor allem, ob du wirklich auf die Frage geantwortet hast.",
+      "explanation": "Kurze, sichere Sätze sind in der Prüfung besser als lange. Prüfe jede Antwort mit dieser Liste. Hast du wirklich auf die Frage geantwortet? Passt die **Verbform** zur Person (vivo, vives)? Ist es **ser**, **estar** oder **hay**? Passen **Artikel** und **Adjektiv** zum Nomen (la casa blanca)? Steht **no** vor dem Verb?",
       "examples": [
         [
           "Soy de Alemania, pero ahora vivo en Canadá.",
@@ -1219,7 +1219,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Verständlich sprechen",
-      "explanation": "Sprich in kurzen Sinnabschnitten und mache Pausen zwischen Angaben. Wiederhole schwierige Zahlen und Orte langsam. Ein klares Tempo ist hilfreicher als schnelles Sprechen.",
+      "explanation": "Sprich in **kurzen Abschnitten** und mache Pausen zwischen den Angaben, etwa: Soy de Alemania (kurze Pause) y vivo en Canadá. Wiederhole schwierige Zahlen und Orte langsam. Ein klares Tempo ist hilfreicher als schnelles Sprechen.",
       "samples": [
         "¿Puede repetir, por favor?",
         "Soy de Alemania y vivo en Canadá."
@@ -1251,6 +1251,6 @@ window.A1_COURSE_CONTENT=[
       "Ich kann die Ziele früherer Lektionen ohne Vorlage anwenden.",
       "Ich weiß, welche Themen ich noch üben muss."
     ],
-    "tip": "Wiederhole gezielt deine unsicheren Themen statt nur komplette Tests zu wiederholen."
+    "tip": "Wiederhole **gezielt** die Themen, bei denen du unsicher bist, statt nur ganze Tests zu wiederholen."
   }
 ];

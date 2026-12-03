@@ -129,7 +129,7 @@ window.ES_A1_DATA = {
           ],
           "a": 2,
           "audio": "¿Cómo te llamas?",
-          "explanation": "¿Cómo te llamas? bedeutet „Wie heißt du?“ und ist informell. ¿Cómo se llama? kann die höfliche Anrede „Wie heißen Sie?“ oder eine Frage über eine dritte Person sein."
+          "explanation": "¿Cómo te llamas? bedeutet „Wie heißt du?“ und ist informell. ¿Cómo se llama? kann die höfliche Anrede „Wie heißen Sie?“ oder eine Frage über eine dritte Person sein. ¿Cómo estás? heißt „Wie geht es dir?“."
         },
         {
           "q": "Wie sagst du „Hallo!“ auf Spanisch?",
@@ -442,7 +442,7 @@ window.ES_A1_DATA = {
           ],
           "a": 1,
           "audio": "Son quince euros.",
-          "explanation": "Quince = 15, cincuenta = 50. Bei mehreren Euro steht der Plural: son … euros."
+          "explanation": "Quince = 15, cincuenta = 50. Bei mehreren Euro steht der Plural: son (sie sind) … euros. Es quince euros ist deshalb falsch."
         },
         {
           "q": "Wie sagst du „Meine Postleitzahl ist 28013.“ auf Spanisch?",
@@ -1252,7 +1252,7 @@ window.ES_A1_DATA = {
           ],
           "a": 2,
           "audio": "Me gusta el café.",
-          "explanation": "Bei gustar ist der Kaffee grammatisch das Subjekt: me gusta el café. Gustan steht nur vor einem Plural."
+          "explanation": "Gustar heißt wörtlich gefallen: Der Kaffee gefällt mir, also me gusta el café. Gustan steht nur, wenn mehrere Dinge gefallen."
         },
         {
           "q": "Wie sagst du „Ich mag Fleisch nicht.“ auf Spanisch?",
@@ -1575,7 +1575,7 @@ window.ES_A1_DATA = {
           ],
           "a": 2,
           "audio": "El piso tiene dos dormitorios.",
-          "explanation": "Mit einem Subjekt (el piso) steht tiene. Hay benutzt man ohne Subjekt: En el piso hay dos dormitorios."
+          "explanation": "El piso tiene = die Wohnung hat. Hay (es gibt) steht ohne jemanden, der etwas hat: En el piso hay dos dormitorios."
         }
       ]
     },
@@ -2121,7 +2121,7 @@ window.ES_A1_DATA = {
           ],
           "a": 0,
           "audio": "Está lloviendo.",
-          "explanation": "Está lloviendo = es regnet (gerade). Nieva = es schneit, está nublado = es ist bewölkt."
+          "explanation": "Está lloviendo = es regnet gerade (estar + lloviendo beschreibt, was gerade passiert). Nieva = es schneit, está nublado = es ist bewölkt."
         },
         {
           "q": "Was bedeutet „Necesito un abrigo.“?",
@@ -2466,7 +2466,7 @@ window.ES_A1_DATA = {
           ],
           "a": 0,
           "audio": "Beba mucha agua.",
-          "explanation": "Beba ist die höfliche Aufforderung (usted), bebe richtet sich an tú. Agua ist feminin (el agua nur wegen des betonten a-), daher mucha."
+          "explanation": "Beba ist die höfliche Aufforderung (usted), bebe richtet sich an tú. Agua ist weiblich, daher mucha. Man sagt nur el agua, weil das Wort mit einem betonten a beginnt."
         },
         {
           "q": "Wie sagst du „Wo gibt es eine Apotheke?“ auf Spanisch?",
@@ -2600,7 +2600,7 @@ window.ES_A1_DATA = {
           ],
           "a": 0,
           "audio": "He recibido tu correo.",
-          "explanation": "He recibido = ich habe erhalten (recibir). Tu correo = deine E-Mail; schicken = mandar, schreiben = escribir."
+          "explanation": "He recibido = ich habe erhalten. Lerne es als feste Wendung, die Vergangenheit kommt erst später. Tu correo = deine E-Mail; schicken = mandar, schreiben = escribir."
         },
         {
           "q": "Was bedeutet „Mi móvil no funciona.“?",
@@ -7230,7 +7230,7 @@ window.ES_A1_DATA = {
           "explanation": "Llego un poco tarde bedeutet „Ich komme etwas zu spät“. Tarde = spät, temprano = früh, a tiempo = pünktlich."
         },
         {
-          "q": "Ergänze die höfliche Bitte: « Un café, ___ »",
+          "q": "Ergänze die höfliche Bitte: „Un café, ___“",
           "o": [
             "Por favor.",
             "Gracias.",

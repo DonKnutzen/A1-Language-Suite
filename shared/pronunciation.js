@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  // Course data may mark key forms with **…**: escape first, then only that markup becomes <strong>.
+  const rich=s=>esc(s).replace(/\*\*([^*]+?)\*\*/g,'<strong>$1</strong>');
   const FR_SAMPLES={1:['bonjour','salut'],2:['tu','tout','rue','roue'],3:['vingt','trente','cent'],4:['deux heures','dix heures'],5:['petit','petite'],6:['café','eau','lait'],7:['euros','deux euros','deux euros cinquante'],8:['un appartement','une maison'],9:['rue','roue','Allez tout droit.'],10:['je travaille','tu travailles','ils travaillent','nous travaillons','vous travaillez'],11:['je me lève','je m’appelle'],12:['tête','thé'],13:['beau','chaud','il fait froid'],14:['j’aime','j’ai','Tu aimes lire ?'],15:['chambre','je voudrais'],16:['tu peux','vous pouvez'],17:['adresse','arobase','point'],18:['s’il vous plaît','pardon'],19:['les amis','les livres'],20:['je parle','tu parles','ils parlent'],21:['Où habitez-vous ?'],22:['je vais manger','j’ai mangé'],23:['du lait','les œufs'],24:['France','français','française']};
   const FR_LETTERS=[
     ['A','a','a'],['B','bé','bé'],['C','cé','cé'],['D','dé','dé'],['E','e','e'],['F','effe','effe'],['G','gé','gé'],['H','hache','hache'],['I','i','i'],['J','ji','ji'],['K','ka','ka'],['L','elle','elle'],['M','emme','emme'],['N','enne','enne'],['O','o','o'],['P','pé','pé'],['Q','qu','cu'],['R','erre','erre'],['S','esse','esse'],['T','té','té'],['U','u','u'],['V','vé','vé'],['W','double vé','double vé'],['X','ix','ix'],['Y','i grec','i grec'],['Z','zède','zède']
@@ -41,7 +43,7 @@
     if(lang==='fr'&&content.id===2)return frenchAlphabet();
     const samples=lang==='fr'?FR_SAMPLES[content.id]||[]:p.samples||[];
     const extras=lang==='de'&&content.id===2?`<h4>${esc(L.special)}</h4><div class="pronunciation-words">${Object.entries(DE_NAMES).map(([letter,name])=>wordButton(DE_AUDIO[letter],'de',letter+' · '+name)).join('')}</div>`:'';
-    return `<details class="lesson-explanation pronunciation-panel"><summary><strong>${esc(L.title)} · ${esc(p.focus)}</strong></summary><p class="muted">${esc(p.explanation)}</p><p class="muted">${esc(L.repeat)}</p><div class="pronunciation-words">${samples.map(t=>wordButton(t,lang)).join('')}</div>${extras}</details>`;
+    return `<details class="lesson-explanation pronunciation-panel"><summary><strong>${esc(L.title)} · ${esc(p.focus)}</strong></summary><p class="muted">${rich(p.explanation)}</p><p class="muted">${esc(L.repeat)}</p><div class="pronunciation-words">${samples.map(t=>wordButton(t,lang)).join('')}</div>${extras}</details>`;
   }
   function wire(container=document){
     container.querySelectorAll('[data-pron-word]').forEach(b=>b.onclick=()=>A1Voice.speak(decodeURIComponent(b.dataset.pronWord),{lang:speechLang(b.dataset.pronLang)}));

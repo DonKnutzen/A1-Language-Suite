@@ -7,6 +7,27 @@
   const plain=s=>String(s||'').normalize('NFC').toLowerCase().replace(/[¿¡.,;:!?«»"“”]/g,' ').replace(/\s+/g,' ').trim();
   const noAccent=s=>plain(s).normalize('NFD').replace(/[̀-̂̈]/g,'').normalize('NFC');
   const fill=(sentence,answer)=>String(sentence).replace('___',answer);
+  // Safe light markup for authored German texts: escape first, then only **…** becomes <strong>.
+  const inline=s=>esc(s).replace(/\*\*([^*]+?)\*\*/g,'<strong>$1</strong>');
+  // Block markup in rules, one item per line: "- " list item, "a | b" table row (first row = header),
+  // "Achtung:" / "Merke:" / "Typischer Fehler:" note in the existing tip style; other lines are paragraphs.
+  function rich(text){
+    let html='',list=[],table=[];
+    const flush=()=>{
+      if(list.length)html+=`<ul class="es-rule-list">${list.map(x=>`<li>${inline(x)}</li>`).join('')}</ul>`;
+      if(table.length){const [head,...rows]=table;html+=`<div class="grammar-table-wrap"><table class="grammar-table es-rule-table"><thead><tr>${head.map(c=>`<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+      list=[];table=[];
+    };
+    for(const line of String(text??'').split('\n').map(x=>x.trim()).filter(Boolean)){
+      if(line.startsWith('- ')){if(table.length)flush();list.push(line.slice(2));continue;}
+      if(line.includes(' | ')){if(list.length)flush();table.push(line.split(' | ').map(x=>x.trim()));continue;}
+      flush();
+      const note=line.match(/^(Achtung|Merke|Typischer Fehler):\s*(.*)$/);
+      html+=note?`<p class="lesson-tip es-rule-note"><strong>${note[1]}:</strong> ${inline(note[2])}</p>`:`<p>${inline(line)}</p>`;
+    }
+    flush();
+    return `<div class="es-rule">${html}</div>`;
+  }
 
   // Content uses compact rows; they are expanded once into self-describing tasks.
   function deepeningTopics(id){
@@ -35,7 +56,7 @@
   function drawTask(stage,task,{speak,charBar,wireChars,restore,onAnswer,nextLabel,onNext,header=''}){
     const options=task.kind==='type'?[]:(task.order||=shuffle(task.options));
     const prompt=task.kind==='type'?`<p class="mixed-context">${esc(task.q)}</p><div class="quiz-q">${esc(task.sentence).replace('___','<span class="gap">___</span>')}</div><input class="text-input es-check-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Fehlendes Wort">${charBar||''}<button type="button" class="primary-btn es-check-submit">Prüfen</button>`
-      :`${task.kind==='listen'?`<button type="button" class="soft-btn es-check-play">▶️ Anhören</button>`:''}${task.meaning?`<p class="mixed-context">${esc(task.meaning)}</p>`:''}<div class="quiz-q">${esc(task.q)}</div><div class="options">${options.map(o=>`<button type="button" class="option-btn">${esc(o)}</button>`).join('')}</div>`;
+      :`${task.kind==='listen'?`<button type="button" class="soft-btn es-check-play">▶️ Anhören</button>`:''}${task.meaning?`<p class="mixed-context">${inline(task.meaning)}</p>`:''}<div class="quiz-q">${esc(task.q)}</div><div class="options">${options.map(o=>`<button type="button" class="option-btn">${esc(o)}</button>`).join('')}</div>`;
     stage.innerHTML=`${header}${prompt}<div class="es-practice-feedback" aria-live="polite"></div>`;
     const play=stage.querySelector('.es-check-play');if(play){play.onclick=()=>speak(task.audio,true,.8);if(!restore)setTimeout(()=>speak(task.audio,true,.8),150);}
     const input=stage.querySelector('.es-check-input');
@@ -52,7 +73,7 @@
       stage.querySelectorAll('.option-btn').forEach(b=>{b.disabled=true;b.classList.toggle('correct',b.textContent===task.answer);b.classList.toggle('wrong',b.textContent===value&&!ok);});
       if(input){input.value=value;input.disabled=true;input.classList.add(ok?'correct':'wrong');stage.querySelector('.es-check-submit').hidden=true;}
       const solution=task.kind==='type'?fill(task.sentence,task.answer):task.answer;
-      stage.querySelector('.es-practice-feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><strong>${ok?'✓ Richtig':'✗ Richtig ist: '+esc(solution)}</strong>${note?`<p>${esc(note)}</p>`:''}<p>${esc(task.why)}</p>${task.audio?`<button type="button" class="tiny-btn es-practice-audio">🔊 Anhören</button>`:''}</div><button type="button" class="primary-btn es-practice-next">${esc(nextLabel)}</button>`;
+      stage.querySelector('.es-practice-feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><strong>${ok?'✓ Richtig':'✗ Richtig ist: '+esc(solution)}</strong>${note?`<p>${esc(note)}</p>`:''}<p>${inline(task.why)}</p>${task.audio?`<button type="button" class="tiny-btn es-practice-audio">🔊 Anhören</button>`:''}</div><button type="button" class="primary-btn es-practice-next">${esc(nextLabel)}</button>`;
       stage.querySelector('.es-practice-audio')?.addEventListener('click',()=>speak(task.audio,true,.8));
       if(!restoring&&task.audio)speak(task.audio,true,.8);
       stage.querySelector('.es-practice-next').onclick=onNext;
@@ -91,13 +112,13 @@
   function deepeningHtml(id,state,speakBtn){
     const topics=deepeningTopics(id);if(!topics.length)return '';
     const d=state.lessonWork?.[id]?.deepening||{};
-    return `<details class="lesson-explanation es-deepening" open><summary><strong>Vertiefung üben</strong> <small class="muted">${deepeningProgress(state,id).done}/${topics.length} Themen geübt</small></summary>${topics.map(t=>`<section class="es-deepening-topic" data-es-topic="${t.key}"><h4>${esc(t.title)}</h4><p>${esc(t.rule)}</p>${t.pairs.map(([es,de])=>`<div class="phrase-row"><div><strong>${esc(es)}</strong><small>${esc(de)}</small></div>${speakBtn(es)}</div>`).join('')}<div class="es-deepening-panel"><div class="between"><strong>Direkt üben</strong><small class="es-topic-status">${d[t.key]?.done?`✓ geübt · bestes Ergebnis ${d[t.key].best}/${t.tasks.length}`:t.tasks.length+' Aufgaben'}</small></div><button type="button" class="soft-btn exercise-start-btn es-topic-start ${d[t.key]?.done?'is-completed':''}">${d[t.key]?.session?'Übung fortsetzen':d[t.key]?.done?'Übung wiederholen':'Intensiv üben'}</button><div class="es-deepening-stage grammar-drill-stage"></div></div></section>`).join('')}</details>`;
+    return `<details class="lesson-explanation es-deepening" open><summary><strong>Vertiefung üben</strong> <small class="muted">${deepeningProgress(state,id).done}/${topics.length} Themen geübt</small></summary>${topics.map(t=>`<section class="es-deepening-topic" data-es-topic="${t.key}"><h4>${esc(t.title)}</h4>${rich(t.rule)}${t.pairs.map(([es,de])=>`<div class="phrase-row"><div><strong>${esc(es)}</strong><small>${esc(de)}</small></div>${speakBtn(es)}</div>`).join('')}<div class="es-deepening-panel"><div class="between"><strong>Direkt üben</strong><small class="es-topic-status">${d[t.key]?.done?`✓ geübt · bestes Ergebnis ${d[t.key].best}/${t.tasks.length}`:t.tasks.length+' Aufgaben'}</small></div><button type="button" class="soft-btn exercise-start-btn es-topic-start ${d[t.key]?.done?'is-completed':''}">${d[t.key]?.session?'Übung fortsetzen':d[t.key]?.done?'Übung wiederholen':'Intensiv üben'}</button><div class="es-deepening-stage grammar-drill-stage"></div></div></section>`).join('')}</details>`;
   }
   function topicDone(state,id,index){const t=deepeningTopics(id)[index];return !!t&&state.lessonWork?.[id]?.deepening?.[t.key]?.done===true;}
   function topicHtml(id,state,speakBtn,index){
     const t=deepeningTopics(id)[index];if(!t)return '';
     const d=state.lessonWork?.[id]?.deepening?.[t.key]||{};
-    return `<section class="es-deepening-topic es-deepening-page" data-es-topic="${t.key}"><h3 class="lesson-content-heading">${esc(t.title)}</h3><p>${esc(t.rule)}</p>${t.pairs.map(([es,de])=>`<div class="phrase-row"><div><strong>${esc(es)}</strong><small>${esc(de)}</small></div>${speakBtn(es)}</div>`).join('')}<div class="es-deepening-panel"><div class="between"><strong>Direkt üben</strong><small class="es-topic-status">${d.done?`✓ geübt · bestes Ergebnis ${d.best}/${t.tasks.length}`:t.tasks.length+' Aufgaben'}</small></div><button type="button" class="primary-btn exercise-start-btn es-topic-start ${d.done?'is-completed':''}">${d.session?'Übung fortsetzen':d.done?'Übung wiederholen':'Intensiv üben'}</button><div class="es-deepening-stage grammar-drill-stage"></div></div></section>`;
+    return `<section class="es-deepening-topic es-deepening-page" data-es-topic="${t.key}"><h3 class="lesson-content-heading">${esc(t.title)}</h3>${rich(t.rule)}${t.pairs.map(([es,de])=>`<div class="phrase-row"><div><strong>${esc(es)}</strong><small>${esc(de)}</small></div>${speakBtn(es)}</div>`).join('')}<div class="es-deepening-panel"><div class="between"><strong>Direkt üben</strong><small class="es-topic-status">${d.done?`✓ geübt · bestes Ergebnis ${d.best}/${t.tasks.length}`:t.tasks.length+' Aufgaben'}</small></div><button type="button" class="primary-btn exercise-start-btn es-topic-start ${d.done?'is-completed':''}">${d.session?'Übung fortsetzen':d.done?'Übung wiederholen':'Intensiv üben'}</button><div class="es-deepening-stage grammar-drill-stage"></div></div></section>`;
   }
   function checkSummaryHtml(id,state){
     const tasks=checkTasks(id),store=state.lessonWork?.[id]?.check||{};
@@ -149,5 +170,5 @@
     }
     if(direct)start();else intro();
   }
-  window.ES_A1_PRACTICE={topicDone,topicHtml,checkSummaryHtml,checkStarted:(state,id)=>!!state.lessonWork?.[id]?.check?.session,deepeningTopics,checkTasks,deepeningProgress,checkBest,checkPassed,deepeningHtml,wireDeepening,runCheck,PASS,_grade:{plain,noAccent}};
+  window.ES_A1_PRACTICE={topicDone,topicHtml,checkSummaryHtml,checkStarted:(state,id)=>!!state.lessonWork?.[id]?.check?.session,deepeningTopics,checkTasks,deepeningProgress,checkBest,checkPassed,deepeningHtml,wireDeepening,runCheck,PASS,_grade:{plain,noAccent},_markup:{inline,rich}};
 })();

@@ -866,3 +866,12 @@ html.dark-mode .select-input:focus{
 .lesson-step-header~.lesson-completion,#lessonCompletion:not(:empty){margin:14px 2px 0;font-weight:650}
 .lesson-core-phrase.is-heard strong::after{content:' ✓';color:var(--success);font-size:.85em}
 .primary-btn:disabled,.secondary-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;filter:saturate(.4)}
+/* Rule markup in the deepening (bold, short lists, small comparison tables) */
+.es-rule p{margin:0 0 8px;line-height:1.55}
+.es-rule strong,.es-grammar-page .lesson-deepening-points strong{color:var(--ink);font-weight:800}
+.es-rule-list{margin:0 0 10px;padding-left:20px;line-height:1.55}
+.es-rule-list li{margin:2px 0}
+.es-rule .grammar-table-wrap{margin:4px 0 10px}
+.es-rule .es-rule-table{min-width:0}
+.es-rule .es-rule-table th,.es-rule .es-rule-table td{white-space:normal}
+.es-rule .es-rule-note{margin:6px 0 10px;padding:10px 12px;border-radius:10px}

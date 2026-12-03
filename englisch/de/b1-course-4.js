@@ -9,7 +9,7 @@
   Let's set up a local group.|Gründen wir eine lokale Gruppe.
   Don't give up.|Gib nicht auf.
   Would you like to take part?|Möchtest du teilnehmen?`,
-  [topic('Sich selbst oder einander?',`**Reflexivpronomen** (-self/-selves) = dieselbe Person. **each other** = gegenseitig.\n• **myself, yourself, himself, herself, itself, ourselves, yourselves, themselves**\n• \`I taught myself.\` = Ich brachte es mir selbst bei.\n• **by myself** = allein, ohne Hilfe: \`She organised it by herself.\`\n• \`We helped each other.\` = Wir halfen einander.\n• \`We helped ourselves.\` = Wir halfen uns selbst.`,
+  [topic('Sich selbst oder einander?',`**Reflexivpronomen** (-self/-selves) = dieselbe Person. **each other** = gegenseitig.\n• **myself, yourself, himself, herself, itself, ourselves, yourselves, themselves**\n• \`I taught myself.\` = Ich brachte es mir selbst bei.\n• **by myself** = allein, ohne Hilfe: \`She organised it by herself.\`\n• \`We helped each other.\` = Wir halfen einander.\n• \`We helped ourselves.\` = Wir halfen uns selbst.\n\nAchtung: Viele deutsche „sich“-Verben sind im Englischen nicht reflexiv: \`I relax\`, \`we meet\`, nicht ~~I relax myself~~.`,
   `I taught ___ to repair bikes.|myself|me|each other|Ich brachte mir selbst bei, Fahrräder zu reparieren.
   We send messages to ___ every week.|each other|ourselves|us|Wir schicken einander jede Woche Nachrichten.
   She organised the event by ___.|herself|himself|themselves|Sie organisierte die Veranstaltung allein.
@@ -20,7 +20,7 @@
   The two neighbours often help ___.|each other|himself|itself|Die beiden Nachbarn helfen oft einander.
   You two can choose for ___.|yourselves|yourself|ourselves|Ihr zwei könnt selbst entscheiden.
   The door closed by ___.|itself|himself|ourselves|Die Tür schloss sich von selbst.`),
-  topic('Phrasal verbs im Kontext',`Phrasal verbs bestehen aus Verb + Partikel und haben oft eine eigene Bedeutung.\n• **put off** = verschieben, **give up** = aufgeben, **find out** = herausfinden\n• **set up** = gründen, **carry on** = weitermachen, **run out of** = ausgehen\n• **look after** = sich kümmern um, **take part in** = teilnehmen an\n\nPronomen steht in der Mitte: \`turn it off\`, \`pick her up\`, nicht ~~turn off it~~.\n**look after** und **take part in** werden nicht getrennt.`,
+  topic('Phrasal verbs im Kontext',`Phrasal verbs bestehen aus Verb + Partikel und haben oft eine eigene Bedeutung.\n• **put off** = verschieben, **give up** = aufgeben, **find out** = herausfinden\n• **set up** = gründen, **carry on** = weitermachen, **run out of** = ausgehen\n• **look after** = sich kümmern um, **take part in** = teilnehmen an\n\nPronomen steht in der Mitte: \`turn it off\` (schalte es aus), \`pick her up\` (hol sie ab), nicht ~~turn off it~~.\n**look after** und **take part in** werden nicht getrennt.`,
   `Please turn ___ off when you leave. (the light)|it|them|her|Bitte schalte es beim Gehen aus.
   We had to put ___ the event because of rain.|off|up|after|Wir mussten die Veranstaltung wegen Regens verschieben.
   Who will look ___ the children?|after|off|up|Wer wird sich um die Kinder kümmern?
@@ -92,7 +92,7 @@
   We wanted to walk. ___, the rain changed our plans.|However|Therefore|Because of|Wir wollten gehen. Allerdings änderte der Regen unsere Pläne.
   This route is shorter. ___ a result, it saves time.|As|In|For|Diese Route ist kürzer. Dadurch spart sie Zeit.
   The offer meets all three ___.|requirements|require|requiring|Das Angebot erfüllt alle drei Anforderungen.`),
-  topic('Wortverbindungen und ein Wort pro Lücke',`Viele Nomen haben ein festes Verb. Übersetze nicht Wort für Wort aus dem Deutschen.\n• **make** a decision, **make** progress\n• **pay** attention, **take** place, **do** research\n\nFeste Präpositionen:\n• **in** advance, **in** time, **look forward to**, **depend on**, **succeed in**\n\n**progress** und **advice** haben keinen Plural.`,
+  topic('Wortverbindungen und ein Wort pro Lücke',`Viele Nomen haben ein festes Verb. Übersetze nicht Wort für Wort aus dem Deutschen.\n• **make** a decision = eine Entscheidung treffen\n• **make** progress = Fortschritte machen\n• **pay** attention = aufpassen, beachten\n• **take** place = stattfinden\n• **do** research = recherchieren\n\nFeste Präpositionen:\n• **in** advance = im Voraus, **in** time = rechtzeitig\n• **look forward to** = sich freuen auf, **depend on** = abhängen von, **succeed in** = Erfolg haben bei\n\n**progress** und **advice** haben keinen Plural.\nFalsche Freunde: **become** = werden (nicht bekommen), **actually** = eigentlich (nicht aktuell).`,
   `We need to ___ a decision today.|make|do|have|Wir müssen heute eine Entscheidung treffen.
   Please ___ attention to the notice.|pay|spend|cost|Bitte beachte den Aushang.
   The meeting will ___ place upstairs.|take|make|do|Die Sitzung findet oben statt.
@@ -153,7 +153,7 @@
   That's a good point. How about the cost?|Das ist ein guter Punkt. Wie ist es mit den Kosten?
   Shall we agree on this one?|Wollen wir uns auf diese Option einigen?
   Could you explain what you mean?|Könntest du erklären, was du meinst?`,
-  [topic('Fotos: Beobachtung und vorsichtige Deutung',`Beschreibe zuerst, was du siehst, dann, was du vermutest.\n• Was passiert: **present continuous** – \`Two people are talking.\`\n• Wo im Bild: **in the foreground / background**, **on the left / right**\n• Viele Dinge: **There are** – \`There are several bags under the table.\`\n• Vermutung: **might**, **seem to**, **perhaps** – \`They seem to be working together.\`\n• Aussehen: **look** + Adjektiv – \`They look relaxed.\``,
+  [topic('Fotos: Beobachtung und vorsichtige Deutung',`Beschreibe zuerst, was du siehst, dann, was du vermutest.\n• Was passiert: **present continuous** – \`Two people are talking.\`\n• Wo im Bild: **in the foreground / background** (im Vorder-/Hintergrund), **on the left / right** (links/rechts)\n• Viele Dinge: **There are** – \`There are several bags under the table.\`\n• Vermutung: **might**, **seem to** (scheinen), **perhaps** (vielleicht) – \`They seem to be working together.\`\n• Aussehen: **look** + Adjektiv – \`They look relaxed.\``,
   `Two people ___ talking beside a table.|are|is|be|Zwei Personen unterhalten sich neben einem Tisch.
   There is a tree ___ the background.|in|on|at|Im Hintergrund steht ein Baum.
   A woman is standing ___ the left.|on|in|at the|Links steht eine Frau.

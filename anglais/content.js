@@ -25,7 +25,7 @@ You are Tom.|Tu es Tom.|Il est Tom.|Nous sommes Tom et Anna.
 She is from Canada.|Elle vient du Canada.|Il vient du Canada.|Elle vient d’Allemagne.
 We are Anna and Tom.|Nous sommes Anna et Tom.|Ils sont Anna et Tom.|Vous êtes Anna et Tom.
 Goodbye!|Au revoir !|Bonsoir !|Bonjour ! (le matin)`,
-    [topic('Les pronoms personnels','Les pronoms sujets anglais :\n• **I** = je – toujours avec une majuscule : `I am Anna.`\n• **you** = tu **ou** vous – la situation montre qui est visé\n• **he** = il, **she** = elle, **it** = il/elle pour une chose ou un animal\n• **we** = nous\n• **they** = ils **ou** elles – they ne change pas selon le genre : `They are Tom and Emma.`\n\nComme en français, une phrase a toujours un sujet. Dans `My name is Anna.`, **my** veut dire « mon » (leçon 4).',
+    [topic('Les pronoms personnels','Les pronoms sujets anglais :\n• **I** = je – toujours avec une majuscule : `I am Anna.` (je suis Anna)\n• **you** = tu **ou** vous – la situation montre qui est visé\n• **he** = il, **she** = elle, **it** = il/elle pour une chose ou un animal\n• **we** = nous\n• **they** = ils **ou** elles – they ne change pas selon le genre : `They are Tom and Emma.` (ils sont Tom et Emma)\n\nComme en français, une phrase a toujours un sujet. `My name is Anna.` = je m’appelle Anna (mot à mot : mon nom est Anna). **my** = mon/ma (leçon 4).',
       `I am Anna.|Je suis Anna.
 She is Emma.|Elle est Emma.
 They are Tom and Emma.|Ils sont Tom et Emma.`,
@@ -45,7 +45,7 @@ ___ are Mia and Leo.|They|She|He|Ils sont Mia et Leo.
 ___ are in Canada.|You|He|I|Vous êtes au Canada.
 ___ is in Germany.|She|I|They|Elle est en Allemagne.
 ___ are from London.|We|He|She|Nous venons de Londres.`),
-    topic('Be : am, is et are','**be** = être. La forme dépend du sujet (voir le tableau).\n• **I am** – `I am Anna.`\n• **he / she / it is** – un seul prénom aussi : `Anna is in Canada.`\n• **you / we / they are** – plusieurs personnes aussi : `Tom and Anna are in London.`\n\nLes formes contractées (**I\'m, she\'s, we\'re**) ont le même sens ; ici tu t’entraînes avec les formes complètes.\nAttention : pour l’origine, l’anglais dit **I am from …** là où le français dit « je viens de … » : `I am from Germany.`',
+    topic('Be : am, is et are','**be** = être. La forme dépend du sujet (voir le tableau).\n• **I am** – `I am Anna.` (je suis Anna)\n• **he / she / it is** – un seul prénom aussi : `Anna is in Canada.` (Anna est au Canada)\n• **you / we / they are** – plusieurs personnes aussi : `Tom and Anna are in London.` (Tom et Anna sont à Londres)\n\nLes formes contractées (**I\'m, she\'s, we\'re**) ont le même sens. Ici, tu t’entraînes avec les formes complètes.\n\nAttention : pour l’origine, l’anglais dit **I am from …** là où le français dit « je viens de … » : `I am from Germany.` (je viens d’Allemagne)',
       `I am from Germany.|Je viens d’Allemagne.
 He is Tom.|Il est Tom.
 We are in Canada.|Nous sommes au Canada.`,
@@ -86,7 +86,7 @@ How are you?|Comment ça va ?|Comment tu t’appelles ?|Où es-tu ?
 I am fine, thank you.|Je vais bien, merci.|Je ne vais pas bien, merci.|Elle va bien, merci.
 Spell your name, please.|Épelle ton nom, s’il te plaît.|Répète ton nom, s’il te plaît.|Écris ton nom, s’il te plaît.
 Repeat, please.|Répète, s’il te plaît.|Épelle, s’il te plaît.|Plus lentement, s’il te plaît.`,
-    [topic('Questions avec be','Dans une question, **am/is/are** se place **devant** le sujet. L’inversion est obligatoire.\n• `You are Anna.` → `Are you Anna?`\n• Avec un mot interrogatif aussi : `What is your name?` `Where are you from?`\n• Réponse courte avec be : `Yes, I am.` / `No, I am not.` – pas ~~Yes, I\'m.~~\n\nPossessifs utiles : **your** name = ton/votre nom, **his** name = son nom (à lui), **her** name = son nom (à elle).',
+    [topic('Questions avec be','Dans une question, **am/is/are** se place **devant** le sujet (inversion obligatoire).\n• `You are Anna.` → `Are you Anna?` (tu es Anna → es-tu Anna ?)\n• Avec un mot interrogatif aussi : `What is your name?` (comment tu t’appelles ?), `Where are you from?` (d’où viens-tu ?)\n• Réponse courte avec be : `Yes, I am.` (oui) / `No, I am not.` (non) – pas ~~Yes, I\'m.~~\n\nPossessifs utiles : **your** name = ton/votre nom, **his** name = son nom (à lui), **her** name = son nom (à elle).',
       `Are you Anna?|Tu es Anna ?
 Is he from Canada?|Il vient du Canada ?
 Where are you from?|D’où viens-tu ?`,
@@ -106,7 +106,7 @@ ___ we in London?|Are|Am|Is|Nous sommes à Londres ?
 What ___ her name?|is|am|are|Comment elle s’appelle ?
 Is Anna here? No, she ___ not.|is|are|am|Non, elle n’est pas ici.
 Are you from London? No, I ___ not.|am|are|is|Non, je ne viens pas de Londres.`),
-    topic('Dire non et distinguer','Pour dire non avec be, **not** se place **après** le verbe. Un seul mot suffit (pas de « ne … pas »).\n• `I am not Tom.` – `She is not from Canada.`\n• Formes contractées : **is not → isn\'t**, **are not → aren\'t**, **I am not → I\'m not** (pas ~~I amn\'t~~)\n\nMots interrogatifs :\n• **What** = que / quel : `What is your name?`\n• **Where** = où / d’où : `Where are you from?`\n• **How** = comment : `How are you?`',
+    topic('Dire non et distinguer','Pour dire non avec be, **not** se place **après** le verbe. Un seul mot suffit (pas de « ne … pas »).\n• `I am not Tom.` (je ne suis pas Tom) – `She is not from Canada.` (elle ne vient pas du Canada)\n• Formes contractées : **is not → isn\'t**, **are not → aren\'t**, **I am not → I\'m not** (pas ~~I amn\'t~~)\n\nMots interrogatifs :\n• **What** = que / quel : `What is your name?` (comment tu t’appelles ?)\n• **Where** = où / d’où : `Where are you from?` (d’où viens-tu ?)\n• **How** = comment : `How are you?` (comment ça va ?)',
       `She is not Anna.|Elle n’est pas Anna.
 They are not from Germany.|Ils ne viennent pas d’Allemagne.
 How are you?|Comment ça va ?`,
@@ -147,7 +147,7 @@ Two books.|Deux livres.|Douze livres.|Deux sacs.
 Three children.|Trois enfants.|Treize enfants.|Trois personnes.
 My number is twenty-one.|Mon numéro est le vingt et un.|Mon numéro est le douze.|Mon numéro est le trente et un.
 How old are you?|Quel âge as-tu ?|Comment ça va ?|D’où viens-tu ?`,
-    [topic('A, an et l’âge avec be','**a / an** = un / une. C’est le **son** suivant qui décide.\n• Devant un son de consonne : **a** – `a book`, `a phone`\n• Devant un son de voyelle : **an** – `an apple`, `an umbrella`\n• **the** = le / la / les, pour quelque chose de précis\n\nPiège : l’âge se dit avec **be**, pas avec have : `I am twenty.` = j’ai vingt ans – jamais ~~I have twenty~~.\nNombres : de 21 à 99 avec trait d’union : `twenty-one`. Attention à **thirteen** (13) / **thirty** (30).',
+    [topic('A, an et l’âge avec be','**a / an** = un / une. C’est le **son** suivant qui décide, pas la lettre.\n• Devant un son de consonne : **a** – `a book` (un livre), `a phone` (un téléphone)\n• Devant un son de voyelle : **an** – `an apple` (une pomme), `an umbrella` (un parapluie)\n• **the** = le / la / les, pour quelque chose de précis\n\nPiège : l’âge se dit avec **be**, pas avec have : `I am twenty.` = j’ai vingt ans – jamais ~~I have twenty~~.\nNombres : de 21 à 99 avec trait d’union : `twenty-one` (21). Attention à **thirteen** (13) / **thirty** (30).',
       `a phone / an apple|un téléphone / une pomme
 I am twenty-one years old.|J’ai vingt et un ans.
 thirteen / thirty|treize / trente`,
@@ -167,7 +167,7 @@ Mia ___ forty.|is|are|am|Mia a quarante ans.
 Leo and Mia ___ thirty.|are|am|is|Leo et Mia ont trente ans.
 My number is ___.|twenty-two|twelve|thirty-two|Mon numéro est le vingt-deux.
 Anna is ___.|fifty|fifteen|five|Anna a cinquante ans.`),
-    topic('Former le pluriel','Le plus souvent, on ajoute **-s** – et ce -s se prononce : `book → books`.\n• Après **s, sh, ch, x** : **-es** – `bus → buses`\n• Consonne + **y** → **-ies** – `city → cities`\n• Irréguliers : **child → children**, **person → people**, **man → men**, **woman → women**\n\nPas de a/an devant un pluriel. L’apostrophe ne forme pas le pluriel : `apples`, pas ~~apple\'s~~.',
+    topic('Former le pluriel','Le plus souvent, on ajoute **-s** – et ce -s se prononce : `book → books` (livre → livres).\n• Après **s, sh, ch, x** : **-es** – `bus → buses`\n• Consonne + **y** → **-ies** – `city → cities` (ville → villes)\n• Irréguliers : **child → children** (enfant), **person → people** (personne), **man → men** (homme), **woman → women** (femme)\n\nPas de a/an devant un pluriel. L’apostrophe ne forme pas le pluriel : `apples` (des pommes), pas ~~apple\'s~~.',
       `one book → two books|un livre → deux livres
 one city → two cities|une ville → deux villes
 one child → two children|un enfant → deux enfants`,
@@ -208,7 +208,7 @@ This is our house.|C’est notre maison.|C’est leur maison.|C’est ma maison.
 Their son is ten.|Leur fils a dix ans.|Leur fils a douze ans.|Notre fille a dix ans.
 My parents are in Berlin.|Mes parents sont à Berlin.|Tes parents sont à Berlin.|Mes parents viennent de Berlin.
 Our family is here.|Notre famille est ici.|Leur famille est ici.|Notre famille est là-bas.`,
-    [topic('Have et has','**have** = avoir.\n• **I / you / we / they have** – `We have two children.`\n• **he / she / it has** – un seul prénom aussi : `Anna has a cat.`\n\nNe confonds pas **has** (avoir) et **is** (être) : `She has a daughter.` mais `She is a mother.`\n**This is …** = c’est …, **these are …** = ce sont …',
+    [topic('Have et has','**have** = avoir.\n• **I / you / we / they have** – `We have two children.` (nous avons deux enfants)\n• **he / she / it has** – un seul prénom aussi : `Anna has a cat.` (Anna a un chat)\n\nNe confonds pas **has** (avoir) et **is** (être) : `She has a daughter.` (elle a une fille) mais `She is a mother.` (elle est mère).\n**This is …** = c’est …, **these are …** = ce sont …',
       `I have a brother.|J’ai un frère.
 She has a sister.|Elle a une sœur.
 We have two children.|Nous avons deux enfants.`,
@@ -228,7 +228,7 @@ I ___ a car.|have|has|am|J’ai une voiture.
 Her brother ___ a cat.|has|have|is|Son frère (à elle) a un chat.
 His sisters ___ a phone.|have|has|are|Ses sœurs (à lui) ont un téléphone.
 You ___ three books.|have|has|are|Vous avez trois livres.`),
-    topic('Les déterminants possessifs','**my, your, his, her, its, our, their** se placent devant le nom.\nGrande différence avec le français : le possessif dépend du **possesseur**, pas du nom.\n• Ben → **his** sister (sa sœur, à lui)\n• Emma → **her** brother (son frère, à elle)\n• La forme ne change pas au pluriel : `my book` / `my books`\n\n**its** = son/sa pour une chose ou un animal ; **it\'s** = it is.\n**yours** s’emploie seul : `This book is yours.`',
+    topic('Les déterminants possessifs','**my** (mon/ma), **your** (ton/votre), **his / her / its** (son/sa), **our** (notre), **their** (leur) se placent devant le nom.\nGrande différence avec le français : le possessif dépend du **possesseur**, pas du nom.\n• Ben → **his** sister (sa sœur, à lui)\n• Emma → **her** brother (son frère, à elle)\n• La forme ne change pas au pluriel : `my book` / `my books` (mon livre / mes livres)\n\n**its** = son/sa pour une chose ou un animal ; **it\'s** = it is.\n**yours** s’emploie seul : `This book is yours.` (ce livre est à toi)',
       `Ben has a sister. His sister is Emma.|Ben a une sœur. Sa sœur s’appelle Emma.
 Emma has a brother. Her brother is Ben.|Emma a un frère. Son frère s’appelle Ben.
 We have a dog. Our dog is here.|Nous avons un chien. Notre chien est ici.`,
@@ -269,7 +269,7 @@ We eat bread.|Nous mangeons du pain.|Ils mangent du pain.|Nous avons du pain.
 I work at home.|Je travaille à la maison.|J’habite ici.|J’étudie à la maison.
 I like tea, but I drink coffee.|J’aime le thé, mais je bois du café.|J’aime le café, mais je bois du thé.|J’aime le thé et je bois du thé.
 We study together.|Nous étudions ensemble.|Ils étudient ensemble.|Nous travaillons ensemble.`,
-    [topic('Présent simple : forme de base','Pour les habitudes et les faits, on utilise le **présent simple**.\n• Avec **I, you, we, they** : forme de base du verbe – `I live`, `we study`, `they speak`\n• Pas de terminaison différente selon la personne (contrairement à « j’habite, nous habitons »).\n• Pas de am/are en plus : `I work`, pas ~~I am work~~\n\nAvec he/she/it, on ajoute une terminaison : c’est la leçon suivante.',
+    [topic('Présent simple : forme de base','Pour les habitudes et les faits, on utilise le **présent simple**.\n• Avec **I, you, we, they** : forme de base du verbe – `I live` (j’habite), `we study` (nous étudions), `they speak` (ils parlent)\n• Pas de terminaison différente selon la personne (contrairement à « j’habite, nous habitons »).\n• Pas de am/are en plus : `I work` (je travaille), pas ~~I am work~~\n\nAvec he/she/it, on ajoute une terminaison : c’est la leçon suivante.',
       `I live in Berlin.|J’habite à Berlin.
 We study English.|Nous apprenons l’anglais.
 They work at home.|Ils travaillent à la maison.`,
@@ -289,7 +289,7 @@ Ben and I ___ German.|speak|speaks|speaking|Ben et moi parlons allemand.
 Anna and Tom ___ tea.|drink|drinks|drinking|Anna et Tom boivent du thé.
 I ___ English books.|read|reads|reading|Je lis des livres anglais.
 They ___ bread at home.|eat|eats|eating|Ils mangent du pain à la maison.`),
-    topic('And, but et because','Trois mots pour relier deux idées :\n• **and** = et – ajoute une information\n• **but** = mais – montre une opposition : `I like coffee, but I drink tea.`\n• **because** = parce que – donne une raison : `because I work here`\n\nMétier avec be : article obligatoire – `I am a teacher.` (le français dit « je suis professeur »).\nNationalité sans article : `I am German.`',
+    topic('And, but et because','Trois mots pour relier deux idées :\n• **and** = et – ajoute une information\n• **but** = mais – montre une opposition : `I like coffee, but I drink tea.` (j’aime le café, mais je bois du thé)\n• **because** = parce que – donne une raison : `because I work here` (parce que je travaille ici)\n\nMétier avec be : article obligatoire – `I am a teacher.` (je suis professeur ; le français n’a pas d’article).\nNationalité sans article : `I am German.` (je suis allemand)',
       `I work and I study.|Je travaille et j’étudie.
 I like tea, but I drink coffee.|J’aime le thé, mais je bois du café.
 I am here because I work here.|Je suis ici parce que je travaille ici.`,
@@ -330,7 +330,7 @@ She teaches English.|Elle enseigne l’anglais.|Elle apprend l’anglais.|Elle p
 He has breakfast at home.|Il prend son petit-déjeuner à la maison.|Il dîne à la maison.|Il travaille à la maison.
 She starts early.|Elle commence tôt.|Elle finit tôt.|Elle commence tard.
 He finishes late.|Il finit tard.|Il commence tard.|Il finit tôt.`,
-    [topic('He, she, it : la règle du -s','Au présent simple, **he / she / it** (et un seul prénom) prennent **-s** : `work → works`. Ce -s se prononce.\n• Après **-s, -sh, -ch, -x, -o** : **-es** – `watches`, `goes`, `does`\n• Consonne + **y** → **-ies** – `study → studies`\n• Voyelle + **y** → seulement **-s** – `play → plays`',
+    [topic('He, she, it : la règle du -s','Au présent simple, **he / she / it** (et un seul prénom) prennent **-s** : `work → works` (il/elle travaille). Ce -s se prononce.\n• Après **-s, -sh, -ch, -x, -o** : **-es** – `watches` (regarde), `goes` (va), `does` (fait)\n• Consonne + **y** → **-ies** – `study → studies` (étudie)\n• Voyelle + **y** → seulement **-s** – `play → plays` (joue)\n\nOubli fréquent : ~~She work.~~ → `She works.` (elle travaille)',
       `I work. She works.|Je travaille. Elle travaille.
 I watch television. He watches television.|Je regarde la télévision. Il regarde la télévision.
 I study English. Anna studies English.|J’apprends l’anglais. Anna apprend l’anglais.`,
@@ -350,7 +350,7 @@ Our son ___ television.|watches|watching|watch|Notre fils regarde la télévisio
 Their mother ___ English.|teaches|teaching|teach|Leur mère enseigne l’anglais.
 My brother ___ the car.|washes|washing|wash|Mon frère lave la voiture.
 Mia ___ to school.|goes|going|go|Mia va à l’école.`),
-    topic('Be, have et les autres verbes','Chaque verbe a son rôle :\n• **be** = identité et état : `She is a teacher.`\n• **have** = possession, et expressions comme `have breakfast` (prendre le petit-déjeuner)\n• Les actions ont leur propre verbe : `She teaches English.`\n\nPas de **is** en plus devant un autre verbe : `She works`, pas ~~She is works~~.\nExpressions : **go to work**, **by bus** = en bus, **in the evening** = le soir.',
+    topic('Be, have et les autres verbes','Chaque verbe a son rôle :\n• **be** = identité et état : `She is a teacher.` (elle est professeure)\n• **have** = possession, et expressions comme `have breakfast` (prendre le petit-déjeuner)\n• Les actions ont leur propre verbe : `She teaches English.` (elle enseigne l’anglais)\n\nPas de **is** en plus devant un autre verbe : `She works` (elle travaille), pas ~~She is works~~.\nExpressions : **go to work** = aller au travail, **by bus** = en bus, **in the evening** = le soir.',
       `She is a teacher.|Elle est professeure.
 She has a job.|Elle a un travail.
 She teaches English.|Elle enseigne l’anglais.`,

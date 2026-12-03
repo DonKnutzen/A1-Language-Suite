@@ -20,7 +20,7 @@
   The two neighbours often help ___.|each other|himself|itself|Les deux voisins s’entraident souvent.
   You two can choose for ___.|yourselves|yourself|ourselves|Vous deux, vous pouvez choisir vous-mêmes.
   The door closed by ___.|itself|himself|ourselves|La porte s’est fermée toute seule.`),
-  topic('Les phrasal verbs en contexte',`Un phrasal verb = verbe + particule, souvent avec un sens propre.\n• **put off** = reporter, **give up** = abandonner, **find out** = découvrir\n• **set up** = créer, **carry on** = continuer, **run out of** = manquer de\n• **look after** = s’occuper de, **take part in** = participer à\n\nLe pronom se place au milieu : \`turn it off\`, \`pick her up\`, pas ~~turn off it~~.\n**look after** et **take part in** ne se séparent pas.`,
+  topic('Les phrasal verbs en contexte',`Un phrasal verb = verbe + particule, souvent avec un sens propre.\n• **put off** = reporter, **give up** = abandonner, **find out** = découvrir\n• **set up** = créer, **carry on** = continuer, **run out of** = manquer de\n• **look after** = s’occuper de, **take part in** = participer à\n\nLe pronom se place au milieu : \`turn it off\` (éteins-le), \`pick her up\` (va la chercher), pas ~~turn off it~~.\n**look after** et **take part in** ne se séparent pas.`,
   `Please turn ___ off when you leave. (the light)|it|them|her|Éteins-la en partant, s’il te plaît.
   We had to put ___ the event because of rain.|off|up|after|Nous avons dû reporter l’événement à cause de la pluie.
   Who will look ___ the children?|after|off|up|Qui va s’occuper des enfants ?
@@ -92,7 +92,7 @@
   We wanted to walk. ___, the rain changed our plans.|However|Therefore|Because of|Nous voulions marcher. Cependant, la pluie a changé nos projets.
   This route is shorter. ___ a result, it saves time.|As|In|For|Cet itinéraire est plus court. Par conséquent, il fait gagner du temps.
   The offer meets all three ___.|requirements|require|requiring|L’offre répond aux trois critères.`),
-  topic('Collocations et un mot par trou',`Beaucoup de noms vont avec un verbe fixe. Ne traduis pas mot à mot depuis le français.\n• **make** a decision (prendre une décision), **make** progress\n• **pay** attention (faire attention), **take** place (avoir lieu), **do** research\n\nPrépositions fixes :\n• **in** advance, **in** time, **look forward to**, **depend on**, **succeed in**\n\n**progress** et **advice** n’ont pas de pluriel.`,
+  topic('Collocations et un mot par trou',`Beaucoup de noms vont avec un verbe fixe. Ne traduis pas mot à mot depuis le français.\n• **make** a decision = prendre une décision\n• **make** progress = faire des progrès\n• **pay** attention = faire attention\n• **take** place = avoir lieu\n• **do** research = faire des recherches\n\nPrépositions fixes :\n• **in** advance = à l’avance, **in** time = à temps\n• **look forward to** = avoir hâte de, **depend on** = dépendre de, **succeed in** = réussir à\n\n**progress** et **advice** n’ont pas de pluriel.\nFaux amis : **library** = bibliothèque (pas librairie), **actually** = en fait (pas actuellement).`,
   `We need to ___ a decision today.|make|do|have|Nous devons prendre une décision aujourd’hui.
   Please ___ attention to the notice.|pay|spend|cost|Merci de faire attention à l’avis.
   The meeting will ___ place upstairs.|take|make|do|La réunion aura lieu à l’étage.
@@ -153,7 +153,7 @@
   That's a good point. How about the cost?|C’est un bon argument. Et pour le coût ?
   Shall we agree on this one?|On se met d’accord sur celle-ci ?
   Could you explain what you mean?|Tu pourrais expliquer ce que tu veux dire ?`,
-  [topic('Photos : observer et interpréter avec prudence',`Décris d’abord ce que tu vois, puis ce que tu supposes.\n• Ce qui se passe : **present continuous** – \`Two people are talking.\`\n• Où dans l’image : **in the foreground / background**, **on the left / right**\n• Plusieurs choses : **There are** – \`There are several bags under the table.\`\n• Supposition : **might**, **seem to**, **perhaps** – \`They seem to be working together.\`\n• Apparence : **look** + adjectif – \`They look relaxed.\``,
+  [topic('Photos : observer et interpréter avec prudence',`Décris d’abord ce que tu vois, puis ce que tu supposes.\n• Ce qui se passe : **present continuous** – \`Two people are talking.\`\n• Où dans l’image : **in the foreground / background** (au premier plan / à l’arrière-plan), **on the left / right** (à gauche / à droite)\n• Plusieurs choses : **There are** – \`There are several bags under the table.\`\n• Supposition : **might**, **seem to** (sembler), **perhaps** (peut-être) – \`They seem to be working together.\`\n• Apparence : **look** + adjectif – \`They look relaxed.\``,
   `Two people ___ talking beside a table.|are|is|be|Deux personnes discutent à côté d’une table.
   There is a tree ___ the background.|in|on|at|Il y a un arbre à l’arrière-plan.
   A woman is standing ___ the left.|on|in|at the|Une femme se tient à gauche.
