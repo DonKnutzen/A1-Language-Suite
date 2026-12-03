@@ -130,10 +130,12 @@ const LESSON_WRITING_SUPPORT={
   6:{helpText:'Ordne deinen Tagesablauf mit drei klaren Zeitmarkern.',hints:[['Primero, …','Zuerst …'],['Después, …','Danach …'],['Por la noche, …','Abends …']],model:'Primero, me levanto a las siete.\nDespués, me ducho y desayuno.\nPor la noche, ceno con mi familia y me acuesto a las once.',placeholder:'Schreibe fünf Sätze über deinen Tagesablauf…'}
 };
 
+// Lesson explanations and tips may mark key forms with **…**: escape first, then only that markup becomes <strong>.
+function richEsc(s){return esc(s).replace(/\*\*([^*]+?)\*\*/g,'<strong>$1</strong>');}
 function renderLesson(id){
   const l=lessons.find(x=>x.id===id),c=window.A1_COURSE_CONTENT.find(x=>x.id===id);
   const goalsHtml=A1LessonGuide.goals(id,'de',esc);
-  const grammarHtml=A1LessonGuide.grammar(id,'de',esc,speakBtn,{referencesHtml:lessonGrammarReferenceHtml(id)});
+  const grammarHtml=A1LessonGuide.grammar(id,'de',richEsc,speakBtn,{referencesHtml:lessonGrammarReferenceHtml(id)});
   const dialogueHtml=A1LessonGuide.parts(id,'de',esc,speakBtn).dialogue;
   const model=(c.grammar.examples?.[0]?.[0]||l.phrases[0][0])+' '+l.phrases.slice(1,4).map(p=>p[0]).join(' ');
   const writingSupport=LESSON_WRITING_SUPPORT[id]||{};

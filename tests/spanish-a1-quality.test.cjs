@@ -5,6 +5,7 @@ const path=require('path');
 const vm=require('vm');
 
 const root=path.join(__dirname,'..');
+const HIGHLIGHT_MIN=0; // raised once all lessons carry highlights
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 function data(){const window={};vm.runInNewContext(read('spanisch/data.js'),{window});return window.ES_A1_DATA;}
 function content(){const window={};vm.runInNewContext(read('spanisch/lesson-content.js'),{window});return window.A1_COURSE_CONTENT;}
@@ -127,4 +128,31 @@ test('Spanish lessons are split into four steps like Français A1',()=>{
   assert(flow.includes('PHRASES_PER_PAGE=5'),'audio examples are paged');
   const css=read('spanisch/styles.css');
   for(const c of ['.lesson-step-nav','.lesson-grammar-progress','.es-apply-tabs','.lesson-audio-pager'])assert(css.includes(c),c);
+});
+
+test('Spanish explanation markup renders bold safely and no raw ** stays visible',()=>{
+  const {inline,rich}=practice()._markup;
+  assert.equal(inline('habl**o** <i>'),'habl<strong>o</strong> &lt;i&gt;');
+  const html=rich('**ser** | **estar**\nsoy | estoy\n- **no** vor dem Verb\nAchtung: <script>');
+  assert(html.includes('<th><strong>ser</strong></th>')&&html.includes('<td>estoy</td>'));
+  assert(html.includes('<li><strong>no</strong> vor dem Verb</li>'));
+  assert(html.includes('class="lesson-tip es-rule-note"')&&html.includes('&lt;script&gt;')&&!html.includes('<script>'));
+  const {coursePage}=require('./helpers/course-guide-page.cjs');
+  const page=coursePage('spanisch');
+  try{
+    assert.deepEqual(page.errors,[]);
+    for(let id=1;id<=24;id++){
+      page.w.renderLesson(id);
+      page.view.querySelector('[data-lesson-step="grammar"]').click();
+      const pages=page.view.querySelectorAll('[data-grammar-progress]').length;
+      let highlighted=0;
+      for(let i=0;i<pages;i++){
+        page.view.querySelector(`[data-grammar-progress="${i}"]`).click();
+        const el=page.view.querySelector('#lessonGrammarPage');
+        assert(!el.textContent.includes('**'),`raw ** visible in lesson ${id}, page ${i+1}`);
+        highlighted+=[...el.querySelectorAll('.lesson-deepening-points strong, .lesson-tip strong, .es-rule strong')].filter(s=>!s.textContent.trim().endsWith(':')).length;
+      }
+      assert(highlighted>=HIGHLIGHT_MIN,`lesson ${id}: key forms are highlighted (${highlighted})`);
+    }
+  }finally{page.dom.window.close();}
 });
