@@ -331,7 +331,7 @@ window.ES_A1_CHECK_CONTENT={
 ['c','Der Prüfer fragt: „¿A qué te dedicas?“ Was antwortest du?','Soy estudiante de arquitectura.',['Me dedico a las ocho.','Vivo en Múnich.'],'=','Die Frage zielt auf Beruf oder Studium.'],
 ['c','Der Prüfer fragt: „¿Te gusta viajar?“ Passende Antwort?','Sí, me gusta mucho viajar.',['Sí, te gusta mucho viajar.','Sí, viajo me gusta.'],'=','Für dich selbst antwortest du mit me gusta.'],
 ['c','Du hast die Frage nicht verstanden. Was sagst du in der Prüfung?','¿Puede repetir la pregunta, por favor?',['¿Puede responder la pregunta?','No me gusta la pregunta.'],'=','Repetir = wiederholen.'],
-['l','¿Qué haces los fines de semana? – Normalmente descanso y veo a mis amigos.','Was macht die Person am Wochenende?','Sie ruht sich aus und trifft Freunde.',['Sie arbeitet und trifft Freunde.','Sie reist und ruht sich aus.'],'Descanso y veo a mis amigos.'],
+['l','¿Qué haces los fines de semana? – Normalmente descanso y veo a mis amigos.','Was macht die Person am Wochenende?','Sie ruht sich aus und trifft Freunde.',['Sie arbeitet und trifft Freunde.','Sie reist und ruht sich aus.'],'Descanso = ich ruhe mich aus, veo a mis amigos = ich treffe (wörtlich: sehe) meine Freunde.'],
 ['l','Escriba un correo de treinta a cuarenta palabras a un amigo.','Was ist die Aufgabe?','eine E-Mail mit 30–40 Wörtern an einen Freund',['eine E-Mail mit 13–14 Wörtern an einen Freund','eine E-Mail mit 30–40 Wörtern an eine Firma'],'Treinta a cuarenta palabras, a un amigo.'],
 ['t','Ich wohne in Leipzig.','___ en Leipzig.',['Vivo'],'Antwort in der Ich-Form: vivo.'],
 ['t','Ich spreche Deutsch und Englisch.','Hablo alemán ___ inglés.',['e'],'Vor einem i-Laut wird y zu e.'],

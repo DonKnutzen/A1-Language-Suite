@@ -370,14 +370,14 @@ tasks:[['El piso es pequeño ___ muy bonito.','pero',['porque','y que'],'Die Woh
 ['Un ___, Pablo','abrazo',['abrazar','brazo'],'Herzliche Grüße, Pablo','Un abrazo ist ein herzlicher Gruß an Freunde.']]}
 ],
 24:[
-{title:'Prüfungsanweisungen',rule:'Anweisungen stehen in der usted-Form: lea (lesen Sie), escuche (hören Sie), marque (markieren Sie), escriba (schreiben Sie), complete (füllen Sie aus), hable (sprechen Sie).',
+{title:'Prüfungsanweisungen',rule:'Prüfungsanweisungen stehen in der höflichen usted-Form:\nAnweisung | Bedeutung\n**lea** | lesen Sie\n**escuche** | hören Sie\n**marque** | markieren Sie, kreuzen Sie an\n**escriba** | schreiben Sie\n**complete** | füllen Sie aus, ergänzen Sie\n**hable** | sprechen Sie',
 pairs:[['Lea el texto.','Lesen Sie den Text.'],['Escuche y marque la opción correcta.','Hören Sie zu und markieren Sie die richtige Antwort.'],['Complete el formulario.','Füllen Sie das Formular aus.']],
 tasks:[['___ el texto y responda.','Lea',['Leo','Leer'],'Lesen Sie den Text und antworten Sie.','Usted-Aufforderung: lea.'],
 ['Escuche dos ___.','veces',['vez','vezes'],'Hören Sie zweimal.','Una vez, dos veces.'],
 ['Marque la opción ___.','correcta',['correcto','corrección'],'Markieren Sie die richtige Antwort.','Opción ist feminin: correcta.'],
 ['Escriba entre treinta y cuarenta ___.','palabras',['palabra','páginas'],'Schreiben Sie 30 bis 40 Wörter.','Palabras = Wörter.'],
 ['Complete el ___ con sus datos.','formulario',['fórmula','examen'],'Füllen Sie das Formular mit Ihren Daten aus.','Formulario = Formular.']]},
-{title:'Sicher antworten',rule:'Antworte in ganzen, einfachen Sätzen und nimm das Verb der Frage in der Ich-Form auf: ¿Dónde vives? – Vivo en …; ¿Te gusta …? – Sí, me gusta …. Vor i- und hi- wird y zu e: alemán e inglés.',
+{title:'Sicher antworten',rule:'Antworte in ganzen, einfachen Sätzen. Nimm das Verb der Frage auf und mach daraus die ich-Form:\nFrage (du) | Antwort (ich)\n¿Dónde viv**es**? | Viv**o** en …\n¿**Te** gusta …? | Sí, **me** gusta …\n¿Cuántos años tien**es**? | Teng**o** … años.\nAchtung: Vor einem Wort mit i- oder hi- wird y (und) zu **e**: alemán **e** inglés.',
 pairs:[['¿Dónde vives? – Vivo en Hamburgo.','Wo wohnst du? – Ich wohne in Hamburg.'],['¿Te gusta viajar? – Sí, me gusta mucho.','Reist du gern? – Ja, sehr gern.'],['¿A qué te dedicas? – Soy ingeniera.','Was machst du beruflich? – Ich bin Ingenieurin.']],
 tasks:[['¿Dónde vives? – ___ en Hamburgo.','Vivo',['Vives','Vive'],'Wo wohnst du? – Ich wohne in Hamburg.','Antwort in der Ich-Form: vivo.'],
 ['¿Te gusta leer? – Sí, ___ gusta mucho.','me',['te','le'],'Liest du gern? – Ja, sehr gern.','Für dich selbst: me gusta.'],

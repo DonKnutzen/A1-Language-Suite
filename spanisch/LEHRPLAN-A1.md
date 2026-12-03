@@ -168,4 +168,4 @@ Bei einer Schreibaufgabe liest du zuerst, welche Punkte gefordert sind. Zu jedem
 - Ich kann Vorstellung, Fragen und Alltagssituationen verbinden.
 - Ich kann gezielt meine noch unsicheren Themen wiederholen.
 
-Baue sichere A1-Sätze statt unnötig komplizierter Sätze. Prüfe bei jeder Aufgabe: richtige Verbform, passendes ser/estar/hay, passende Artikel/Adjektive und vor allem, ob du wirklich auf die Frage geantwortet hast.
+Kurze, sichere Sätze sind in der Prüfung besser als lange. Prüfe jede Antwort mit dieser Liste. Hast du wirklich auf die Frage geantwortet? Passt die **Verbform** zur Person (vivo, vives)? Ist es **ser**, **estar** oder **hay**? Passen **Artikel** und **Adjektiv** zum Nomen (la casa blanca)? Steht **no** vor dem Verb?

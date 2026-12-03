@@ -1209,7 +1209,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Wiederholen und gezielt antworten",
-      "explanation": "Baue sichere A1-Sätze statt unnötig komplizierter Sätze. Prüfe bei jeder Aufgabe: richtige Verbform, passendes ser/estar/hay, passende Artikel/Adjektive und vor allem, ob du wirklich auf die Frage geantwortet hast.",
+      "explanation": "Kurze, sichere Sätze sind in der Prüfung besser als lange. Prüfe jede Antwort mit dieser Liste. Hast du wirklich auf die Frage geantwortet? Passt die **Verbform** zur Person (vivo, vives)? Ist es **ser**, **estar** oder **hay**? Passen **Artikel** und **Adjektiv** zum Nomen (la casa blanca)? Steht **no** vor dem Verb?",
       "examples": [
         [
           "Soy de Alemania, pero ahora vivo en Canadá.",
@@ -1251,6 +1251,6 @@ window.A1_COURSE_CONTENT=[
       "Ich kann die Ziele früherer Lektionen ohne Vorlage anwenden.",
       "Ich weiß, welche Themen ich noch üben muss."
     ],
-    "tip": "Wiederhole gezielt deine unsicheren Themen statt nur komplette Tests zu wiederholen."
+    "tip": "Wiederhole **gezielt** die Themen, bei denen du unsicher bist, statt nur ganze Tests zu wiederholen."
   }
 ];
