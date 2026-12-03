@@ -140,7 +140,7 @@ So bildest du das Präsens (die Gegenwart): Streiche die Endung der Grundform (*
 - Ich kann wichtige unregelmäßige Verben verwenden.
 - Ich kann Fähigkeit, Wunsch und Bewegung ausdrücken.
 
-Querer und poder stehen oft vor einem Infinitiv; ir a + Infinitiv beschreibt einen Plan.
+Die wichtigsten Verben sind unregelmäßig. Du lernst sie am besten auswendig: tengo (ich habe), voy (ich gehe), hago (ich mache), vengo (ich komme). Drei Verben stehen oft vor einer Grundform: **quiero** + Grundform (ich will), **puedo** + Grundform (ich kann), **tengo que** + Grundform (ich muss). Beispiel: Quiero viajar, pero tengo que trabajar (Ich will reisen, aber ich muss arbeiten). Einen Plan nennst du weiter mit **voy a** + Grundform.
 
 ## 21. Artikel, Plural und Adjektiv
 

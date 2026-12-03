@@ -306,14 +306,14 @@ tasks:[['Nosotros ___ a las dos.','comemos',['comen','comes'],'Wir essen um zwei
 ['Ellos ___ el periódico.','leen',['lee','leemos'],'Sie lesen die Zeitung.','Leer: ellos leen.']]}
 ],
 20:[
-{title:'tener, ir, hacer, venir',rule:'Diese Verben sind unregelmäßig: tengo, voy, hago, vengo. Ir: voy, vas, va, vamos, vais, van. Tener que + Infinitiv = müssen.',
+{title:'tener, ir, hacer, venir',rule:'Diese Verben sind unregelmäßig. Lerne vor allem die ich-Form:\nGrundform | ich | du | wir\ntener (haben) | **tengo** | tienes | tenemos\nir (gehen) | **voy** | vas | vamos\nhacer (machen) | **hago** | haces | hacemos\nvenir (kommen) | **vengo** | vienes | venimos\n**Tener que** + Grundform = müssen: tengo que trabajar.\nAchtung: Ruft dich jemand, antwortest du ¡Voy! (Ich komme!). Spanisch denkt vom Sprecher aus: Du gehst ja zu der anderen Person hin.',
 pairs:[['Vengo de Alemania y voy a Madrid.','Ich komme aus Deutschland und fahre nach Madrid.'],['¿Qué haces hoy?','Was machst du heute?'],['Tengo que trabajar.','Ich muss arbeiten.']],
 tasks:[['Yo ___ al trabajo en metro.','voy',['vo','va'],'Ich fahre mit der U-Bahn zur Arbeit.','Ir: yo voy.'],
 ['¿De dónde ___ tú?','vienes',['vengo','viene'],'Woher kommst du?','Venir: tú vienes.'],
 ['Yo ___ la comida.','hago',['haco','hace'],'Ich mache das Essen.','Hacer: yo hago.'],
 ['Hoy ___ que trabajar.','tengo',['tenga','tiene'],'Heute muss ich arbeiten.','Tener que: yo tengo que.'],
 ['Nosotros ___ al cine.','vamos',['vemos','van'],'Wir gehen ins Kino.','Ir: nosotros vamos. Vemos kommt von ver (sehen).']]},
-{title:'querer, poder, saber + Infinitiv',rule:'Querer (e → ie) und poder (o → ue) ändern den Stamm, aber nicht bei nosotros: queremos, podemos. Saber + Infinitiv = etwas gelernt haben und können: sé nadar.',
+{title:'querer, poder, saber + Infinitiv',rule:'Querer (wollen) und poder (können) ändern den Wortstamm, aber nicht bei wir:\nPerson | querer | poder\nyo (ich) | qu**ie**ro | p**ue**do\ntú (du) | qu**ie**res | p**ue**des\nnosotros (wir) | qu**e**remos | p**o**demos\n**Saber** + Grundform heißt: etwas gelernt haben und können: **sé** nadar (ich kann schwimmen).',
 pairs:[['Quiero aprender español.','Ich möchte Spanisch lernen.'],['¿Puedes venir mañana?','Kannst du morgen kommen?'],['Sé nadar.','Ich kann schwimmen.']],
 tasks:[['¿___ venir a mi fiesta?','Puedes',['Puedas','Podes'],'Kannst du zu meiner Party kommen?','Poder: o → ue, tú puedes.'],
 ['Quiero ___ español.','aprender',['aprendo','aprende'],'Ich möchte Spanisch lernen.','Nach quiero steht der Infinitiv.'],

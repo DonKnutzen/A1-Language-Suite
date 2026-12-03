@@ -998,7 +998,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Häufige unregelmäßige Verben",
-      "explanation": "Querer und poder stehen oft vor einem Infinitiv; ir a + Infinitiv beschreibt einen Plan.",
+      "explanation": "Die wichtigsten Verben sind unregelmäßig. Du lernst sie am besten auswendig: tengo (ich habe), voy (ich gehe), hago (ich mache), vengo (ich komme). Drei Verben stehen oft vor einer Grundform: **quiero** + Grundform (ich will), **puedo** + Grundform (ich kann), **tengo que** + Grundform (ich muss). Beispiel: Quiero viajar, pero tengo que trabajar (Ich will reisen, aber ich muss arbeiten). Einen Plan nennst du weiter mit **voy a** + Grundform.",
       "examples": [
         [
           "No puedo ir hoy, pero quiero ir mañana.",
@@ -1008,7 +1008,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ie und ue im Stamm",
-      "explanation": "Quiero enthält ie, puedo enthält ue. Sprich die Lautfolgen verbunden und vergleiche sie mit den Infinitiven querer und poder.",
+      "explanation": "Quiero enthält ie, puedo enthält ue. Sprich ie und ue in einem Zug: quie-ro, pue-do. In den Grundformen querer und poder steht nur e und o.",
       "samples": [
         "quiero",
         "puedo",
