@@ -155,7 +155,7 @@
   Can you confirm what happened?|Kannst du bestätigen, was passiert ist?`,
   [topic('Past perfect: vorher in der Vergangenheit',`**had + Partizip** zeigt, was noch **vor** einem anderen Ereignis in der Vergangenheit passiert war.\n• \`When I arrived, the train had already left.\` (erst Abfahrt, dann Ankunft)\n• \`I recognised him because I had met him before.\`\n• Verneinung: **hadn't** + Partizip – Frage: **Had you** + Partizip …?\n\nBei **before / after** ist die Reihenfolge oft schon klar; dort geht auch das past simple.`,
   `When I arrived, the train ___ already left.|had|has|was|Als ich ankam, war der Zug bereits abgefahren.
-  She was upset because she had ___ her bag.|lost|lose|losing|Sie war aufgeregt, weil sie ihre Tasche verloren hatte.
+  She was upset because she had ___ her bag.|lost|lose|losing|Sie war verärgert, weil sie ihre Tasche verloren hatte.
   By the time we got there, the shop ___ closed.|had|has|is|Als wir ankamen, hatte der Laden geschlossen.
   I recognised him because I ___ met him before.|had|have|am|Ich erkannte ihn, weil ich ihn schon getroffen hatte.
   They hadn't ___ the news before our call.|heard|hear|hearing|Vor unserem Anruf hatten sie die Neuigkeit nicht gehört.
