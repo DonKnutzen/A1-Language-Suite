@@ -20,7 +20,7 @@
   The two neighbours often help ___.|each other|himself|itself|Les deux voisins s’entraident souvent.
   You two can choose for ___.|yourselves|yourself|ourselves|Vous deux, vous pouvez choisir vous-mêmes.
   The door closed by ___.|itself|himself|ourselves|La porte s’est fermée toute seule.`),
-  topic('Les phrasal verbs en contexte',`Un phrasal verb = verbe + particule, souvent avec un sens propre.\n• **put off** = reporter, **give up** = abandonner, **find out** = découvrir\n• **set up** = créer, **carry on** = continuer, **run out of** = manquer de\n• **look after** = s’occuper de, **take part in** = participer à\n\nLe pronom se place au milieu : \`turn it off\`, \`pick her up\`, pas ~~turn off it~~.\n**look after** et **take part in** ne se séparent pas.`,
+  topic('Les phrasal verbs en contexte',`Un phrasal verb = verbe + particule, souvent avec un sens propre.\n• **put off** = reporter, **give up** = abandonner, **find out** = découvrir\n• **set up** = créer, **carry on** = continuer, **run out of** = manquer de\n• **look after** = s’occuper de, **take part in** = participer à\n\nLe pronom se place au milieu : \`turn it off\` (éteins-le), \`pick her up\` (va la chercher), pas ~~turn off it~~.\n**look after** et **take part in** ne se séparent pas.`,
   `Please turn ___ off when you leave. (the light)|it|them|her|Éteins-la en partant, s’il te plaît.
   We had to put ___ the event because of rain.|off|up|after|Nous avons dû reporter l’événement à cause de la pluie.
   Who will look ___ the children?|after|off|up|Qui va s’occuper des enfants ?
