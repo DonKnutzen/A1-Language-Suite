@@ -20,7 +20,7 @@
   The museum might not ___ open on Monday.|be|is|being|Le musée ne sera peut-être pas ouvert lundi.
   She's likely ___ by train.|to travel|travelling|travel|Elle voyagera probablement en train.
   There ___ be delays; it's possible.|may|must|will|Il peut y avoir des retards ; c’est possible.`),
-  topic('First conditional et futur après when',`Condition réaliste dans le futur : **if + present simple, will + base verbale**.\n• \`If it rains, we will take the bus.\`\n• Pas de **will** après if (comme en français « s’il pleut ») : \`If you leave early, …\`, pas ~~If you will leave~~\n• **unless** = if … not : \`Unless you hurry, you'll miss the train.\` (sans not supplémentaire)\n• Pareil après **when, as soon as, until, as long as** – contrairement au français « quand j’arriverai » : \`I'll call you when I arrive.\``,
+  topic('First conditional et futur après when',`Condition réaliste dans le futur : **if + present simple, will + base verbale**.\n• \`If it rains, we will take the bus.\`\n• Pas de **will** après if (comme en français « s’il pleut ») : \`If you leave early, …\`, pas ~~If you will leave~~\n• **unless** = if … not : \`Unless you hurry, you'll miss the train.\` (sans not supplémentaire)\n• Pareil après **when, as soon as, until, as long as** (quand, dès que, jusqu’à ce que, tant que) – contrairement au français « quand j’arriverai » : \`I'll call you when I arrive.\``,
   `If it rains, we ___ the bus.|will take|took|would take|S’il pleut, nous prendrons le bus.
   If you ___ early, you'll avoid traffic.|leave|will leave|left|Si tu pars tôt, tu éviteras la circulation.
   Unless you hurry, you ___ the train.|will miss|missed|would miss|Si tu ne te dépêches pas, tu rateras le train.
