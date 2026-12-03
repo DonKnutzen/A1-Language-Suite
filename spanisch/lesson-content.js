@@ -946,7 +946,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Regelmäßige Verben im Präsens",
-      "explanation": "So bildest du das Präsens (die Gegenwart): Streiche die Endung der Grundform (**-ar**, **-er** oder **-ir**) und hänge die Endung der Person an: habl**o** (ich spreche), com**emos** (wir essen), viv**imos** (wir wohnen). Die Endung zeigt die Person, deshalb lässt du yo, tú und nosotros meist weg. Verben auf -er und -ir unterscheiden sich nur bei wir und ihr: com**emos**, aber viv**imos**. Das kennst du schon von hablo, trabajo und vivo aus den ersten Lektionen.",
+      "explanation": "So bildest du das Präsens (die Gegenwart): Streiche die Endung der Grundform (-ar, -er oder -ir) und hänge die Endung der Person an: habl**o** (ich spreche), com**emos** (wir essen), viv**imos** (wir wohnen). Die Endung zeigt die Person, deshalb lässt du yo, tú und nosotros meist weg. Verben auf -er und -ir unterscheiden sich nur bei wir und ihr: com**emos**, aber viv**imos**. Das kennst du schon von hablo, trabajo und vivo aus den ersten Lektionen.",
       "examples": [
         [
           "Hablo español, como pan y vivo en Halifax.",

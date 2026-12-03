@@ -133,7 +133,7 @@ Was du brauchst, sagst du mit **Necesito** + Sache: Necesito un sello (Ich brauc
 - Ich kann regelmäßige Verben auf -ar, -er und -ir bilden.
 - Ich kann einfache Sätze über Alltagstätigkeiten schreiben.
 
-So bildest du das Präsens (die Gegenwart): Streiche die Endung der Grundform (**-ar**, **-er** oder **-ir**) und hänge die Endung der Person an: habl**o** (ich spreche), com**emos** (wir essen), viv**imos** (wir wohnen). Die Endung zeigt die Person, deshalb lässt du yo, tú und nosotros meist weg. Verben auf -er und -ir unterscheiden sich nur bei wir und ihr: com**emos**, aber viv**imos**. Das kennst du schon von hablo, trabajo und vivo aus den ersten Lektionen.
+So bildest du das Präsens (die Gegenwart): Streiche die Endung der Grundform (-ar, -er oder -ir) und hänge die Endung der Person an: habl**o** (ich spreche), com**emos** (wir essen), viv**imos** (wir wohnen). Die Endung zeigt die Person, deshalb lässt du yo, tú und nosotros meist weg. Verben auf -er und -ir unterscheiden sich nur bei wir und ihr: com**emos**, aber viv**imos**. Das kennst du schon von hablo, trabajo und vivo aus den ersten Lektionen.
 
 ## 20. Häufige unregelmäßige Verben
 
