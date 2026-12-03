@@ -79,12 +79,12 @@ window.ES_A1_CHECK_CONTENT={
 ['c','Zuerst duschst du, dann frühstückst du. Welcher Satz passt?','Primero me ducho y después desayuno.',['Primero desayuno y después me ducho.','Primero me ducho y después ceno.'],'=','Primero = zuerst, después = danach; desayunar = frühstücken.'],
 ['c','„Los domingos no trabajo.“ – Was bedeutet das?','Sonntags arbeite ich nicht.',['Sonntags arbeite ich.','Samstags arbeite ich nicht.'],'Los domingos no trabajo.','Los domingos = sonntags; no verneint.'],
 ['c','Du isst abends um neun mit der Familie.','Ceno a las nueve con mi familia.',['Me ceno a las nueve con mi familia.','Desayuno a las nueve con mi familia.'],'=','Cenar ist nicht reflexiv und bedeutet zu Abend essen.'],
-['l','Me levanto a las siete, desayuno y a las ocho voy al trabajo.','Um wie viel Uhr geht die Person zur Arbeit?','um 8 Uhr',['um 7 Uhr','um 9 Uhr'],'A las ocho voy al trabajo.'],
-['l','Por la tarde trabajo y por la noche descanso.','Was macht die Person abends?','Sie ruht sich aus.',['Sie arbeitet.','Sie duscht.'],'Por la noche descanso = abends ruhe ich mich aus.'],
+['l','Me levanto a las siete, desayuno y a las ocho voy al trabajo.','Um wie viel Uhr geht die Person zur Arbeit?','um 8 Uhr',['um 7 Uhr','um 9 Uhr'],'A las ocho voy al trabajo = um acht gehe ich zur Arbeit (voy = ich gehe).'],
+['l','Por la tarde trabajo y por la noche descanso.','Was macht die Person abends?','Sie ruht sich aus.',['Sie arbeitet.','Sie duscht.'],'Por la tarde = nachmittags, por la noche = abends. Descanso = ich ruhe mich aus.'],
 ['t','Ich dusche morgens.','___ ducho por la mañana.',['Me'],'Ducharse: yo me ducho.'],
 ['t','Er steht um sieben auf.','Él se ___ a las siete.',['levanta'],'Levantarse: él se levanta.'],
 ['t','Ich gehe um elf ins Bett.','Me ___ a las once.',['acuesto'],'Acostarse: o → ue, me acuesto.'],
-['t','Wir frühstücken um acht.','___ a las ocho.',['Desayunamos'],'Desayunar: nosotros desayunamos.'],
+['t','Wir frühstücken um acht.','___ a las ocho.',['Desayunamos'],'Desayunar: nosotros desayun**amos**. Die Endung -amos zeigt „wir“.'],
 ['t','Ich komme um fünf nach Hause.','___ a casa a las cinco.',['Vuelvo','Llego'],'Volver: o → ue, vuelvo. Auch llego a casa ist richtig.']
 ],
 7:[

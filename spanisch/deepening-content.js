@@ -82,7 +82,7 @@ tasks:[['___ padres viven en Berlín.','Mis',['Mi','Tu'],'Meine Eltern wohnen in
 ['Ana y ___ marido están casados.','su',['sus','tu'],'Ana und ihr Mann sind verheiratet.','Ein Mann, Besitzerin Ana: su.']]}
 ],
 6:[
-{title:'Reflexive Verben',rule:'Bei levantarse, ducharse und acostarse gehört ein Pronomen zur Person: me levanto, te levantas, se levanta, nos levantamos. Es steht vor dem konjugierten Verb. Acostarse ändert den Stamm: me acuesto.',
+{title:'Reflexive Verben',rule:'Bei levantarse (aufstehen), ducharse (duschen) und acostarse (ins Bett gehen) gehört ein kleines Wort zur Person. Es steht vor dem Verb.\nPerson | Wort | Beispiel\nyo (ich) | **me** | me levanto\ntú (du) | **te** | te levantas\nél, ella, usted | **se** | se levanta\nnosotros (wir) | **nos** | nos levantamos\nellos, ellas, ustedes | **se** | se levantan\nAchtung: acostarse ändert o zu ue: me ac**ue**sto.',
 pairs:[['Me levanto a las siete.','Ich stehe um sieben auf.'],['¿A qué hora te acuestas?','Wann gehst du ins Bett?'],['Mi hermana se ducha por la noche.','Meine Schwester duscht abends.']],
 tasks:[['Yo ___ levanto a las siete.','me',['te','se'],'Ich stehe um sieben auf.','Zu yo gehört me.'],
 ['¿A qué hora ___ acuestas?','te',['me','se'],'Wann gehst du ins Bett?','Zu tú gehört te.'],

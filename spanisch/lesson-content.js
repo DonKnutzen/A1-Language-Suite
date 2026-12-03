@@ -269,7 +269,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Tagesablauf mit Reflexivverben",
-      "explanation": "Bei levantarse gehört das Reflexivpronomen dazu: me levanto, te levantas, se levanta. Im einfachen Aussagesatz steht es vor dem Verb. Nicht jedes Routineverb ist reflexiv: desayuno und trabajo stehen ohne me/te/se.",
+      "explanation": "Manche Verben brauchen ein kleines Rückbezugswort, wie im Deutschen „sich“. Du erkennst sie an **-se** in der Grundform: levantar**se** (aufstehen, wörtlich „sich erheben“). Das Wort passt zur Person: **me** levanto (ich stehe auf), **te** levantas (du stehst auf), **se** levanta (er/sie steht auf). Es steht vor dem Verb. Nicht jedes Verb im Tagesablauf braucht es: desayuno (ich frühstücke) und trabajo (ich arbeite) stehen ohne me.",
       "examples": [
         [
           "Me levanto a las siete.",
@@ -311,7 +311,7 @@ window.A1_COURSE_CONTENT=[
       "Ich verwende me bei meiner eigenen Routine.",
       "Ich kann nach einer Uhrzeit fragen."
     ],
-    "tip": "« Me levanto a las siete » = Ich stehe um sieben Uhr auf."
+    "tip": "Typischer Fehler: Levanto a las siete. Ohne **me** fehlt die Person, richtig ist **Me levanto** a las siete (Ich stehe um sieben auf)."
   },
   {
     "id": 7,

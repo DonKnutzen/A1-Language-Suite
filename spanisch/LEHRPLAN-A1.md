@@ -42,7 +42,7 @@ Mit **tener** (haben) sagst du, wen du in der Familie hast: Tengo dos hermanos (
 - Ich kann meinen Tagesablauf beschreiben.
 - Ich kann sagen, wann ich aufstehe und ins Bett gehe.
 
-Bei levantarse gehört das Reflexivpronomen dazu: me levanto, te levantas, se levanta. Im einfachen Aussagesatz steht es vor dem Verb. Nicht jedes Routineverb ist reflexiv: desayuno und trabajo stehen ohne me/te/se.
+Manche Verben brauchen ein kleines Rückbezugswort, wie im Deutschen „sich“. Du erkennst sie an **-se** in der Grundform: levantar**se** (aufstehen, wörtlich „sich erheben“). Das Wort passt zur Person: **me** levanto (ich stehe auf), **te** levantas (du stehst auf), **se** levanta (er/sie steht auf). Es steht vor dem Verb. Nicht jedes Verb im Tagesablauf braucht es: desayuno (ich frühstücke) und trabajo (ich arbeite) stehen ohne me.
 
 ## 7. Uhrzeit und Termin
 
