@@ -57,7 +57,7 @@
   Have you finished yet?|Bist du schon fertig?
   I've just sent my application.|Ich habe gerade meine Bewerbung abgeschickt.
   I'm responsible for customer service.|Ich bin für den Kundenservice verantwortlich.`,
-  [topic('Present perfect oder past simple?',`Mit Zeitpunkt in der Vergangenheit steht das **past simple**, ohne Zeitpunkt (Erfahrung, Ergebnis jetzt) das **present perfect**.\n• Signal für past simple: **yesterday, last year, in 2020, two years ago** – \`I worked in Dublin in 2022.\`\n• Present perfect = **have/has + Partizip** – \`Have you ever worked abroad?\`\n• Unregelmäßige Partizipien: **go – went – gone**, **see – saw – seen**, **lead – led – led**, **have – had – had**\n\n**been** = hin und wieder zurück: \`I have been to Scotland.\`\n**gone** = hingegangen und noch dort: \`He has gone to the bank.\``,
+  [topic('Present perfect oder past simple?',`Mit Zeitpunkt in der Vergangenheit steht das **past simple**, ohne Zeitpunkt (Erfahrung, Ergebnis jetzt) das **present perfect**.\n• Signal für past simple: **yesterday, last year, in 2020, two years ago** – \`I worked in Dublin in 2022.\`\n• Present perfect = **have/has + Partizip** (3. Form) – \`Have you ever worked abroad?\`\n• Unregelmäßige Partizipien: **go – went – gone**, **see – saw – seen**, **lead – led – led**, **have – had – had**\n\nAchtung: Das deutsche Perfekt mit Zeitpunkt ist im Englischen past simple. „Ich habe gestern gearbeitet“ = \`I worked yesterday.\`, nicht ~~I have worked yesterday.~~\n\n**been** = hin und wieder zurück: \`I have been to Scotland.\`\n**gone** = hingegangen und noch dort: \`He has gone to the bank.\``,
   `I ___ three jobs so far.|have had|had|has had|Ich hatte bisher drei Arbeitsstellen.
   She ___ in Rome in 2021.|worked|has worked|work|Sie arbeitete 2021 in Rom.
   Have you ever ___ a team?|led|lead|leading|Hast du jemals ein Team geleitet?
@@ -68,10 +68,10 @@
   They ___ their results yet.|have not received|had not received|has not received|Sie haben ihre Ergebnisse noch nicht erhalten.
   She ___ her degree two years ago.|completed|has completed|was completing|Sie schloss ihr Studium vor zwei Jahren ab.
   I have ___ to Scotland twice and returned.|been|gone|went|Ich war zweimal in Schottland und bin zurückgekehrt.`),
-  topic('For, since, just, already und yet',`Diese Wörter stehen typischerweise beim **present perfect**.\n• **for** + Zeitdauer: \`for six months\` – **since** + Anfangspunkt: \`since January\`\n• Dauer erfragen: **How long have you …?** – \`How long have you worked here?\`\n• **just** (gerade eben) und **already** (bereits) stehen zwischen **have** und Partizip: \`I've just finished.\`\n• **yet** (schon / noch nicht) steht am Ende von Fragen und Verneinungen: \`Has it started yet?\` \`I haven't met her yet.\`\n• **ever** fragt nach Erfahrung, **never** verneint ohne zusätzliches not: \`I have never had a car.\``,
+  topic('For, since, just, already und yet',`Diese Wörter stehen typischerweise beim **present perfect**. Achtung: „seit“ heißt **for** oder **since** – und das Verb steht im present perfect, nicht im Präsens: ~~I work here since 2020.~~ → \`I have worked here since 2020.\`\n• **for** + Zeitdauer: \`for six months\` – **since** + Anfangspunkt: \`since January\`\n• Dauer erfragen: **How long have you …?** – \`How long have you worked here?\`\n• **just** (gerade eben) und **already** (bereits) stehen zwischen **have** und Partizip: \`I've just finished.\`\n• **yet** (schon / noch nicht) steht am Ende von Fragen und Verneinungen: \`Has it started yet?\` \`I haven't met her yet.\`\n• **ever** fragt nach Erfahrung, **never** verneint ohne zusätzliches not: \`I have never had a car.\``,
   `I've known her ___ 2018.|since|for|during|Ich kenne sie seit 2018.
   We've studied together ___ six months.|for|since|ago|Wir lernen seit sechs Monaten zusammen.
-  I've ___ finished; I clicked send a moment ago.|just|yet|ever|Ich bin gerade fertig geworden.
+  I've ___ finished; I clicked send a moment ago.|just|yet|ever|Ich bin gerade fertig geworden; ich habe vor einem Moment auf Senden geklickt.
   Has the course started ___?|yet|since|never|Hat der Kurs schon angefangen?
   She has ___ passed; she needs no retake.|already|yet|ever|Sie hat bereits bestanden und braucht keine Wiederholung.
   How ___ have you worked here?|long|much|many|Wie lange arbeitest du hier schon?
