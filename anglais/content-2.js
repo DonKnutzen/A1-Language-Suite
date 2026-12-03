@@ -258,7 +258,7 @@ What do you do in your free time?|Qu’est-ce que tu fais pendant ton temps libr
 I listen to music.|J’écoute de la musique.|Je fais de la musique.|Je lis sur la musique.
 We visit our friends on Sunday.|Nous rendons visite à nos amis le dimanche.|Nous rendons visite à nos amis le samedi.|Nos amis nous rendent visite le dimanche.
 Why do you cook at home?|Pourquoi est-ce que tu cuisines à la maison ?|Quand est-ce que tu cuisines à la maison ?|Combien de fois est-ce que tu cuisines à la maison ?`,
-    [topic('Les adverbes de fréquence','**always** = toujours, **usually** = d’habitude, **often** = souvent, **sometimes** = parfois, **never** = jamais.\n• Place : **devant** le verbe d’action – `She often swims.` (le français dit « elle nage souvent »)\n• Avec be : **après** be – `She is often here.`\n• **never** suffit pour la négation : `I never drink coffee.`, pas ~~I don\'t never~~\n\n**once a week** = une fois par semaine, **twice a week** = deux fois par semaine.',
+    [topic('Les adverbes de fréquence','Du plus fréquent au plus rare :\n• **always** = toujours, **usually** = d’habitude, **often** = souvent\n• **sometimes** = parfois, **never** = jamais\n\nPlace dans la phrase :\n• **devant** le verbe d’action – `She often swims.` (elle nage souvent)\n• **après** be – `She is often here.` (elle est souvent ici)\n• **never** suffit pour la négation : `I never drink coffee.` (je ne bois jamais de café), pas ~~I don\'t never~~\n\n**once a week** = une fois par semaine, **twice a week** = deux fois par semaine.',
       `I often cook.|Je cuisine souvent.
 He is always early.|Il est toujours en avance.
 We swim twice a week.|Nous nageons deux fois par semaine.`,
@@ -278,7 +278,7 @@ They ___ cook together.|sometimes|always|never|Ils cuisinent parfois ensemble.
 I go to the park ___ a week.|once|twice|never|Je vais au parc une fois par semaine.
 He swims ___ a week.|twice|once|always|Il nage deux fois par semaine.
 We ___ tea.|never drink|don't never drink|never drinks|Nous ne buvons jamais de thé.`),
-    topic('Les mots interrogatifs du quotidien','Mots interrogatifs :\n• **what** = quoi / quel, **where** = où, **when** = quand\n• **why** = pourquoi (réponse avec **because**)\n• **how often** = à quelle fréquence\n• Avec un verbe d’action : **do/does** – `Where do you swim?` Avec be : `Where is she?`\n\nPronoms compléments : **me** = me/moi, **us** = nous, **them** = les/leur/eux – `We visit them.`',
+    topic('Les mots interrogatifs du quotidien','Mots interrogatifs :\n• **what** = quoi / quel, **where** = où, **when** = quand\n• **why** = pourquoi (réponse avec **because**)\n• **how often** = à quelle fréquence\n• Avec un verbe d’action : **do/does** – `Where do you swim?` (où nages-tu ?). Avec be : `Where is she?` (où est-elle ?)\n\nPronoms après le verbe : **me** = me/moi, **us** = nous, **them** = les/leur/eux – `We visit them.` (nous leur rendons visite)',
       `Where do you play tennis? In the park.|Où est-ce que tu joues au tennis ? Au parc.
 When do you cook? On Sunday.|Quand est-ce que tu cuisines ? Le dimanche.
 How often do you read? Every day.|Tu lis combien de fois ? Tous les jours.`,
