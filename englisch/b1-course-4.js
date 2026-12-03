@@ -92,7 +92,7 @@
   We wanted to walk. ___, the rain changed our plans.|However|Therefore|Because of|Wir wollten gehen. Allerdings änderte der Regen unsere Pläne.
   This route is shorter. ___ a result, it saves time.|As|In|For|Diese Route ist kürzer. Dadurch spart sie Zeit.
   The offer meets all three ___.|requirements|require|requiring|Das Angebot erfüllt alle drei Anforderungen.`),
-  topic('Wortverbindungen und ein Wort pro Lücke',`Viele Nomen haben ein festes Verb. Übersetze nicht Wort für Wort aus dem Deutschen.\n• **make** a decision, **make** progress\n• **pay** attention, **take** place, **do** research\n\nFeste Präpositionen:\n• **in** advance, **in** time, **look forward to**, **depend on**, **succeed in**\n\n**progress** und **advice** haben keinen Plural.`,
+  topic('Wortverbindungen und ein Wort pro Lücke',`Viele Nomen haben ein festes Verb. Übersetze nicht Wort für Wort aus dem Deutschen.\n• **make** a decision = eine Entscheidung treffen\n• **make** progress = Fortschritte machen\n• **pay** attention = aufpassen, beachten\n• **take** place = stattfinden\n• **do** research = recherchieren\n\nFeste Präpositionen:\n• **in** advance = im Voraus, **in** time = rechtzeitig\n• **look forward to** = sich freuen auf, **depend on** = abhängen von, **succeed in** = Erfolg haben bei\n\n**progress** und **advice** haben keinen Plural.\nFalsche Freunde: **become** = werden (nicht bekommen), **actually** = eigentlich (nicht aktuell).`,
   `We need to ___ a decision today.|make|do|have|Wir müssen heute eine Entscheidung treffen.
   Please ___ attention to the notice.|pay|spend|cost|Bitte beachte den Aushang.
   The meeting will ___ place upstairs.|take|make|do|Die Sitzung findet oben statt.
