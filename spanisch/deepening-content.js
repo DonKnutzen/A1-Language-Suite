@@ -194,7 +194,7 @@ tasks:[['Yo ___ a las ocho.','empiezo',['empezo','empieza'],'Ich fange um acht a
 ['Hoy tengo el día ___.','libre',['libro','fiesta'],'Heute habe ich frei.','Día libre = freier Tag; libro = Buch.']]}
 ],
 13:[
-{title:'jugar, hacer, ir',rule:'Ballspiele: jugar al fútbol, al tenis (jugar: u → ue, juego). Sport allgemein: hacer deporte, hacer yoga. Orte: ir al cine, ir a la piscina. Nach me gusta steht der Infinitiv.',
+{title:'jugar, hacer, ir',rule:'Für Freizeit brauchst du drei Verben:\nVerb | wofür | Beispiel\n**jugar a** (spielen) | Ballspiele | juego **al** tenis\n**hacer** (machen) | Sport allgemein | hago yoga\n**ir a** (gehen) | Orte | voy **al** cine, voy a la piscina\nAchtung: jugar ändert u zu ue: j**ue**go, j**ue**gas. Nach me gusta steht die Grundform: me gusta nadar.',
 pairs:[['Juego al tenis los martes.','Ich spiele dienstags Tennis.'],['Hago yoga en casa.','Ich mache zu Hause Yoga.'],['Vamos a la piscina.','Wir gehen ins Schwimmbad.']],
 tasks:[['Mi hermano juega ___ baloncesto.','al',['el','a'],'Mein Bruder spielt Basketball.','Jugar a + el = al.'],
 ['Los sábados ___ deporte.','hago',['juego','voy'],'Samstags mache ich Sport.','Hacer deporte = Sport machen.'],
@@ -204,7 +204,7 @@ tasks:[['Mi hermano juega ___ baloncesto.','al',['el','a'],'Mein Bruder spielt B
 {title:'Pläne und Vorschläge',rule:'Ir a + Infinitiv nennt einen Plan: voy a descansar. Einen Vorschlag machst du mit ¿Quieres …? Antworten: Sí, buena idea. / Lo siento, no puedo.',
 pairs:[['¿Quieres ir al cine el sábado?','Möchtest du am Samstag ins Kino gehen?'],['Voy a visitar a mis padres.','Ich werde meine Eltern besuchen.'],['Lo siento, no puedo.','Tut mir leid, ich kann nicht.']],
 tasks:[['Este fin de semana voy ___ descansar.','a',['de','en'],'Dieses Wochenende werde ich mich ausruhen.','Ir a + Infinitiv.'],
-['¿___ ir a la piscina?','Quieres',['Quieras','Quiero'],'Möchtest du ins Schwimmbad gehen?','Quieres = möchtest du (querer, e → ie).'],
+['¿___ ir a la piscina?','Quieres',['Quieras','Quiero'],'Möchtest du ins Schwimmbad gehen?','Quieres = möchtest du (querer, e wird zu ie).'],
 ['Mañana vamos a ___ al tenis.','jugar',['juego','jugamos'],'Morgen spielen wir Tennis.','Nach ir a steht der Infinitiv.'],
 ['Lo siento, no ___.','puedo',['puede','poder'],'Tut mir leid, ich kann nicht.','No puedo = ich kann nicht.'],
 ['Sí, buena ___.','idea',['ideal','fiesta'],'Ja, gute Idee.','Buena idea = gute Idee.']]}

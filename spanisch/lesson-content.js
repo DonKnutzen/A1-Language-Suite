@@ -633,7 +633,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Freizeit, Vorlieben und Pläne",
-      "explanation": "« Me gusta + Infinitiv » beschreibt eine Aktivität, die du gern machst: Me gusta nadar. « Voy a + Infinitiv » nennt einen Plan: Voy a jugar al tenis. « ¿Quieres …? » eignet sich für einen Vorschlag.",
+      "explanation": "Was du gern machst, sagst du mit **me gusta** + Grundform: Me gusta nadar (Ich schwimme gern). Einen Plan nennst du mit **voy a** + Grundform: Voy a jugar al tenis (Ich werde Tennis spielen). Einen Vorschlag machst du mit **¿Quieres** …? (Möchtest du …?): ¿Quieres ir al cine? (Möchtest du ins Kino gehen?)",
       "examples": [
         [
           "Me gusta jugar al tenis.",
@@ -642,8 +642,8 @@ window.A1_COURSE_CONTENT=[
       ]
     },
     "pronunciation": {
-      "focus": "Doppellaute",
-      "explanation": "In juego und quiero verbinden sich zwei Vokale innerhalb einer Silbe. Sprich die Wörter zusammenhängend und höre, wo die Betonung liegt.",
+      "focus": "ue und ie in einer Silbe",
+      "explanation": "In juego (ich spiele) und quiero (ich möchte) sprichst du ue und ie in einem Zug: jue-go, quie-ro. Das u und das i sind dabei ganz kurz, die Betonung liegt auf dem e.",
       "samples": [
         "juego",
         "quiero"
@@ -675,7 +675,7 @@ window.A1_COURSE_CONTENT=[
       "Ich nutze gusta vor einem Infinitiv.",
       "Ich kann einen Vorschlag beantworten."
     ],
-    "tip": "Nach me gusta steht bei Aktivitäten der Infinitiv: me gusta nadar."
+    "tip": "Für Pläne brauchst du nur **ir a** + Grundform: voy a descansar (ich werde mich ausruhen), vamos a jugar (wir werden spielen)."
   },
   {
     "id": 14,

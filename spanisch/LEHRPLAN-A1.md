@@ -91,7 +91,7 @@ Den Beruf nennst du mit **ser** und ohne un/una: Soy profesora (Ich bin Lehrerin
 - Ich kann von Freizeit und Sport erzählen.
 - Ich kann eine gemeinsame Aktivität vorschlagen.
 
-« Me gusta + Infinitiv » beschreibt eine Aktivität, die du gern machst: Me gusta nadar. « Voy a + Infinitiv » nennt einen Plan: Voy a jugar al tenis. « ¿Quieres …? » eignet sich für einen Vorschlag.
+Was du gern machst, sagst du mit **me gusta** + Grundform: Me gusta nadar (Ich schwimme gern). Einen Plan nennst du mit **voy a** + Grundform: Voy a jugar al tenis (Ich werde Tennis spielen). Einen Vorschlag machst du mit **¿Quieres** …? (Möchtest du …?): ¿Quieres ir al cine? (Möchtest du ins Kino gehen?)
 
 ## 14. Wetter und Kleidung
 
