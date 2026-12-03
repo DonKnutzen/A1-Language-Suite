@@ -105,7 +105,7 @@ Das Wetter beschreibst du meist mit **hace** (wörtlich „es macht“): hace so
 - Ich kann ein Zimmer reservieren und nach Leistungen fragen.
 - Ich kann Reisepläne ausdrücken.
 
-Für eine Reservierung: « Quisiera reservar una habitación … ». Die Dauer nennst du mit para oder por: para dos noches / por dos noches – beides ist bei Reservierungen üblich. Die Personenzahl steht mit para: para dos personas. Mit « voy a + Infinitiv » kannst du einen Reiseplan ausdrücken.
+Ein Zimmer reservierst du mit **Quisiera reservar** una habitación (Ich möchte ein Zimmer reservieren). Die Dauer nennst du mit **para** oder **por**: para dos noches oder por dos noches (für zwei Nächte), beides ist üblich. Die Personenzahl steht immer mit **para**: para dos personas. Einen Reiseplan nennst du wie in Lektion 13 mit voy a + Grundform: voy a viajar (ich werde reisen).
 
 ## 16. Beschwerden und Apotheke
 

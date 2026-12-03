@@ -233,7 +233,7 @@ tasks:[['Quisiera ___ una habitación.','reservar',['reservo','reserva'],'Ich m�
 ['Para dos ___.','noches',['noche','nochas'],'Für zwei Nächte.','Plural von noche: noches.'],
 ['¿El desayuno está ___?','incluido',['incluida','incluir'],'Ist das Frühstück inbegriffen?','Desayuno ist maskulin: incluido.'],
 ['Del dos ___ cinco de mayo.','al',['a el','hasta'],'Vom 2. bis 5. Mai.','Del … al … (de + el, a + el).']]},
-{title:'Reisepläne',rule:'Ir a + Infinitiv nennt einen Plan: vamos a viajar. Salir = abfahren, llegar = ankommen. Am Freitag = el viernes. Ir de vacaciones = in Urlaub fahren.',
+{title:'Reisepläne',rule:'**Ir a** + Grundform nennt einen Plan: vamos a viajar (wir werden reisen).\nFür Fahrpläne brauchst du zwei Verben:\nVerb | Bedeutung | Beispiel\n**salir** | abfahren | el tren sale a las nueve\n**llegar** | ankommen | llegamos el viernes\nAm Freitag = el viernes, ohne en. In Urlaub fahren = **ir de vacaciones**.',
 pairs:[['Vamos a viajar a México.','Wir werden nach Mexiko reisen.'],['El tren sale a las nueve.','Der Zug fährt um neun ab.'],['Llegamos el viernes por la tarde.','Wir kommen Freitagnachmittag an.']],
 tasks:[['En agosto ___ a viajar a Perú.','voy',['vas','ir'],'Im August reise ich nach Peru.','Yo voy a + Infinitiv.'],
 ['¿A qué hora ___ el tren?','sale',['sales','salgo'],'Wann fährt der Zug ab?','El tren sale.'],

@@ -738,7 +738,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Hotel und Reisepläne",
-      "explanation": "Für eine Reservierung: « Quisiera reservar una habitación … ». Die Dauer nennst du mit para oder por: para dos noches / por dos noches – beides ist bei Reservierungen üblich. Die Personenzahl steht mit para: para dos personas. Mit « voy a + Infinitiv » kannst du einen Reiseplan ausdrücken.",
+      "explanation": "Ein Zimmer reservierst du mit **Quisiera reservar** una habitación (Ich möchte ein Zimmer reservieren). Die Dauer nennst du mit **para** oder **por**: para dos noches oder por dos noches (für zwei Nächte), beides ist üblich. Die Personenzahl steht immer mit **para**: para dos personas. Einen Reiseplan nennst du wie in Lektion 13 mit voy a + Grundform: voy a viajar (ich werde reisen).",
       "examples": [
         [
           "Quiero reservar una habitación por dos noches.",
@@ -748,7 +748,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Akzent in habitación",
-      "explanation": "In habitación zeigt ó die Betonung der letzten Silbe. Höre auch die Verbindung von unbetonten kleinen Wörtern mit dem folgenden Wort.",
+      "explanation": "In habitación zeigt ó die Betonung der letzten Silbe. Kleine Wörter wie una oder la sprichst du ohne Pause mit dem nächsten Wort zusammen: unahabitación, ohne Pause dazwischen.",
       "samples": [
         "habitación",
         "por dos noches"
@@ -780,7 +780,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann einen Reservierungswunsch nennen.",
       "Ich kann nach Frühstück fragen."
     ],
-    "tip": "habitación ist feminin: una habitación doble."
+    "tip": "Wörter auf **-ción** sind weiblich: **una** habitación doble (ein Doppelzimmer), la estación (der Bahnhof)."
   },
   {
     "id": 16,
