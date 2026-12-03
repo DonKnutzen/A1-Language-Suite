@@ -136,7 +136,7 @@ There was a café.|Il y avait un café.|Il y a un café.|Il y avait deux cafés.
 There were two rooms.|Il y avait deux chambres.|Il y a deux chambres.|Il y avait une chambre.
 I was born in Germany.|Je suis né en Allemagne.|J’habite en Allemagne.|Hier, j’étais en Allemagne.
 They were tired last night.|Hier soir, ils étaient fatigués.|Ce soir, ils sont fatigués.|Hier soir, nous étions fatigués.`,
-    [topic('Be au passé','Be au passé : **was** et **were**.\n• **I / he / she / it was** – `I was at home.`\n• **you / we / they were** – `We were in London.`\n• Négation : **wasn\'t / weren\'t**\n• Question : `Were you here?` – sans autre auxiliaire\n\nTemps : **yesterday**, **last week**, **two days ago** (ago après la durée).\nNaissance avec be : `I was born in Berlin.`',
+    [topic('Be au passé','Be au passé : **was** et **were**.\n• **I / he / she / it was** – `I was at home.` (j’étais à la maison)\n• **you / we / they were** – `We were in London.` (nous étions à Londres)\n• Négation : **wasn\'t / weren\'t**\n• Question : was/were devant le sujet, sans do – `Were you here?` (tu étais ici ?)\n\nTemps : **yesterday** (hier), **last week** (la semaine dernière), **two days ago** (il y a deux jours – ago après la durée).\nNaissance avec be : `I was born in Berlin.` (je suis né à Berlin)',
       `I was tired yesterday.|Hier, j’étais fatigué.
 They were at home.|Ils étaient à la maison.
 Was she in London?|Elle était à Londres ?`,
@@ -156,7 +156,7 @@ Where ___ your parents last week?|were|was|is|Où étaient tes parents la semain
 ___ the weather cold?|Was|Were|Is|Il faisait froid ?
 They ___ here two days ago.|were|was|are|Ils étaient ici il y a deux jours.
 Were you tired? No, I ___.|wasn't|weren't|isn't|Non, je n’étais pas fatigué.`),
-    topic('There was et there were','**There was / there were** = il y avait.\n• Singulier et indénombrable : **there was** – `There was some water.`\n• Pluriel : **there were** – `There were two rooms.`\n• Question : **Was there …? / Were there …?**\n• Négation : **There wasn\'t … / There weren\'t …**\n\nPossession avec **\'s** (ordre inversé) : `my sister\'s house` = la maison de ma sœur.',
+    topic('There was et there were','**There was / there were** = il y avait.\n• Singulier et indénombrable : **there was** – `There was some water.` (il y avait de l’eau)\n• Pluriel : **there were** – `There were two rooms.` (il y avait deux pièces)\n• Question : **Was there …? / Were there …?**\n• Négation : **There wasn\'t … / There weren\'t …**\n\nPossession avec **\'s** (ordre inversé) : `my sister\'s house` = la maison de ma sœur.',
       `There was a café near the hotel.|Il y avait un café près de l’hôtel.
 There were two bedrooms.|Il y avait deux chambres.
 Was there a kitchen?|Il y avait une cuisine ?`,
