@@ -7230,7 +7230,7 @@ window.ES_A1_DATA = {
           "explanation": "Llego un poco tarde bedeutet „Ich komme etwas zu spät“. Tarde = spät, temprano = früh, a tiempo = pünktlich."
         },
         {
-          "q": "Ergänze die höfliche Bitte: « Un café, ___ »",
+          "q": "Ergänze die höfliche Bitte: „Un café, ___“",
           "o": [
             "Por favor.",
             "Gracias.",
