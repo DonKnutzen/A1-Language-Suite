@@ -98,7 +98,7 @@ tasks:[['___ me ducho y después desayuno.','Primero',['Después','Por la noche'
 ['Vuelvo ___ casa a las seis.','a',['en','de'],'Ich komme um sechs nach Hause.','Volver a casa = nach Hause kommen.']]}
 ],
 7:[
-{title:'Uhrzeiten',rule:'Für ein Uhr sagst du es la una, sonst son las + Zahl. Y cuarto = Viertel nach, y media = halb (las cuatro y media = 4:30), menos cuarto = Viertel vor.',
+{title:'Uhrzeiten',rule:'Für ein Uhr sagst du **es la una**, sonst **son las** + Zahl. Danach folgen die Minuten:\nUhrzeit | Spanisch | Deutsch\n4:15 | las cuatro **y cuarto** | Viertel nach vier\n4:30 | las cuatro **y media** | halb fünf\n4:45 | las cinco **menos cuarto** | Viertel vor fünf\nAchtung: Bei y media zählst du von der vollen Stunde davor aus, nicht wie im Deutschen von der nächsten.',
 pairs:[['Es la una y cuarto.','Es ist Viertel nach eins.'],['Son las tres y media.','Es ist halb vier.'],['Son las ocho menos cuarto.','Es ist Viertel vor acht.']],
 tasks:[['Son las cuatro y ___.','media',['cuarto','medio'],'4:30 – Es ist halb fünf.','Y media = :30. Medio passt nicht zur Uhrzeit.'],
 ['___ la una.','Es',['Son','Está'],'1:00 – Es ist ein Uhr.','Bei ein Uhr steht der Singular: es la una.'],

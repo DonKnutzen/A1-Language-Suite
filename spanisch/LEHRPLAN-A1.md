@@ -49,7 +49,7 @@ Manche Verben brauchen ein kleines Rückbezugswort, wie im Deutschen „sich“.
 - Ich kann Uhrzeiten und Wochentage nennen.
 - Ich kann einen Termin vereinbaren.
 
-« el lunes » meint diesen/am Montag, « los lunes » regelmäßig montags.
+Nach der Uhrzeit fragst du mit ¿Qué hora es? (Wie spät ist es?). Die Antwort beginnt mit **son las** + Zahl: son las tres (es ist drei Uhr). Nur bei ein Uhr steht **es la una**. „Um … Uhr“ heißt **a las** …: a las nueve. Bei Wochentagen zählt der Artikel: **el** lunes = am Montag (ein bestimmter Tag), **los** lunes = montags (jede Woche).
 
 ## 8. Bestellen und Vorlieben
 

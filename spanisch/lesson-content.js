@@ -321,7 +321,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Uhrzeit und Termin",
-      "explanation": "« el lunes » meint diesen/am Montag, « los lunes » regelmäßig montags.",
+      "explanation": "Nach der Uhrzeit fragst du mit ¿Qué hora es? (Wie spät ist es?). Die Antwort beginnt mit **son las** + Zahl: son las tres (es ist drei Uhr). Nur bei ein Uhr steht **es la una**. „Um … Uhr“ heißt **a las** …: a las nueve. Bei Wochentagen zählt der Artikel: **el** lunes = am Montag (ein bestimmter Tag), **los** lunes = montags (jede Woche).",
       "examples": [
         [
           "La cita es el lunes a las dos.",
@@ -331,7 +331,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "y media und y cuarto",
-      "explanation": "Sprich die Zeit als Wortgruppe und betone die Stunde. Y media heißt und eine halbe Stunde; son las cuatro y media ist 4:30 Uhr.",
+      "explanation": "Sprich die Zeit als Wortgruppe und betone die Stunde. Y media heißt wörtlich „und halb“: son las cuatro y media ist 4:30 Uhr. Achtung, auf Deutsch sagt man dazu halb fünf, auf Spanisch zählst du von der vier aus.",
       "samples": [
         "las cuatro y media",
         "las cinco y cuarto"

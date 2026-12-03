@@ -94,7 +94,7 @@ window.ES_A1_CHECK_CONTENT={
 ['c','Welche Uhrzeit ist „las nueve menos cuarto“?','8:45',['9:15','9:45'],'Son las nueve menos cuarto.','Menos cuarto = Viertel vor.'],
 ['c','Dein Kurs ist jeden Dienstag. Wie sagst du das?','Tengo clase los martes.',['Tengo clase el martes.','Tengo clase en martes.'],'=','Regelmäßig: los martes. El martes wäre ein bestimmter Dienstag.'],
 ['l','La cita con el médico es el miércoles a las once y cuarto.','Wann ist der Termin?','Mittwoch, 11:15',['Montag, 11:15','Mittwoch, 11:45'],'Miércoles = Mittwoch, once y cuarto = 11:15.'],
-['l','¿Nos vemos mañana a las cinco? – No puedo, mejor a las seis.','Wann treffen sie sich wahrscheinlich?','morgen um 18 Uhr',['morgen um 17 Uhr','heute um 18 Uhr'],'Die zweite Person schlägt a las seis vor.'],
+['l','¿Nos vemos mañana a las cinco? – No puedo, mejor a las seis.','Wann treffen sie sich wahrscheinlich?','morgen um 18 Uhr',['morgen um 17 Uhr','heute um 18 Uhr'],'No puedo = ich kann nicht, mejor = lieber. Die zweite Person schlägt a las seis vor.'],
 ['t','Wie spät ist es?','¿Qué ___ es?',['hora'],'¿Qué hora es? = Wie spät ist es?'],
 ['t','Es ist ein Uhr.','___ la una.',['Es'],'Ein Uhr: es la una.'],
 ['t','Der Termin ist am Montag.','La cita es el ___.',['lunes'],'Lunes = Montag; Wochentage schreibt man klein.'],
