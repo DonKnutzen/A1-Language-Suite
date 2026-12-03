@@ -14,7 +14,7 @@ Yes, I do.|Oui, je le fais.|Non, je ne le fais pas.|Oui, elle le fait.
 No, she doesn't.|Non, elle ne le fait pas.|Oui, elle le fait.|Non, ils ne le font pas.
 We don't study on Saturday.|Nous n’étudions pas le samedi.|Nous n’étudions pas le dimanche.|Ils n’étudient pas le samedi.
 Why do you study English?|Pourquoi est-ce que tu apprends l’anglais ?|Quand est-ce que tu apprends l’anglais ?|Où est-ce que tu apprends l’anglais ?`,
-    [topic('Do et does dans les questions','Les questions au présent simple ont besoin de **do / does** (un peu comme « est-ce que »).\n• **do** avec I / you / we / they – `Do you work here?`\n• **does** avec he / she / it – `Does she work here?`\n• Après do/does : forme de base – `Does she work?`, jamais ~~Does she works?~~\n• Mot interrogatif devant : `Where does she work?`\n\nAvec **be**, pas de do : `Is she here?`\nJours : **on Monday** = lundi / le lundi.',
+    [topic('Do et does dans les questions','Les questions au présent simple ont besoin de **do / does** (un peu comme « est-ce que »).\n• **do** avec I / you / we / they – `Do you work here?` (tu travailles ici ?)\n• **does** avec he / she / it – `Does she work here?` (elle travaille ici ?)\n• Après do/does : forme de base – `Does she work?`, jamais ~~Does she works?~~\n• Mot interrogatif devant : `Where does she work?` (où travaille-t-elle ?)\n\nAvec **be**, pas de do : `Is she here?` (elle est ici ?)\nJours : **on Monday** = lundi / le lundi.',
       `Do you live here?|Tu habites ici ?
 Does she work here?|Elle travaille ici ?
 Where does he live?|Où habite-t-il ?`,
@@ -34,7 +34,7 @@ Does Mia ___ television?|watch|watches|watching|Mia regarde la télévision ?
 When ___ Ben and Emma work?|do|does|are|Quand est-ce que Ben et Emma travaillent ?
 ___ you from Germany?|Are|Do|Does|Tu viens d’Allemagne ?
 Does your sister ___ in Canada?|live|lives|living|Ta sœur habite au Canada ?`),
-    topic('Don’t et doesn’t','Négation au présent simple :\n• **I / you / we / they don\'t** + forme de base – `I don\'t drink coffee.`\n• **he / she / it doesn\'t** + forme de base – `He doesn\'t drink coffee.` (le -s est déjà dans does)\n\nRéponses courtes : `Yes, she does.` / `No, she doesn\'t.`\nAvec **be**, on garde not : `She isn\'t here.`',
+    topic('Don’t et doesn’t','Négation au présent simple :\n• **I / you / we / they don\'t** + forme de base – `I don\'t drink coffee.` (je ne bois pas de café)\n• **he / she / it doesn\'t** + forme de base – `He doesn\'t drink coffee.` (le -s est déjà dans does)\n\nRéponses courtes : `Yes, she does.` (oui) / `No, she doesn\'t.` (non)\nAvec **be**, on garde not : `She isn\'t here.` (elle n’est pas ici)',
       `I don't drink coffee.|Je ne bois pas de café.
 She doesn't drink tea.|Elle ne boit pas de thé.
 Does he work here? Yes, he does.|Il travaille ici ? Oui.`,
