@@ -70,7 +70,7 @@ Nach dem Preis fragst du mit ¿Cuánto **cuesta**? (Wie viel kostet …?) für e
 - Ich kann eine Wohnung einfach beschreiben.
 - Ich kann nach Zimmern und Miete fragen.
 
-Mit hay nennst du, was es in der Wohnung gibt: « Hay un balcón ». Mit estar sagst du, wo sich etwas Bestimmtes befindet: « La cocina está al lado del salón » (neben dem Wohnzimmer). Für die Miete fragst du « ¿Cuánto cuesta al mes? ».
+Mit **hay** nennst du, was es in der Wohnung gibt: hay un balcón (es gibt einen Balkon). Mit **estar** sagst du, wo etwas Bestimmtes ist: la cocina está al lado del salón (die Küche ist neben dem Wohnzimmer). Mit **ser** beschreibst du, wie es ist: el baño es pequeño (das Bad ist klein). Nach der Miete fragst du: ¿Cuánto cuesta **al mes**? (Wie viel kostet sie im Monat?)
 
 ## 11. Weg und Verkehrsmittel
 

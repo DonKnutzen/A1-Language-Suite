@@ -146,7 +146,7 @@ tasks:[['Me llevo ___ camiseta.','esta',['este','estos'],'Ich nehme dieses T-Shi
 ['¿Puedo pagar con ___?','tarjeta',['tarjetas','cuenta'],'Kann ich mit Karte zahlen?','Pagar con tarjeta = mit Karte zahlen.']]}
 ],
 10:[
-{title:'Räume beschreiben: hay, estar, ser',rule:'Mit hay nennst du, was es gibt (hay dos dormitorios). Mit estar sagst du, wo etwas Bestimmtes ist (la cocina está al lado del salón). Mit ser beschreibst du Eigenschaften (el baño es pequeño).',
+{title:'Räume beschreiben: hay, estar, ser',rule:'Drei Verben, drei Fragen:\nFrage | Verb | Beispiel\nWas gibt es? | **hay** | hay dos dormitorios (zwei Schlafzimmer)\nWo ist es? | **estar** | la cocina **está** al lado del salón\nWie ist es? | **ser** | el baño **es** pequeño\nAchtung: Nach al lado, cerca und delante steht immer **de**: al lado **del** salón (neben dem Wohnzimmer).',
 pairs:[['En el salón hay un sofá.','Im Wohnzimmer gibt es ein Sofa.'],['El baño está al lado del dormitorio.','Das Bad ist neben dem Schlafzimmer.'],['La cocina es pequeña pero bonita.','Die Küche ist klein, aber schön.']],
 tasks:[['En mi piso ___ dos dormitorios.','hay',['están','es'],'In meiner Wohnung gibt es zwei Schlafzimmer.','Vorhandensein: hay.'],
 ['La cocina ___ al lado del salón.','está',['hay','es'],'Die Küche ist neben dem Wohnzimmer.','Lage einer bestimmten Sache: estar.'],

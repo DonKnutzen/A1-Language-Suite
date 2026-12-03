@@ -1575,7 +1575,7 @@ window.ES_A1_DATA = {
           ],
           "a": 2,
           "audio": "El piso tiene dos dormitorios.",
-          "explanation": "Mit einem Subjekt (el piso) steht tiene. Hay benutzt man ohne Subjekt: En el piso hay dos dormitorios."
+          "explanation": "El piso tiene = die Wohnung hat. Hay (es gibt) steht ohne jemanden, der etwas hat: En el piso hay dos dormitorios."
         }
       ]
     },

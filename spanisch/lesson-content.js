@@ -477,7 +477,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Wohnung: hay und estar",
-      "explanation": "Mit hay nennst du, was es in der Wohnung gibt: « Hay un balcón ». Mit estar sagst du, wo sich etwas Bestimmtes befindet: « La cocina está al lado del salón » (neben dem Wohnzimmer). Für die Miete fragst du « ¿Cuánto cuesta al mes? ».",
+      "explanation": "Mit **hay** nennst du, was es in der Wohnung gibt: hay un balcón (es gibt einen Balkon). Mit **estar** sagst du, wo etwas Bestimmtes ist: la cocina está al lado del salón (die Küche ist neben dem Wohnzimmer). Mit **ser** beschreibst du, wie es ist: el baño es pequeño (das Bad ist klein). Nach der Miete fragst du: ¿Cuánto cuesta **al mes**? (Wie viel kostet sie im Monat?)",
       "examples": [
         [
           "En mi piso hay dos habitaciones.",
@@ -487,7 +487,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ll und einfache Vokale",
-      "explanation": "Ll in silla kann regional verschieden klingen. Sprich i und a klar, ohne sie zu deutschen Doppellauten zu verändern. Wiederhole ganze Gruppen wie una silla.",
+      "explanation": "Ll in silla (Stuhl) klingt meist wie das deutsche j in ja, in manchen Regionen wie sch. Sprich i und a kurz und klar, ohne ein ei oder ein langes ah daraus zu machen. Wiederhole ganze Gruppen wie una silla.",
       "samples": [
         "silla",
         "una cocina pequeña"

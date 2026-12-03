@@ -130,7 +130,7 @@ window.ES_A1_CHECK_CONTENT={
 ['t','Ich möchte bar bezahlen.','Quiero pagar en ___.',['efectivo'],'En efectivo = bar; con tarjeta = mit Karte.']
 ],
 10:[
-['c','In der Wohnung gibt es drei Zimmer.','En el piso hay tres habitaciones.',['En el piso están tres habitaciones.','El piso hay tres habitaciones.'],'=','Vorhandensein: hay. Mit Subjekt hieße es el piso tiene.'],
+['c','In der Wohnung gibt es drei Zimmer.','En el piso hay tres habitaciones.',['En el piso están tres habitaciones.','El piso hay tres habitaciones.'],'=','Vorhandensein: hay (es gibt). Du kannst auch sagen: el piso tiene tres habitaciones (die Wohnung hat drei Zimmer).'],
 ['c','Du fragst nach der Miete.','¿Cuánto es el alquiler?',['¿Cuándo es el alquiler?','¿Dónde está el alquiler?'],'=','Cuánto = wie viel, cuándo = wann.'],
 ['c','Du willst die Wohnung am Samstag ansehen.','¿Puedo ver el piso el sábado?',['¿Puedo ver el piso en sábado?','¿Puedes ver el piso los sábados?'],'=','Am Samstag = el sábado; puedo = kann ich.'],
 ['c','„Se alquila piso amueblado.“ – Was bedeutet das?','Möblierte Wohnung zu vermieten.',['Möblierte Wohnung zu verkaufen.','Leere Wohnung zu vermieten.'],'Se alquila piso amueblado.','Se alquila = zu vermieten; amueblado = möbliert.'],
