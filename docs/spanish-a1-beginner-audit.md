@@ -45,8 +45,8 @@ Die Zeilenangaben beziehen sich auf den Ausgangsstand `92cc5ce`. Kategorien: **�
 | `app.js` `GRAMMAR_GUIDES.g6` „Fragezeichen“ | Die einzige Erklärung zu ¿ ¡ ist in keiner Lektion verlinkt | Gleich der erste Satz zeigt ¿ | Erklärung in L1 Seite 1 |
 | ganzer Kurs | Falsche Freunde fehlen völlig | constipado, embarazada, firma, carta sind typische Fallen | Hinweise in L8, L16, L18 |
 | ganzer Kurs | Verben werden ab L1 konjugiert, die Präsensregel kommt erst in L19 (Kursstruktur) | Formen wie -amos, voy, vas tauchen früh auf | Frühe Formen in Begründungen übersetzt, ir-Formen als Tabelle in L11 |
-| `app.js` `LESSON_WRITING_SUPPORT` | Schreibhilfen nur für L1–6, ab L7 kein „💡 Hilfe“ | Schreibaufgaben ab L7 ohne Wortbausteine | **offen** (siehe unten) |
-| `shared/lesson-topic-info.js` (Spanisch-Einträge) | Kurzinfos ohne Übersetzung einiger Wörter (z. B. siga todo recto in L11) | wie oben | **nicht geändert**, weil `shared/` laut Auftrag tabu ist |
+| `app.js` `LESSON_WRITING_SUPPORT` | Schreibhilfen nur für L1–6, ab L7 kein „💡 Hilfe“ | Schreibaufgaben ab L7 ohne Wortbausteine | im Nachtrag ergänzt: Schreibhilfen für alle 24 Lektionen |
+| `shared/lesson-topic-info.js` (Spanisch-Einträge) | Kurzinfos ohne Übersetzung einiger Wörter (z. B. siga todo recto in L11) | wie oben | im Nachtrag übersetzt (nur Spanisch-Einträge) |
 
 ## Befunde je Lektion
 
@@ -121,7 +121,7 @@ Die Zeilenangaben beziehen sich auf den Ausgangsstand `92cc5ce`. Kategorien: **�
 | Vertiefung S. 2 · `spanisch/deepening-content.js:117` | E | Wiederholt S. 1 fast wörtlich; me, te, le, nos, les stehen ohne Bedeutung; „A mi hermana le gusta“ unerklärt. | Doppelt und trotzdem lückenhaft. | Tabelle Pronomen \| Bedeutung; Satz zu „a + Person + le“. |
 | Vertiefung S. 3 · `spanisch/deepening-content.js:124` | Ü | ¿Qué desea? und ¿Algo más? im Regeltext ohne Übersetzung. | Erstes Vorkommen. | Übersetzt. |
 | Quiz, Frage 9 · `spanisch/data.js:null` | E | Fachjargon „grammatisch das Subjekt“. | Unnötig schwer. | „wörtlich: Mir gefällt der Kaffee“. |
-| Aussprache · `spanisch/lesson-content.js:386` | Ü | gente ohne Übersetzung; falscher Freund carta (= Speisekarte/Brief) nicht hervorgehoben. | Erstes Vorkommen / typischer Fehler. | gente (Leute) ergänzt; Tipp zu carta/cuenta. |
+| Aussprache · `spanisch/lesson-content.js:null` | Ü | gente ohne Übersetzung; falscher Freund carta (= Speisekarte/Brief) nicht hervorgehoben. | Erstes Vorkommen / typischer Fehler. | gente (Leute) ergänzt; Tipp zu carta/cuenta. |
 
 ### Lektion 9: Einkaufen & Preise
 
@@ -318,12 +318,31 @@ Die Seiten sind etwas länger, weil Tabellen mehr Platz brauchen und fehlende Ü
 * Cache-Versionen: alle Spanisch-Dateien in `index.html` und `service-worker.js` auf `?v=es-beginner-278`, Cache `spanisch-a1-es-beginner-278`.
 * Unverändert: Lektions-, Seiten- und Aufgabenschlüssel, IDs, Aufgabenzahlen und `spanischA1DeleState_v1`. Keine Datei in `shared/` und keine anderen Kurse geändert (nur `tests/` und `docs/`).
 
-## Offen und nicht geprüft
+## Nachtrag: offene Punkte umgesetzt
 
-* **Schreibhilfen ab L7 fehlen.** `LESSON_WRITING_SUPPORT` in `app.js` gibt es nur für L1–6. Ab L7 hat die Schreibaufgabe in Schritt 4 kein „💡 Hilfe“. Das ist eine Inhaltserweiterung und gehört nicht zur Korrektur. Ich empfehle es als nächsten Schritt.
-* **`shared/lesson-topic-info.js`** enthält Kurzinfos für Spanisch mit einzelnen unübersetzten Wörtern (z. B. siga todo recto in L11). Laut Auftrag nicht geändert.
-* **Kursstruktur:** Das regelmäßige Präsens wird erst in L19 systematisch erklärt, obwohl Formen wie hablo, -amos und voy ab L1 vorkommen. Ich habe die frühen Formen jeweils übersetzt und Tabellen für tener (L5), ir (L11), empezar (L12) vorgezogen. Die Reihenfolge der Lektionen selbst habe ich nicht verändert.
-* **Hervorhebungen in Quiz und Aussprache:** In `data.js` (Quizbegründungen), bei den Lernzielen, in Ausspracheerklärungen und in Situationstexten des Checks gibt es kein Fett. Die zuständigen Renderer liegen in `shared/`.
-* **Satzaufteilung auf Seite 1:** `shared/lesson-guide.js` teilt die Erklärung an Satzgrenzen in Aufzählungspunkte. Beginnt ein Satz mit einem fetten Wort (`**Ser** …`), teilt der Renderer dort nicht. Zwei Sätze stehen dann in einem Punkt (z. B. L4). Das liest sich, ist aber nicht ganz einheitlich. Die Lösung läge in `shared/`.
-* **`data.js` Zeile 7233:** Eine Frage in den Grammatik-Übungssätzen (außerhalb des Lektionsablaufs) nutzt noch « ». Nicht geändert, weil sie nicht im Lektionsablauf erscheint. Zeile 5866 ist eine spanische Musterantwort; dort sind « » korrekt.
-* **Nicht geprüft:** Audio und Sprachausgabe (ob die Stimme richtig betont), Prüfungsmodus und Lesetexte außerhalb der 24 Lektionen, Anmeldung und Cloud-Synchronisierung, andere Browser als Chromium. Es gab keine Prüfung durch Muttersprachler. Alle spanischen Sätze habe ich selbst geprüft, aber nicht von einer zweiten Person gegenlesen lassen.
+Nach dem ersten Merge habe ich die zuvor offenen Punkte ebenfalls umgesetzt.
+
+| Punkt | Umsetzung |
+|---|---|
+| Schreibhilfen ab L7 fehlten | `LESSON_WRITING_SUPPORT` in `spanisch/app.js` hat jetzt Einträge für alle 24 Lektionen. Jeder Eintrag hat eine kurze Anleitung, 3–5 Bausteine mit deutscher Übersetzung und einen Mustertext, der zur Schreibaufgabe in Schritt 4 passt. L3 hat einen dritten Baustein (Tengo … años). Screenshot: `docs/assets/spanish-a1-audit/after-L10-writing-390.png`. |
+| `shared/lesson-topic-info.js` ohne Übersetzungen | Nur die Spanisch-Einträge übersetzt (L2, L3, L7, L9, L11, L14, L23), z. B. siga todo recto (gehen Sie geradeaus). Die Einträge anderer Kurse sind unverändert. |
+| Kein Fett in Quiz und Aussprache | `shared/exercise-engine.js` (Rückmeldung zur Quizfrage) und `shared/pronunciation.js` (Ausspracheerklärung) escapen weiterhin zuerst und wandeln danach nur `**…**` in `<strong>` um. Kein anderer Kurs hat `**` in `data.js` oder `lesson-content.js`. Für andere Kurse ändert sich die Anzeige also nicht. Alle 24 Ausspracheerklärungen heben jetzt den geübten Laut hervor (**ll**, **rr**, **G vor e oder i** usw.). Dabei habe ich L15 (doppelter Satz) und L12 („Infinitiv“ → „Grundform“) neu formuliert und fehlende Übersetzungen ergänzt (hola, hermano, chaqueta, quince …). |
+| Satzaufteilung bei fettem Satzanfang | `shared/lesson-guide.js` erkennt jetzt auch `**Wort` als Satzanfang. Auf Seite 1 bekommt so jeder Satz einen eigenen Punkt (z. B. L4: „Ser sagt …“, „Estar sagt …“). Für Texte ohne `**`, also alle anderen Kurse, bleibt die Aufteilung gleich. |
+| Präsens erst in L19 | Die Lektionsreihenfolge bleibt, denn eine Umstellung würde Schlüssel und Fortschritt brechen. Stattdessen sind die vorhandenen Grammatikübersichten jetzt früher verlinkt: „Endungen im Präsens“ in L6 (bisher L1, L12, L19), „tener – Präsens“ in L3, „ir – Präsens“ in L11 und die bisher nirgends verlinkte Übersicht „Fragezeichen“ in L1. |
+| « » in `data.js` Zeile 7233 | Durch „…“ ersetzt. Zeile 5866 ist eine spanische Musterantwort; dort sind « » korrekt und bleiben. |
+
+**Cache:** Alle Spanisch-Dateien laufen jetzt auf `?v=es-beginner-279`, die von Spanisch genutzten geänderten `shared/`-Dateien auf `?v=es-bold-279`. Der Cache heißt `spanisch-a1-es-beginner-279`. Die anderen Kurse laden die `shared/`-Dateien mit ihren bisherigen Versionsangaben. Weil ihr Service Worker zuerst das Netz fragt, bekommen sie die neue Fassung trotzdem.
+
+**Tests nach dem Nachtrag:**
+
+* `node --test tests/spanish-a1-quality.test.cjs`: 12 von 12 bestanden. Ein neuer Test prüft drei Dinge: Schreibhilfen für L1–24 mit übersetzten Bausteinen, Fett ohne HTML-Lücke in der Ausspracheerklärung und in der Quiz-Rückmeldung, und dass ein fett beginnender Satz einen eigenen Punkt bekommt.
+* `npm test`: 808 Tests, 784 bestanden, 24 fehlgeschlagen. Das sind dieselben 24 Fehlschläge wie auf `main` vor dem Nachtrag; sie betreffen andere Kurse. **Kein neuer Fehlschlag**, auch nicht in den Kursen, die die geänderten `shared/`-Dateien laden.
+* Playwright bei 390 px: In allen 24 Lektionen ist die Schreibhilfe vorhanden. Die Ausspracheerklärung zeigt Fett ohne sichtbare `**`. Es gibt keinen Überlauf und keine JavaScript-Fehler. Die 72 Vertiefungsseiten sind unverändert (höchste 784 px, keine `**`).
+
+## Weiterhin nicht geprüft
+
+* **Audio:** Ob die Sprachausgabe jedes Wort richtig betont, habe ich nicht beurteilt.
+* **Muttersprachler:** Alle spanischen Sätze, auch die neuen Mustertexte der Schreibhilfen, habe ich selbst geprüft. Gegengelesen hat sie keine zweite Person.
+* **Außerhalb der 24 Lektionen:** Prüfungsmodus, Lese- und Hörtexte, Anmeldung und Cloud-Synchronisierung habe ich nicht durchgearbeitet.
+* **Andere Browser:** Getestet habe ich nur mit Chromium.
+* **Quizbegründungen:** Sie können jetzt Fett zeigen. Die 240 Begründungen selbst habe ich nicht nachträglich mit Hervorhebungen versehen, weil sie kurz sind und den Kontrast bereits im Text nennen.
