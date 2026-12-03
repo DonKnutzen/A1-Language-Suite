@@ -12,37 +12,39 @@
 .lang-toggle{display:flex;gap:4px;background:#e2e8f0;padding:4px;border-radius:14px}
 .lang-toggle button{border:0;background:transparent;border-radius:10px;padding:7px 9px;font-weight:900;color:#475569;cursor:pointer}
 .lang-toggle button.active{background:#fff;color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.08)}
-.hero{margin:34px 0 18px;padding:26px;border-radius:24px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;box-shadow:0 20px 60px rgba(15,23,42,.16)}
-.hero p{color:#cbd5e1;line-height:1.55}
+.hero{margin:28px 0 16px;padding:22px 24px;border-radius:24px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;box-shadow:0 20px 60px rgba(15,23,42,.16)}
+.hero h2{margin:0 0 6px;font-size:22px}
+.hero p{color:#cbd5e1;line-height:1.55;margin:0}
 [hidden]{display:none!important}
-.group{margin-top:26px}
-.group-title{margin:0 0 12px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.course{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:white;border:1px solid #e2e8f0;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(15,23,42,.07);transition:transform .15s ease,box-shadow .15s ease}
-.course:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(15,23,42,.11)}
-.course-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.flag{font-size:32px;line-height:1}
-.course-title{flex:1;min-width:0}
-.course h3{margin:0;font-size:18px}
-.route{display:flex;align-items:center;gap:6px;flex:none;background:#f1f5f9;border-radius:14px;padding:6px 10px}
-.route-from{display:flex;gap:4px}
-.flag-sm{font-size:22px;line-height:1}
-.route-arrow{font-size:16px;font-weight:900;color:#94a3b8}
-.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:700;color:#64748b}
-.legend .route{padding:4px 8px}
-.legend .flag-sm,.legend .flag{font-size:18px}
-html.dark-mode .route{background:#1e293b}
-.level{flex:none;font-size:12px;font-weight:900;border-radius:10px;padding:5px 9px;background:#e2e8f0;color:#334155}
+.picker{background:white;border:1px solid #e2e8f0;border-radius:22px;box-shadow:0 12px 30px rgba(15,23,42,.06);overflow:hidden}
+.picker-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid #e2e8f0}
+.picker-head h2{margin:0;font-size:17px}
+.filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#64748b}
+.seg{display:flex;gap:2px;background:#f1f5f9;padding:3px;border-radius:11px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 10px;font:inherit;font-weight:800;color:#475569;cursor:pointer}
+.seg button.active{background:#fff;color:#0f172a;box-shadow:0 1px 4px rgba(15,23,42,.1)}
+.lang-row{display:grid;grid-template-columns:210px 1fr;align-items:center;gap:16px;padding:16px 20px;border-top:1px solid #f1f5f9}
+.lang-row:first-of-type{border-top:0}
+.lang-name{display:flex;align-items:center;gap:12px}
+.code{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:14px;font-weight:900;letter-spacing:.03em;color:#fff}
+.code-de{background:#334155}.code-en{background:#1d4ed8}.code-fr{background:#2563eb}.code-es{background:#dc2626}
+.lang-name strong{display:block;font-size:17px}
+.lang-name small{display:block;color:#94a3b8;font-weight:600;margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.course{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#0f172a;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:7px 12px 7px 7px;font-size:14px;font-weight:600;transition:border-color .15s,background .15s,transform .15s}
+.course:hover{border-color:#93c5fd;background:#eff6ff;transform:translateY(-1px)}
+.course:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.level{flex:none;font-size:12px;font-weight:900;border-radius:8px;padding:4px 7px;background:#e2e8f0;color:#334155}
 .level-a1{background:#dcfce7;color:#166534}
 .level-a2{background:#d1fae5;color:#065f46}
 .level-b1{background:#dbeafe;color:#1e40af}
-.level-c1{background:#ede9fe;color:#5b21b6}
-.course p{color:#64748b;line-height:1.5;margin:0;flex:1}
-.pill{align-self:flex-start;margin-top:14px;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}
+.course .go{color:#94a3b8;font-weight:900}
+.empty{padding:18px 20px;color:#64748b}
 .note{margin-top:18px;background:white;border:1px solid #e2e8f0;border-radius:18px;padding:16px;color:#475569;line-height:1.5}
 
 @media(max-width:760px){
-  .grid{grid-template-columns:1fr}
+  .lang-row{grid-template-columns:1fr;gap:10px;padding:14px 16px}
+  .picker-head{padding:14px 16px}
   .shell{padding:16px}
   .top{align-items:flex-start;flex-wrap:wrap}
   .header-actions{margin-left:auto;display:grid;grid-template-columns:1fr;align-items:center;justify-items:end}
@@ -57,23 +59,16 @@ html.dark-mode body{
   color:#f8fafc;
 }
 
-html.dark-mode .course{
-  background:#1e293b;
-  color:#f8fafc;
-  border-color:#334155;
-  box-shadow:0 12px 30px rgba(0,0,0,.20);
-}
-
-html.dark-mode .course p,
-
-html.dark-mode .group-title{
-  color:#94a3b8;
-}
-
-html.dark-mode .level{background:#334155;color:#e2e8f0}
+html.dark-mode .picker{background:#1e293b;border-color:#334155;box-shadow:none}
+html.dark-mode .picker-head,html.dark-mode .lang-row{border-color:#334155}
+html.dark-mode .seg{background:#0f172a}
+html.dark-mode .seg button{color:#94a3b8}
+html.dark-mode .seg button.active{background:#334155;color:#f8fafc;box-shadow:none}
+html.dark-mode .course{background:#0f172a;border-color:#334155;color:#f8fafc}
+html.dark-mode .course:hover{background:#172554;border-color:#3b82f6}
+html.dark-mode .lang-name small,html.dark-mode .filter,html.dark-mode .empty{color:#94a3b8}
 html.dark-mode .level-a1,html.dark-mode .level-a2{background:#14532d;color:#bbf7d0}
 html.dark-mode .level-b1{background:#1e3a8a;color:#bfdbfe}
-html.dark-mode .level-c1{background:#4c1d95;color:#ddd6fe}
 
 html.dark-mode .note{
   background:#1e293b;
@@ -93,11 +88,6 @@ html.dark-mode .lang-toggle button.active{
   background:#334155;
   color:#f8fafc;
   box-shadow:none;
-}
-
-html.dark-mode .pill{
-  background:#1e3a5f;
-  color:#93c5fd;
 }
 
 html.dark-mode #pageTitle{
@@ -131,96 +121,42 @@ html.dark-mode .theme-toggle{
   <div class="hero">
     <h2 id="heroTitle">Ein Profil. Vier A1-Kurse, zwei B1-Kurse und ein A2-Kurs.</h2>
     <p id="heroText"></p>
-    <div class="legend"><div class="route" aria-hidden="true"><span class="route-from"><span class="flag-sm">🇩🇪</span></span><span class="route-arrow">➜</span><span class="flag">🇫🇷</span></div><span id="legendText"></span></div>
   </div>
 
-  <section class="group">
-    <h2 class="group-title" data-group="de"></h2>
-    <div class="grid">
-      <a class="course" href="deutsch/">
-        <div class="course-head">
-          <div class="route" data-from="fr"><span class="route-from"><span class="flag-sm">🇫🇷</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇩🇪</span></div>
-          <div class="course-title"><h3>Deutsch A1</h3></div>
-          <span class="level level-a1">A1</span>
-        </div>
-        <p id="deCourseText"></p>
-        <span class="pill" id="deCoursePill"></span>
-      </a>
+  <section class="picker" aria-labelledby="pickerTitle">
+    <div class="picker-head">
+      <h2 id="pickerTitle"></h2>
+      <div class="filter"><span id="filterLabel"></span><div class="seg" role="group" aria-labelledby="filterLabel"><button type="button" data-filter="all"></button><button type="button" data-filter="de">Deutsch</button><button type="button" data-filter="fr">Français</button><button type="button" data-filter="en">English</button></div></div>
     </div>
-  </section>
-
-  <section class="group">
-    <h2 class="group-title" data-group="en"></h2>
-    <div class="grid">
-      <a class="course" href="anglais/">
-        <div class="course-head">
-          <div class="route" data-from="fr"><span class="route-from"><span class="flag-sm">🇫🇷</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇬🇧</span></div>
-          <div class="course-title"><h3>English A1</h3></div>
-          <span class="level level-a1">A1</span>
-        </div>
-        <p id="enFrCourseText"></p>
-        <span class="pill" id="enFrCoursePill"></span>
-      </a>
-      <a class="course" href="englisch/">
-        <div class="course-head">
-          <div class="route" data-from="de"><span class="route-from"><span class="flag-sm">🇩🇪</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇬🇧</span></div>
-          <div class="course-title"><h3>English B1</h3></div>
-          <span class="level level-b1">B1</span>
-        </div>
-        <p id="enCourseText"></p>
-        <span class="pill" id="enCoursePill"></span>
-      </a>
-      <a class="course" href="anglais-b1/">
-        <div class="course-head">
-          <div class="route" data-from="fr"><span class="route-from"><span class="flag-sm">🇫🇷</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇬🇧</span></div>
-          <div class="course-title"><h3>English B1</h3></div>
-          <span class="level level-b1">B1</span>
-        </div>
-        <p id="enB1FrCourseText"></p>
-        <span class="pill" id="enB1FrCoursePill"></span>
-      </a>
+    <div class="lang-row" data-target="en">
+      <div class="lang-name"><span class="code code-en">EN</span><div><strong data-lname="en"></strong><small lang="en">English</small></div></div>
+      <div class="chips">
+        <a class="course" href="anglais/" data-expl="fr"><span class="level level-a1">A1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="englisch/" data-expl="de"><span class="level level-b1">B1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="anglais-b1/" data-expl="fr"><span class="level level-b1">B1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+      </div>
     </div>
-  </section>
-
-  <section class="group">
-    <h2 class="group-title" data-group="fr"></h2>
-    <div class="grid">
-      <a class="course" href="francais/">
-        <div class="course-head">
-          <div class="route" data-from="de-en"><span class="route-from"><span class="flag-sm">🇩🇪</span><span class="flag-sm">🇬🇧</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇫🇷</span></div>
-          <div class="course-title"><h3>Français A1</h3></div>
-          <span class="level level-a1">A1</span>
-        </div>
-        <p id="frCourseText"></p>
-        <span class="pill" id="frCoursePill"></span>
-      </a>
-      <a class="course" href="francais-a2/">
-        <div class="course-head">
-          <div class="route" data-from="de"><span class="route-from"><span class="flag-sm">🇩🇪</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇫🇷</span></div>
-          <div class="course-title"><h3>Français A2</h3></div>
-          <span class="level level-a2">A2</span>
-        </div>
-        <p id="frA2CourseText"></p>
-        <span class="pill" id="frA2CoursePill"></span>
-      </a>
+    <div class="lang-row" data-target="fr">
+      <div class="lang-name"><span class="code code-fr">FR</span><div><strong data-lname="fr"></strong><small lang="fr">Français</small></div></div>
+      <div class="chips">
+        <a class="course" href="francais/" data-expl="de-en"><span class="level level-a1">A1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="francais-a2/" data-expl="de"><span class="level level-a2">A2</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+      </div>
     </div>
-  </section>
-
-  <section class="group">
-    <h2 class="group-title" data-group="es"></h2>
-    <div class="grid">
-      <a class="course" href="spanisch/">
-        <div class="course-head">
-          <div class="route" data-from="de"><span class="route-from"><span class="flag-sm">🇩🇪</span></span><span class="route-arrow" aria-hidden="true">➜</span><span class="flag">🇪🇸</span></div>
-          <div class="course-title"><h3>Español A1</h3></div>
-          <span class="level level-a1">A1</span>
-        </div>
-        <p id="esCourseText"></p>
-        <span class="pill" id="esCoursePill"></span>
-      </a>
+    <div class="lang-row" data-target="es">
+      <div class="lang-name"><span class="code code-es">ES</span><div><strong data-lname="es"></strong><small lang="es">Español</small></div></div>
+      <div class="chips">
+        <a class="course" href="spanisch/" data-expl="de"><span class="level level-a1">A1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+      </div>
     </div>
+    <div class="lang-row" data-target="de">
+      <div class="lang-name"><span class="code code-de">DE</span><div><strong data-lname="de"></strong><small lang="de">Deutsch</small></div></div>
+      <div class="chips">
+        <a class="course" href="deutsch/" data-expl="fr"><span class="level level-a1">A1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+      </div>
+    </div>
+    <p class="empty" id="pickerEmpty" hidden></p>
   </section>
-
 
   <div class="note" id="profileNote"></div>
 </div>
@@ -296,31 +232,46 @@ function renderUi(){
   document.title=t.title;
   document.getElementById('heroTitle').textContent=t.heroTitle;
   document.getElementById('heroText').textContent=t.heroText;
-  document.getElementById('deCourseText').textContent=t.deText;
-  document.getElementById('deCoursePill').textContent=t.dePill;
-  document.getElementById('frCourseText').textContent=t.frText;
-  document.getElementById('frCoursePill').textContent=t.frPill;
-  document.getElementById('frA2CourseText').textContent=t.frA2Text;
-  document.getElementById('frA2CoursePill').textContent=t.frA2Pill;
-  const english={de:['Englisch B1 für Erwachsene mit deutschen Erklärungen, 24 Lektionen und Cambridge-orientiertem B1-Training.','Englisch lernen'],en:['Adult B1 English with German explanations, listening practice and everyday situations.','Learn English'],fr:['Anglais B1 pour adultes, avec des explications en allemand et des situations quotidiennes.','Apprendre l’anglais'],tr:['Almanca açıklamalar ve günlük durumlarla yetişkinler için İngilizce B1.','İngilizce öğren']}[l]||['Englisch B1','Englisch lernen'];
-  document.getElementById('enCourseText').textContent=english[0];
-  document.getElementById('enCoursePill').textContent=english[1];
-  const englishFr={de:['Englisch A1 für Erwachsene mit französischen Erklärungen, 24 Lektionen, Hörübungen und Alltagssituationen.','Englisch lernen'],en:['Adult A1 English with French explanations, 24 lessons, listening practice and everyday situations.','Learn English'],fr:['Anglais A1 pour adultes, avec des explications en français, 24 leçons, des écoutes et des situations quotidiennes.','Apprendre l’anglais'],tr:['Fransızca açıklamalarla yetişkinler için İngilizce A1: 24 ders ve günlük durumlar.','İngilizce öğren']}[l]||['English A1','Apprendre l’anglais'];
-  document.getElementById('enFrCourseText').textContent=englishFr[0];
-  document.getElementById('enFrCoursePill').textContent=englishFr[1];
-  const englishB1Fr={de:['Englisch B1 für Erwachsene mit französischen Erklärungen, 24 Lektionen und Cambridge-orientiertem B1-Training.','Englisch lernen'],en:['Adult B1 English with French explanations, 24 lessons and Cambridge-oriented B1 practice.','Learn English'],fr:['Anglais B1 pour adultes, avec des explications en français, 24 leçons et un entraînement B1 inspiré de Cambridge.','Apprendre l’anglais'],tr:['Fransızca açıklamalarla yetişkinler için İngilizce B1: 24 ders ve Cambridge odaklı B1 alıştırmaları.','İngilizce öğren']}[l]||['English B1','Apprendre l’anglais'];
-  document.getElementById('enB1FrCourseText').textContent=englishB1Fr[0];
-  document.getElementById('enB1FrCoursePill').textContent=englishB1Fr[1];
-  document.getElementById('esCourseText').textContent=t.esText;
-  document.getElementById('esCoursePill').textContent=t.esPill;
-  const groups={de:{de:'Deutsch',en:'Englisch',fr:'Französisch',es:'Spanisch',el:'Griechisch'},en:{de:'German',en:'English',fr:'French',es:'Spanish',el:'Greek'},fr:{de:'Allemand',en:'Anglais',fr:'Français',es:'Espagnol',el:'Grec'},tr:{de:'Almanca',en:'İngilizce',fr:'Fransızca',es:'İspanyolca',el:'Yunanca'}}[l];
-  document.querySelectorAll('[data-group]').forEach(el=>el.textContent=groups[el.dataset.group]);
-  const expl={de:{label:'Erklärungen auf',or:' oder ',de:'Deutsch',en:'Englisch',fr:'Französisch',tr:'Türkisch',legend:'= Erklärungen auf Deutsch, du lernst Französisch'},en:{label:'Explanations in',or:' or ',de:'German',en:'English',fr:'French',tr:'Turkish',legend:'= explanations in German, you learn French'},fr:{label:'Explications en',or:' ou ',de:'allemand',en:'anglais',fr:'français',tr:'turc',legend:'= explications en allemand, vous apprenez le français'},tr:{label:'Açıklama dili',or:' veya ',de:'Almanca',en:'İngilizce',fr:'Fransızca',tr:'Türkçe',legend:'= Almanca açıklamalar, Fransızca öğrenirsin'}}[l];
-  document.querySelectorAll('.course .route').forEach(el=>{const from=el.dataset.from.split('-').map(k=>expl[k]).join(expl.or);el.title=el.parentElement.querySelector('h3').textContent+' · '+expl.label+(l==='tr'?': ':' ')+from;el.setAttribute('aria-label',el.title);});
-  document.getElementById('legendText').textContent=expl.legend;
+  const P={
+    de:{pick:'Welche Sprache möchtest du lernen?',filter:'Erklärungen auf',all:'Alle',empty:'Für diese Erklärungssprache gibt es noch keinen Kurs.',in:'auf ',or:' oder ',names:{de:'Deutsch',en:'Englisch',fr:'Französisch',es:'Spanisch'}},
+    en:{pick:'Which language do you want to learn?',filter:'Explanations in',all:'All',empty:'No course with explanations in this language yet.',in:'in ',or:' or ',names:{de:'German',en:'English',fr:'French',es:'Spanish'}},
+    fr:{pick:'Quelle langue veux-tu apprendre ?',filter:'Explications en',all:'Toutes',empty:'Pas encore de cours avec des explications dans cette langue.',in:'en ',or:' ou ',names:{de:'allemand',en:'anglais',fr:'français',es:'espagnol'}},
+    tr:{pick:'Hangi dili öğrenmek istiyorsun?',filter:'Açıklama dili',all:'Tümü',empty:'Bu açıklama dilinde henüz kurs yok.',in:'',or:' veya ',names:{de:'Almanca',en:'İngilizce',fr:'Fransızca',es:'İspanyolca'},suffix:' açıklamalı'}
+  }[l];
+  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+  document.getElementById('pickerTitle').textContent=P.pick;
+  document.getElementById('filterLabel').textContent=P.filter;
+  document.querySelector('[data-filter="all"]').textContent=P.all;
+  document.getElementById('pickerEmpty').textContent=P.empty;
+  document.querySelectorAll('[data-lname]').forEach(el=>{el.textContent=cap(P.names[el.dataset.lname]);const endo=el.nextElementSibling;endo.hidden=endo.textContent.toLowerCase()===el.textContent.toLowerCase();});
+  document.querySelectorAll('.course[data-expl]').forEach(a=>{
+    const text=P.in+a.dataset.expl.split('-').map(k=>P.names[k]).join(P.or)+(P.suffix||'');
+    a.querySelector('[data-expl-text]').textContent=text;
+    const name=cap(P.names[a.closest('.lang-row').dataset.target])+' '+a.querySelector('.level').textContent;
+    a.setAttribute('aria-label',name+' · '+text);
+  });
+  applyFilter();
   document.getElementById('profileNote').innerHTML=A1Profile.cloudConfigured?t.noteCloud:t.noteLocal;
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
 }
+
+let courseFilter='all';
+try{courseFilter=localStorage.getItem('a1suite.courseFilter')||'all';}catch(e){}
+function applyFilter(){
+  document.querySelectorAll('[data-filter]').forEach(b=>{const on=b.dataset.filter===courseFilter;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
+  let any=false;
+  document.querySelectorAll('.lang-row').forEach(row=>{
+    let n=0;
+    row.querySelectorAll('.course').forEach(a=>{const ok=courseFilter==='all'||a.dataset.expl.split('-').includes(courseFilter);a.hidden=!ok;if(ok)n++;});
+    row.hidden=!n;if(n)any=true;
+  });
+  document.getElementById('pickerEmpty').hidden=any;
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+  courseFilter=b.dataset.filter;
+  try{localStorage.setItem('a1suite.courseFilter',courseFilter);}catch(e){}
+  applyFilter();
+}));
 
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',async()=>{
   await A1Profile.setUiLang(b.dataset.lang);
