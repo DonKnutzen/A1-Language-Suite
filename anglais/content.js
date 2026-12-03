@@ -147,7 +147,7 @@ Two books.|Deux livres.|Douze livres.|Deux sacs.
 Three children.|Trois enfants.|Treize enfants.|Trois personnes.
 My number is twenty-one.|Mon numéro est le vingt et un.|Mon numéro est le douze.|Mon numéro est le trente et un.
 How old are you?|Quel âge as-tu ?|Comment ça va ?|D’où viens-tu ?`,
-    [topic('A, an et l’âge avec be','**a / an** = un / une. C’est le **son** suivant qui décide.\n• Devant un son de consonne : **a** – `a book`, `a phone`\n• Devant un son de voyelle : **an** – `an apple`, `an umbrella`\n• **the** = le / la / les, pour quelque chose de précis\n\nPiège : l’âge se dit avec **be**, pas avec have : `I am twenty.` = j’ai vingt ans – jamais ~~I have twenty~~.\nNombres : de 21 à 99 avec trait d’union : `twenty-one`. Attention à **thirteen** (13) / **thirty** (30).',
+    [topic('A, an et l’âge avec be','**a / an** = un / une. C’est le **son** suivant qui décide, pas la lettre.\n• Devant un son de consonne : **a** – `a book` (un livre), `a phone` (un téléphone)\n• Devant un son de voyelle : **an** – `an apple` (une pomme), `an umbrella` (un parapluie)\n• **the** = le / la / les, pour quelque chose de précis\n\nPiège : l’âge se dit avec **be**, pas avec have : `I am twenty.` = j’ai vingt ans – jamais ~~I have twenty~~.\nNombres : de 21 à 99 avec trait d’union : `twenty-one` (21). Attention à **thirteen** (13) / **thirty** (30).',
       `a phone / an apple|un téléphone / une pomme
 I am twenty-one years old.|J’ai vingt et un ans.
 thirteen / thirty|treize / trente`,
@@ -167,7 +167,7 @@ Mia ___ forty.|is|are|am|Mia a quarante ans.
 Leo and Mia ___ thirty.|are|am|is|Leo et Mia ont trente ans.
 My number is ___.|twenty-two|twelve|thirty-two|Mon numéro est le vingt-deux.
 Anna is ___.|fifty|fifteen|five|Anna a cinquante ans.`),
-    topic('Former le pluriel','Le plus souvent, on ajoute **-s** – et ce -s se prononce : `book → books`.\n• Après **s, sh, ch, x** : **-es** – `bus → buses`\n• Consonne + **y** → **-ies** – `city → cities`\n• Irréguliers : **child → children**, **person → people**, **man → men**, **woman → women**\n\nPas de a/an devant un pluriel. L’apostrophe ne forme pas le pluriel : `apples`, pas ~~apple\'s~~.',
+    topic('Former le pluriel','Le plus souvent, on ajoute **-s** – et ce -s se prononce : `book → books` (livre → livres).\n• Après **s, sh, ch, x** : **-es** – `bus → buses`\n• Consonne + **y** → **-ies** – `city → cities` (ville → villes)\n• Irréguliers : **child → children** (enfant), **person → people** (personne), **man → men** (homme), **woman → women** (femme)\n\nPas de a/an devant un pluriel. L’apostrophe ne forme pas le pluriel : `apples` (des pommes), pas ~~apple\'s~~.',
       `one book → two books|un livre → deux livres
 one city → two cities|une ville → deux villes
 one child → two children|un enfant → deux enfants`,
