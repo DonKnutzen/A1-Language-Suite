@@ -208,7 +208,7 @@ This is our house.|C’est notre maison.|C’est leur maison.|C’est ma maison.
 Their son is ten.|Leur fils a dix ans.|Leur fils a douze ans.|Notre fille a dix ans.
 My parents are in Berlin.|Mes parents sont à Berlin.|Tes parents sont à Berlin.|Mes parents viennent de Berlin.
 Our family is here.|Notre famille est ici.|Leur famille est ici.|Notre famille est là-bas.`,
-    [topic('Have et has','**have** = avoir.\n• **I / you / we / they have** – `We have two children.`\n• **he / she / it has** – un seul prénom aussi : `Anna has a cat.`\n\nNe confonds pas **has** (avoir) et **is** (être) : `She has a daughter.` mais `She is a mother.`\n**This is …** = c’est …, **these are …** = ce sont …',
+    [topic('Have et has','**have** = avoir.\n• **I / you / we / they have** – `We have two children.` (nous avons deux enfants)\n• **he / she / it has** – un seul prénom aussi : `Anna has a cat.` (Anna a un chat)\n\nNe confonds pas **has** (avoir) et **is** (être) : `She has a daughter.` (elle a une fille) mais `She is a mother.` (elle est mère).\n**This is …** = c’est …, **these are …** = ce sont …',
       `I have a brother.|J’ai un frère.
 She has a sister.|Elle a une sœur.
 We have two children.|Nous avons deux enfants.`,
@@ -228,7 +228,7 @@ I ___ a car.|have|has|am|J’ai une voiture.
 Her brother ___ a cat.|has|have|is|Son frère (à elle) a un chat.
 His sisters ___ a phone.|have|has|are|Ses sœurs (à lui) ont un téléphone.
 You ___ three books.|have|has|are|Vous avez trois livres.`),
-    topic('Les déterminants possessifs','**my, your, his, her, its, our, their** se placent devant le nom.\nGrande différence avec le français : le possessif dépend du **possesseur**, pas du nom.\n• Ben → **his** sister (sa sœur, à lui)\n• Emma → **her** brother (son frère, à elle)\n• La forme ne change pas au pluriel : `my book` / `my books`\n\n**its** = son/sa pour une chose ou un animal ; **it\'s** = it is.\n**yours** s’emploie seul : `This book is yours.`',
+    topic('Les déterminants possessifs','**my** (mon/ma), **your** (ton/votre), **his / her / its** (son/sa), **our** (notre), **their** (leur) se placent devant le nom.\nGrande différence avec le français : le possessif dépend du **possesseur**, pas du nom.\n• Ben → **his** sister (sa sœur, à lui)\n• Emma → **her** brother (son frère, à elle)\n• La forme ne change pas au pluriel : `my book` / `my books` (mon livre / mes livres)\n\n**its** = son/sa pour une chose ou un animal ; **it\'s** = it is.\n**yours** s’emploie seul : `This book is yours.` (ce livre est à toi)',
       `Ben has a sister. His sister is Emma.|Ben a une sœur. Sa sœur s’appelle Emma.
 Emma has a brother. Her brother is Ben.|Emma a un frère. Son frère s’appelle Ben.
 We have a dog. Our dog is here.|Nous avons un chien. Notre chien est ici.`,
