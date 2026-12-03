@@ -75,7 +75,7 @@ You must wait here.|Tu dois attendre ici.|Tu n’as pas le droit d’attendre ic
 You mustn't eat here.|Tu n’as pas le droit de manger ici.|Tu n’es pas obligé de manger ici.|Tu dois manger ici.
 He hasn't got a phone.|Il n’a pas de téléphone.|Il n’utilise pas de téléphone.|Il n’a pas besoin de téléphone.
 Can I have an appointment?|Je peux avoir un rendez-vous ?|J’ai un rendez-vous ?|Je peux annuler le rendez-vous ?`,
-    [topic('Have got et has got','**have got** = avoir – très fréquent en anglais britannique.\n• `I have got / I\'ve got` – `she has got / she\'s got`\n• Question : **Have you got …? / Has she got …?**\n• Négation : **haven\'t got / hasn\'t got** – sans do\n\nAttention : « avoir froid » = **be cold** (`I am cold`), mais « avoir un rhume » = **have got a cold**.',
+    [topic('Have got et has got','**have got** = avoir – très fréquent en anglais britannique. En anglais américain, on dit plus souvent `I have`.\n• `I have got / I\'ve got` (j’ai) – `she has got / she\'s got` (elle a)\n• Question : **Have you got …? / Has she got …?**\n• Négation : **haven\'t got / hasn\'t got** – sans do\n\nAttention : « avoir froid » = **be cold** (`I am cold`), mais « avoir un rhume » = **have got a cold**.',
       `I've got a headache.|J’ai mal à la tête.
 Has she got a cold?|Elle a un rhume ?
 He hasn't got a phone.|Il n’a pas de téléphone.`,
@@ -95,7 +95,7 @@ My parents ___ got a car.|have|has|are|Mes parents ont une voiture.
 I ___ got a cold.|haven't|hasn't|don't|Je n’ai pas de rhume.
 Have they got a phone? Yes, they ___.|have|do|are|Oui, ils ont un téléphone.
 Our son ___ got any medicine.|hasn't|haven't|doesn't|Notre fils n’a pas de médicament.`),
-    topic('Must et mustn’t','**must** + forme de base = obligation (devoir) : `You must wait here.`\n**mustn\'t** + forme de base = interdiction : `You mustn\'t eat here.`\n• Même forme pour toutes les personnes, sans -s et sans to\n\nAttention : mustn\'t ne veut **pas** dire « ne pas être obligé ».',
+    topic('Must et mustn’t','**must** + forme de base = obligation (devoir) : `You must wait here.` (tu dois attendre ici)\n**mustn\'t** + forme de base = interdiction : `You mustn\'t eat here.` (tu n’as pas le droit de manger ici)\n• Même forme pour toutes les personnes, sans -s et sans to\n\nAttention : mustn\'t ne veut **pas** dire « ne pas être obligé ». Il veut dire « ne pas avoir le droit ».',
       `You must wait here.|Tu dois attendre ici.
 You mustn't eat here.|Tu n’as pas le droit de manger ici.
 Please sit here.|Assieds-toi ici, s’il te plaît.`,
