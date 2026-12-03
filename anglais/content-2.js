@@ -75,7 +75,7 @@ The shirts are white.|Les chemises sont blanches.|Les chemises sont noires.|La c
 This table is small.|Cette table-ci est petite.|Cette table-ci est grande.|Cette table-là est petite.
 That is a red chair.|Voilà une chaise rouge. (là-bas)|Voilà une chaise bleue. (là-bas)|Voici des chaises rouges. (ici)
 What colour is it?|C’est de quelle couleur ?|C’est de quelle taille ?|Ça a quel âge ?`,
-    [topic('This, that, these et those','Le mot dépend de la **distance** et du **nombre** (pas du genre comme ce/cette).\n• Proche, singulier : **this is** – `This is my bag.`\n• Loin, singulier : **that is** – `That is your chair.`\n• Proche, pluriel : **these are** – `These are my keys.`\n• Loin, pluriel : **those are**\n\nC’est comme « -ci » et « -là » en français.',
+    [topic('This, that, these et those','Le mot dépend de la **distance** et du **nombre** (pas du genre comme ce/cette).\n• Proche, singulier : **this is** – `This is my bag.` (voici mon sac)\n• Loin, singulier : **that is** – `That is your chair.` (ça, c’est ta chaise)\n• Proche, pluriel : **these are** – `These are my keys.` (voici mes clés)\n• Loin, pluriel : **those are**\n\nC’est comme « -ci » et « -là » en français.',
       `This is a key.|Voici une clé. (ici)
 These are keys.|Voici des clés. (ici)
 Those are books.|Voilà des livres. (là-bas)`,
@@ -95,7 +95,7 @@ ___ chairs are red.|These|This|That|Ces plusieurs chaises-ci.
 ___ is his phone.|That|Those|These|Ce seul téléphone, là-bas.
 These keys ___ new.|are|is|am|Ces clés sont neuves.
 That bag ___ old.|is|are|am|Ce sac-là est vieux.`),
-    topic('Adjectifs et articles','L’adjectif se place **devant** le nom – toujours : `a blue bag` (un sac bleu).\n• Pas de pluriel sur l’adjectif : `blue bags`\n• Après be, sans article : `The bag is blue.`\n• **the** ne change jamais : `the bag`, `the bags`\n• **a / an** dépend du son qui suit directement : `an old phone`, `a new phone`',
+    topic('Adjectifs et articles','L’adjectif se place **devant** le nom – toujours : `a blue bag` (un sac bleu).\n• Pas de pluriel sur l’adjectif : `blue bags` (des sacs bleus), pas ~~blues bags~~\n• Après be, sans article : `The bag is blue.` (le sac est bleu)\n• **the** ne change jamais : `the bag`, `the bags` (le sac, les sacs)\n• **a / an** dépend du son qui suit directement : `an old phone` (un vieux téléphone), `a new phone` (un nouveau téléphone)',
       `a blue bag / blue bags|un sac bleu / des sacs bleus
 an old phone|un vieux téléphone
 A pen is here. The pen is blue.|Un stylo est ici. Le stylo est bleu.`,
