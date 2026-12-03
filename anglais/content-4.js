@@ -319,7 +319,7 @@ The room was too small.|La chambre était trop petite.|La chambre est trop petit
 Can you repeat the number?|Vous pouvez répéter le numéro ?|Vous pouvez épeler le nom ?|Vous pouvez changer le numéro ?
 Here is my address.|Voici mon adresse.|Voici mon numéro.|Voilà mon adresse là-bas.
 Please send a confirmation.|Envoyez-moi une confirmation, s’il vous plaît.|Envoyez-moi une facture, s’il vous plaît.|Envoyez-moi un message demain, s’il vous plaît.`,
-    [topic('Réutiliser ce que tu sais : souhaits et informations','Révision des structures connues :\n• **I\'d like** + nom : `I\'d like a single room.`\n• **I\'d like to** + verbe : `I\'d like to book a room.`\n• **Can you** + forme de base : `Can you send a confirmation?`\n• **Have you got …? / Is there …?**\n\n**single room** = chambre simple, **double room** = chambre double. Durée avec **for** : `for two nights`.',
+    [topic('Réutiliser ce que tu sais : souhaits et informations','Révision des structures connues :\n• **I\'d like** + nom : `I\'d like a single room.` (je voudrais une chambre simple)\n• **I\'d like to** + verbe : `I\'d like to book a room.` (je voudrais réserver une chambre)\n• **Can you** + forme de base : `Can you send a confirmation?` (vous pouvez envoyer une confirmation ?)\n• **Have you got …? / Is there …?**\n\n**single room** = chambre simple, **double room** = chambre double. Durée avec **for** : `for two nights` (pour deux nuits).',
       `I'd like a room for two nights.|Je voudrais une chambre pour deux nuits.
 Can you confirm the price?|Vous pouvez confirmer le prix ?
 Is there a bathroom?|Il y a une salle de bains ?`,
@@ -339,7 +339,7 @@ Our reservation is ___ three nights.|for|on|at|Notre réservation est pour trois
 ___ there two single rooms?|Are|Is|Do|Il y a deux chambres simples ?
 My departure is ___ Monday.|on|in|at|Mon départ est lundi.
 I'd ___ to check the address.|like|likes|to like|Je voudrais vérifier l’adresse.`),
-    topic('Réutiliser ce que tu sais : aujourd’hui et hier','Révision : vérifie d’abord le moment.\n• Habitude : **présent simple** – `I usually work at home.`\n• En ce moment : **am/is/are + -ing** – `I am working now.`\n• Be au passé : **was / were**\n• Action passée : **prétérit** – après **did**, forme de base : `Did you take the bus?`\n• Souhait poli : **would like**\n\nIrréguliers : **take → took**, **send → sent**.',
+    topic('Réutiliser ce que tu sais : aujourd’hui et hier','Révision : vérifie d’abord le moment (voir le tableau).\n• Habitude : **présent simple** – `I usually work at home.` (d’habitude, je travaille à la maison)\n• En ce moment : **am/is/are + -ing** – `I am working now.` (je suis en train de travailler)\n• Action passée : **prétérit** – après **did**, forme de base : `Did you take the bus?` (tu as pris le bus ?)\n\nIrréguliers : take → **took** (prendre), send → **sent** (envoyer).',
       `I usually stay here.|D’habitude, je loge ici.
 I am waiting now.|Je suis en train d’attendre.
 I stayed here last week.|La semaine dernière, j’ai logé ici.`,
@@ -367,4 +367,9 @@ We usually ___ by train.|travel|are travelling|travelled|D’habitude, nous voya
 Tu demandes si le petit-déjeuner est compris.|Is breakfast included?|Is dinner included?|Is breakfast available?
 Tu demandes à l’hôtel de t’envoyer une confirmation de réservation.|Please send a confirmation.|Please send the bill.|Please confirm my surname.
 Tu décris une chambre trop petite, au passé.|The room was too small.|The room is too small.|The room was too big.`);
+  window.EN_A1_AUTHORING.lessons.find(l=>l.id===24).topics[1].formTable={
+    caption:'Quel moment ? Quelle forme ?',
+    headings:['Moment','Forme','Question'],
+    rows:[['habitude','I work','Do you work?'],['en ce moment','I am working','Are you working?'],['hier (be)','I was','Were you …?'],['hier (action)','I worked','Did you work?'],['souhait poli','I’d like …','Would you like …?']]
+  };
 })();
