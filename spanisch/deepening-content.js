@@ -242,7 +242,7 @@ tasks:[['En agosto ___ a viajar a Perú.','voy',['vas','ir'],'Im August reise ic
 ['¿Cuánto ___ el viaje?','dura',['duran','es'],'Wie lange dauert die Reise?','Durar = dauern; el viaje ist Singular.']]}
 ],
 16:[
-{title:'duele oder duelen?',rule:'Doler richtet sich nach dem Körperteil: me duele la cabeza, me duelen los pies. Bei Körperteilen steht der Artikel, nicht mi. Für er/sie: le duele.',
+{title:'duele oder duelen?',rule:'Doler (wehtun) funktioniert wie gustar. Das Verb richtet sich nach dem Körperteil:\nwie viele? | Form | Beispiel\nein Körperteil | **duele** | me duele la cabeza (mein Kopf tut weh)\nmehrere | **duelen** | me duelen los pies (meine Füße tun weh)\nBei Körperteilen steht **la, el, los, las**, nicht mi: me duele **la** cabeza. Für er/sie: **le** duele.',
 pairs:[['Me duele la espalda.','Mir tut der Rücken weh.'],['Me duelen los ojos.','Mir tun die Augen weh.'],['¿Te duele la garganta?','Tut dir der Hals weh?']],
 tasks:[['Me ___ la cabeza.','duele',['duelen','dolor'],'Ich habe Kopfschmerzen.','La cabeza ist Singular: duele.'],
 ['Me ___ los pies.','duelen',['duele','duelo'],'Mir tun die Füße weh.','Los pies ist Plural: duelen.'],
@@ -252,7 +252,7 @@ tasks:[['Me ___ la cabeza.','duele',['duelen','dolor'],'Ich habe Kopfschmerzen.'
 {title:'Apotheke und Arzt',rule:'Necesito algo para … = ich brauche etwas gegen …. Der Arzt sagt höflich tome (nehmen Sie) und tiene que + Infinitiv (Sie müssen …). Desde = seit.',
 pairs:[['Necesito algo para la tos.','Ich brauche etwas gegen Husten.'],['Tome una pastilla cada ocho horas.','Nehmen Sie alle acht Stunden eine Tablette.'],['Tiene que descansar.','Sie müssen sich ausruhen.']],
 tasks:[['Necesito algo ___ el dolor de cabeza.','para',['por','de'],'Ich brauche etwas gegen Kopfschmerzen.','Algo para = etwas gegen/für.'],
-['___ una pastilla cada ocho horas.','Tome',['Tomo','Tomar'],'Nehmen Sie alle acht Stunden eine Tablette.','Usted-Aufforderung: tome.'],
+['___ una pastilla cada ocho horas.','Tome',['Tomo','Tomar'],'Nehmen Sie alle acht Stunden eine Tablette.','Höfliche Aufforderung (usted): tome = nehmen Sie.'],
 ['Tiene ___ descansar.','que',['de','a'],'Sie müssen sich ausruhen.','Tener que + Infinitiv = müssen.'],
 ['Estoy enfermo ___ ayer.','desde',['de','hasta'],'Ich bin seit gestern krank.','Desde = seit.'],
 ['¿Tiene una ___ para mañana?','cita',['cuenta','carta'],'Haben Sie einen Termin für morgen?','Cita = Termin.']]}

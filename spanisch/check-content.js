@@ -220,7 +220,7 @@ window.ES_A1_CHECK_CONTENT={
 ['c','Ein Freund ist krank. Was wünschst du ihm?','Que te mejores.',['Que aproveche.','Mucho gusto.'],'=','Que te mejores = gute Besserung.'],
 ['c','Die Ärztin sagt: „Tiene que beber mucha agua.“ Was sollst du tun?','viel Wasser trinken',['wenig Wasser trinken','viel Wasser kaufen'],'Tiene que beber mucha agua.','Tener que = müssen; beber = trinken.'],
 ['l','Me duele la garganta y tengo fiebre desde el lunes.','Seit wann hat die Person Fieber?','seit Montag',['seit gestern','seit Dienstag'],'Desde el lunes = seit Montag.'],
-['l','Tome una pastilla después de comer, tres veces al día.','Wie oft soll man die Tablette nehmen?','dreimal täglich',['zweimal täglich','einmal am Tag'],'Tres veces al día = dreimal täglich.'],
+['l','Tome una pastilla después de comer, tres veces al día.','Wie oft soll man die Tablette nehmen?','dreimal täglich',['zweimal täglich','einmal am Tag'],'Después de comer = nach dem Essen. Tres veces al día = dreimal täglich.'],
 ['t','Mir tut der Kopf weh.','Me ___ la cabeza.',['duele'],'La cabeza: duele.'],
 ['t','Ich habe Fieber.','___ fiebre.',['Tengo'],'Tener fiebre.'],
 ['t','Ich brauche einen Arzttermin.','Necesito una ___ con el médico.',['cita'],'Cita = Termin.'],

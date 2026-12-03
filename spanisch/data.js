@@ -2466,7 +2466,7 @@ window.ES_A1_DATA = {
           ],
           "a": 0,
           "audio": "Beba mucha agua.",
-          "explanation": "Beba ist die höfliche Aufforderung (usted), bebe richtet sich an tú. Agua ist feminin (el agua nur wegen des betonten a-), daher mucha."
+          "explanation": "Beba ist die höfliche Aufforderung (usted), bebe richtet sich an tú. Agua ist weiblich, daher mucha. Man sagt nur el agua, weil das Wort mit einem betonten a beginnt."
         },
         {
           "q": "Wie sagst du „Wo gibt es eine Apotheke?“ auf Spanisch?",

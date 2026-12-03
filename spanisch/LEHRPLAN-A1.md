@@ -112,7 +112,7 @@ Ein Zimmer reservierst du mit **Quisiera reservar** una habitación (Ich möchte
 - Ich kann Körperteile und einfache Beschwerden nennen.
 - Ich kann in einer Apotheke um Hilfe bitten.
 
-Doler richtet sich nach der schmerzenden Körperstelle: « Me duele la cabeza », aber « Me duelen los pies ». Andere Beschwerden stehen oft mit tener: tengo fiebre, tengo tos. In der Apotheke hilft « Necesito algo para … ».
+Schmerzen nennst du mit **doler** (wehtun). Es funktioniert wie gustar aus Lektion 8: Me duele la cabeza heißt wörtlich „Mir tut der Kopf weh“. Das Verb richtet sich nach dem Körperteil: ein Körperteil → **duele**, mehrere → **duelen** (me duelen los pies = mir tun die Füße weh). Andere Beschwerden stehen mit **tener**: tengo fiebre (ich habe Fieber), tengo tos (ich habe Husten). In der Apotheke sagst du: Necesito algo para … (Ich brauche etwas gegen …).
 
 ## 17. Anrufen und Nachricht hinterlassen
 

@@ -790,7 +790,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Beschwerden und Apotheke",
-      "explanation": "Doler richtet sich nach der schmerzenden Körperstelle: « Me duele la cabeza », aber « Me duelen los pies ». Andere Beschwerden stehen oft mit tener: tengo fiebre, tengo tos. In der Apotheke hilft « Necesito algo para … ».",
+      "explanation": "Schmerzen nennst du mit **doler** (wehtun). Es funktioniert wie gustar aus Lektion 8: Me duele la cabeza heißt wörtlich „Mir tut der Kopf weh“. Das Verb richtet sich nach dem Körperteil: ein Körperteil → **duele**, mehrere → **duelen** (me duelen los pies = mir tun die Füße weh). Andere Beschwerden stehen mit **tener**: tengo fiebre (ich habe Fieber), tengo tos (ich habe Husten). In der Apotheke sagst du: Necesito algo para … (Ich brauche etwas gegen …).",
       "examples": [
         [
           "Me duelen los pies.",
@@ -800,7 +800,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ue in duele",
-      "explanation": "In duele bleibt ue eine verbundene Lautfolge innerhalb einer Silbe. Vergleiche duele und duelen und sprich das n im Plural mit.",
+      "explanation": "In duele sprichst du ue in einem Zug, wie in juego: due-le. Vergleiche duele und duelen und sprich das n im Plural mit.",
       "samples": [
         "duele",
         "duelen"
@@ -832,7 +832,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide duele und duelen.",
       "Ich kann tengo fiebre verneinen."
     ],
-    "tip": "Bei Körperteilen steht oft der bestimmte Artikel: me duele la cabeza."
+    "tip": "Falsche Freunde: **constipado** heißt erkältet, nicht verstopft. **Embarazada** heißt schwanger, nicht verlegen."
   },
   {
     "id": 17,
