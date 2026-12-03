@@ -39,6 +39,11 @@
 .level-a2{background:#d1fae5;color:#065f46}
 .level-b1{background:#dbeafe;color:#1e40af}
 .course .go{color:#94a3b8;font-weight:900}
+.pct{display:inline-flex;align-items:center;gap:6px;margin-left:2px;padding-left:9px;border-left:1px solid #e2e8f0}
+.pct-bar{width:38px;height:5px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.pct-bar span{display:block;height:100%;width:0;border-radius:inherit;background:#22c55e;transition:width .4s ease}
+.pct-num{white-space:nowrap;font-size:12.5px;font-weight:800;color:#475569;font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+.course.started .pct-num{color:#15803d}
 .empty{padding:18px 20px;color:#64748b}
 .note{margin-top:18px;background:white;border:1px solid #e2e8f0;border-radius:18px;padding:16px;color:#475569;line-height:1.5}
 
@@ -69,6 +74,10 @@ html.dark-mode .course:hover{background:#172554;border-color:#3b82f6}
 html.dark-mode .lang-name small,html.dark-mode .filter,html.dark-mode .empty{color:#94a3b8}
 html.dark-mode .level-a1,html.dark-mode .level-a2{background:#14532d;color:#bbf7d0}
 html.dark-mode .level-b1{background:#1e3a8a;color:#bfdbfe}
+html.dark-mode .pct{border-color:#334155}
+html.dark-mode .pct-bar{background:#334155}
+html.dark-mode .pct-num{color:#94a3b8}
+html.dark-mode .course.started .pct-num{color:#86efac}
 
 html.dark-mode .note{
   background:#1e293b;
@@ -131,28 +140,28 @@ html.dark-mode .theme-toggle{
     <div class="lang-row" data-target="en">
       <div class="lang-name"><span class="code code-en">EN</span><div><strong data-lname="en"></strong><small lang="en">English</small></div></div>
       <div class="chips">
-        <a class="course" href="anglais/" data-expl="fr"><span class="level level-a1">A1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
-        <a class="course" href="englisch/" data-expl="de"><span class="level level-b1">B1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
-        <a class="course" href="anglais-b1/" data-expl="fr"><span class="level level-b1">B1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="anglais/" data-course="en-fr" data-expl="fr"><span class="level level-a1">A1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="englisch/" data-course="en-b1" data-expl="de"><span class="level level-b1">B1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="anglais-b1/" data-course="en-b1-fr" data-expl="fr"><span class="level level-b1">B1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
       </div>
     </div>
     <div class="lang-row" data-target="fr">
       <div class="lang-name"><span class="code code-fr">FR</span><div><strong data-lname="fr"></strong><small lang="fr">Français</small></div></div>
       <div class="chips">
-        <a class="course" href="francais/" data-expl="de-en"><span class="level level-a1">A1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
-        <a class="course" href="francais-a2/" data-expl="de"><span class="level level-a2">A2</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="francais/" data-course="fr" data-expl="de-en"><span class="level level-a1">A1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="francais-a2/" data-course="fr-a2" data-expl="de"><span class="level level-a2">A2</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
       </div>
     </div>
     <div class="lang-row" data-target="es">
       <div class="lang-name"><span class="code code-es">ES</span><div><strong data-lname="es"></strong><small lang="es">Español</small></div></div>
       <div class="chips">
-        <a class="course" href="spanisch/" data-expl="de"><span class="level level-a1">A1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="spanisch/" data-course="es" data-expl="de"><span class="level level-a1">A1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
       </div>
     </div>
     <div class="lang-row" data-target="de">
       <div class="lang-name"><span class="code code-de">DE</span><div><strong data-lname="de"></strong><small lang="de">Deutsch</small></div></div>
       <div class="chips">
-        <a class="course" href="deutsch/" data-expl="fr"><span class="level level-a1">A1</span><span data-expl-text></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="deutsch/" data-course="de" data-expl="fr"><span class="level level-a1">A1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
       </div>
     </div>
     <p class="empty" id="pickerEmpty" hidden></p>
@@ -163,7 +172,7 @@ html.dark-mode .theme-toggle{
 
 <script>window.A1_APP_META={};</script>
 <script src="shared/config.js"></script><script src="shared/text-size.js?v=text-size-103"></script>
-<script src="shared/profile.js?v=hide-courses-276"></script>
+<script src="shared/profile.js?v=course-percents-277"></script>
 <script>
 const UI={
   en:{
@@ -248,13 +257,28 @@ function renderUi(){
     const text=P.in+a.dataset.expl.split('-').map(k=>P.names[k]).join(P.or)+(P.suffix||'');
     a.querySelector('[data-expl-text]').textContent=text;
     const name=cap(P.names[a.closest('.lang-row').dataset.target])+' '+a.querySelector('.level').textContent;
-    a.setAttribute('aria-label',name+' · '+text);
+    a.dataset.label=name+' · '+text;
+    paintPercent(a);
   });
   applyFilter();
   document.getElementById('profileNote').innerHTML=A1Profile.cloudConfigured?t.noteCloud:t.noteLocal;
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
 }
 
+let coursePercents=null;
+function paintPercent(a){
+  const pct=coursePercents?coursePercents[a.dataset.course]||0:null,box=a.querySelector('.pct');
+  box.hidden=pct===null;
+  a.classList.toggle('started',pct>0);
+  if(pct!==null){box.querySelector('.pct-bar span').style.width=pct+'%';box.querySelector('.pct-num').textContent=pct+' %';}
+  a.setAttribute('aria-label',(a.dataset.label||'')+(pct===null?'':' · '+pct+' %'));
+}
+async function loadPercents(){
+  try{coursePercents=await window.A1Profile?.getCoursePercents?.()||null;}catch(e){coursePercents=null;}
+  document.querySelectorAll('.course[data-course]').forEach(paintPercent);
+}
+document.addEventListener('DOMContentLoaded',loadPercents);
+window.addEventListener('pageshow',e=>{if(e.persisted)loadPercents();});
 let courseFilter='all';
 try{courseFilter=localStorage.getItem('a1suite.courseFilter')||'all';}catch(e){}
 function applyFilter(){

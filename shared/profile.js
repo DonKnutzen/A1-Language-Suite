@@ -908,6 +908,18 @@ applyTheme();
     return [...out.values()];
   }
 
+  // Percent per course code for the signed-in cloud profile, for the course
+  // picker. Unsent local saves are newer than the cloud rows, so they win.
+  async function getCoursePercents(){
+    const p=getCurrent();
+    if(!cloudConfigured||!p||p.mode!=='cloud')return null;
+    const out={};
+    try{for(const x of await ownLeaderboardCourses())out[x.course]=x.percent;}catch(e){}
+    if(!sameProfile(p))return null;
+    for(const item of queuedItems(p)){const code=courseCode(item.course);if(code)out[code]=clampPercent(item.percent);}
+    return out;
+  }
+
   // Publish every course of this learner, not only the open one, so courses
   // finished on another page or device appear for everybody. Databases that
   // still restrict leaderboard_entries.course reject extra courses (23514);
@@ -1549,7 +1561,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     logout,
     open:() => profileModal(false),
     hydrateCourse,
-    getLeaderboard
+    getLeaderboard,
+    getCoursePercents
   };
 
   window.A1SetDisplayLanguage = lang => setUiLang(lang);
