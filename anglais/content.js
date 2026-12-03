@@ -269,7 +269,7 @@ We eat bread.|Nous mangeons du pain.|Ils mangent du pain.|Nous avons du pain.
 I work at home.|Je travaille à la maison.|J’habite ici.|J’étudie à la maison.
 I like tea, but I drink coffee.|J’aime le thé, mais je bois du café.|J’aime le café, mais je bois du thé.|J’aime le thé et je bois du thé.
 We study together.|Nous étudions ensemble.|Ils étudient ensemble.|Nous travaillons ensemble.`,
-    [topic('Présent simple : forme de base','Pour les habitudes et les faits, on utilise le **présent simple**.\n• Avec **I, you, we, they** : forme de base du verbe – `I live`, `we study`, `they speak`\n• Pas de terminaison différente selon la personne (contrairement à « j’habite, nous habitons »).\n• Pas de am/are en plus : `I work`, pas ~~I am work~~\n\nAvec he/she/it, on ajoute une terminaison : c’est la leçon suivante.',
+    [topic('Présent simple : forme de base','Pour les habitudes et les faits, on utilise le **présent simple**.\n• Avec **I, you, we, they** : forme de base du verbe – `I live` (j’habite), `we study` (nous étudions), `they speak` (ils parlent)\n• Pas de terminaison différente selon la personne (contrairement à « j’habite, nous habitons »).\n• Pas de am/are en plus : `I work` (je travaille), pas ~~I am work~~\n\nAvec he/she/it, on ajoute une terminaison : c’est la leçon suivante.',
       `I live in Berlin.|J’habite à Berlin.
 We study English.|Nous apprenons l’anglais.
 They work at home.|Ils travaillent à la maison.`,
@@ -289,7 +289,7 @@ Ben and I ___ German.|speak|speaks|speaking|Ben et moi parlons allemand.
 Anna and Tom ___ tea.|drink|drinks|drinking|Anna et Tom boivent du thé.
 I ___ English books.|read|reads|reading|Je lis des livres anglais.
 They ___ bread at home.|eat|eats|eating|Ils mangent du pain à la maison.`),
-    topic('And, but et because','Trois mots pour relier deux idées :\n• **and** = et – ajoute une information\n• **but** = mais – montre une opposition : `I like coffee, but I drink tea.`\n• **because** = parce que – donne une raison : `because I work here`\n\nMétier avec be : article obligatoire – `I am a teacher.` (le français dit « je suis professeur »).\nNationalité sans article : `I am German.`',
+    topic('And, but et because','Trois mots pour relier deux idées :\n• **and** = et – ajoute une information\n• **but** = mais – montre une opposition : `I like coffee, but I drink tea.` (j’aime le café, mais je bois du thé)\n• **because** = parce que – donne une raison : `because I work here` (parce que je travaille ici)\n\nMétier avec be : article obligatoire – `I am a teacher.` (je suis professeur ; le français n’a pas d’article).\nNationalité sans article : `I am German.` (je suis allemand)',
       `I work and I study.|Je travaille et j’étudie.
 I like tea, but I drink coffee.|J’aime le thé, mais je bois du café.
 I am here because I work here.|Je suis ici parce que je travaille ici.`,
