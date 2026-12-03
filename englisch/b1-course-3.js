@@ -8,7 +8,7 @@
   Could you hold on a moment?|Könntest du kurz dranbleiben?
   Can I leave a message?|Kann ich eine Nachricht hinterlassen?
   She said she was busy.|Sie sagte, sie sei beschäftigt.
-  Please ask him to call me back.|Bitte bitte ihn, mich zurückzurufen.`,
+  Please ask him to call me back.|Bitte ihn bitte, mich zurückzurufen.`,
   [topic('Used to und vergangene Gewohnheiten',`**used to** + Grundform = früher war es so, heute nicht mehr.\n• \`We used to own a landline.\`\n• Frage und Verneinung mit **did … use to** (ohne -d): \`Did you use to play outside?\` \`I didn't use to have a computer.\`\n• **would** + Grundform nur für wiederholte Handlungen: \`We would visit Grandma every Sunday.\`\n• Einmaliges Ereignis: **past simple** – \`Last Tuesday I bought a phone.\`\n\nNicht verwechseln: **be used to** + -ing = an etwas gewöhnt sein – \`I'm used to getting up early.\``,
   `We ___ own a landline, but now we don't.|used to|are used to|use to|Früher hatten wir einen Festnetzanschluss, jetzt nicht mehr.
   Did you ___ play outside after school?|use to|used to|using to|Hast du früher nach der Schule draußen gespielt?
@@ -20,7 +20,7 @@
   Did he use ___ send postcards?|to|for|at|Hat er früher Postkarten geschickt?
   We didn't use to ___ online.|shop|shopping|shopped|Früher kauften wir nicht online ein.
   I'm not used to ___ so early.|getting up|get up|got up|Ich bin nicht daran gewöhnt, so früh aufzustehen.`),
-  topic('Reported speech: Aussagen',`Wenn du später berichtet, was jemand gesagt hat, rückt die Zeitform oft eine Stufe zurück.\n• **am/is → was**, **are → were**: "I am busy." → \`She said she was busy.\`\n• **present simple → past simple**: "I work at home." → \`She said she worked at home.\`\n• **will → would**, **can → could**\n• Pronomen anpassen: "I need help." → \`Jo said she needed help.\`\n\n**say** ohne Person: \`He said that …\` – **tell** mit Person: \`He told me that …\``,
+  topic('Reported speech: Aussagen',`Wenn du später berichtest, was jemand gesagt hat, rückt die Zeitform oft eine Stufe zurück.\n• **am/is → was**, **are → were**: "I am busy." → \`She said she was busy.\`\n• **present simple → past simple**: "I work at home." → \`She said she worked at home.\`\n• **will → would**, **can → could**\n• Pronomen anpassen: "I need help." → \`Jo said she needed help.\`\n\n**say** ohne Person: \`He said that …\` – **tell** mit Person: \`He told me that …\``,
   `Yesterday she said, "I am busy." → She said she ___ busy. (mit Zeitverschiebung)|was|is|has|Gestern sagte sie, sie sei beschäftigt.
   He ___ me that the connection was weak.|told|said|spoke|Er sagte mir, die Verbindung sei schwach.
   She said, "I can help." → She said she ___ help. (mit Zeitverschiebung)|could|can|may|Sie sagte, sie könne helfen.
