@@ -95,8 +95,9 @@
       document.getElementById('startApplication').onclick=drawApplication;
       if(practice){document.getElementById('startCheck').onclick=drawCheck;practice.wireDeepening(view,{lesson:l,state,save,speak:opts.speak,onUpdate:refreshMiniProgress});}
       opts.wireSpeakButtons();window.A1Pronunciation?.wire(view);
-      view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>{
-        const i=Number(btn.dataset.corePhraseIndex);if(!Number.isInteger(i))return;
+      // A tap on the speaker and the shared "play all vocabulary" run both count as heard.
+      const markPhraseHeard=index=>{
+        const i=Number(index);if(!Number.isInteger(i))return;
         const row=view.querySelector(`.lesson-core-phrase[data-core-row="${i}"]`);
         const phraseKey=l.phrases[i]?.[0];if(!phraseKey)return;
         const firstListen=!p.heardPhrases.includes(phraseKey);
@@ -108,7 +109,9 @@
           row.classList.add('just-heard');
           window.setTimeout(()=>row.classList.remove('just-heard'),760);
         }
-      }));
+      };
+      view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>markPhraseHeard(btn.dataset.corePhraseIndex)));
+      view.querySelectorAll('.lesson-core-phrases').forEach(box=>box.addEventListener('a1:phrase-heard',e=>{if(Number.isInteger(e.detail?.index))markPhraseHeard(e.detail.index);}));
       window.scrollTo({top:0,behavior:'instant'});
     }
     function drawQuiz(){
@@ -196,12 +199,15 @@
       document.getElementById('audioNext')?.addEventListener('click',()=>{audioPage++;drawSteps();});
       if(activeStep==='grammar'&&grammarIndex>0)practice.wireDeepening(view,{lesson:l,state,save,speak:opts.speak,onUpdate:refreshStepMarks});
       opts.wireSpeakButtons();window.A1Pronunciation?.wire(view);
-      view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>{
-        const k=Number(btn.dataset.corePhraseIndex),key=l.phrases[k]?.[0];if(!key)return;
+      // A tap on the speaker and the shared "play all vocabulary" run both count as heard.
+      const markPhraseHeard=index=>{
+        const k=Number(index),key=l.phrases[k]?.[0];if(!key)return;
         const row=view.querySelector(`.lesson-core-phrase[data-core-row="${k}"]`);
         if(!p.heardPhrases.includes(key)){p.heardPhrases.push(key);save();row?.classList.remove('just-heard');void row?.offsetWidth;row?.classList.add('just-heard');window.setTimeout(()=>row?.classList.remove('just-heard'),760);refreshStepMarks();}
         row?.classList.add('is-heard');
-      }));
+      };
+      view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>markPhraseHeard(btn.dataset.corePhraseIndex)));
+      view.querySelectorAll('.lesson-core-phrases').forEach(box=>box.addEventListener('a1:phrase-heard',e=>{if(Number.isInteger(e.detail?.index))markPhraseHeard(e.detail.index);}));
       window.scrollTo({top:0,behavior:'instant'});
     }
     // Update the step bar and counters without redrawing a running mini-test.

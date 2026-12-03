@@ -289,11 +289,14 @@
       expandContent(view);
       if(activeStep==='comprehension')window.A1Comprehension.render({root:view.querySelector('#lessonComprehension'),data:window.A1_COMPREHENSION_CONTENT[l.id],work:p,lessonId:l.id,targetLang:opts.targetLang,uiLang:opts.uiLang,save:(completed)=>{if(!p.comprehension?.graded&&p.comprehension)delete p.comprehension.reviewRecorded;window.EN_A1_REVIEW?.captureListening(state,l.id,window.A1_COMPREHENSION_CONTENT[l.id],p.comprehension);save(completed);},onUpdate:refreshSteps,onContinue:()=>goStep('check')});
       opts.wireSpeakButtons();window.A1Pronunciation?.wire(view);
-      view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>{
-        const i=Number(btn.dataset.corePhraseIndex),phraseKey=l.phrases[i]?.[0];if(!phraseKey)return;
+      // A tap on the speaker and the shared "play all vocabulary" run both count as heard.
+      const markPhraseHeard=index=>{
+        const i=Number(index),phraseKey=l.phrases[i]?.[0];if(!phraseKey)return;
         if(!p.heardPhrases.includes(phraseKey)){p.heardPhrases.push(phraseKey);save();refreshSteps();const counter=view.querySelector('.lesson-audio-page');if(counter)counter.textContent=`${heardCount()} / ${l.phrases.length}${byLang(` gehört`,` écoutés`)}`;}
         view.querySelector(`.lesson-core-phrase[data-core-row="${i}"]`)?.classList.add('is-heard');
-      }));
+      };
+      view.querySelectorAll('[data-core-phrase-index]').forEach(btn=>btn.addEventListener('click',()=>markPhraseHeard(btn.dataset.corePhraseIndex)));
+      view.querySelectorAll('.lesson-core-phrases').forEach(box=>box.addEventListener('a1:phrase-heard',e=>{if(Number.isInteger(e.detail?.index))markPhraseHeard(e.detail.index);}));
       if(opts.targetLang==='en')window.EN_B1_GUIDED_AUDIO?.mount({
         view,lesson:l,step:activeStep,title:activeStep==='grammar'?`${byLang(`Vertiefung. `,`Approfondissement. `)}${grammarPages[grammarIndex].title}`:steps.find(([key])=>key===activeStep)?.[1],
         root:view.querySelector(activeStep==='grammar'?'#lessonGrammarPage':'.lesson-step-content'),goals:view.querySelector('.lesson-goals'),masteryCount:opts.masteryCount,

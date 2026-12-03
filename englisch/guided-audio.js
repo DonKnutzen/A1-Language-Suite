@@ -99,7 +99,8 @@
     };
     stop.onclick=()=>reset();
     // Stop before any other audio, exercise, or navigation action takes ownership.
-    const externalClick=e=>{if(!host.contains(e.target)){closePanel();if(e.target.closest('button,a'))reset();}};
+    // The shared vocabulary player has its own controls; using them must not reset the guide.
+    const externalClick=e=>{if(e.target.closest?.('.vocab-play-all,.a1-audio-dock'))return;if(!host.contains(e.target)){closePanel();if(e.target.closest('button,a'))reset();}};
     const leave=()=>reset();
     doc.addEventListener('click',externalClick,true);window.addEventListener('pagehide',leave);
     const observer=new MutationObserver(()=>{if(!host.isConnected)dispose();});observer.observe(view,{childList:true,subtree:true});
