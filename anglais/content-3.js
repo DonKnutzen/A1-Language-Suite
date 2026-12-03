@@ -258,7 +258,7 @@ What are you doing?|Qu’est-ce que tu es en train de faire ?|Qu’est-ce que tu
 We are cleaning the kitchen.|Nous sommes en train de nettoyer la cuisine.|Nous sommes en train de nettoyer la salle de bains.|Nous sommes en train de cuisiner dans la cuisine.
 It is raining.|Il pleut en ce moment.|Il fait froid.|Il pleut souvent.
 She is talking on the phone.|Elle est au téléphone en ce moment.|Elle est en train d’écrire sur son téléphone.|Elle est en train d’écouter de la musique.`,
-    [topic('Be + verbe en -ing','Le **présent continu** décrit ce qui se passe **en ce moment** (« je suis en train de … »).\n• **am / is / are + -ing** : `I am working.`\n• Le **e** final tombe : `write → writing`, `make → making`\n• Consonne doublée : `run → running`, `sit → sitting`\n\nPour une habitude, on garde le présent simple : `I work every day.`',
+    [topic('Be + verbe en -ing','Le **présent continu** décrit ce qui se passe **en ce moment** (« je suis en train de … »).\n• **am / is / are + -ing** : `I am working.` (je suis en train de travailler)\n• Le **e** final tombe : `write → writing` (écrire), `make → making` (faire)\n• Consonne doublée : `run → running` (courir), `sit → sitting` (s’asseoir)\n\nPour une habitude, on garde le présent simple : `I work every day.` (je travaille tous les jours)',
       `I am working now.|Je suis en train de travailler.
 She is writing a message.|Elle est en train d’écrire un message.
 They are running.|Ils sont en train de courir.`,
@@ -278,7 +278,7 @@ My sister is ___ outside.|running|run|runs|Ma sœur est en train de courir dehor
 They are ___ a message.|sending|send|sends|Ils sont en train d’envoyer un message.
 He is ___ at the picture.|looking|look|looks|Il est en train de regarder l’image.
 I ___ waiting at the station.|am|are|is|Je suis en train d’attendre à la gare.`),
-    topic('Questions et négations au présent continu','Au présent continu, on n’utilise **pas do/does**.\n• Question : be devant le sujet – `Are you working?`\n• Négation : not après be – `She isn\'t working.`\n• Le verbe garde **-ing** : `swim → swimming`\n• `What are you doing?` = qu’est-ce que tu fais en ce moment ?',
+    topic('Questions et négations au présent continu','Au présent continu, on n’utilise **pas do/does**.\n• Question : be devant le sujet – `Are you working?` (tu es en train de travailler ?)\n• Négation : not après be – `She isn\'t working.` (elle n’est pas en train de travailler)\n• Le verbe garde **-ing** : `swim → swimming` (nager)\n• `What are you doing?` = qu’est-ce que tu fais en ce moment ?',
       `Are you waiting?|Tu es en train d’attendre ?
 She isn't working now.|Elle n’est pas en train de travailler.
 What are they doing?|Qu’est-ce qu’ils sont en train de faire ?`,
