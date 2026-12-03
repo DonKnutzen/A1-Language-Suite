@@ -153,7 +153,7 @@
   That's a good point. How about the cost?|Das ist ein guter Punkt. Wie ist es mit den Kosten?
   Shall we agree on this one?|Wollen wir uns auf diese Option einigen?
   Could you explain what you mean?|Könntest du erklären, was du meinst?`,
-  [topic('Fotos: Beobachtung und vorsichtige Deutung',`Beschreibe zuerst, was du siehst, dann, was du vermutest.\n• Was passiert: **present continuous** – \`Two people are talking.\`\n• Wo im Bild: **in the foreground / background**, **on the left / right**\n• Viele Dinge: **There are** – \`There are several bags under the table.\`\n• Vermutung: **might**, **seem to**, **perhaps** – \`They seem to be working together.\`\n• Aussehen: **look** + Adjektiv – \`They look relaxed.\``,
+  [topic('Fotos: Beobachtung und vorsichtige Deutung',`Beschreibe zuerst, was du siehst, dann, was du vermutest.\n• Was passiert: **present continuous** – \`Two people are talking.\`\n• Wo im Bild: **in the foreground / background** (im Vorder-/Hintergrund), **on the left / right** (links/rechts)\n• Viele Dinge: **There are** – \`There are several bags under the table.\`\n• Vermutung: **might**, **seem to** (scheinen), **perhaps** (vielleicht) – \`They seem to be working together.\`\n• Aussehen: **look** + Adjektiv – \`They look relaxed.\``,
   `Two people ___ talking beside a table.|are|is|be|Zwei Personen unterhalten sich neben einem Tisch.
   There is a tree ___ the background.|in|on|at|Im Hintergrund steht ein Baum.
   A woman is standing ___ the left.|on|in|at the|Links steht eine Frau.
