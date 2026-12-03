@@ -33,11 +33,19 @@
   };
   // Rules carry light markup (**bold**, `example`, ~~wrong~~); hints need plain text.
   const plain=s=>s.replace(/\*\*|`|~~/g,'').replace(/^• /gm,'');
+  // Feedback after an answer: the rule line that names the chosen form, not always the rule's first sentence.
+  const words=s=>s.toLowerCase().replace(/[’]/g,"'").split(/[^a-z']+/).filter(Boolean);
+  const contains=(hay,needle)=>{const h=words(hay),n=words(needle);if(!n.length)return false;for(let i=0;i+n.length<=h.length;i++)if(n.every((w,k)=>h[i+k]===w))return true;return false;};
+  const ruleLine=(rule,answer)=>{
+    const lines=rule.split('\n').filter(x=>x.trim());let best=lines[0],score=0;
+    for(const line of lines){const bold=(line.match(/\*\*[^*]+\*\*/g)||[]).join(' '),ex=(line.match(/`[^`]+`/g)||[]).join(' ');const s=contains(bold,answer)?2:contains(ex,answer)?1:0;if(s>score){score=s;best=line;}}
+    return plain(best);
+  };
   const task=(r,l,t,i)=>{
     const [prompt,answer,b,c,meaning]=r,audio=prompt.replace('___',answer);
     return {type:'choice',kind:'form',q:'Ergänze: '+prompt,prompt,answer,o:[answer,b,c],a:0,context:meaning,meaning,audio,hint:plain(t.rule.split('\n')[0]),answerLang:'en',
       accept:[...variants(answer),...(equivalents[`${l.id}-${t.key}-${i}`]||[]),...((l.id===8||l.id===12)&&['who','which','that'].includes(answer)?(answer==='who'?['that']:answer==='which'?['that']:['which']):[])],
-      family:`b1-${l.id}-${t.key}`,checkKey:`b1-${l.id}-${t.key}-${i}`,explanation:`${audio} = ${meaning} ${plain(t.rule.split('\n')[0])}`};
+      family:`b1-${l.id}-${t.key}`,checkKey:`b1-${l.id}-${t.key}-${i}`,explanation:`${audio} = ${meaning} ${ruleLine(t.rule,answer)}`};
   };
   // Nearby meanings from the same situation, rather than unrelated joke answers.
   const listeningAlternatives={
