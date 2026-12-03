@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sprachtrainer</title>
+<script>
+/* A signed-in profile that opens the suite from outside (bookmark, home-screen app,
+   typed address) goes straight to the course it used last on this device. Coming back
+   from a course, ?pick and later visits in the same tab show the course selection. */
+(function(){try{
+  var p=JSON.parse(localStorage.getItem('a1suite.currentProfile')||'null');if(!p||!p.profileKey)return;
+  if(/[?&]pick\b/.test(location.search)||sessionStorage.getItem('a1suite.resumed'))return;
+  var home=location.pathname.replace(/[^/]*$/,'');
+  if(document.referrer){var r=new URL(document.referrer);if(r.origin===location.origin&&r.pathname.indexOf(home)===0)return;}
+  var last=JSON.parse(localStorage.getItem('a1suite.lastCourse::'+p.profileKey)||'null');
+  if(!last||!/^[a-z0-9-]+\/(\?expl=(de|fr))?$/.test(last.path||''))return;
+  sessionStorage.setItem('a1suite.resumed','1');
+  location.replace(last.path);
+}catch(e){}})();
+</script>
 <style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#0f172a;background:#f8fafc}
 .shell{max-width:980px;margin:auto;padding:24px}
@@ -141,8 +156,7 @@ html.dark-mode .theme-toggle{
       <div class="lang-name"><span class="code code-en">EN</span><div><strong data-lname="en"></strong><small lang="en">English</small></div></div>
       <div class="chips">
         <a class="course" href="anglais/" data-course="en-fr" data-expl="fr"><span class="level level-a1">A1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
-        <a class="course" href="englisch/" data-course="en-b1" data-expl="de"><span class="level level-b1">B1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
-        <a class="course" href="anglais-b1/" data-course="en-b1-fr" data-expl="fr"><span class="level level-b1">B1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
+        <a class="course" href="englisch/" data-course="en-b1" data-course-fr="en-b1-fr" data-expl="de-fr" data-expl-param><span class="level level-b1">B1</span><span data-expl-text></span><span class="pct" hidden><span class="pct-bar"><span></span></span><span class="pct-num"></span></span><span class="go" aria-hidden="true">›</span></a>
       </div>
     </div>
     <div class="lang-row" data-target="fr">
@@ -172,12 +186,12 @@ html.dark-mode .theme-toggle{
 
 <script>window.A1_APP_META={};</script>
 <script src="shared/config.js"></script><script src="shared/text-size.js?v=text-size-103"></script>
-<script src="shared/profile.js?v=course-percents-277"></script>
+<script src="shared/profile.js?v=last-course-278"></script>
 <script>
 const UI={
   en:{
   "title": "Language trainer",
-  "heroTitle": "One profile. Four A1 courses, two B1 courses and one A2 course.",
+  "heroTitle": "One profile. Four A1 courses, one B1 course and one A2 course.",
   "heroText": "Choose the language you want to learn. Progress is saved separately for each profile and course.",
   "deText": "Focused preparation for the Goethe-Zertifikat A1, with explanations in French.",
   "dePill": "Learn German",
@@ -194,7 +208,7 @@ const UI={
 },
   de:{
     title:'Sprachtrainer',
-    heroTitle:'Ein Profil. Vier A1-Kurse, zwei B1-Kurse und ein A2-Kurs.',
+    heroTitle:'Ein Profil. Vier A1-Kurse, ein B1-Kurs und ein A2-Kurs.',
     heroText:'Wähle, welche Sprache du lernen möchtest. Dein Fortschritt wird pro Profil und Kurs getrennt gespeichert.',
     deText:'Gezielte Vorbereitung auf das Goethe-Zertifikat A1 – mit französischen Erklärungen.',dePill:'Deutsch lernen',
     frText:'Gezielte Vorbereitung auf die DELF-A1-Prüfung.',frPill:'Französisch lernen',
@@ -206,7 +220,7 @@ const UI={
   },
   fr:{
     title:'Entraîneur de langues',
-    heroTitle:'Un profil. Quatre cours A1, deux cours B1 et un cours A2.',
+    heroTitle:'Un profil. Quatre cours A1, un cours B1 et un cours A2.',
     heroText:'Choisis la langue que tu veux apprendre. Ta progression est enregistrée séparément pour chaque profil et chaque cours.',
     deText:'Préparation ciblée au Goethe-Zertifikat A1, avec des explications en français.',dePill:"Apprendre l’allemand",
     frText:'Préparation ciblée au DELF A1.',frPill:'Apprendre le français',
@@ -218,7 +232,7 @@ const UI={
   },
   tr:{
     title:'Dil eğitmeni',
-    heroTitle:'Bir profil. Dört A1 kursu, iki B1 kursu ve bir A2 kursu.',
+    heroTitle:'Bir profil. Dört A1 kursu, bir B1 kursu ve bir A2 kursu.',
     heroText:'Öğrenmek istediğin dili seç. İlerlemen her profil ve kurs için ayrı kaydedilir.',
     deText:'Fransızca açıklamalarla Goethe-Zertifikat A1 sınavına hedefli hazırlık.',dePill:'Almanca öğren',
     frText:'DELF A1 sınavına hedefli hazırlık.',frPill:'Fransızca öğren',
@@ -266,8 +280,17 @@ function renderUi(){
 }
 
 let coursePercents=null;
+// English B1 keeps separate progress per explanation language (en-b1 / en-b1-fr).
+function explanationFor(a){
+  if(!a.hasAttribute('data-expl-param'))return null;
+  if(courseFilter==='de'||courseFilter==='fr')return courseFilter;
+  try{const v=localStorage.getItem('a1suite.englishB1.explanation');if(v==='de'||v==='fr')return v;}catch(e){}
+  return currentLang()==='fr'?'fr':'de';
+}
 function paintPercent(a){
-  const pct=coursePercents?coursePercents[a.dataset.course]||0:null,box=a.querySelector('.pct');
+  const expl=explanationFor(a),code=expl==='fr'&&a.dataset.courseFr?a.dataset.courseFr:a.dataset.course;
+  if(expl)a.setAttribute('href',a.getAttribute('href').split('?')[0]+'?expl='+expl);
+  const pct=coursePercents?coursePercents[code]||0:null,box=a.querySelector('.pct');
   box.hidden=pct===null;
   a.classList.toggle('started',pct>0);
   if(pct!==null){box.querySelector('.pct-bar span').style.width=pct+'%';box.querySelector('.pct-num').textContent=pct+' %';}
@@ -290,6 +313,7 @@ function applyFilter(){
     row.hidden=!n;if(n)any=true;
   });
   document.getElementById('pickerEmpty').hidden=any;
+  document.querySelectorAll('.course[data-expl-param]').forEach(paintPercent);
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
   courseFilter=b.dataset.filter;

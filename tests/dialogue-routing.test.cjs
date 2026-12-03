@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),{JSDOM}=require('jsdom');
-for(const [folder,code]of [['francais','fr'],['deutsch','de'],['englisch','en']])test(folder+': all 72 normal/Hard Mode recordings preserve explicit role voices through actual playback',()=>{
+for(const [folder,code]of [['francais','fr'],['deutsch','de'],['anglais','en']])test(folder+': all 72 normal/Hard Mode recordings preserve explicit role voices through actual playback',()=>{
  const dom=new JSDOM('<main id="view"></main>',{url:'https://example.test/'+folder+'/',runScripts:'outside-only'}),w=dom.window,spoken=[],timers=[];
  const female={name:'Test Female',lang:code+'-'+({fr:'FR',de:'DE',en:'GB'}[code]),voiceURI:'female'},male={...female,name:'Test Male',voiceURI:'male'};
  w.speechSynthesis={getVoices:()=>[female,male],cancel(){},speak:u=>spoken.push(u),addEventListener(){}};w.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};

@@ -4,7 +4,7 @@ for(const [lang,sentence] of [['de','Ich wohne hier.'],['fr','Je suis ici.'],['e
  test(lang+': right and wrong answers speak the correct solution once; restore is silent and replay remains available',()=>{
   const dom=new JSDOM('<main id="view"></main>',{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window,calls=[];
   w.scrollTo=()=>{};w.A1Profile={getUiLang:()=> 'de'};w.A1Voice={speak:(text,options)=>calls.push({text,options})};
-  for(const file of ['shared/answer-feedback.js','shared/exercise-review.js','shared/exercise-engine.js',...(lang==='es'?[]:[({de:'deutsch',fr:'francais',en:'englisch'})[lang]+'/answer-audio.js'])])w.eval(read(file));
+  for(const file of ['shared/answer-feedback.js','shared/exercise-review.js','shared/exercise-engine.js',...(lang==='en'?['englisch/explain-lang.js']:[]),...(lang==='es'?[]:[({de:'deutsch',fr:'francais',en:'englisch'})[lang]+'/answer-audio.js'])])w.eval(read(file));
   const view=w.document.querySelector('main'),playAudio=text=>w.A1Voice.speak(text,{lang});
   for(const type of ['choice','gap','text','order'])for(const correct of [true,false]){
    const q={type,q:'Choose',prompt:'Complete',o:[sentence,'Wrong'],a:0,answer:sentence,audio:sentence,tokens:[{id:0,w:sentence},{id:1,w:'Wrong'}]},progress={};

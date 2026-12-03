@@ -9,8 +9,10 @@ function fixture(course,lang){
  w.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  w.Audio=class{constructor(src){this.src=src;media.push(this);}play(){return Promise.resolve();}pause(){this.paused=true;}removeAttribute(){this.src='';}load(){}};
  const files=['shared/voice-selection.js','shared/dialogue-voices.js',course+'/listening-audio.js','shared/radio-recordings.js','shared/radio-audio.js'];
- if(course==='englisch')files.push(...['b1-course.js','b1-course-2.js','b1-course-3.js','b1-course-4.js','b1-skills.js','b1-skills-2.js','b1-skills-3.js','b1-skills-4.js','b1-runtime.js'].map(f=>course+'/'+f));
+ if(course==='englisch')files.push(...['de/b1-course.js','de/b1-course-2.js','de/b1-course-3.js','de/b1-course-4.js','de/b1-skills.js','de/b1-skills-2.js','de/b1-skills-3.js','de/b1-skills-4.js','b1-runtime.js'].map(f=>course+'/'+f));
  else files.push(course+'/hard-mode-content.js');
+ // English B1 radio texts are identical in both explanation packs; the German pack is used.
+ w.byLang=de=>de;
  for(const file of files)w.eval(read(file));
  const prefix=lang.startsWith('fr')?'FR_A1':lang.startsWith('de')?'DE_A1':'EN_A1';
  return {dom,w,media,spoken,timers,content:w[prefix+'_HARD_CONTENT'],helper:w[prefix+'_HARD_AUDIO'],load:file=>w.eval(read(file))};

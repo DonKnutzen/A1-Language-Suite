@@ -7,12 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="English B1">
-  <meta name="description" content="Englisch B1 für Erwachsene: 24 Lektionen nach English Unlimited B1 und Cambridge B1 Preliminary, deutsche Erklärungen, Hörübungen, Grammatik, Wortschatz und gespeicherter Lernfortschritt.">
-  <title>English B1 – Deutsch nach Englisch</title>
+  <meta name="description" content="English B1 für Erwachsene: 24 Lektionen nach English Unlimited B1 und Cambridge B1 Preliminary, Erklärungen auf Deutsch oder Französisch, Hörübungen, Grammatik, Wortschatz und gespeicherter Lernfortschritt.">
+  <title>English B1</title>
+  <script src="explain-lang.js?v=expl-1"></script>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=b1-1">
-  <link rel="stylesheet" href="hard-mode.css?v=b1-1">
-  <link rel="stylesheet" href="review-practice.css?v=b1-1">
+  <link rel="stylesheet" href="styles.css?v=expl-1">
+  <link rel="stylesheet" href="hard-mode.css?v=expl-1">
+  <link rel="stylesheet" href="review-practice.css?v=expl-1">
   <link rel="stylesheet" href="../shared/course-home.css?v=b1-1">
   <link rel="stylesheet" href="../shared/lesson-ui.css?v=b1-1">
   <link rel="stylesheet" href="../shared/comprehension.css?v=b1-1">
@@ -21,33 +22,33 @@
   <link rel="stylesheet" href="../shared/daily-review.css?v=b1-1">
   <link rel="stylesheet" href="../shared/review-audio.css?v=b1-1">
   <link rel="stylesheet" href="../shared/hard-mode-achievement.css?v=b1-1">
-  <link rel="stylesheet" href="hard-mode-games.css?v=b1-1">
+  <link rel="stylesheet" href="hard-mode-games.css?v=expl-1">
   <link rel="stylesheet" href="../shared/quiz-show.css?v=b1-1">
-  <link rel="stylesheet" href="b1.css?v=b1-1">
-  <link rel="stylesheet" href="course.css?v=b1-review-2">
+  <link rel="stylesheet" href="b1.css?v=expl-1">
+  <link rel="stylesheet" href="course.css?v=expl-1">
 
   <link rel="apple-touch-icon" sizes="180x180" href="../shared/icons/englisch-180.png">
   <link rel="icon" type="image/svg+xml" href="../shared/icons/englisch.svg">
   <link rel="stylesheet" href="../shared/lesson-audio-guide.css?v=guide-menu-260">
 </head>
 <body>
-  <script>window.A1_APP_META={course:'englisch-b1',stateBaseKey:'englischB1State_v1'};</script>
   <div class="app-shell">
     <header class="topbar">
-      <div><div class="eyebrow">DE → EN · B1 IM ALLTAG</div><a href="../" class="course-home-link" aria-label="Zur Sprachauswahl"><h1>English B1 🇬🇧</h1></a></div>
-      <div class="header-actions"><button type="button" id="audioToggle" class="switch-btn" aria-label="Antwortaudio automatisch nach richtiger Antwort abspielen" aria-pressed="false">🔇 Auto</button></div>
+      <div><div class="eyebrow" data-fr="FR → EN · B1 AU QUOTIDIEN">DE → EN · B1 IM ALLTAG</div><a href="../" class="course-home-link" aria-label="Zur Sprachauswahl" data-fr-aria-label="Retour au choix des langues"><h1>English B1 🇬🇧</h1></a></div>
+      <div class="header-actions"><button type="button" id="audioToggle" class="switch-btn" aria-label="Antwortaudio automatisch nach richtiger Antwort abspielen" data-fr-aria-label="Lire automatiquement l’audio de la réponse après une bonne réponse" aria-pressed="false">🔇 Auto</button></div>
     </header>
     <main id="view" class="view"></main>
     <nav class="bottom-nav" aria-label="Navigation">
-      <button type="button" data-route="home" class="nav-item active"><span>⌂</span><small>Start</small></button>
-      <button type="button" data-route="learn" class="nav-item"><span>▤</span><small>Kursübersicht</small></button>
-      <button type="button" data-route="practice" class="nav-item"><span>Aa</span><small>Vokabeln</small></button>
-      <button type="button" data-route="exam" class="nav-item"><span>✓</span><small>Abschluss</small></button>
+      <button type="button" data-route="home" class="nav-item active"><span>⌂</span><small data-fr="Accueil">Start</small></button>
+      <button type="button" data-route="learn" class="nav-item"><span>▤</span><small data-fr="Leçons">Kursübersicht</small></button>
+      <button type="button" data-route="practice" class="nav-item"><span>Aa</span><small data-fr="Vocabulaire">Vokabeln</small></button>
+      <button type="button" data-route="exam" class="nav-item"><span>✓</span><small data-fr="Bilan">Abschluss</small></button>
     </nav>
   </div>
+  <script>EN_EXPLANATION.localize();</script>
   <script src="../shared/config.js"></script>
   <script src="../shared/text-size.js?v=b1-1"></script>
-  <script src="../shared/profile.js?v=course-percents-277"></script>
+  <script src="../shared/profile.js?v=last-course-278"></script>
   <script src="../shared/learning-oak.js?v=b1-1"></script>
   <script src="../shared/streak.js?v=b1-1"></script>
   <script src="../shared/learning.js"></script>
@@ -55,43 +56,32 @@
   <script src="../shared/exercise-review.js?v=b1-1"></script>
   <script src="../shared/voice-selection.js?v=android-audio-262"></script>
   <script src="../shared/dialogue-voices.js?v=b1-1"></script>
-  <script src="listening-audio.js?v=b1-1"></script>
+  <script src="listening-audio.js?v=expl-1"></script>
   <script src="../shared/radio-recordings.js?v=radio-258"></script>
   <script src="../shared/radio-audio.js?v=radio-258"></script>
-  <script src="answer-audio.js?v=b1-1"></script>
+  <script src="answer-audio.js?v=expl-1"></script>
   <script src="../shared/exercise-engine.js?v=b1-1"></script>
 
-
-
-
-<script src="b1-quiz-distractors.js?v=b1-review-2"></script>
-<script src="b1-course.js?v=b1-review-2"></script>
-<script src="b1-course-2.js?v=b1-review-2"></script>
-<script src="b1-course-3.js?v=b1-review-2"></script>
-<script src="b1-course-4.js?v=b1-review-2"></script>
-<script src="b1-skills.js?v=b1-review-2"></script>
-<script src="b1-skills-2.js?v=b1-1"></script>
-<script src="b1-skills-3.js?v=b1-1"></script>
-<script src="b1-skills-4.js?v=b1-1"></script>
-<script src="b1-runtime.js?v=b1-review-2"></script>
-<script src="mastery.js?v=b1-1"></script>
-  <script src="grammar.js?v=b1-review-2"></script>
+  <script>EN_EXPLANATION.pack(['b1-quiz-distractors','b1-course','b1-course-2','b1-course-3','b1-course-4','b1-skills','b1-skills-2','b1-skills-3','b1-skills-4']);</script>
+  <script src="b1-runtime.js?v=expl-1"></script>
+  <script src="mastery.js?v=expl-1"></script>
+  <script src="grammar.js?v=expl-1"></script>
   <script src="../shared/comprehension.js?v=b1-1"></script>
-  <script src="hard-mode.js?v=b1-1"></script>
+  <script src="hard-mode.js?v=expl-1"></script>
   <script src="../shared/guide-follow.js?v=guide-words-259"></script>
-  <script src="guided-audio.js?v=b1-review-2"></script>
-  <script src="lesson-flow.js?v=b1-review-2"></script>
+  <script src="guided-audio.js?v=expl-1"></script>
+  <script src="lesson-flow.js?v=expl-1"></script>
   <script src="../shared/daily-review.js?v=b1-1"></script>
   <script src="../shared/review-audio.js?v=b1-1"></script>
-  <script src="review-practice.js?v=b1-1"></script>
+  <script src="review-practice.js?v=expl-1"></script>
   <script src="../shared/vocabulary-trainer.js?v=b1-1"></script>
-  <script src="b1-exam-content.js?v=b1-1"></script>
-  <script src="b1-practice.js?v=b1-1"></script>
-  <script src="b1-quiz-show.js?v=b1-1"></script>
-  <script src="b1-arcade-engine.js?v=b1-1"></script>
-  <script src="b1-arcade.js?v=b1-1"></script>
-  <script src="app.js?v=b1-review-2"></script>
-  <script src="course-reset.js?v=b1-1"></script>
+  <script>EN_EXPLANATION.pack(['b1-exam-content']);</script>
+  <script src="b1-practice.js?v=expl-1"></script>
+  <script src="b1-quiz-show.js?v=expl-1"></script>
+  <script src="b1-arcade-engine.js?v=expl-1"></script>
+  <script src="b1-arcade.js?v=expl-1"></script>
+  <script src="app.js?v=expl-1"></script>
+  <script src="course-reset.js?v=expl-1"></script>
   <script src="../shared/bug-reports.js?v=b1-1"></script>
 </body>
 </html>

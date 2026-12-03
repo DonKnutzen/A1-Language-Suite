@@ -4,7 +4,7 @@ const packs=[];
 const choice=(q,answer,wrong,why)=>({q,answer,options:[answer,...wrong],why});
 const gap=(q,answer,why,accept=[])=>({q,answer,accept,why});
 const add=(id,title,instructions,text,questions,audio=[])=>packs.push({id,version:['r1','r4','l2','l3'].includes(id)?2:1,title,instructions,text,questions,audio});
-add('r1','Reading 1 · Kurze Mitteilungen','Lis chaque message et choisis son idée principale.','',[
+add('r1','Reading 1 · Messages courts','Lis chaque message et choisis son idée principale.','',[
 choice('Library notice: Return books through the side entrance while repairs continue. The main doors are closed.','Use a different entrance to return books.',['Keep all books until repairs end.','Books can only be returned after the repairs.'],'L’affiche indique une autre entrée, pas la fin des retours.'),
 choice('Hi Jo, I can collect you from the station if your train arrives before six. Otherwise, please take a taxi.','Jo needs another way to travel if the train arrives late.',['Jo must take a taxi at any arrival time.','The sender cannot collect Jo before six.'],'Le transfert dépend explicitement de l’heure d’arrivée.'),
 choice('Workshop: Materials provided. Bring clothes you do not mind getting dirty.','Participants should wear suitable clothes.',['Participants should wear clean, smart clothes.','Participants should bring their own materials.'],'Le matériel est fourni ; la demande concerne les vêtements de travail.'),
@@ -19,7 +19,7 @@ F · Advanced Art: Wednesday afternoons, professional portfolio preparation. Own
 G · Gentle Walks: Monday mornings, short flat routes with regular rest stops. Free. Led by a local volunteer.
 H · City History: Friday evenings, expert lectures followed by questions. £8. Requires confident listening; no language teaching.`;
 const match=(q,a,why)=>({...choice(q,a,['A','B','C','D','E','F','G','H'].filter(x=>x!==a),why),unique:true});
-add('r2','Reading 2 · Passende Angebote','Associe à chaque personne l’offre qui répond à TOUS ses critères. Tu peux consulter les huit offres plusieurs fois.',offers,[
+add('r2','Reading 2 · Offres adaptées','Associe à chaque personne l’offre qui répond à TOUS ses critères. Tu peux consulter les huit offres plusieurs fois.',offers,[
 match('Lena works by day, needs free intermediate speaking practice and uses a wheelchair.','B','Seule l’offre B combine horaire du soir, gratuité, entraînement à l’oral et accès sans marches.'),
 match('Omar wants feedback on B1 writing after work and sometimes misses live meetings.','E','E propose des retours sur l’écrit et des enregistrements le soir.'),
 match('Pia is free on Sunday afternoons and wants to learn vegetarian cooking with someone else.','D','D correspond au jour, au niveau, au thème et au travail en groupe.'),

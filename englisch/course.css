@@ -79,3 +79,9 @@ html.dark-mode .primary-btn.lesson-next-ready{
 html.dark-mode .en-rule .en-ex{color:#9cc9ff;background:#1c3350}
 html.dark-mode .en-rule .en-wrong{color:#ff8a80}
 html.dark-mode .en-rule-list li::marker{color:#9cc9ff}
+/* Explanation language (German / French) on the course home */
+.expl-switch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:16px;font-size:.88rem;color:#e0ecf8}
+.expl-switch-options{display:flex;gap:2px;padding:3px;border-radius:11px;background:#ffffff1f}
+.expl-switch-options button{border:0;border-radius:8px;padding:6px 12px;font:inherit;font-weight:700;color:#e0ecf8;background:transparent;cursor:pointer;min-height:34px}
+.expl-switch-options button[aria-pressed="true"]{background:#fff;color:#16324e}
+.expl-switch small{flex-basis:100%;color:#c3d6ea}

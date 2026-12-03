@@ -4,6 +4,8 @@
   const CURRENT_KEY = 'a1suite.currentProfile';
   const REGISTRY_KEY = 'a1suite.localProfiles';
   const UI_LANG_KEY = 'a1suite.uiLang';
+  const LAST_COURSE_PREFIX = 'a1suite.lastCourse::';
+  const SUITE_ROOT = new URL('../', document.currentScript?.src || new URL('shared/profile.js', document.baseURI).href);
 const THEME_KEY = 'a1suite.theme';
 const SYNC_TIMERS = new Map();
 const SYNC_REQUESTS = new Map();
@@ -1464,6 +1466,24 @@ if(META.course&&META.stateBaseKey){
   const p=getCurrent();if(p)SYNC_SNAPSHOTS.set(queueKey(p,META.course),parse(localStorage.getItem(namespacedKey(META.stateBaseKey)))||{});
 }
 
+// The landing page reopens the course a signed-in profile used last on this device.
+// Stored per profile as a course folder relative to the suite root.
+function rememberCourse(){
+  const p=getCurrent();if(!p?.profileKey||!META.course)return;
+  const path=location.pathname;if(!path.startsWith(SUITE_ROOT.pathname))return;
+  const folder=path.slice(SUITE_ROOT.pathname.length).replace(/[^/]*$/,'');
+  if(!/^[a-z0-9-]+\/$/.test(folder))return;
+  const query=META.explanation?`?expl=${META.explanation}`:'';
+  try{localStorage.setItem(LAST_COURSE_PREFIX+p.profileKey,JSON.stringify({path:folder+query,course:META.course,at:Date.now()}));}catch{}
+}
+function getLastCourse(){
+  const p=getCurrent();if(!p?.profileKey)return null;
+  const last=parse(localStorage.getItem(LAST_COURSE_PREFIX+p.profileKey));
+  return last&&typeof last.path==='string'?last:null;
+}
+rememberCourse();
+window.addEventListener('pagehide',rememberCourse);
+
 document.addEventListener('DOMContentLoaded', async () => {
   injectStyles();
   injectThemeButton();
@@ -1562,7 +1582,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     open:() => profileModal(false),
     hydrateCourse,
     getLeaderboard,
-    getCoursePercents
+    getCoursePercents,
+    getLastCourse
   };
 
   window.A1SetDisplayLanguage = lang => setUiLang(lang);

@@ -1,15 +1,12 @@
-const test=require('node:test');
+const nodeTest=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-function content(){
-  const context=vm.createContext({window:{}});
-  for(const name of ['b1-quiz-distractors','b1-course','b1-course-2','b1-course-3','b1-course-4','b1-skills','b1-skills-2','b1-skills-3','b1-skills-4','b1-runtime','b1-exam-content']){
-    vm.runInContext(fs.readFileSync(path.join(__dirname,'..',name+'.js'),'utf8'),context);
-  }
-  return context.window;
-}
+const {LANG,load}=require('./b1-content.cjs');
+for(const lang of ['de','fr']){
+const content=()=>load(lang),L=LANG[lang];
+const test=(name,fn)=>nodeTest(`[${lang}] ${name}`,fn);
 test('relative clauses accept that as a valid object or subject alternative',()=>{
   const w=content();
   const object=w.EN_A1_MASTERY_SPECS[8].checkTasks.find(q=>q.prompt?.includes('phone ___ I bought'));
@@ -54,9 +51,9 @@ test('phrase meaning checks use authored, close alternatives instead of other ph
 });
 
 test('grammar rules are short, structured and free of meta commentary',()=>{
-  const w=content(),meta=/App übt|Übungen verlangen|Zielgröße|kein automatisches|Signalwörter helfen|Damit verknüpfst|Selbstbewertung|nicht automatisch ein besserer/;
+  const w=content(),meta=L.meta;
   for(const l of w.EN_A1_DATA.lessons)for(const t of l.topics){
-    assert(t.rule.length<900,`L${l.id} ${t.title}: rule too long`);
+    assert(t.rule.length<L.ruleMax,`L${l.id} ${t.title}: rule too long`);
     assert(t.rule.includes('**'),`L${l.id} ${t.title}: no highlighted forms`);
     for(const mark of ['**','`','~~'])assert.equal(t.rule.split(mark).length%2,1,`L${l.id} ${t.title}: unbalanced ${mark}`);
     assert(!meta.test(t.rule),`L${l.id} ${t.title}: meta commentary`);
@@ -68,8 +65,9 @@ test('situational check questions offer plausible English alternatives',()=>{
   const w=content(),absurd=/That's your problem|End of discussion|Could we ignore everyone|Your opinion doesn't matter|tomorrow was|yesterday tomorrow|Goodbye\.|forget the next step/;
   for(const l of w.EN_A1_DATA.lessons)for(const [q,...options] of l.contexts){
     for(const o of options)assert(!absurd.test(o),`L${l.id}: ${o}`);
-    assert(!/Multiple-Choice|Was prüfst du|E-Mail-Aufgabe|Textzeile/.test(q),`L${l.id}: exam-strategy question ${q}`);
+    assert(!L.strategy.test(q),`L${l.id}: exam-strategy question ${q}`);
   }
   for(const l of w.EN_A1_DATA.lessons)for(const t of l.topics)for(const r of t.rows)
     for(const o of r.slice(2,4))assert(!/ (now|tomorrow|yesterday|every week)$|^(At last of|Since tomorrow|Despite of|which it|where it)$/.test(o),`L${l.id}: ${o}`);
 });
+}

@@ -1,7 +1,6 @@
 {
-  "name": "English B1 – Deutsch nach Englisch",
+  "name": "English B1",
   "short_name": "English B1",
-  "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

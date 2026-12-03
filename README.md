@@ -9,9 +9,8 @@ Browserbasierte Sprachlern-App mit A1-, A2-, Englisch-B1- und Deutsch-C1-Kursen 
 | Französisch → Deutsch | A1 | `deutsch/` |
 | Deutsch → Französisch | A1 | `francais/` |
 | Deutsch → Griechisch | A1 ab Schrift-Einstieg | `griechisch/` |
-| Deutsch → Englisch | **B1** | `englisch/` |
+| Deutsch oder Französisch → Englisch | **B1** | `englisch/` |
 | Französisch → Englisch | A1 | `anglais/` |
-| Französisch → Englisch | **B1** | `anglais-b1/` |
 | Deutsch → Spanisch | A1 | `spanisch/` |
 | Türkisch → Deutsch | **C1** | `turkisch-deutsch/` |
 
@@ -34,8 +33,8 @@ Browserbasierte Sprachlern-App mit A1-, A2-, Englisch-B1- und Deutsch-C1-Kursen 
 - `deutsch/` – Französisch → Deutsch A1
 - `francais/` – Deutsch → Französisch A1
 - `griechisch/` – Deutsch → Neugriechisch A1, 24 Lektionen, Schrifttrainer, Eingabehilfe und eigene A1-Lernstandskontrollen; siehe [Lehrplan](griechisch/LEHRPLAN-A1.md)
-- `englisch/` – Deutsch → Englisch B1 für Erwachsene (A2 vorausgesetzt)
-- `anglais-b1/` – Französisch → Englisch B1, 24 Lektionen mit französischen Erklärungen (Kopie von `englisch/`)
+- `englisch/` – Englisch B1 für Erwachsene (A2 vorausgesetzt), Erklärungen auf Deutsch (`englisch/de/`) oder Französisch (`englisch/fr/`)
+- `anglais-b1/` – nur noch Weiterleitung auf `englisch/?expl=fr`
 - `anglais/` – Französisch → Englisch A1, 24 Lektionen mit französischen Erklärungen (wiederhergestellter früherer Englisch-A1-Kurs)
 - `spanisch/` – Deutsch → Spanisch A1
 - `turkisch-deutsch/` – Türkisch → Deutsch **C1**
@@ -60,6 +59,11 @@ Der bisherige Englisch-Platz enthält den neuen B1-Kurs mit 24 Lektionen, 72 Hö
 
 Der frühere Englisch-A1-Kurs (vor dem Umbau zu B1) ist unter `anglais/` wiederhergestellt und vollständig auf französische Erklärungen umgestellt: Regeln, Übersetzungen, Aufgaben, Hörfragen, Vokabelbedeutungen und Oberfläche. Die Grammatikerklärungen gehen auf typische Fehlerquellen französischsprachiger Lernender ein (z. B. Alter mit be, his/her nach dem Besitzer, Adjektivstellung). Eigene Kennung `anglais-a1`, Profilcode `en-fr`, Speicherstand `anglaisA1State_v1`. Tests: `npm run test:anglais`. Den Vokabelbestand erzeugt `node anglais/tests/helpers/build-vocabulary.cjs`.
 
-## English B1 · Français
+## English B1 · Erklärungssprachen
 
-`anglais-b1/` ist der English-B1-Kurs aus `englisch/` mit französischen Erklärungen: Lektionen, Grammatik, Aufgabenstellungen, Prüfungstraining, Finale, Arcade, Audio-Guide (französische Stimme) und Oberfläche. Eigene Kennung `anglais-b1`, Profilcode `en-b1-fr`, Speicherstand `anglaisB1State_v1`. Tests: `npm run test:anglais-b1`.
+`englisch/` ist ein gemeinsamer B1-Kurs mit Erklärungen auf Deutsch oder Französisch. Die Auswahl steht auf der Kursstartseite und lässt sich per `?expl=de` bzw. `?expl=fr` vorgeben; sie wird pro Gerät gespeichert.
+
+- **Gemeinsam:** das gesamte englische Material (Beispiele, Aufgaben, Antworten, Hörtexte, Prüfungsformate) und der Programmcode. Oberflächentexte im Code stehen als `byLang('Deutsch','Français')` nebeneinander.
+- **Sprachpakete** `englisch/de/` und `englisch/fr/`: Regeln, Übersetzungen, Aufgabenstellungen, Bedeutungs-Distraktoren und die Hinweise, die Englisch mit der jeweiligen Muttersprache vergleichen (z. B. „En français, on dit « je travaille » dans les deux cas“). Diese Texte sind eigenständig formuliert, nicht wörtlich übersetzt.
+- **Fortschritt** bleibt je Erklärungssprache getrennt: `englisch-b1` / `englischB1State_v1` / Profilcode `en-b1` bzw. `anglais-b1` / `anglaisB1State_v1` / `en-b1-fr`. Bestehende Lernstände werden unverändert weiterverwendet.
+- `englisch/tests/b1-explanation.test.cjs` prüft, dass das englische Material in beiden Paketen identisch ist; die übrigen B1-Tests laufen für beide Sprachen (`npm run test:english`).

@@ -1,8 +1,12 @@
-require('./b1-content-regressions.test.cjs');
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const nodeTest=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const {fixture,root}=require('./b1-fixture.cjs');
-const fixtures=[];const open=s=>{const f=fixture(s);fixtures.push(f);return f;};
-test.afterEach(()=>{for(const f of fixtures.splice(0)){f.close();assert.deepEqual(f.errors,[]);}});
+// The whole suite runs once per explanation language: the English material and
+// every behaviour must be identical, only the explanations differ.
+module.exports=lang=>{
+const META={de:{course:'englisch-b1',code:'en-b1'},fr:{course:'anglais-b1',code:'en-b1-fr'}}[lang];
+const test=(name,fn)=>nodeTest(`[${lang}] ${name}`,fn);
+const fixtures=[];const open=s=>{const f=fixture(s,lang);fixtures.push(f);return f;};
+nodeTest.afterEach(()=>{for(const f of fixtures.splice(0)){f.close();assert.deepEqual(f.errors,[]);}});
 test('24 complete B1 lessons have distinct practice, transfer, independent listening, valid answers and writing models',()=>{
  const {w}=open();assert.equal(w.EN_A1_DATA.lessons.length,24);
  for(const l of w.EN_A1_DATA.lessons){
@@ -60,7 +64,7 @@ test('A1 progress is not loaded as B1; B1 drafts resume with identical questions
  assert.equal(w.EN_A1_APP.state.doneLessons.length,0);w.EN_A1_APP.renderExam();view.querySelector('#b1ExamFormats').click();view.querySelector('[data-pack="r1"]').click();
  const radio=view.querySelector('[data-answer="0"]');radio.checked=true;radio.dispatchEvent(new w.Event('input'));
  const before=JSON.stringify(w.EN_A1_APP.state.b1Formats.attempts.r1);const f2=open(f.snapshot());f2.w.EN_A1_APP.renderExam();f2.view.querySelector('#b1ExamFormats').click();f2.view.querySelector('[data-pack="r1"]').click();
- assert.equal(JSON.stringify(f2.w.EN_A1_APP.state.b1Formats.attempts.r1),before);assert(f.saved.every(x=>x[0]==='anglais-b1'));assert.equal(f2.w.localStorage.getItem('englischA1State_v1::profile:test'),old['englischA1State_v1::profile:test']);
+ assert.equal(JSON.stringify(f2.w.EN_A1_APP.state.b1Formats.attempts.r1),before);assert(f.saved.length&&f.saved.every(x=>x[0]===META.course));assert.equal(f2.w.localStorage.getItem('englischA1State_v1::profile:test'),old['englischA1State_v1::profile:test']);
 });
 test('six reading parts and four listening parts grade complete attempts and lock submitted answers',()=>{
  const {w,view}=open();assert.deepEqual([...w.EN_B1_EXAM.packs.slice(0,6)].map(p=>p.questions.length),[5,5,5,5,6,6]);assert.equal(w.EN_B1_EXAM.packs.slice(6).reduce((n,p)=>n+p.questions.length,0),25);
@@ -98,9 +102,10 @@ test('format attempts retain the source text and audio when current content chan
  a.questions.forEach((q,i)=>a.answers[i]=q.answer);view.querySelector('#packSubmit').click();view.querySelector('#packConfirmSubmit').click();view.querySelector('#packNew').click();assert.equal(view.querySelector('.b1-reading').textContent,'New text for new attempts.');
 });
 test('entry assets exist, new offline cache is complete and B1 cloud mapping is separate',()=>{
- const html=fs.readFileSync(path.join(root,'anglais-b1/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'anglais-b1/service-worker.js'),'utf8');
- for(const [,asset]of html.matchAll(/(?:src|href)="([^"#]+\.(?:css|js)(?:\?[^"]*)?)"/g)){assert(fs.existsSync(path.resolve(root,'anglais-b1',asset.split('?')[0])),asset);assert(sw.includes(asset),asset+' not cached');}
- assert(sw.includes('images/speaking-garden.png'));assert(sw.includes("const PREFIX='anglais-b1-'"));const profile=fs.readFileSync(path.join(root,'shared/profile.js'),'utf8');assert(profile.includes("course === 'anglais-b1') return 'en-b1-fr'"));
+ const html=fs.readFileSync(path.join(root,'englisch/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'englisch/service-worker.js'),'utf8');
+ for(const [,asset]of html.matchAll(/(?:src|href)="([^"#]+\.(?:css|js)(?:\?[^"]*)?)"/g)){assert(fs.existsSync(path.resolve(root,'englisch',asset.split('?')[0])),asset);assert(sw.includes(asset),asset+' not cached');}
+ assert(sw.includes('images/speaking-garden.png'));assert(sw.includes("const PREFIX='englisch-'"));const profile=fs.readFileSync(path.join(root,'shared/profile.js'),'utf8');assert(profile.includes(`course === '${META.course}') return '${META.code}'`));
+ for(const l of ['de','fr'])for(const n of ['b1-quiz-distractors','b1-course','b1-course-2','b1-course-3','b1-course-4','b1-skills','b1-skills-2','b1-skills-3','b1-skills-4','b1-exam-content']){const a=`${l}/${n}.js?v=expl-1`;assert(fs.existsSync(path.join(root,'englisch',l,n+'.js')),a);assert(sw.includes(a),a+' not cached');}
 });
 test('listening shuffles fresh choices and keeps their order across reloads',()=>{
  const f=open(),{w,view}=f;w.A1Learning.shuffle=xs=>[...xs].reverse();
@@ -134,3 +139,4 @@ test('English balloon spelling uses reviewed errors rather than valid inflection
  const all=new Set(w.A1_VOCABULARY_CONTENT.map(v=>v.en.toLowerCase()));
  for(const word of all)for(const wrong of spell(word,'en'))assert(!all.has(wrong.toLowerCase()),wrong);
 });
+};

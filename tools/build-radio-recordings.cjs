@@ -6,7 +6,8 @@ function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i)
 const jobs=[],entries={};
 for(const [course,lang] of [['francais','fr-FR'],['francais-a2','fr-FR'],['deutsch','de-DE'],['englisch','en-GB']]){
  const dom=new JSDOM('',{runScripts:'outside-only'}),w=dom.window;
- const files=course==='englisch'?['b1-course.js','b1-course-2.js','b1-course-3.js','b1-course-4.js','b1-skills.js','b1-skills-2.js','b1-skills-3.js','b1-skills-4.js','b1-runtime.js'] : ['hard-mode-content.js'];
+ const files=course==='englisch'?['de/b1-course.js','de/b1-course-2.js','de/b1-course-3.js','de/b1-course-4.js','de/b1-skills.js','de/b1-skills-2.js','de/b1-skills-3.js','de/b1-skills-4.js','b1-runtime.js'] : ['hard-mode-content.js'];
+ w.byLang=de=>de; // English B1: radio texts are the same in both explanation packs
  for(const f of files)w.eval(fs.readFileSync(path.join(root,course,f),'utf8'));
  const prefix=lang.startsWith('en')?'EN_A1':lang.startsWith('de')?'DE_A1':'FR_A1',content=w[prefix+'_HARD_CONTENT'],audio=w[prefix+'_HARD_AUDIO'];
  for(const [id,data] of Object.entries(content))for(let b=0;b<data.listening.length;b++){

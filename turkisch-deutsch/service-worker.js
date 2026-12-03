@@ -2,7 +2,7 @@ const CACHE="turkisch-deutsch-quiet-sync-v259-leaderboard-275";
 const LEGACY_PREFIXES=['deutsch-a1-tr','deutsch-c1-tr'];
 const ASSETS=["../shared/answer-feedback.js?v=answer-autoplay-179",
   './','./index.html','./styles.css','./app.js?v=cloud-sync-249','./lesson-content.js','./manifest.json',
-  '../shared/config.js','../shared/profile.js?v=leaderboard-courses-275','../shared/streak.js','../shared/learning.js','../shared/voice-selection.js'
+  '../shared/config.js','../shared/profile.js?v=last-course-278','../shared/streak.js','../shared/learning.js','../shared/voice-selection.js'
 ];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));self.skipWaiting();});
 self.addEventListener('activate',event=>{

@@ -1,10 +1,10 @@
-const CACHE="anglais-b1-guide-menu-v260-android-audio-262-leaderboard-275-limits-277-b1-review-2";
-const PREFIX='anglais-b1-';
-const ASSETS=["../shared/guide-follow.js?v=guide-words-259","../shared/lesson-audio-guide.css?v=guide-menu-260","../shared/radio-recordings.js?v=radio-258","../shared/radio-audio.js?v=radio-258","guided-audio.js?v=b1-review-2","guided-audio.css?v=guided-253","./", "./index.html", "./manifest.json", "images/speaking-garden.png", "LEHRPLAN-B1.md", "../shared/config.js", "../shared/text-size.js?v=b1-1", "../shared/profile.js?v=leaderboard-courses-275", "../shared/learning-oak.js?v=b1-1", "../shared/streak.js?v=b1-1", "../shared/learning.js", "../shared/answer-feedback.js?v=b1-1", "../shared/exercise-review.js?v=b1-1", "../shared/voice-selection.js?v=android-audio-262", "../shared/dialogue-voices.js?v=b1-1", "listening-audio.js?v=b1-1", "answer-audio.js?v=b1-1", "../shared/exercise-engine.js?v=b1-1", "b1-quiz-distractors.js?v=b1-review-2", "b1-course.js?v=b1-review-2", "b1-course-2.js?v=b1-review-2", "b1-course-3.js?v=b1-review-2", "b1-course-4.js?v=b1-review-2", "b1-skills.js?v=b1-review-2", "b1-skills-2.js?v=b1-1", "b1-skills-3.js?v=b1-1", "b1-skills-4.js?v=b1-1", "b1-runtime.js?v=b1-review-2", "mastery.js?v=b1-1", "grammar.js?v=b1-review-2", "../shared/comprehension.js?v=b1-1", "hard-mode.js?v=b1-1", "lesson-flow.js?v=b1-review-2", "../shared/daily-review.js?v=b1-1", "../shared/review-audio.js?v=b1-1", "review-practice.js?v=b1-1", "../shared/vocabulary-trainer.js?v=b1-1", "b1-exam-content.js?v=b1-review-2", "b1-practice.js?v=b1-1", "b1-quiz-show.js?v=b1-1", "b1-arcade-engine.js?v=b1-1", "b1-arcade.js?v=b1-1", "app.js?v=b1-review-2", "course-reset.js?v=b1-1", "../shared/bug-reports.js?v=b1-1", "styles.css?v=b1-1", "hard-mode.css?v=b1-1", "review-practice.css?v=b1-1", "../shared/course-home.css?v=b1-1", "../shared/lesson-ui.css?v=b1-1", "../shared/comprehension.css?v=b1-1", "../shared/learning-oak.css?v=b1-1", "../shared/vocabulary-trainer.css?v=b1-1", "../shared/daily-review.css?v=b1-1", "../shared/review-audio.css?v=b1-1", "../shared/hard-mode-achievement.css?v=b1-1", "hard-mode-games.css?v=b1-1", "../shared/quiz-show.css?v=b1-1", "b1.css?v=b1-1", "course.css?v=b1-review-2"];
-self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS);await self.skipWaiting();})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})()));
-self.addEventListener('fetch',event=>{
-  if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
-  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(event.request,{cache:'no-store'});if(response.ok){event.waitUntil(cache.put(event.request,response.clone()).catch(()=>{}));return response;}return await cache.match(event.request)||response;}catch{return await cache.match(event.request)||Response.error();}})());
-});
-
+/* Retired: English B1 with French explanations moved to ../englisch/?expl=fr.
+   Installed copies of the old worker update to this one, drop their offline
+   cache and unregister, so the redirect page is always loaded from the network. */
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(k=>k.startsWith('anglais-b1-')).map(k=>caches.delete(k)));
+  await self.registration.unregister();
+  for(const client of await self.clients.matchAll({type:'window'}))client.navigate(client.url).catch(()=>{});
+})()));
