@@ -63,7 +63,7 @@ Höflich bestellst du mit **Quisiera** … (ich hätte gern …), por favor. Fü
 - Ich kann Preise, Mengen und Größen erfragen.
 - Ich kann etwas kaufen oder höflich ablehnen.
 
-Nach dem Preis fragst du mit « ¿Cuánto cuesta? » für eine Sache und « ¿Cuánto cuestan? » für mehrere. Zum Kaufen sagst du « Me llevo este/esta » (das nehme ich), passend zu einem maskulinen oder femininen Wort; « Me llevo esto » verwendest du, wenn du einfach auf etwas zeigst. Zum Ablehnen reicht « No, gracias ».
+Nach dem Preis fragst du mit ¿Cuánto **cuesta**? (Wie viel kostet …?) für eine Sache und ¿Cuánto **cuestan**? für mehrere. Zum Kaufen sagst du **Me llevo** … (Ich nehme …): me llevo este jersey (diesen Pullover), me llevo esta camiseta (dieses T-Shirt). Zeigst du nur auf etwas, sagst du me llevo esto. Ablehnen kannst du mit No, gracias.
 
 ## 10. Wohnung: hay und estar
 

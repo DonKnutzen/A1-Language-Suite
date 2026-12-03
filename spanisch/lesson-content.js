@@ -425,7 +425,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Preis, Menge und Größe",
-      "explanation": "Nach dem Preis fragst du mit « ¿Cuánto cuesta? » für eine Sache und « ¿Cuánto cuestan? » für mehrere. Zum Kaufen sagst du « Me llevo este/esta » (das nehme ich), passend zu einem maskulinen oder femininen Wort; « Me llevo esto » verwendest du, wenn du einfach auf etwas zeigst. Zum Ablehnen reicht « No, gracias ».",
+      "explanation": "Nach dem Preis fragst du mit ¿Cuánto **cuesta**? (Wie viel kostet …?) für eine Sache und ¿Cuánto **cuestan**? für mehrere. Zum Kaufen sagst du **Me llevo** … (Ich nehme …): me llevo este jersey (diesen Pullover), me llevo esta camiseta (dieses T-Shirt). Zeigst du nur auf etwas, sagst du me llevo esto. Ablehnen kannst du mit No, gracias.",
       "examples": [
         [
           "¿Cuánto cuestan estos zapatos?",
@@ -435,7 +435,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "c und z je nach Region",
-      "explanation": "C vor e/i und z werden in vielen Regionen Spaniens wie englisches th, in Lateinamerika und Teilen Spaniens wie s gesprochen. Beide Varianten sind üblich.",
+      "explanation": "C vor e/i und z werden in vielen Regionen Spaniens wie englisches th, in Lateinamerika und Teilen Spaniens wie s gesprochen. Beide Varianten sind üblich. Höre cinco (fünf) und zapatos (Schuhe).",
       "samples": [
         "cinco",
         "zapatos"
@@ -467,7 +467,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide cuesta und cuestan.",
       "Ich kann eine Größe erfragen."
     ],
-    "tip": "Direktes Fragewort: cuánto trägt einen Akzent."
+    "tip": "Fragewörter tragen einen **Akzent**: ¿cu**á**nto? (wie viel?), ¿qu**é**? (was?), ¿d**ó**nde? (wo?)."
   },
   {
     "id": 10,

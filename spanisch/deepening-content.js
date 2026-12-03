@@ -137,7 +137,7 @@ tasks:[['¿Cuánto ___ la chaqueta?','cuesta',['cuestan','cuestas'],'Wie viel ko
 ['¿___ manzanas quiere?','Cuántas',['Cuántos','Cuánto'],'Wie viele Äpfel möchten Sie?','Manzanas ist feminin Plural: cuántas.'],
 ['Un kilo ___ tomates, por favor.','de',['con','en'],'Ein Kilo Tomaten, bitte.','Menge + de + Nomen.'],
 ['Es demasiado ___. ¿Tiene algo más barato?','caro',['barato','grande'],'Es ist zu teuer. Haben Sie etwas Billigeres?','Caro = teuer, barato = billig.']]},
-{title:'este, esta, estos, estas',rule:'Este steht vor maskulinen, esta vor femininen Wörtern: este jersey, esta camiseta. Im Plural: estos zapatos, estas camisetas. Me llevo esta = ich nehme diese.',
+{title:'este, esta, estos, estas',rule:'Dieser, diese, dieses richtet sich nach dem Geschlecht und der Zahl des Wortes:\nAnzahl | männlich | weiblich\neins | **este** jersey | **esta** camiseta\nmehrere | **estos** zapatos | **estas** camisetas\nAchtung: esta (diese) hat keinen Akzent, está (ist) schon. Me llevo esta = ich nehme diese.',
 pairs:[['Me llevo esta camiseta.','Ich nehme dieses T-Shirt.'],['¿Tiene este jersey en azul?','Haben Sie diesen Pullover in Blau?'],['Estos zapatos son cómodos.','Diese Schuhe sind bequem.']],
 tasks:[['Me llevo ___ camiseta.','esta',['este','estos'],'Ich nehme dieses T-Shirt.','Camiseta ist feminin: esta.'],
 ['¿Cuánto cuesta ___ abrigo?','este',['esta','estas'],'Wie viel kostet dieser Mantel?','Abrigo ist maskulin: este.'],
