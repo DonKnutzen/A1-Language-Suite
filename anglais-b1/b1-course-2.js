@@ -92,7 +92,7 @@
   They ___ the match last Saturday.|won|have won|has won|Ils ont gagné le match samedi dernier.
   Has anyone ___ from Luis recently?|heard|hear|hearing|Quelqu’un a eu des nouvelles de Luis récemment ?
   I haven't ___ him since the accident.|seen|saw|see|Je ne l’ai pas vu depuis l’accident.`),
-  topic('Sentiments, réactions et excuses',`**-ed** décrit ce que ressent une personne. **-ing** décrit ce qui provoque le sentiment.\n• \`I was bored because the film was boring.\`\n• \`She felt exhausted.\` – \`The delay was annoying.\`\n\nPrépositions fixes :\n• **worried about**, **interested in**, **pleased with**\n• **apologise for** + -ing : \`I apologise for being late.\`\n• **congratulations on** : \`Congratulations on your new job!\`\n• **thank you for** + -ing : \`Thank you for helping me.\``,
+  topic('Sentiments, réactions et excuses',`**-ed** décrit ce que ressent une personne. **-ing** décrit ce qui provoque le sentiment.\n• \`I was bored because the film was boring.\`\n• \`She felt exhausted.\` – \`The delay was annoying.\`\n\nPrépositions fixes :\n• **worried about** (inquiet pour), **interested in** (intéressé par), **pleased with** (content de)\n• **apologise for** (s’excuser de) + -ing : \`I apologise for being late.\`\n• **congratulations on** (félicitations pour) : \`Congratulations on your new job!\`\n• **thank you for** + -ing : \`Thank you for helping me.\``,
   `I was ___ by the unexpected gift.|surprised|surprising|surprise|J’ai été surpris par le cadeau inattendu.
   The long delay was ___.|annoying|annoyed|annoy|Le long retard était agaçant.
   I'm worried ___ the interview.|about|of|at|Je suis inquiet pour l’entretien.
