@@ -140,7 +140,7 @@
   At nine yesterday, she ___ a report.|was writing|is writing|writes|Gestern um neun schrieb sie gerade einen Bericht.
   ___ he talking when you entered?|Was|Were|Did|Redete er gerade, als du hereinkamst?
   I ___ my keys while I was running.|lost|was losing|have lost|Ich verlor meine Schlüssel beim Laufen.`),
-  topic('Eine Geschichte verständlich ordnen',`Zeitwörter zeigen die Reihenfolge einer Geschichte.\n• Anfang: **At first** – \`At first, I was nervous.\`\n• Nächster Schritt: **then**, **afterwards**\n• Unerwartetes: **Suddenly** – \`Suddenly, the lights went out.\`\n• Gleichzeitig: **Meanwhile**\n• Ergebnis: **Eventually**, **In the end**\n• Bewertung: **Fortunately / Unfortunately**\n\n**after / before** + Satz oder **-ing**: \`after we arrived\` = \`after arriving\`.\n**as soon as** = sobald, **until** = bis.`,
+  topic('Eine Geschichte verständlich ordnen',`Zeitwörter zeigen die Reihenfolge einer Geschichte.\n• Anfang: **At first** – \`At first, I was nervous.\`\n• Nächster Schritt: **then**, **afterwards**\n• Unerwartetes: **Suddenly** – \`Suddenly, the lights went out.\`\n• Gleichzeitig: **Meanwhile**\n• Ergebnis: **Eventually** (schließlich, nicht „eventuell“), **In the end**\n• Bewertung: **Fortunately / Unfortunately**\n\n**after / before** + Satz oder **-ing**: \`after we arrived\` = \`after arriving\`.\n**as soon as** = sobald, **until** = bis.`,
   `___, I was nervous, but later I relaxed.|At first|At last|In the end|Anfangs war ich nervös, später entspannte ich mich.
   We searched for hours. ___, we found the hotel.|Eventually|At first|Meanwhile|Wir suchten stundenlang. Schließlich fanden wir das Hotel.
   I called home as soon ___ I arrived.|as|than|to|Ich rief zu Hause an, sobald ich angekommen war.
