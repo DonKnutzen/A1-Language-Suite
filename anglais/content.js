@@ -330,7 +330,7 @@ She teaches English.|Elle enseigne l’anglais.|Elle apprend l’anglais.|Elle p
 He has breakfast at home.|Il prend son petit-déjeuner à la maison.|Il dîne à la maison.|Il travaille à la maison.
 She starts early.|Elle commence tôt.|Elle finit tôt.|Elle commence tard.
 He finishes late.|Il finit tard.|Il commence tard.|Il finit tôt.`,
-    [topic('He, she, it : la règle du -s','Au présent simple, **he / she / it** (et un seul prénom) prennent **-s** : `work → works`. Ce -s se prononce.\n• Après **-s, -sh, -ch, -x, -o** : **-es** – `watches`, `goes`, `does`\n• Consonne + **y** → **-ies** – `study → studies`\n• Voyelle + **y** → seulement **-s** – `play → plays`',
+    [topic('He, she, it : la règle du -s','Au présent simple, **he / she / it** (et un seul prénom) prennent **-s** : `work → works` (il/elle travaille). Ce -s se prononce.\n• Après **-s, -sh, -ch, -x, -o** : **-es** – `watches` (regarde), `goes` (va), `does` (fait)\n• Consonne + **y** → **-ies** – `study → studies` (étudie)\n• Voyelle + **y** → seulement **-s** – `play → plays` (joue)\n\nOubli fréquent : ~~She work.~~ → `She works.` (elle travaille)',
       `I work. She works.|Je travaille. Elle travaille.
 I watch television. He watches television.|Je regarde la télévision. Il regarde la télévision.
 I study English. Anna studies English.|J’apprends l’anglais. Anna apprend l’anglais.`,
@@ -350,7 +350,7 @@ Our son ___ television.|watches|watching|watch|Notre fils regarde la télévisio
 Their mother ___ English.|teaches|teaching|teach|Leur mère enseigne l’anglais.
 My brother ___ the car.|washes|washing|wash|Mon frère lave la voiture.
 Mia ___ to school.|goes|going|go|Mia va à l’école.`),
-    topic('Be, have et les autres verbes','Chaque verbe a son rôle :\n• **be** = identité et état : `She is a teacher.`\n• **have** = possession, et expressions comme `have breakfast` (prendre le petit-déjeuner)\n• Les actions ont leur propre verbe : `She teaches English.`\n\nPas de **is** en plus devant un autre verbe : `She works`, pas ~~She is works~~.\nExpressions : **go to work**, **by bus** = en bus, **in the evening** = le soir.',
+    topic('Be, have et les autres verbes','Chaque verbe a son rôle :\n• **be** = identité et état : `She is a teacher.` (elle est professeure)\n• **have** = possession, et expressions comme `have breakfast` (prendre le petit-déjeuner)\n• Les actions ont leur propre verbe : `She teaches English.` (elle enseigne l’anglais)\n\nPas de **is** en plus devant un autre verbe : `She works` (elle travaille), pas ~~She is works~~.\nExpressions : **go to work** = aller au travail, **by bus** = en bus, **in the evening** = le soir.',
       `She is a teacher.|Elle est professeure.
 She has a job.|Elle a un travail.
 She teaches English.|Elle enseigne l’anglais.`,
