@@ -56,7 +56,7 @@
   I would support it if I ___ more information.|had|will have|would have|Ich würde es unterstützen, wenn ich mehr Informationen hätte.
   If she ___ today, we'll discuss it tomorrow.|replies|will reply|would reply|Wenn sie heute antwortet, besprechen wir es morgen.
   If I didn't need a car, I ___ sell it.|would|will|did|Wenn ich kein Auto bräuchte, würde ich es verkaufen.`),
-  topic('Argumente klar verknüpfen',`Verbindungswörter machen Argumente klar.\n• Gegensatz: **although** + Satz, **despite** + Nomen/-ing – \`Despite the rain, the event continued.\`\n• Zwei Fakten gegenüberstellen: **whereas**\n• Neuer Satz mit Gegensatz: **However,** – Folge: **Therefore,**\n• Meinung: **In my view / In my opinion**\n• Beispiel: **for example / for instance**\n• Höflich widersprechen: **I see your point, but …**\n• Berücksichtigen: **take something into account**`,
+  topic('Argumente klar verknüpfen',`Verbindungswörter machen Argumente klar.\n• Gegensatz: **although** + Satz, **despite** + Nomen/-ing – \`Despite the rain, the event continued.\`\n• Zwei Fakten gegenüberstellen: **whereas** (während, wohingegen)\n• Neuer Satz mit Gegensatz: **However,** – Folge: **Therefore,** (deshalb)\n• Meinung: **In my view / In my opinion**\n• Beispiel: **for example / for instance**\n• Höflich widersprechen: **I see your point, but …**\n• Berücksichtigen: **take something into account**`,
   `___ it costs more, it lasts longer.|Although|Despite|Because of|Obwohl es mehr kostet, hält es länger.
   Despite ___ expensive, it sells well.|being|it is|be|Obwohl es teuer ist, verkauft es sich gut.
   Cars are convenient, ___ buses use less space.|whereas|because of|despite|Autos sind praktisch, während Busse weniger Platz brauchen.
