@@ -136,7 +136,7 @@ The bed is in the bedroom.|Le lit est dans la chambre.|Le lit est dans le salon.
 The chair is behind the door.|La chaise est derrière la porte.|La chaise est devant la porte.|La chaise est à côté de la porte.
 The table is in front of the window.|La table est devant la fenêtre.|La table est derrière la fenêtre.|La table est à côté de la fenêtre.
 Our flat is near the school.|Notre appartement est près de l’école.|Notre appartement est en face de l’école.|Notre appartement est près du magasin.`,
-    [topic('There is et there are','**There is / there are** = il y a. La forme change avec le nombre.\n• Singulier : **there is** – `There is a kitchen.`\n• Pluriel : **there are** – `There are two bedrooms.`\n• Question : **Is there …? / Are there …?**\n• Négation : **There isn\'t … / There aren\'t …**\n\nNe confonds pas **there** (il y a / là) et **their** (leur) : même prononciation.',
+    [topic('There is et there are','**There is / there are** = il y a. La forme change avec le nombre.\n• Singulier : **there is** – `There is a kitchen.` (il y a une cuisine)\n• Pluriel : **there are** – `There are two bedrooms.` (il y a deux chambres)\n• Question : **Is there …? / Are there …?**\n• Négation : **There isn\'t … / There aren\'t …**\n\nNe confonds pas **there** (il y a / là) et **their** (leur) : même prononciation.',
       `There is a kitchen.|Il y a une cuisine.
 There are two rooms.|Il y a deux pièces.
 Is there a bathroom?|Est-ce qu’il y a une salle de bains ?`,
@@ -156,7 +156,7 @@ ___ there a window?|Is|Are|Am|Est-ce qu’il y a une fenêtre ?
 ___ there two beds?|Are|Is|Am|Est-ce qu’il y a deux lits ?
 There ___ a phone in the room.|isn't|aren't|don't|Il n’y a pas de téléphone dans la pièce.
 Are there three rooms? No, there ___.|aren't|isn't|don't|Non, il n’y a pas trois pièces.`),
-    topic('Les prépositions de lieu','Prépositions de lieu :\n• **in** = dans, **on** = sur, **under** = sous\n• **next to** = à côté de, **behind** = derrière, **in front of** = devant\n• **opposite** = en face de\n• **between** = entre : `between the kitchen and the bathroom`',
+    topic('Les prépositions de lieu','Prépositions de lieu :\n• **in** = dans, **on** = sur, **under** = sous\n• **next to** = à côté de, **behind** = derrière, **in front of** = devant\n• **opposite** = en face de\n• **between** = entre : `between the kitchen and the bathroom` (entre la cuisine et la salle de bains), ou avec un pluriel : `between the bedrooms` (entre les chambres)',
       `The phone is on the table.|Le téléphone est sur la table.
 The bag is under the bed.|Le sac est sous le lit.
 The kitchen is between the bedrooms.|La cuisine est entre les chambres.`,
