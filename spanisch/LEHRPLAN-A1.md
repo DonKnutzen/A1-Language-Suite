@@ -154,7 +154,7 @@ Spanisch hat nur zwei Geschlechter: männlich (**el**, un) und weiblich (**la**,
 - Ich kann mit Fragewörtern gezielt Informationen erfragen.
 - Ich kann Orte, Ziele und Herkunft unterscheiden.
 
-Dónde fragt nach dem Ort (wo), a dónde nach dem Ziel (wohin) und de dónde nach der Herkunft (woher). Fragewörter tragen einen Akzent: qué, cuándo, cuánto, quién, por qué. Bei den Präpositionen zeigt a das Ziel und de die Herkunft; a + el wird zu al, de + el zu del.
+Das Deutsche hat wo, wohin und woher. Spanisch baut sie aus **dónde** (wo): **a dónde** = wohin, **de dónde** = woher. Alle Fragewörter tragen einen Akzent: qué (was), cuándo (wann), quién (wer), por qué (warum). Aus a + el wird **al**, aus de + el wird **del**.
 
 ## 23. Formular und kurzer Aufgabentext
 

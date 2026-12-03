@@ -1105,7 +1105,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Gezielt fragen: dónde, de dónde, a dónde",
-      "explanation": "Dónde fragt nach dem Ort (wo), a dónde nach dem Ziel (wohin) und de dónde nach der Herkunft (woher). Fragewörter tragen einen Akzent: qué, cuándo, cuánto, quién, por qué. Bei den Präpositionen zeigt a das Ziel und de die Herkunft; a + el wird zu al, de + el zu del.",
+      "explanation": "Das Deutsche hat wo, wohin und woher. Spanisch baut sie aus **dónde** (wo): **a dónde** = wohin, **de dónde** = woher. Alle Fragewörter tragen einen Akzent: qué (was), cuándo (wann), quién (wer), por qué (warum). Aus a + el wird **al**, aus de + el wird **del**.",
       "examples": [
         [
           "¿De dónde eres y dónde vives?",
@@ -1115,7 +1115,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Fragewörter betonen",
-      "explanation": "Akzente in qué, dónde und cuándo gehören zur Frageform. Höre den gesamten Satz und betone besonders die Information, die du erfragst.",
+      "explanation": "Der Akzent in qué, dónde und cuándo zeigt dir die betonte Silbe: DÓN-de, CUÁN-do. Betone im Satz besonders das Fragewort.",
       "samples": [
         "¿Dónde vives?",
         "¿A dónde vas?"
@@ -1147,7 +1147,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide dónde und a dónde.",
       "Ich verwende al und del."
     ],
-    "tip": "por qué = warum; porque = weil."
+    "tip": "**por qué** (getrennt, mit Akzent) = warum; **porque** (ein Wort) = weil."
   },
   {
     "id": 23,

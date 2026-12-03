@@ -338,14 +338,14 @@ tasks:[['una camisa ___','blanca',['blanco','blancas'],'ein weißes Hemd','Camis
 ['Mis amigas son ___.','alemanas',['alemanes','alemana'],'Meine Freundinnen sind Deutsche.','Feminin Plural: alemanas.']]}
 ],
 22:[
-{title:'dónde, a dónde, de dónde',rule:'¿Dónde? = wo (Ort), ¿A dónde? = wohin (Ziel), ¿De dónde? = woher (Herkunft). A + el = al, de + el = del: voy al cine, vengo del trabajo.',
+{title:'dónde, a dónde, de dónde',rule:'Drei Fragen, ein Grundwort:\nFrage | Deutsch | Antwort\n¿**Dónde** vives? | Wo? | En Madrid.\n¿**A dónde** vas? | Wohin? | **Al** cine (a + el).\n¿**De dónde** vienes? | Woher? | **Del** trabajo (de + el).\nMerke: Vor la, las und los bleiben a und de getrennt: vengo de la estación.',
 pairs:[['¿Dónde vives?','Wo wohnst du?'],['¿A dónde vas?','Wohin gehst du?'],['¿De dónde eres?','Woher kommst du?']],
 tasks:[['¿___ vas? – Al cine.','A dónde',['Dónde','De dónde'],'Wohin gehst du? – Ins Kino.','Ziel: a dónde.'],
 ['¿___ eres? – De Chile.','De dónde',['Dónde','A dónde'],'Woher kommst du? – Aus Chile.','Herkunft: de dónde.'],
 ['¿___ está el baño?','Dónde',['A dónde','De dónde'],'Wo ist das Bad?','Ort: dónde.'],
 ['¿___ vienes? – Del trabajo.','De dónde',['A dónde','Dónde'],'Woher kommst du? – Von der Arbeit.','Ausgangspunkt: de dónde.'],
 ['Vengo ___ supermercado.','del',['de el','al'],'Ich komme vom Supermarkt.','De + el wird zu del.']]},
-{title:'Weitere Fragewörter',rule:'Cuándo = wann, cuánto = wie viel, cuántos/cuántas = wie viele, quién = wer, con quién = mit wem, por qué = warum (Antwort: porque = weil). Fragewörter tragen einen Akzent.',
+{title:'Weitere Fragewörter',rule:'Alle Fragewörter tragen einen Akzent:\n- **cuándo** = wann, **quién** = wer, **con quién** = mit wem\n- **cuánto** = wie viel, **cuántos/cuántas** = wie viele (passt sich an)\n- **por qué** = warum; die Antwort beginnt mit **porque** = weil',
 pairs:[['¿Cuándo empieza la clase?','Wann beginnt der Unterricht?'],['¿Con quién vives?','Mit wem wohnst du?'],['¿Por qué estudias español? – Porque quiero viajar.','Warum lernst du Spanisch? – Weil ich reisen möchte.']],
 tasks:[['¿___ cuesta? – Diez euros.','Cuánto',['Cuándo','Cuántos'],'Wie viel kostet es? – Zehn Euro.','Preis: cuánto.'],
 ['¿___ es tu cumpleaños? – En mayo.','Cuándo',['Cuánto','Dónde'],'Wann ist dein Geburtstag? – Im Mai.','Zeitpunkt: cuándo.'],
