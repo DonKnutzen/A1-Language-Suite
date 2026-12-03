@@ -210,7 +210,7 @@ tasks:[['Este fin de semana voy ___ descansar.','a',['de','en'],'Dieses Wochenen
 ['Sí, buena ___.','idea',['ideal','fiesta'],'Ja, gute Idee.','Buena idea = gute Idee.']]}
 ],
 14:[
-{title:'Das Wetter',rule:'Mit hace: hace frío, hace calor, hace sol, hace viento. Eigene Verben: llueve (es regnet), nieva (es schneit). Mit estar: está nublado. Persönliches Empfinden: tengo frío.',
+{title:'Das Wetter',rule:'Für das Wetter gibt es drei Muster:\nMuster | Beispiel | Bedeutung\n**hace** + Nomen | hace frío, hace sol, hace viento | es ist kalt, sonnig, windig\neigenes Verb | **llueve**, **nieva** | es regnet, es schneit\n**está** + Adjektiv | está nublado | es ist bewölkt\nDie Jahreszeiten: la primavera (Frühling), el verano (Sommer), el otoño (Herbst), el invierno (Winter).\nMerke: Dir ist kalt = **tengo** frío.',
 pairs:[['Hace calor y hace sol.','Es ist heiß und sonnig.'],['En invierno nieva.','Im Winter schneit es.'],['Hoy está nublado.','Heute ist es bewölkt.']],
 tasks:[['Hoy ___ mucho frío.','hace',['es','está'],'Heute ist es sehr kalt.','Wetter mit hacer: hace frío.'],
 ['En otoño ___ mucho.','llueve',['llueva','lluvia'],'Im Herbst regnet es viel.','Llover: llueve. Lluvia ist das Nomen „Regen“.'],
@@ -222,7 +222,7 @@ pairs:[['Me pongo el abrigo.','Ich ziehe den Mantel an.'],['Llevo una camisa bla
 tasks:[['Hace frío: me ___ el abrigo.','pongo',['pone','pones'],'Es ist kalt: Ich ziehe den Mantel an.','Ponerse: yo me pongo.'],
 ['Llevo una falda ___.','roja',['rojo','rojos'],'Ich trage einen roten Rock.','Falda ist feminin: roja.'],
 ['unos pantalones ___','negros',['negro','negras'],'eine schwarze Hose','Pantalones ist maskulin Plural: negros.'],
-['Lleva un ___, va a llover.','paraguas',['bañador','sombrero de sol'],'Nimm einen Regenschirm mit, es wird regnen.','Paraguas = Regenschirm.'],
+['Lleva un ___, va a llover.','paraguas',['bañador','sombrero'],'Nimm einen Regenschirm mit, es wird regnen.','Paraguas = Regenschirm; bañador = Badeanzug, sombrero = Hut.'],
 ['En la playa llevo ___.','gafas de sol',['bufanda','guantes'],'Am Strand trage ich eine Sonnenbrille.','Gafas de sol = Sonnenbrille; bufanda = Schal, guantes = Handschuhe.']]}
 ],
 15:[

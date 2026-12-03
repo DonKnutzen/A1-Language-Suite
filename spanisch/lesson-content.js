@@ -685,7 +685,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Wetter und Kleidung",
-      "explanation": "Viele Wetterangaben bildest du mit hace: hace sol, hace frío, hace calor, hace viento. Regen und Schnee haben eigene Verben: llueve oder está lloviendo, nieva. Bei Kleidung heißt ponerse „anziehen“ (me pongo una chaqueta) und llevar „tragen“ oder „mitnehmen“. Farb- und Kleidungsadjektive passen sich an: una chaqueta roja, unos zapatos rojos.",
+      "explanation": "Das Wetter beschreibst du meist mit **hace** (wörtlich „es macht“): hace sol (es ist sonnig), hace frío (es ist kalt), hace calor (es ist heiß). Regen und Schnee haben eigene Verben: **llueve** (es regnet), **nieva** (es schneit). Anziehen heißt **ponerse**: me pongo una chaqueta (ich ziehe eine Jacke an). Tragen heißt **llevar**: llevo una falda (ich trage einen Rock). Farben passen sich an wie andere Adjektive: una chaqueta roj**a**, unos zapatos roj**os**.",
       "examples": [
         [
           "Hace frío y necesito una chaqueta.",
@@ -728,7 +728,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann hace frío sagen.",
       "Ich stimme Kleidungsadjektive ab."
     ],
-    "tip": "Wetter: hace frío. Persönliches Empfinden: tengo frío."
+    "tip": "Das Wetter: **hace** frío (es ist kalt). Dir selbst ist kalt: **tengo** frío (mir ist kalt). Nicht: estoy frío."
   },
   {
     "id": 15,

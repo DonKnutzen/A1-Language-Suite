@@ -98,7 +98,7 @@ Was du gern machst, sagst du mit **me gusta** + Grundform: Me gusta nadar (Ich s
 - Ich kann das Wetter beschreiben.
 - Ich kann passende Kleidung nennen und auswählen.
 
-Viele Wetterangaben bildest du mit hace: hace sol, hace frío, hace calor, hace viento. Regen und Schnee haben eigene Verben: llueve oder está lloviendo, nieva. Bei Kleidung heißt ponerse „anziehen“ (me pongo una chaqueta) und llevar „tragen“ oder „mitnehmen“. Farb- und Kleidungsadjektive passen sich an: una chaqueta roja, unos zapatos rojos.
+Das Wetter beschreibst du meist mit **hace** (wörtlich „es macht“): hace sol (es ist sonnig), hace frío (es ist kalt), hace calor (es ist heiß). Regen und Schnee haben eigene Verben: **llueve** (es regnet), **nieva** (es schneit). Anziehen heißt **ponerse**: me pongo una chaqueta (ich ziehe eine Jacke an). Tragen heißt **llevar**: llevo una falda (ich trage einen Rock). Farben passen sich an wie andere Adjektive: una chaqueta roj**a**, unos zapatos roj**os**.
 
 ## 15. Hotel und Reisepläne
 

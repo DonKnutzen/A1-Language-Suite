@@ -190,7 +190,7 @@ window.ES_A1_CHECK_CONTENT={
 ['c','Dir ist kalt.','Tengo frío.',['Hace frío yo.','Estoy frío.'],'=','Persönliches Empfinden: tengo frío.'],
 ['c','Es regnet. Was rätst du einer Freundin?','Lleva un paraguas.',['Lleva gafas de sol.','Lleva un bañador.'],'=','Paraguas = Regenschirm.'],
 ['c','„Mañana va a nevar.“ – Was bedeutet das?','Morgen wird es schneien.',['Morgen wird es regnen.','Heute schneit es.'],'Mañana va a nevar.','Nevar = schneien, llover = regnen.'],
-['c','Du beschreibst deine Kleidung: eine blaue Hose.','Llevo unos pantalones azules.',['Llevo unos pantalones azul.','Llevo unas pantalones azules.'],'=','Pantalones ist maskulin Plural: unos … azules.'],
+['c','Du beschreibst deine Kleidung: eine blaue Hose.','Llevo unos pantalones azules.',['Llevo unos pantalones azul.','Llevo unas pantalones azules.'],'=','Pantalones ist männlich und Plural: unos … azules. Azul endet auf Konsonant und bekommt im Plural -es.'],
 ['l','Hoy hace sol, pero hace un poco de viento.','Wie ist das Wetter?','sonnig, etwas windig',['bewölkt, etwas windig','sonnig ohne Wind'],'Hace sol, un poco de viento.'],
 ['l','En invierno en mi ciudad hace mucho frío y nieva.','Wie ist der Winter in der Stadt?','sehr kalt, mit Schnee',['mild und regnerisch','heiß und trocken'],'Hace mucho frío y nieva.'],
 ['t','Es ist windig.','Hace ___.',['viento'],'Hace viento.'],

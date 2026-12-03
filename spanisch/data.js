@@ -2121,7 +2121,7 @@ window.ES_A1_DATA = {
           ],
           "a": 0,
           "audio": "Está lloviendo.",
-          "explanation": "Está lloviendo = es regnet (gerade). Nieva = es schneit, está nublado = es ist bewölkt."
+          "explanation": "Está lloviendo = es regnet gerade (estar + lloviendo beschreibt, was gerade passiert). Nieva = es schneit, está nublado = es ist bewölkt."
         },
         {
           "q": "Was bedeutet „Necesito un abrigo.“?",
