@@ -5,7 +5,7 @@ const path=require('path');
 const vm=require('vm');
 
 const root=path.join(__dirname,'..');
-const HIGHLIGHT_MIN=0; // raised once all lessons carry highlights
+const HIGHLIGHT_MIN=3; // every lesson highlights its key forms (Deutsch-A1 style)
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 function data(){const window={};vm.runInNewContext(read('spanisch/data.js'),{window});return window.ES_A1_DATA;}
 function content(){const window={};vm.runInNewContext(read('spanisch/lesson-content.js'),{window});return window.A1_COURSE_CONTENT;}
