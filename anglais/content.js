@@ -86,7 +86,7 @@ How are you?|Comment ça va ?|Comment tu t’appelles ?|Où es-tu ?
 I am fine, thank you.|Je vais bien, merci.|Je ne vais pas bien, merci.|Elle va bien, merci.
 Spell your name, please.|Épelle ton nom, s’il te plaît.|Répète ton nom, s’il te plaît.|Écris ton nom, s’il te plaît.
 Repeat, please.|Répète, s’il te plaît.|Épelle, s’il te plaît.|Plus lentement, s’il te plaît.`,
-    [topic('Questions avec be','Dans une question, **am/is/are** se place **devant** le sujet. L’inversion est obligatoire.\n• `You are Anna.` → `Are you Anna?`\n• Avec un mot interrogatif aussi : `What is your name?` `Where are you from?`\n• Réponse courte avec be : `Yes, I am.` / `No, I am not.` – pas ~~Yes, I\'m.~~\n\nPossessifs utiles : **your** name = ton/votre nom, **his** name = son nom (à lui), **her** name = son nom (à elle).',
+    [topic('Questions avec be','Dans une question, **am/is/are** se place **devant** le sujet (inversion obligatoire).\n• `You are Anna.` → `Are you Anna?` (tu es Anna → es-tu Anna ?)\n• Avec un mot interrogatif aussi : `What is your name?` (comment tu t’appelles ?), `Where are you from?` (d’où viens-tu ?)\n• Réponse courte avec be : `Yes, I am.` (oui) / `No, I am not.` (non) – pas ~~Yes, I\'m.~~\n\nPossessifs utiles : **your** name = ton/votre nom, **his** name = son nom (à lui), **her** name = son nom (à elle).',
       `Are you Anna?|Tu es Anna ?
 Is he from Canada?|Il vient du Canada ?
 Where are you from?|D’où viens-tu ?`,
@@ -106,7 +106,7 @@ ___ we in London?|Are|Am|Is|Nous sommes à Londres ?
 What ___ her name?|is|am|are|Comment elle s’appelle ?
 Is Anna here? No, she ___ not.|is|are|am|Non, elle n’est pas ici.
 Are you from London? No, I ___ not.|am|are|is|Non, je ne viens pas de Londres.`),
-    topic('Dire non et distinguer','Pour dire non avec be, **not** se place **après** le verbe. Un seul mot suffit (pas de « ne … pas »).\n• `I am not Tom.` – `She is not from Canada.`\n• Formes contractées : **is not → isn\'t**, **are not → aren\'t**, **I am not → I\'m not** (pas ~~I amn\'t~~)\n\nMots interrogatifs :\n• **What** = que / quel : `What is your name?`\n• **Where** = où / d’où : `Where are you from?`\n• **How** = comment : `How are you?`',
+    topic('Dire non et distinguer','Pour dire non avec be, **not** se place **après** le verbe. Un seul mot suffit (pas de « ne … pas »).\n• `I am not Tom.` (je ne suis pas Tom) – `She is not from Canada.` (elle ne vient pas du Canada)\n• Formes contractées : **is not → isn\'t**, **are not → aren\'t**, **I am not → I\'m not** (pas ~~I amn\'t~~)\n\nMots interrogatifs :\n• **What** = que / quel : `What is your name?` (comment tu t’appelles ?)\n• **Where** = où / d’où : `Where are you from?` (d’où viens-tu ?)\n• **How** = comment : `How are you?` (comment ça va ?)',
       `She is not Anna.|Elle n’est pas Anna.
 They are not from Germany.|Ils ne viennent pas d’Allemagne.
 How are you?|Comment ça va ?`,
