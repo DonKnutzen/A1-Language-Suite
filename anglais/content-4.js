@@ -258,7 +258,7 @@ Can we meet after work?|On peut se voir après le travail ?|On peut se voir avan
 That sounds good.|Bonne idée.|C’est trop tard.|Ça ne marche pas.
 I can't come on Saturday.|Je ne peux pas venir samedi.|Je ne peux pas venir dimanche.|Je ne veux pas venir samedi.
 See you at half past six.|À six heures et demie.|À cinq heures et demie.|À six heures et quart.`,
-    [topic('Want to et would like to','Pour une action souhaitée : **want to / would like to** + forme de base.\n• `I want to go.` – `I\'d like to go.`\n• Devant un nom, pas de to : `I want water.`\n• he/she/it : **wants** ; après would, like ne change pas\n\nCe sont des souhaits, pas des formes du futur.',
+    [topic('Want to et would like to','Pour une action souhaitée : **want to / would like to** + forme de base.\n• `I want to go.` (je veux y aller) – `I\'d like to go.` (j’aimerais y aller)\n• Devant un nom, pas de to : `I want water.` (je veux de l’eau)\n• he/she/it : **wants** ; après would, like ne change pas\n\nCe sont des souhaits, pas des formes du futur.',
       `I want to meet on Friday.|Je veux qu’on se voie vendredi.
 She wants to come.|Elle veut venir.
 I'd like to visit London.|J’aimerais visiter Londres.`,
@@ -278,7 +278,7 @@ They want ___ go to the park.|to|for|at|Ils veulent aller au parc.
 Does your sister ___ to come?|want|wants|wanting|Ta sœur veut venir ?
 We'd like to ___ on Monday.|meet|meets|meeting|Nous aimerions qu’on se voie lundi.
 I ___ want to work tonight.|don't|doesn't|am not|Je ne veux pas travailler ce soir.`),
-    topic('Proposer et réagir','Proposer :\n• **Let\'s** + forme de base : `Let\'s go to the cinema.` (= allons …)\n• **Can we …?** : `Can we meet on Friday?`\n• **Are you free …?** : `Are you free on Saturday?`\n\nRefuser et proposer autre chose avec **but** : `I can\'t come on Saturday, but Sunday is good.`\nAprès une préposition : **me**, pas I – `for me`.',
+    topic('Proposer et réagir','Proposer :\n• **Let\'s** + forme de base : `Let\'s go to the cinema.` (allons au cinéma)\n• **Can we …?** : `Can we meet on Friday?` (on peut se voir vendredi ?)\n• **Are you free …?** : `Are you free on Saturday?` (tu es libre samedi ?)\n\nRefuser et proposer autre chose avec **but** : `I can\'t come on Saturday, but Sunday is good.` (je ne peux pas samedi, mais dimanche, ça va)\nAprès une préposition : **me**, pas I – `for me` (pour moi).',
       `Let's meet after work.|Retrouvons-nous après le travail.
 Can we meet on Tuesday?|On peut se voir mardi ?
 Friday is good for me.|Vendredi, ça me va.`,
