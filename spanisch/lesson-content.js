@@ -216,8 +216,8 @@ window.A1_COURSE_CONTENT=[
       "Ich kann ausdrücken, wem etwas gehört."
     ],
     "grammar": {
-      "title": "Familie: tener und Possessivbegleiter",
-      "explanation": "Mit tener sagst du, wen du in der Familie hast: « Tengo dos hermanos. ». Mi/mis und tu/tus richten sich nach dem Besitz: mi hermana, mis hermanos. Lerne Familienwörter am besten direkt mit dem passenden Possessiv.",
+      "title": "Familie: tener und Besitzwörter (mi, tu, su)",
+      "explanation": "Mit **tener** (haben) sagst du, wen du in der Familie hast: Tengo dos hermanos (Ich habe zwei Geschwister). Die Besitzwörter **mi** (mein), **tu** (dein) und **su** (sein, ihr) bekommen ein **-s**, wenn das Besessene mehrere sind: mi hermana, mis hermanos. Bei Familienwörtern zeigt meist die Endung das Geschlecht: -o ist männlich (hermano = Bruder), -a weiblich (hermana = Schwester). Lerne jedes Wort mit mi: mi padre, mi madre.",
       "examples": [
         [
           "Tengo dos hermanos.",
@@ -259,7 +259,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide mi und mis.",
       "Ich kann tengo korrekt verwenden."
     ],
-    "tip": "mis padres = meine Eltern; das -s gehört zum pluralischen Besitz."
+    "tip": "mi**s** padres = meine Eltern: Das **-s** steht, weil es mehrere Eltern sind, nicht wegen des Besitzers."
   },
   {
     "id": 6,

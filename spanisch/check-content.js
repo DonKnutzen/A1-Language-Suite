@@ -60,7 +60,7 @@ window.ES_A1_CHECK_CONTENT={
 ['t','Das Zimmer ist groß.','La habitación ___ grande.',['es'],'Eigenschaft: ser.']
 ],
 5:[
-['c','Du stellst deine Mutter vor.','Esta es mi madre.',['Este es mi madre.','Esta es mis madre.'],'=','Madre ist feminin: esta; ein Besitz im Singular: mi.'],
+['c','Du stellst deine Mutter vor.','Esta es mi madre.',['Este es mi madre.','Esta es mis madre.'],'=','Esta es = das ist (bei einer Frau), este es bei einem Mann. Madre ist weiblich, und es ist eine Mutter: mi.'],
 ['c','Du fragst eine Freundin, ob sie Geschwister hat.','¿Tienes hermanos?',['¿Tiene hermanos?','¿Eres hermanos?'],'=','Mit einer Freundin: tú tienes. Familie hat man mit tener.'],
 ['c','„Mi abuela tiene ochenta años.“ – Was bedeutet das?','Meine Großmutter ist achtzig Jahre alt.',['Mein Großvater ist achtzig Jahre alt.','Meine Großmutter ist achtzehn Jahre alt.'],'Mi abuela tiene ochenta años.','Abuela = Großmutter, abuelo = Großvater. Ochenta = 80, dieciocho = 18.'],
 ['c','Du sprichst über die Kinder deines Bruders.','sus hijos',['su hijos','mis hijo'],'=','Hijos ist Plural: sus hijos = seine Kinder.'],
@@ -69,7 +69,7 @@ window.ES_A1_CHECK_CONTENT={
 ['l','Mi madre se llama Carmen y mi padre se llama José.','Wie heißt der Vater?','José',['Carmen','Pablo'],'Mi padre se llama José.'],
 ['t','Ich habe eine Schwester.','___ una hermana.',['Tengo'],'Tener: yo tengo.'],
 ['t','Meine Eltern wohnen in Köln.','___ padres viven en Colonia.',['Mis'],'Padres ist Plural: mis.'],
-['t','Dein Bruder ist nett.','___ hermano es simpático.',['Tu'],'Tu ohne Akzent = dein. Tú mit Akzent heißt „du“.',true],
+['t','Dein Bruder ist nett.','___ hermano es simpático.',['Tu'],'Tu ohne Akzent = dein. Tú mit Akzent heißt „du“. Simpático = nett.',true],
 ['t','Hast du Kinder?','¿Tienes ___?',['hijos'],'Hijos = Kinder.'],
 ['t','Ana wohnt mit ihrem Mann.','Ana vive con ___ marido.',['su'],'Ein Mann, Besitzerin Ana: su.']
 ],

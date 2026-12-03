@@ -66,14 +66,14 @@ tasks:[['___ un supermercado cerca.','Hay',['Está','Es'],'In der Nähe gibt es 
 ['Los bancos ___ en la plaza.','están',['hay','son'],'Die Banken sind auf dem Platz.','Bestimmte Banken (los bancos): Ort mit estar, im Plural están.']]}
 ],
 5:[
-{title:'tener: Familie und Alter',rule:'Tener ist unregelmäßig: tengo, tienes, tiene, tenemos, tenéis, tienen. Damit nennst du Familienmitglieder (tengo dos hermanas) und das Alter (tiene sesenta años).',
+{title:'tener: Familie und Alter',rule:'**Tener** (haben) ist unregelmäßig. Damit nennst du Familie (tengo dos hermanas) und Alter (tiene sesenta años).\nPerson | tener\nyo (ich) | **tengo**\ntú (du) | **tienes**\nél, ella, usted (er, sie, Sie) | **tiene**\nnosotros (wir) | **tenemos**\nvosotros (ihr) | **tenéis**\nellos, ellas, ustedes (sie, Sie) | **tienen**\nMerke: Bei wir und ihr bleibt das e: tenemos, nicht tienemos.',
 pairs:[['Tengo dos hermanas.','Ich habe zwei Schwestern.'],['¿Tienes hijos?','Hast du Kinder?'],['Mi padre tiene sesenta años.','Mein Vater ist sechzig Jahre alt.']],
 tasks:[['Yo ___ un hermano.','tengo',['tienes','tiene'],'Ich habe einen Bruder.','Yo tengo.'],
 ['¿___ hijos?','Tienes',['Tengo','Tiene'],'Hast du Kinder?','Tú tienes.'],
 ['Mi madre ___ cincuenta años.','tiene',['tengo','es'],'Meine Mutter ist fünfzig Jahre alt.','Ella tiene; das Alter steht mit tener.'],
-['Nosotros ___ dos hijos.','tenemos',['tienen','tengo'],'Wir haben zwei Kinder.','Nosotros tenemos – ohne ie.'],
+['Nosotros ___ dos hijos.','tenemos',['tienen','tengo'],'Wir haben zwei Kinder.','Nosotros tenemos = wir haben, ohne ie.'],
 ['Mis abuelos ___ un perro.','tienen',['tiene','tenemos'],'Meine Großeltern haben einen Hund.','Ellos tienen.']]},
-{title:'mi/mis, tu/tus, su/sus',rule:'Der Possessivbegleiter richtet sich nach dem, was jemand hat, nicht nach dem Besitzer: mi hermano, mis hermanos. Su/sus bedeutet sein, ihr oder Ihr.',
+{title:'mi/mis, tu/tus, su/sus',rule:'Das Besitzwort richtet sich nach dem, was jemand hat, nicht nach dem Besitzer.\nBesitzer | eine Sache | mehrere Sachen\nich | **mi** hermano | **mis** hermanos\ndu | **tu** hermano | **tus** hermanos\ner, sie, Sie | **su** hermano | **sus** hermanos\nSu heißt also sein, ihr oder Ihr. Tu ohne Akzent = dein, tú mit Akzent = du.',
 pairs:[['mi madre y mis hermanos','meine Mutter und meine Geschwister'],['tu padre','dein Vater'],['sus hijos','seine/ihre Kinder']],
 tasks:[['___ padres viven en Berlín.','Mis',['Mi','Tu'],'Meine Eltern wohnen in Berlin.','Padres ist Plural: mis.'],
 ['¿Cómo se llama ___ hermana?','tu',['tus','tú'],'Wie heißt deine Schwester?','Tu ohne Akzent = dein; hermana ist Singular.'],

@@ -30,12 +30,12 @@ Ein Datum baust du so: **el** + Zahl + **de** + Monat, zum Beispiel el diecisiet
 
 Spanisch hat zwei Verben für „sein“. **Ser** sagt, wer oder was jemand ist: Name, Herkunft, Beruf, Eigenschaft (soy de Alemania, es médico). **Estar** sagt, wo jemand ist und wie es ihm gerade geht (estoy en casa, estoy cansado = ich bin müde). Dazu kommt **hay** = es gibt: hay una farmacia (es gibt eine Apotheke). Typischer Fehler: Soy cansado. Müde sein ist ein Zustand, also estoy cansado.
 
-## 5. Familie: tener und Possessivbegleiter
+## 5. Familie: tener und Besitzwörter (mi, tu, su)
 
 - Ich kann meine Familie vorstellen.
 - Ich kann ausdrücken, wem etwas gehört.
 
-Mit tener sagst du, wen du in der Familie hast: « Tengo dos hermanos. ». Mi/mis und tu/tus richten sich nach dem Besitz: mi hermana, mis hermanos. Lerne Familienwörter am besten direkt mit dem passenden Possessiv.
+Mit **tener** (haben) sagst du, wen du in der Familie hast: Tengo dos hermanos (Ich habe zwei Geschwister). Die Besitzwörter **mi** (mein), **tu** (dein) und **su** (sein, ihr) bekommen ein **-s**, wenn das Besessene mehrere sind: mi hermana, mis hermanos. Bei Familienwörtern zeigt meist die Endung das Geschlecht: -o ist männlich (hermano = Bruder), -a weiblich (hermana = Schwester). Lerne jedes Wort mit mi: mi padre, mi madre.
 
 ## 6. Tagesablauf mit Reflexivverben
 
