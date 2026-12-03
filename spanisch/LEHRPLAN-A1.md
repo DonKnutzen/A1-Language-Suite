@@ -21,7 +21,7 @@ Für die Vorstellung brauchst du drei Muster: **Me llamo** … (ich heiße …),
 - Ich kann Zahlen und eine Telefonnummer nennen.
 - Ich kann ein Datum verstehen und angeben.
 
-Ein Datum folgt « el + Zahl + de + Monat ».
+Ein Datum baust du so: **el** + Zahl + **de** + Monat, zum Beispiel el diecisiete de abril (am siebzehnten April). Für „am“ steht also nur el. Die zwölf Monate heißen enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre. Das Alter sagst du mit **tener** (haben): Tengo veinte años heißt „ich bin zwanzig“, wörtlich „ich habe zwanzig Jahre“.
 
 ## 4. Ser, estar und hay im Alltag
 

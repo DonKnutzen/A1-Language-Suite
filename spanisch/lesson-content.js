@@ -112,7 +112,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Zahlen, Telefonnummer und Datum",
-      "explanation": "Ein Datum folgt « el + Zahl + de + Monat ».",
+      "explanation": "Ein Datum baust du so: **el** + Zahl + **de** + Monat, zum Beispiel el diecisiete de abril (am siebzehnten April). Für „am“ steht also nur el. Die zwölf Monate heißen enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre. Das Alter sagst du mit **tener** (haben): Tengo veinte años heißt „ich bin zwanzig“, wörtlich „ich habe zwanzig Jahre“.",
       "examples": [
         [
           "Mi cumpleaños es el diecisiete de abril.",
@@ -155,7 +155,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide Zehner und Einer.",
       "Ich kann meinen Geburtstag nennen."
     ],
-    "tip": "Monatsnamen werden normalerweise kleingeschrieben: abril, mayo, junio."
+    "tip": "Monatsnamen schreibt man **klein**: abril, mayo, junio."
   },
   {
     "id": 4,

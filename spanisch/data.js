@@ -442,7 +442,7 @@ window.ES_A1_DATA = {
           ],
           "a": 1,
           "audio": "Son quince euros.",
-          "explanation": "Quince = 15, cincuenta = 50. Bei mehreren Euro steht der Plural: son … euros."
+          "explanation": "Quince = 15, cincuenta = 50. Bei mehreren Euro steht der Plural: son (sie sind) … euros. Es quince euros ist deshalb falsch."
         },
         {
           "q": "Wie sagst du „Meine Postleitzahl ist 28013.“ auf Spanisch?",

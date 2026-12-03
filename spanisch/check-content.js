@@ -33,7 +33,7 @@ window.ES_A1_CHECK_CONTENT={
 ],
 3:[
 ['c','Du sagst dein Alter: 22.','Tengo veintidós años.',['Soy veintidós años.','Tengo doce años.'],'=','Das Alter steht mit tener. Veintidós = 22, doce = 12.'],
-['c','Du willst wissen, wann der Geburtstag einer Freundin ist.','¿Cuándo es tu cumpleaños?',['¿Cuántos años tienes?','¿Qué día es hoy?'],'=','Cuándo = wann. ¿Cuántos años tienes? fragt nach dem Alter.'],
+['c','Du willst wissen, wann der Geburtstag einer Freundin ist.','¿Cuándo es tu cumpleaños?',['¿Cuántos años tienes?','¿Qué día es hoy?'],'=','Cuándo = wann. ¿Cuántos años tienes? fragt nach dem Alter, ¿Qué día es hoy? = Welcher Tag ist heute?'],
 ['c','Welche Zahl ist „cincuenta y cinco“?','55',['15','65'],'cincuenta y cinco','Cincuenta = 50, quince = 15, sesenta = 60.'],
 ['c','Wie nennst du den 1. Mai als Datum?','el uno de mayo',['el uno mayo','uno en mayo'],'=','Datum: el + Zahl + de + Monat. Auch el primero de mayo ist üblich.'],
 ['c','Am Telefon fragt jemand: „¿Cuál es su número de teléfono?“ Was will die Person wissen?','Ihre Telefonnummer.',['Ihr Alter.','Ihre Postleitzahl.'],'¿Cuál es su número de teléfono?','Número de teléfono = Telefonnummer; su = Ihr (usted).'],
