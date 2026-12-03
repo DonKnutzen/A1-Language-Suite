@@ -319,7 +319,7 @@ Do you know her name?|Tu connais son nom (à elle) ?|Tu connais son nom (à lui)
 We need a break.|Nous avons besoin d’une pause.|Nous sommes en train de faire une pause.|Nous ne voulons pas de pause.
 What do you want?|Qu’est-ce que tu veux ?|De quoi as-tu besoin ?|Qu’est-ce que tu sais ?
 He is wearing a coat today.|Il porte un manteau aujourd’hui.|Il porte toujours un manteau.|Il achète un manteau aujourd’hui.`,
-    [topic('Habitude et action en cours','En français, « je travaille » veut dire les deux ; en anglais, il faut choisir.\n• Habitude : **présent simple** – `I work here.` (avec **every day, usually, often**)\n• En ce moment / temporaire : **am/is/are + -ing** – `I am working now.` (avec **now, at the moment**)\n\nLes indications de temps aident, mais c’est la situation qui décide.',
+    [topic('Habitude et action en cours','En français, « je travaille » veut dire les deux ; en anglais, il faut choisir.\n• Habitude : **présent simple** – `I work here.` (je travaille ici, en général) – avec **every day, usually, often**\n• En ce moment / temporaire : **am/is/are + -ing** – `I am working now.` (je suis en train de travailler) – avec **now, at the moment**\n\nLes indications de temps aident, mais c’est la situation qui décide.',
       `I read every evening.|Je lis tous les soirs.
 I am reading now.|Je suis en train de lire.
 She usually walks, but today she is taking the bus.|D’habitude, elle marche, mais aujourd’hui elle prend le bus.`,
@@ -339,7 +339,7 @@ My parents usually ___ tea.|drink|are drinking|drinks|C’est leur habitude norm
 Our daughter ___ an email now.|is writing|writes|write|Elle est en train d’écrire, à l’instant même.
 Ben often ___ his friends.|visits|is visiting|visit|Ben rend régulièrement visite à ses amis.
 Anna ___ for the train at the moment.|is waiting|waits|wait|Anna est en train d’attendre le train.`),
-    topic('États : like, know, want et need','Les verbes d’**état** restent au présent simple, même pour maintenant :\n• **like, know, want, need** – `I need help.`, pas ~~I am needing help~~\n• he/she/it avec **-s** : `She wants water.`\n• Questions et négations avec do/does : `Do you know?`\n\n**him** = le/lui : `help him`. **need help** = avoir besoin d’aide ; **need to help** = devoir aider.',
+    topic('États : like, know, want et need','Les verbes d’**état** restent au présent simple, même pour maintenant :\n• **like** (aimer), **know** (savoir, connaître), **want** (vouloir), **need** (avoir besoin de) – `I need help.` (j’ai besoin d’aide), pas ~~I am needing help~~\n• he/she/it avec **-s** : `She wants water.` (elle veut de l’eau)\n• Questions et négations avec do/does : `Do you know?` (tu sais ?)\n\n**him** = le/lui : `help him` (l’aider). **need help** = avoir besoin d’aide ; **need to help** = devoir aider.',
       `I need help now.|J’ai besoin d’aide maintenant.
 She knows my name.|Elle connaît mon nom.
 Do you understand?|Tu comprends ?`,
