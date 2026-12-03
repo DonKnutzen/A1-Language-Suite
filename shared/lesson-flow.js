@@ -18,12 +18,14 @@
     const application=Number(p.speakingDone===true)+Number(p.writingDone===true);
     const quizScore=Math.max(0,Math.min(10,Math.round(best/10)));
     const checkOk=!practice||practice.checkPassed(state,lesson.id);
-    const complete=state.doneLessons?.includes(lesson.id)||(best>=70&&checkOk&&application===2);
+    const finale=practice?.finale||null,finaleMark=finale?finale.grade(finale.achievement(state,lesson.id))||'':'';
+    const complete=state.doneLessons?.includes(lesson.id)||(best>=70&&checkOk&&(finale||application===2));
     const step=(label,value,done)=>`<span class="lesson-list-step ${done?'done':''}"><small>${esc(label)}</small><strong>${esc(value)}</strong></span>`;
-    return `<div class="lesson-list-progress" aria-label="${esc(L.plan)}">${step(L.listenStep,audioDone?'✓':`${heard}/${total}`,audioDone)}${practice?(()=>{const d=practice.deepeningProgress(state,lesson.id);return step(L.deepenStep,d.done>=d.total&&d.total?'✓':`${d.done}/${d.total}`,d.total>0&&d.done>=d.total);})():''}${step(L.quizStep,`${quizScore}/10`,best>=70)}${practice?step(L.checkStep,practice.checkBest(state,lesson.id)?practice.checkBest(state,lesson.id)+' %':'—',checkOk):''}${step(L.practiceStep,application===2?'✓':`${application}/2`,application===2)}${complete?'<span class="lesson-list-complete" aria-label="'+esc(L.complete)+'">✓</span>':''}</div>`;
+    return `<div class="lesson-list-progress" aria-label="${esc(L.plan)}">${step(L.listenStep,audioDone?'✓':`${heard}/${total}`,audioDone)}${practice?(()=>{const d=practice.deepeningProgress(state,lesson.id);return step(L.deepenStep,d.done>=d.total&&d.total?'✓':`${d.done}/${d.total}`,d.total>0&&d.done>=d.total);})():''}${step(L.quizStep,`${quizScore}/10`,best>=70)}${practice?step(L.checkStep,practice.checkBest(state,lesson.id)?practice.checkBest(state,lesson.id)+' %':'—',checkOk):''}${finale?step('Finale',finaleMark||'—',!!finaleMark):step(L.practiceStep,application===2?'✓':`${application}/2`,application===2)}${complete?'<span class="lesson-list-complete" aria-label="'+esc(L.complete)+'">✓</span>':''}</div>`;
   }
   function render(opts){
     const {lesson:l,content:c,view,state}=opts,L={...UI.de,...(UI[opts.uiLang]||{})},practice=opts.practice||null;
+    const finale=practice?.finale||null;
     if(practice)L.requirements=L.requirementsCheck;
     if(!state.lessonWork||typeof state.lessonWork!=='object'||Array.isArray(state.lessonWork))state.lessonWork={};
     const valid=state.lessonWork[l.id];
@@ -34,14 +36,14 @@
     const best=()=>Number(state.lessonQuizBest[l.id]||0);
     const passed=()=>best()>=70;
     const checkOk=()=>!practice||practice.checkPassed(state,l.id);
-    const complete=()=>legacy||(passed()&&checkOk()&&p.speakingDone===true&&p.writingDone===true);
+    const complete=()=>legacy||(passed()&&checkOk()&&(finale||p.speakingDone===true&&p.writingDone===true));
     const model=String(opts.model||'').replace(/\\n/g,'\n');
     const writingModel=String(opts.writingModel||model).replace(/\\n/g,'\n');
     const explicit=c.transfer.writing.match(/(\d+)\s*(?:[–-]\s*\d+\s*)?(?:Wörter|mots|kelime|palabras)/i);
     const minWords=explicit?Number(explicit[1]):opts.targetLang==='fr'&&l.id===2?1:3;
     let comparedText=null;
     function save(completed=false){
-      if(passed()&&checkOk()&&p.speakingDone===true&&p.writingDone===true&&!state.doneLessons.includes(l.id))state.doneLessons.push(l.id);
+      if(passed()&&checkOk()&&(finale||p.speakingDone===true&&p.writingDone===true)&&!state.doneLessons.includes(l.id))state.doneLessons.push(l.id);
       opts.save(completed);
     }
     function statuses(){return `<div class="lesson-part-status" aria-label="${esc(L.apply)}">${[[L.quiz,passed()],...(practice?[[L.check,checkOk()]]:[]),[L.speak,p.speakingDone===true],[L.write,p.writingDone===true]].map(([label,done])=>`<span class="pill ${done?'green':'gray'}">${done?'✓':'○'} ${esc(label)}</span>`).join('')}</div>`;}
@@ -52,7 +54,7 @@
       const total=audioTargets().length,heard=heardCount(),audioDone=total>0&&heard>=total;
       const quizTried=p.quizDone===true||p.quizLast!=null||best()>0,application=applicationCount();
       const step=(icon,label,value,done)=>`<div class="lesson-mini-step ${done?'done':''}"><span class="lesson-mini-icon">${icon}</span><span><small>${esc(label)}</small><strong>${esc(value)}</strong></span></div>`;
-      return `<div class="lesson-mini-progress" id="lessonMiniProgress" aria-label="${esc(L.plan)}">${step('🎧',L.listenStep,audioDone?'✓':`${heard}/${total}`,audioDone)}${practice?(()=>{const d=practice.deepeningProgress(state,l.id);return step('✎',L.deepenStep,`${d.done}/${d.total}`,d.total>0&&d.done>=d.total);})():''}${step('✓',L.quizStep,quizTried?best()+' %':'—',passed())}${practice?step('★',L.checkStep,practice.checkBest(state,l.id)?practice.checkBest(state,l.id)+' %':'—',checkOk()):''}${step('✦',L.practiceStep,application===2?'✓':`${application}/2`,application===2)}</div>`;
+      return `<div class="lesson-mini-progress" id="lessonMiniProgress" aria-label="${esc(L.plan)}">${step('🎧',L.listenStep,audioDone?'✓':`${heard}/${total}`,audioDone)}${practice?(()=>{const d=practice.deepeningProgress(state,l.id);return step('✎',L.deepenStep,`${d.done}/${d.total}`,d.total>0&&d.done>=d.total);})():''}${step('✓',L.quizStep,quizTried?best()+' %':'—',passed())}${practice?step('★',L.checkStep,practice.checkBest(state,l.id)?practice.checkBest(state,l.id)+' %':'—',checkOk()):''}${finale?(()=>{const m=finale.grade(finale.achievement(state,l.id));return step('🏆','Finale',m||'—',!!m);})():step('✦',L.practiceStep,application===2?'✓':`${application}/2`,application===2)}</div>`;
     }
     function refreshMiniProgress(){const e=document.getElementById('lessonMiniProgress');if(e)e.outerHTML=miniProgress();}
     function roadmap(){return `<div class="lesson-roadmap"><div class="lesson-roadmap-title">${esc(L.plan)}</div><div class="lesson-roadmap-steps"><span><b>1</b>${esc(L.listenDeepen)}</span><span><b>2</b>${esc(L.interactive)}</span>${practice?`<span><b>3</b>${esc(L.checkRoad)}</span><span><b>4</b>${esc(L.practical)}</span>`:`<span><b>3</b>${esc(L.practical)}</span>`}</div></div>`;}
@@ -121,7 +123,8 @@
     }
     function drawCheck(){practice.runCheck({view,lesson:l,state,save,speak:opts.speak,direct:true,onBack:()=>{activeStep='check';drawSteps();},onContinue:()=>{activeStep='apply';drawSteps();}});}
     // ---- Step layout (as in Français A1): one learning step per page, with a step bar and Weiter/Zurück. ----
-    const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],['check','Lektions-Check'],['apply','Sprechen & Schreiben']];
+    // With a Finale module the fourth step is Finale & Arcade; its key stays 'apply' so saved resume points keep working.
+    const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],['check','Lektions-Check'],['apply',finale?'Finale & Arcade':'Sprechen & Schreiben']];
     const PHRASES_PER_PAGE=5;
     let activeStep=STEPS.some(([k])=>k===p.resume?.step)?p.resume.step:'listen',grammarIndex=Number(p.resume?.grammarIndex)||0,audioPage=0,applyTab=p.resume?.applyTab==='write'?'write':'speak';
     const topicCount=()=>practice?practice.deepeningTopics(l.id).length:0;
@@ -129,7 +132,7 @@
     function grammarPageTitle(i){return i===0?(c.grammar.title||'Grammatik & Satzmuster'):practice.deepeningTopics(l.id)[i-1]?.title||'';}
     function grammarPageDone(i){return i===0?p.grammarRead===true:practice.topicDone(state,l.id,i-1);}
     function stepDone(key){
-      return {listen:audioTargets().length>0&&heardCount()>=audioTargets().length&&passed(),grammar:Array.from({length:grammarPageCount()},(_,i)=>grammarPageDone(i)).every(Boolean),check:checkOk(),apply:p.speakingDone===true&&p.writingDone===true}[key];
+      return {listen:audioTargets().length>0&&heardCount()>=audioTargets().length&&passed(),grammar:Array.from({length:grammarPageCount()},(_,i)=>grammarPageDone(i)).every(Boolean),check:checkOk(),apply:finale?!!finale.achievement(state,l.id):p.speakingDone===true&&p.writingDone===true}[key];
     }
     function remember(){p.resume={step:activeStep,grammarIndex,applyTab};save();}
     function stepHead(){
@@ -168,7 +171,7 @@
     function drawSteps(){
       window.A1Voice?.cancel();
       if(p.heardPhrases.some(v=>typeof v!=='string'))p.heardPhrases=p.heardPhrases.filter(v=>typeof v==='string');
-      if(activeStep==='apply'){remember();return drawApplication();}
+      if(activeStep==='apply'){remember();return finale?drawFinale():drawApplication();}
       let body='';
       if(activeStep==='listen')body=`${opts.goalsHtml||''}<section class="card lesson-step-content">${corePhrasesHtml()}${opts.pronunciationHtml||''}</section>${exerciseCardHtml()}`;
       if(activeStep==='grammar'){
@@ -218,6 +221,17 @@
       view.querySelectorAll('[data-apply-tab]').forEach(b=>{const on=b.dataset.applyTab===applyTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});
       p.resume={step:'apply',grammarIndex,applyTab};save();
       if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+    }
+    // Step 4 with a Finale module: the exam-style Finale (cloze, listening, own message) plus the lesson's arcade games.
+    function drawFinale(){
+      window.A1Voice?.cancel();
+      const open=finale.unlocked(state,l.id),back=()=>{activeStep='apply';drawSteps();};
+      view.innerHTML=`${stepHead()}<section class="card lesson-step-content es-finale-step"><h3 class="lesson-content-heading">Finale & Arcade</h3><p>Zeig im <strong>Finale</strong>, was du in dieser Lektion kannst: ein Lückentext, zwei Hörtexte und eine eigene kurze Nachricht auf Spanisch. Danach kannst du im <strong>Arcade</strong> mit Spielen zu den Wörtern und Formen der Lektion weitertrainieren.</p>${open?'':`<p class="lesson-tip es-rule-note"><strong>Merke:</strong> Finale und Arcade öffnen sich, sobald du im Lektions-Check mindestens ${esc(practice.PASS||80)} % erreichst.</p>`}<div id="esFinaleEntry"></div></section>${legacy||complete()?'':`<p class="muted es-apply-note">Für den Abschluss der Lektion zählen die Übungen und der Lektions-Check. Das Finale ist dein Bonus mit Note.</p>`}${stepFooter()}`;
+      finale.renderEntry({lesson:l,view:document.getElementById('esFinaleEntry'),mainView:view,state,save,onBack:back,onStart:()=>finale.render({lesson:l,view,state,save,onBack:back})});
+      document.getElementById('backLearn').onclick=opts.renderLearn;
+      view.querySelectorAll('[data-lesson-step]').forEach(b=>b.onclick=()=>goStep(b.dataset.lessonStep));
+      document.getElementById('prevStep')?.addEventListener('click',()=>goStep('check'));
+      document.getElementById('nextLesson')?.addEventListener('click',()=>{if(complete())l.id<opts.lessonCount?opts.renderLesson(l.id+1):opts.renderLearn();});
     }
     function drawApplication(){
       window.A1Voice?.cancel();comparedText=null;

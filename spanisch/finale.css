@@ -1,0 +1,21 @@
+/* Spanish A1 Finale & Arcade: Spanish flag award (red–yellow–red) and the step-4 layout. */
+.is-hard-flag-es{
+  --award-border:#a8741a;
+  --award-ink:#5c2a08;
+  --award-chip:#fff2c2;
+  --award-bg:var(--award-folds),linear-gradient(180deg,#f7c9c4 0%,#fbe3b0 30% 70%,#f7c9c4 100%) padding-box;
+  --award-frame:linear-gradient(180deg,#c60b1e,#ffc400 50%,#c60b1e);
+  --award-ribbon:linear-gradient(180deg,#c60b1e 0 25%,#ffc400 25% 75%,#c60b1e 75%);
+  --award-shadow:0 -3px 16px rgb(198 11 30 / 16%),0 6px 20px rgb(255 196 0 / 22%);
+}
+html.dark-mode .is-hard-flag-es{
+  --award-border:#d9a63a;--award-ink:#ffe39a;--award-chip:#4a2a12;
+  --award-bg:var(--award-folds),linear-gradient(180deg,#5c1018 0%,#5a4310 30% 70%,#5c1018 100%) padding-box;
+  --award-frame:linear-gradient(180deg,#ef4b5f,#ffcf2e 50%,#ef4b5f);
+  --award-shadow:0 -3px 18px rgb(239 75 95 / 24%),0 6px 22px rgb(255 207 46 / 20%);
+}
+.es-finale-step #esFinaleEntry{margin-top:12px}
+.es-finale-step .b1-arcade-entry{display:block;width:100%;margin-top:12px}
+.arcade-game-card{display:block;width:100%;text-align:left;margin-top:12px;cursor:pointer}
+.arcade-game-card h3{margin:0 0 4px}
+.arcade-game-card p{margin:0}
