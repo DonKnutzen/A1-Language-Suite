@@ -367,4 +367,9 @@ They ___ want coffee.|don't|aren't|doesn't|Ils ne veulent pas de café.`)],
 Tu as besoin d’aide maintenant.|I need help now.|I am helping now.|I need to help him now.
 Tu décris ta boisson habituelle.|I usually drink tea.|I am drinking tea now.|I don't drink tea.
 Tu décris ce que Ben est en train de faire.|Ben is writing an email now.|Ben writes emails every day.|Ben reads emails every day.`);
+  window.EN_A1_AUTHORING.lessons.find(l=>l.id===18).topics[0].formTable={
+    caption:'Habitude ou en ce moment ?',
+    headings:['Sens','Forme','Mots indices'],
+    rows:[['habitude','I work','every day, usually'],['en ce moment','I am working','now, at the moment']]
+  };
 })();
