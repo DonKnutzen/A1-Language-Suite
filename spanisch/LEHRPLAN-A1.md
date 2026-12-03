@@ -14,7 +14,7 @@ Für die Vorstellung brauchst du drei Muster: **Me llamo** … (ich heiße …),
 - Ich kann meinen Namen buchstabieren.
 - Ich kann um Wiederholung bitten und wichtige Laute unterscheiden.
 
-« ¿Cómo se escribe? » heißt „Wie schreibt man das?“. Mit « ¿Puede repetir, por favor? » bittest du höflich um Wiederholung. Beim Buchstabieren zählt vor allem, die spanischen Buchstabennamen sicher zu erkennen.
+**¿Cómo se escribe?** heißt „Wie schreibt man das?“. Mit **¿Puede repetir, por favor?** (Können Sie das bitte wiederholen?) bittest du höflich um Wiederholung. Beim Buchstabieren nennst du die spanischen Buchstabennamen, zum Beispiel j = **jota** und h = hache. B und v klingen gleich, deshalb fragt man oft: ¿Con be o con uve? (Mit b oder mit v?)
 
 ## 3. Zahlen, Telefonnummer und Datum
 

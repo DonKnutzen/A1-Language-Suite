@@ -59,7 +59,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Buchstabieren und nachfragen",
-      "explanation": "« ¿Cómo se escribe? » heißt „Wie schreibt man das?“. Mit « ¿Puede repetir, por favor? » bittest du höflich um Wiederholung. Beim Buchstabieren zählt vor allem, die spanischen Buchstabennamen sicher zu erkennen.",
+      "explanation": "**¿Cómo se escribe?** heißt „Wie schreibt man das?“. Mit **¿Puede repetir, por favor?** (Können Sie das bitte wiederholen?) bittest du höflich um Wiederholung. Beim Buchstabieren nennst du die spanischen Buchstabennamen, zum Beispiel j = **jota** und h = hache. B und v klingen gleich, deshalb fragt man oft: ¿Con be o con uve? (Mit b oder mit v?)",
       "examples": [
         [
           "¿Puede repetir, por favor?",
@@ -102,7 +102,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann ñ und n unterscheiden.",
       "Ich kann meinen Namen langsam buchstabieren."
     ],
-    "tip": "h wird nicht gesprochen: hola beginnt hörbar mit o."
+    "tip": "**h** wird nie gesprochen: hola klingt wie „ola“."
   },
   {
     "id": 3,

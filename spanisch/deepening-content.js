@@ -18,14 +18,14 @@ tasks:[['¿Cómo te ___?','llamas',['llamo','llama'],'Wie heißt du?','Bei tú e
 ['Me llamo Laura. ¿Y ___?','tú',['yo','tu'],'Ich heiße Laura. Und du?','Tú mit Akzent ist das Pronomen „du“; tu ohne Akzent heißt „dein“.']]}
 ],
 2:[
-{title:'Spanische Buchstabennamen',rule:'Beim Buchstabieren sagst du die Namen der Buchstaben: a, be, ce, de, e, efe, ge, hache, i, jota … Besonders wichtig: h = hache, j = jota, ñ = eñe, v = uve, z = zeta.',
+{title:'Spanische Buchstabennamen',rule:'Beim Buchstabieren sagst du die Namen der Buchstaben: a, be, ce, de, e, efe, ge, hache, i, jota … Besonders wichtig: h = **hache**, j = **jota**, ñ = **eñe**, v = **uve**, z = zeta.\nAchtung: **ge** ist das g, **jota** das j. Deutschsprachige verwechseln die beiden leicht.',
 pairs:[['Se escribe J-U-A-N.','Man schreibt J-U-A-N.'],['¿Con hache?','Mit h?'],['España se escribe con eñe.','España schreibt man mit ñ.']],
 tasks:[['La letra j se llama ___.','jota',['ge','i'],'Der Buchstabe j heißt …','J heißt jota. Ge ist der Buchstabe g.'],
 ['La letra h se llama ___.','hache',['ache','jota'],'Der Buchstabe h heißt …','H heißt hache und wird im Wort nicht gesprochen.'],
 ['La letra ñ se llama ___.','eñe',['ene','ye'],'Der Buchstabe ñ heißt …','Ñ ist ein eigener Buchstabe: eñe. Ene ist das n.'],
 ['La letra v se llama ___.','uve',['be','efe'],'Der Buchstabe v heißt …','V heißt uve, b heißt be. Im Wort klingen beide gleich.'],
 ['La letra z se llama ___.','zeta',['ce','ese'],'Der Buchstabe z heißt …','Z heißt zeta.']]},
-{title:'Nachfragen und buchstabieren lassen',rule:'Wenn du etwas nicht verstehst, fragst du höflich: ¿Puede repetir, por favor? oder ¿Cómo se escribe? Mit usted steht puede, mit tú puedes. Nach puede/puedes folgt der Infinitiv.',
+{title:'Nachfragen und buchstabieren lassen',rule:'Wenn du etwas nicht verstehst, fragst du höflich: ¿Puede repetir, por favor? (Können Sie das wiederholen?) oder ¿Cómo se escribe? (Wie schreibt man das?)\n**puede** = können Sie (usted), **puedes** = kannst du (tú).\nDanach folgt die Grundform des Verbs (Infinitiv auf -ar, -er oder -ir): puede **repetir**, puedes **hablar**.',
 pairs:[['¿Puede repetir, por favor?','Können Sie das bitte wiederholen?'],['¿Cómo se escribe su apellido?','Wie schreibt man Ihren Nachnamen?'],['¿Puedes hablar más despacio?','Kannst du langsamer sprechen?']],
 tasks:[['¿Cómo se ___?','escribe',['escribo','llama'],'Wie schreibt man das?','Se escribe = man schreibt.'],
 ['¿___ repetir, por favor?','Puede',['Puedes','Puedo'],'Können Sie das bitte wiederholen?','Puede ist die höfliche Form (usted). Puedes richtet sich an tú, puedo heißt „ich kann“.'],
