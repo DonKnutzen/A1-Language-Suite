@@ -581,7 +581,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Beruf, Studium und Arbeitsort",
-      "explanation": "Für den Beruf steht nach ser meist kein un/una: « Soy profesora. ». Für Studium und Arbeit helfen « Estudio … » und « Trabajo en … ».",
+      "explanation": "Den Beruf nennst du mit **ser** und ohne un/una: Soy profesora (Ich bin Lehrerin). Viele Berufe haben eine männliche und eine weibliche Form: profesor, profesora. Was du studierst, sagst du mit **Estudio** … (Ich studiere …), wo du arbeitest, mit **Trabajo en** … (Ich arbeite in …).",
       "examples": [
         [
           "Estudio español y trabajo en una oficina.",
@@ -623,7 +623,7 @@ window.A1_COURSE_CONTENT=[
       "Ich kann trabajo und estudio verwenden.",
       "Ich kann nach einem Beruf fragen."
     ],
-    "tip": "« Soy profesora », nicht normalerweise « Soy una profesora » bei bloßer Berufsangabe."
+    "tip": "Typischer Fehler: Soy una profesora. Beim Beruf fällt der Artikel weg, richtig ist **Soy profesora**."
   },
   {
     "id": 13,

@@ -84,7 +84,7 @@ Fremden erklärt man den Weg höflich mit der usted-Form (Sie): **siga** recto (
 - Ich kann meinen Beruf und mein Studium beschreiben.
 - Ich kann einfache Fragen zu Arbeitsort und Zeit beantworten.
 
-Für den Beruf steht nach ser meist kein un/una: « Soy profesora. ». Für Studium und Arbeit helfen « Estudio … » und « Trabajo en … ».
+Den Beruf nennst du mit **ser** und ohne un/una: Soy profesora (Ich bin Lehrerin). Viele Berufe haben eine männliche und eine weibliche Form: profesor, profesora. Was du studierst, sagst du mit **Estudio** … (Ich studiere …), wo du arbeitest, mit **Trabajo en** … (Ich arbeite in …).
 
 ## 13. Freizeit, Vorlieben und Pläne
 

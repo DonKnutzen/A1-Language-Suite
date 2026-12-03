@@ -185,7 +185,7 @@ tasks:[['Mi madre ___ médica.','es',['está','tiene'],'Meine Mutter ist Ärztin
 ['Trabajo ___ una tienda.','en',['a','de'],'Ich arbeite in einem Geschäft.','Arbeitsort: en.'],
 ['¿A qué te ___?','dedicas',['dedica','trabajas'],'Was machst du beruflich?','¿A qué te dedicas? fragt nach dem Beruf (tú).'],
 ['Mi hermano ___ en un banco.','trabaja',['trabajo','trabajas'],'Mein Bruder arbeitet in einer Bank.','Él trabaja.']]},
-{title:'Arbeitszeit: empezar und terminar',rule:'Empezar ändert den Stamm: empiezo, empiezas, empieza, empiezan – aber empezamos. Terminar ist regelmäßig. „Von … bis …“ heißt de … a ….',
+{title:'Arbeitszeit: empezar und terminar',rule:'Empezar (anfangen) ändert im Wortstamm e zu ie, außer bei wir. Terminar (aufhören) bleibt regelmäßig.\nPerson | empezar | terminar\nyo (ich) | emp**ie**zo | termin**o**\ntú (du) | emp**ie**zas | termin**as**\nél, ella, usted | emp**ie**za | termin**a**\nnosotros (wir) | emp**e**zamos | termin**amos**\nellos, ellas, ustedes | emp**ie**zan | termin**an**\n„Von … bis …“ heißt **de … a …**: de lunes a viernes.',
 pairs:[['Empiezo a las ocho y termino a las cuatro.','Ich fange um acht an und höre um vier auf.'],['¿A qué hora empiezas?','Wann fängst du an?'],['Trabajamos de lunes a viernes.','Wir arbeiten von Montag bis Freitag.']],
 tasks:[['Yo ___ a las ocho.','empiezo',['empezo','empieza'],'Ich fange um acht an.','E → ie: empiezo.'],
 ['¿A qué hora ___ tú?','terminas',['termino','termina'],'Wann hörst du auf?','Tú terminas.'],
