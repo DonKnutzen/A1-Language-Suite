@@ -153,7 +153,7 @@
   That's a good point. How about the cost?|C’est un bon argument. Et pour le coût ?
   Shall we agree on this one?|On se met d’accord sur celle-ci ?
   Could you explain what you mean?|Tu pourrais expliquer ce que tu veux dire ?`,
-  [topic('Photos : observer et interpréter avec prudence',`Décris d’abord ce que tu vois, puis ce que tu supposes.\n• Ce qui se passe : **present continuous** – \`Two people are talking.\`\n• Où dans l’image : **in the foreground / background**, **on the left / right**\n• Plusieurs choses : **There are** – \`There are several bags under the table.\`\n• Supposition : **might**, **seem to**, **perhaps** – \`They seem to be working together.\`\n• Apparence : **look** + adjectif – \`They look relaxed.\``,
+  [topic('Photos : observer et interpréter avec prudence',`Décris d’abord ce que tu vois, puis ce que tu supposes.\n• Ce qui se passe : **present continuous** – \`Two people are talking.\`\n• Où dans l’image : **in the foreground / background** (au premier plan / à l’arrière-plan), **on the left / right** (à gauche / à droite)\n• Plusieurs choses : **There are** – \`There are several bags under the table.\`\n• Supposition : **might**, **seem to** (sembler), **perhaps** (peut-être) – \`They seem to be working together.\`\n• Apparence : **look** + adjectif – \`They look relaxed.\``,
   `Two people ___ talking beside a table.|are|is|be|Deux personnes discutent à côté d’une table.
   There is a tree ___ the background.|in|on|at|Il y a un arbre à l’arrière-plan.
   A woman is standing ___ the left.|on|in|at the|Une femme se tient à gauche.
