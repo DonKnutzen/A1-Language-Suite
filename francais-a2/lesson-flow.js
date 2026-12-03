@@ -73,7 +73,7 @@
     const optionalTitle='Finale & Arcade';
     const steps=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],...(lesson1?[['grammar-check','Abschluss-Test']]:[]),['comprehension','Hörverstehen'],...(hasMastery?[['check','Lektions-Check']]:[])];
     let activeStep='listen',grammarIndex=0,audioPage=0,audioLayoutObserver=null;
-    const audioPageCount=l.phrases.length<=8?1:Math.ceil(l.phrases.length/6);
+    const audioPageCount=1; // Alle Hörbeispiele auf einer Seite.
     const audioPageFor=index=>Math.floor(index*audioPageCount/Math.max(1,l.phrases.length));
     const grammarSource=document.createElement('div');
     grammarSource.innerHTML=opts.grammarHtml||'';

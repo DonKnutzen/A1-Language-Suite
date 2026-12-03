@@ -22,28 +22,15 @@ function fixture(course){
  const render=(l,resume=false)=>w.A1LessonFlow.render({resume,lesson:l,content:original(l),view,state,targetLang:course==='francais'?'fr':'de',uiLang:course==='francais'?'de':'fr',lessonCount:24,grammarHtml:html(l),save(){},speak(){},speakBtn:()=>'<button>Audio</button>',wireSpeakButtons(){},recorderHtml:()=>'',renderLearn(){},renderLesson(){},renderMastery(){}});
  return {dom,w,view,state,lessons,render,html};
 }
-for(const course of ['deutsch','francais'])test(course+': audio examples use one destination button and preserve every example and saved page',()=>{
- const f=fixture(course),label=course==='deutsch'?'Exemples audio · page':'Hörbeispiele · Seite';let paged=0;
+for(const course of ['deutsch','francais'])test(course+': all audio examples are shown on one page without a pager',()=>{
+ const f=fixture(course);
  for(const l of f.lessons){
   f.render(l);
-  assert(!f.view.querySelector('[data-audio-page-summary],#previousAudioPage,#nextAudioPage,#audioPageStatus'));
-  const button=f.view.querySelector('#switchAudioPage');
-  if(l.phrases.length<=8){assert(!button);continue;}
-  paged++;const count=Math.ceil(l.phrases.length/6),seen=new Set();
-  assert.equal(f.view.querySelectorAll('.lesson-audio-pager button').length,1);
-  const visible=()=>[...f.view.querySelectorAll('[data-core-row]')].filter(r=>!r.hidden).map(r=>Number(r.dataset.coreRow));
-  const first=visible();
-  for(let page=0;page<count;page++){
-   visible().forEach(i=>seen.add(i));
-   assert.equal(button.textContent,page===count-1?`← ${label} 1`:`${label} ${page+2} →`);
-   button.click();
-  }
-  assert.equal(seen.size,l.phrases.length);assert.deepEqual(visible(),first);
-  button.click();f.render(l,true);
-  assert.equal(f.state.lessonWork[l.id].resume.audioPage,1);
-  assert.equal(f.view.querySelector('#switchAudioPage').textContent,count===2?`← ${label} 1`:`${label} 3 →`);
+  assert(!f.view.querySelector('#switchAudioPage,.lesson-audio-pager,[data-audio-page-summary],#previousAudioPage,#nextAudioPage,#audioPageStatus'));
+  const visible=[...f.view.querySelectorAll('[data-core-row]')].filter(r=>!r.hidden).map(r=>Number(r.dataset.coreRow));
+  assert.equal(visible.length,l.phrases.length);
  }
- assert(paged>0);f.dom.window.close();
+ f.dom.window.close();
 });
 for(const course of ['francais','deutsch']){
  test(course+': all 24 lessons keep prerequisites at their actual topic, without repeating a full course summary',()=>{

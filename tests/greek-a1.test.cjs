@@ -207,12 +207,11 @@ test('French visual components are shared and the lesson opens without a row of 
   assert.match(doc.querySelector('#nextStep').textContent,/Weiter: Wendungen/);e.click('#nextStep');assert.match(doc.querySelector('.el-position').textContent,/Schritt 2 von 7/);
 });
 
-test('phrase pages show four examples at a time and retain both halves',t=>{
+test('all phrase examples appear on one page without a pager',t=>{
   const e=env();t.after(e.close);e.click('#continue');e.click('[data-step="1"]');const doc=e.w.document;
-  const visible=()=>[...doc.querySelectorAll('[data-phrase-page]')].filter(r=>!r.hidden).map(r=>r.textContent);
-  assert.equal(visible().length,4);assert(visible().some(s=>s.includes('Γεια σου')));e.click('#phrasePager');
-  assert.equal(visible().length,4);assert(visible().some(s=>s.includes('Με λένε Άννα')));assert(!visible().some(s=>s.includes('Γεια σου')));
-  e.click('[data-step="2"]');e.click('[data-step="1"]');assert(visible().some(s=>s.includes('Με λένε Άννα')));
+  const visible=()=>[...doc.querySelectorAll('.lesson-core-phrase')].filter(r=>!r.hidden).map(r=>r.textContent);
+  assert(visible().length>4);assert(visible().some(s=>s.includes('Γεια σου')));assert(visible().some(s=>s.includes('Με λένε Άννα')));
+  assert(!doc.querySelector('#phrasePager'));assert(!doc.querySelector('[data-phrase-page]'));
 });
 
 test('the alphabet uses one six-letter group per page and returns to the originating lesson',t=>{

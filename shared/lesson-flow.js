@@ -128,7 +128,7 @@
     // ---- Step layout (as in Français A1): one learning step per page, with a step bar and Weiter/Zurück. ----
     // With a Finale module the fourth step is Finale & Arcade; its key stays 'apply' so saved resume points keep working.
     const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],['check','Lektions-Check'],['apply',finale?'Finale & Arcade':'Sprechen & Schreiben']];
-    const PHRASES_PER_PAGE=5;
+    const PHRASES_PER_PAGE=1000; // Alle Hörbeispiele auf einer Seite.
     let activeStep=STEPS.some(([k])=>k===p.resume?.step)?p.resume.step:'listen',grammarIndex=Number(p.resume?.grammarIndex)||0,audioPage=0,applyTab=p.resume?.applyTab==='write'?'write':'speak';
     const topicCount=()=>practice?practice.deepeningTopics(l.id).length:0;
     const grammarPageCount=()=>1+topicCount();
