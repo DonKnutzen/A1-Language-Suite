@@ -17,7 +17,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ll und h",
-      "explanation": "H wird im Spanischen nicht gesprochen. Ll klingt regional unterschiedlich, häufig ähnlich wie ein deutsches j. Höre hola und me llamo als ganze Ausdrücke.",
+      "explanation": "**H** wird im Spanischen nicht gesprochen: hola (hallo) klingt wie ola. **Ll** klingt regional unterschiedlich, häufig ähnlich wie ein deutsches j. Höre hola und me llamo als ganze Ausdrücke.",
       "samples": [
         "Hola.",
         "Me llamo Laura."
@@ -69,7 +69,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Vokale, ñ und j",
-      "explanation": "A, e, i, o und u bleiben deutlich hörbar und werden nicht wie im Deutschen stark abgeschwächt. Ñ klingt wie nj in einem Zug. J ist ein rauer Laut ähnlich dem deutschen ch in Bach.",
+      "explanation": "A, e, i, o und u bleiben deutlich hörbar und werden nicht wie im Deutschen stark abgeschwächt. **Ñ** klingt wie nj in einem Zug: España. **J** ist ein rauer Laut ähnlich dem deutschen ch in Bach: José.",
       "samples": [
         "España",
         "José",
@@ -122,7 +122,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Betonung bei Zahlen",
-      "explanation": "Ein Akzentzeichen markiert die betonte Silbe, etwa in veintidós. Sprich Telefonnummern zunächst Ziffer für Ziffer und vergleiche quince und cincuenta.",
+      "explanation": "Ein Akzentzeichen markiert die betonte Silbe, etwa in veintid**ó**s (22). Sprich Telefonnummern zunächst Ziffer für Ziffer und vergleiche quince (15) und cincuenta (50).",
       "samples": [
         "veintidós",
         "quince",
@@ -175,7 +175,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "está und es",
-      "explanation": "Das Akzentzeichen in está markiert die Betonung auf der zweiten Silbe: es-tá. Ohne Akzent würde die vorletzte Silbe betont, denn das ist die Grundregel für Wörter auf Vokal: ES-ta. Vergleiche esta (diese) und está (er/sie/es ist). Höre beide Formen und sprich sie mit dem jeweiligen Satz.",
+      "explanation": "Das Akzentzeichen in está markiert die Betonung auf der zweiten Silbe: es-tá. Ohne Akzent würde die vorletzte Silbe betont, denn das ist die Grundregel für Wörter auf Vokal: ES-ta. Vergleiche **esta** (diese) und **está** (er/sie/es ist). Höre beide Formen und sprich sie mit dem jeweiligen Satz.",
       "samples": [
         "está",
         "es"
@@ -227,7 +227,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "r und rr",
-      "explanation": "Ein einfaches r wird nur kurz angetippt, etwa in hermano oder padre. Das doppelte rr wird kräftig gerollt, wie in perro (Hund). Übe langsam, ohne einen zusätzlichen Vokal einzuschieben.",
+      "explanation": "Ein einfaches **r** wird nur kurz angetippt, etwa in hermano (Bruder) oder padre (Vater). Das doppelte **rr** wird kräftig gerollt, wie in perro (Hund). Übe langsam, ohne einen zusätzlichen Vokal einzuschieben.",
       "samples": [
         "hermano",
         "perro"
@@ -279,7 +279,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Wortbetonung",
-      "explanation": "Ohne Akzentzeichen werden Wörter auf Vokal, n oder s meist auf der vorletzten Silbe betont. In levanto liegt die Betonung auf van. Der Akzent in café zeigt eine andere Betonung.",
+      "explanation": "Ohne Akzentzeichen werden Wörter auf Vokal, n oder s meist auf der vorletzten Silbe betont. In levanto liegt die Betonung auf **van**. Der Akzent in caf**é** zeigt, dass hier die letzte Silbe betont wird.",
       "samples": [
         "me levanto",
         "café"
@@ -331,7 +331,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "y media und y cuarto",
-      "explanation": "Sprich die Zeit als Wortgruppe und betone die Stunde. Y media heißt wörtlich „und halb“: son las cuatro y media ist 4:30 Uhr. Achtung, auf Deutsch sagt man dazu halb fünf, auf Spanisch zählst du von der vier aus.",
+      "explanation": "Sprich die Zeit als Wortgruppe und betone die **Stunde**. Y media heißt wörtlich „und halb“: son las cuatro y media ist 4:30 Uhr. Achtung, auf Deutsch sagt man dazu halb fünf, auf Spanisch zählst du von der vier aus.",
       "samples": [
         "las cuatro y media",
         "las cinco y cuarto"
@@ -383,7 +383,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "g und j",
-      "explanation": "G vor e oder i klingt ähnlich dem rauen j, etwa in gente (Leute). Vor a, o oder u klingt es anders, wie in gusta. Höre beide Gruppen getrennt.",
+      "explanation": "**G vor e oder i** klingt wie das raue j, etwa in gente (Leute). **Vor a, o oder u** klingt es wie ein deutsches g, wie in gusta. Höre beide Gruppen getrennt.",
       "samples": [
         "gente",
         "gusta"
@@ -435,7 +435,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "c und z je nach Region",
-      "explanation": "C vor e/i und z werden in vielen Regionen Spaniens wie englisches th, in Lateinamerika und Teilen Spaniens wie s gesprochen. Beide Varianten sind üblich. Höre cinco (fünf) und zapatos (Schuhe).",
+      "explanation": "**C vor e/i** und **z** werden in vielen Regionen Spaniens wie englisches th, in Lateinamerika und Teilen Spaniens wie s gesprochen. Beide Varianten sind üblich. Höre cinco (fünf) und zapatos (Schuhe).",
       "samples": [
         "cinco",
         "zapatos"
@@ -487,7 +487,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ll und einfache Vokale",
-      "explanation": "Ll in silla (Stuhl) klingt meist wie das deutsche j in ja, in manchen Regionen wie sch. Sprich i und a kurz und klar, ohne ein ei oder ein langes ah daraus zu machen. Wiederhole ganze Gruppen wie una silla.",
+      "explanation": "**Ll** in silla (Stuhl) klingt meist wie das deutsche j in ja, in manchen Regionen wie sch. Sprich i und a kurz und klar, ohne ein ei oder ein langes ah daraus zu machen. Wiederhole ganze Gruppen wie una silla oder una cocina pequeña (eine kleine Küche).",
       "samples": [
         "silla",
         "una cocina pequeña"
@@ -539,7 +539,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "r in recto und calle",
-      "explanation": "R am Wortanfang wird kräftig gerollt wie rr, etwa in recto (geradeaus). Ll in calle (Straße) klingt meist wie das deutsche j. Übe Richtungswörter zuerst einzeln und dann als Wegbeschreibung.",
+      "explanation": "**R am Wortanfang** wird kräftig gerollt wie rr, etwa in recto (geradeaus). Ll in calle (Straße) klingt meist wie das deutsche j. Übe Richtungswörter zuerst einzeln und dann als Wegbeschreibung.",
       "samples": [
         "recto",
         "calle"
@@ -591,7 +591,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Betonung bei -ar-Verben",
-      "explanation": "Höre trabajo und trabajar: Bei trabajo liegt die Betonung auf ba, beim Infinitiv trabajar auf jar. Der Wechsel hilft beim Erkennen der Formen.",
+      "explanation": "Höre trabajo und trabajar: Bei trabajo (ich arbeite) liegt die Betonung auf **ba**, bei der Grundform trabajar (arbeiten) auf **jar**. Der Wechsel hilft dir, die Formen zu unterscheiden.",
       "samples": [
         "trabajo",
         "trabajar"
@@ -643,7 +643,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ue und ie in einer Silbe",
-      "explanation": "In juego (ich spiele) und quiero (ich möchte) sprichst du ue und ie in einem Zug: jue-go, quie-ro. Das u und das i sind dabei ganz kurz, die Betonung liegt auf dem e.",
+      "explanation": "In juego (ich spiele) und quiero (ich möchte) sprichst du **ue** und **ie** in einem Zug: jue-go, quie-ro. Das u und das i sind dabei ganz kurz, die Betonung liegt auf dem e.",
       "samples": [
         "juego",
         "quiero"
@@ -695,7 +695,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "h bleibt stumm",
-      "explanation": "Auch in hace und hay wird h nicht gesprochen. Ch in chaqueta klingt wie tsch. Vergleiche die Anfänge der drei Wörter.",
+      "explanation": "Auch in hace und hay wird **h** nicht gesprochen. **Ch** in chaqueta (Jacke) klingt wie tsch. Vergleiche die Anfänge der drei Wörter.",
       "samples": [
         "hace",
         "hay",
@@ -748,7 +748,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Akzent in habitación",
-      "explanation": "In habitación zeigt ó die Betonung der letzten Silbe. Kleine Wörter wie una oder la sprichst du ohne Pause mit dem nächsten Wort zusammen: unahabitación, ohne Pause dazwischen.",
+      "explanation": "In habitaci**ó**n zeigt ó die Betonung der letzten Silbe. Kleine Wörter wie por oder una sprichst du ohne Pause mit dem nächsten Wort zusammen: por dos noches klingt wie ein einziges Wort.",
       "samples": [
         "habitación",
         "por dos noches"
@@ -800,7 +800,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ue in duele",
-      "explanation": "In duele sprichst du ue in einem Zug, wie in juego: due-le. Vergleiche duele und duelen und sprich das n im Plural mit.",
+      "explanation": "In duele sprichst du **ue** in einem Zug, wie in juego: due-le. Vergleiche duele und duelen und sprich das n im Plural mit.",
       "samples": [
         "duele",
         "duelen"
@@ -852,7 +852,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Frageintonation",
-      "explanation": "Bei Ja-Nein-Fragen wie ¿Está Luis? steigt die Stimme am Ende. Fragen mit einem Fragewort wie ¿Dónde está? fallen am Ende eher. Höre ganze Sätze, ohne jedes Wort einzeln zu betonen.",
+      "explanation": "Bei Ja-Nein-Fragen wie ¿Está Luis? **steigt** die Stimme am Ende. Fragen mit einem Fragewort wie ¿Dónde está? **fallen** am Ende eher. Höre ganze Sätze, ohne jedes Wort einzeln zu betonen.",
       "samples": [
         "¿Puedes llamarme?",
         "¿Cuándo puedes venir?"
@@ -904,7 +904,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "b und v",
-      "explanation": "B und v klingen im Spanischen gleich. Am Wortanfang und nach m oder n klingen beide wie ein deutsches b (banco, enviar), zwischen Vokalen weicher, fast ohne Lippenschluss. Deshalb fragt man beim Buchstabieren oft: ¿Con b o con v?",
+      "explanation": "**B** und **v** klingen im Spanischen gleich. Am Wortanfang und nach m oder n klingen beide wie ein deutsches b (banco, enviar), zwischen Vokalen weicher, fast ohne Lippenschluss. Deshalb fragt man beim Buchstabieren oft: ¿Con b o con v?",
       "samples": [
         "banco",
         "enviar"
@@ -956,7 +956,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Betonung der Verbformen",
-      "explanation": "Sprich die Formen mit ihren Endungen deutlich aus. Bei hablo liegt die Betonung auf ha, bei hablamos auf bla. Höre die unterschiedlichen Formen im Zusammenhang.",
+      "explanation": "Sprich die Formen mit ihren Endungen deutlich aus. Bei hablo liegt die Betonung auf **ha**, bei hablamos auf **bla**. Höre die unterschiedlichen Formen im Zusammenhang.",
       "samples": [
         "hablo",
         "hablamos"
@@ -1008,7 +1008,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "ie und ue im Stamm",
-      "explanation": "Quiero enthält ie, puedo enthält ue. Sprich ie und ue in einem Zug: quie-ro, pue-do. In den Grundformen querer und poder steht nur e und o.",
+      "explanation": "Quiero enthält ie, puedo enthält ue. Sprich **ie** und **ue** in einem Zug: quie-ro, pue-do. In den Grundformen querer und poder steht nur e und o.",
       "samples": [
         "quiero",
         "puedo",
@@ -1062,7 +1062,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Endungen hörbar machen",
-      "explanation": "Höre blanca, blancos und blancas. Sprich das a, das o und das s am Ende deutlich. Nur so hört man, ob das Adjektiv zu einem männlichen oder weiblichen Wort und zu einem oder mehreren Dingen gehört.",
+      "explanation": "Höre blanca, blancos und blancas. Sprich das **a**, das **o** und das **s** am Ende deutlich. Nur so hört man, ob das Adjektiv zu einem männlichen oder weiblichen Wort und zu einem oder mehreren Dingen gehört.",
       "samples": [
         "blanca",
         "blancos",
@@ -1115,7 +1115,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Fragewörter betonen",
-      "explanation": "Der Akzent in qué, dónde und cuándo zeigt dir die betonte Silbe: DÓN-de, CUÁN-do. Betone im Satz besonders das Fragewort.",
+      "explanation": "Der Akzent in qué, dónde und cuándo zeigt dir die betonte Silbe: DÓN-de, CUÁN-do. Betone im Satz besonders das **Fragewort**.",
       "samples": [
         "¿Dónde vives?",
         "¿A dónde vas?"
@@ -1167,7 +1167,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Lesen zum Überarbeiten",
-      "explanation": "Lies deinen Text einmal laut. So bemerkst du fehlende Verbformen oder überlange Sätze. Achte besonders auf Namen, Zahlen und Endungen.",
+      "explanation": "Lies deinen Text einmal **laut**. So bemerkst du fehlende Verbformen oder überlange Sätze. Achte besonders auf Namen, Zahlen und Endungen, etwa in Busco un piso (Ich suche eine Wohnung).",
       "samples": [
         "Busco un piso.",
         "Mi dirección es esta."
@@ -1219,7 +1219,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "Verständlich sprechen",
-      "explanation": "Sprich in kurzen Sinnabschnitten und mache Pausen zwischen Angaben. Wiederhole schwierige Zahlen und Orte langsam. Ein klares Tempo ist hilfreicher als schnelles Sprechen.",
+      "explanation": "Sprich in **kurzen Abschnitten** und mache Pausen zwischen den Angaben, etwa: Soy de Alemania (kurze Pause) y vivo en Canadá. Wiederhole schwierige Zahlen und Orte langsam. Ein klares Tempo ist hilfreicher als schnelles Sprechen.",
       "samples": [
         "¿Puede repetir, por favor?",
         "Soy de Alemania y vivo en Canadá."
