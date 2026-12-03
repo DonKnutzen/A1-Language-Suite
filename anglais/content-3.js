@@ -136,7 +136,7 @@ This size is better.|Cette taille est meilleure.|Cette taille est moins bonne.|C
 It is too big.|C’est trop grand.|C’est trop petit.|C’est assez grand.
 I'd like the smaller one.|Je voudrais le plus petit.|Je voudrais le plus grand.|Je voudrais le moins cher.
 I can pay in cash.|Je peux payer en espèces.|Je peux payer par carte.|Je ne peux pas payer en espèces.`,
-    [topic('Adjectifs courts : -er et than','Pour comparer, un adjectif court prend **-er** et **than** = que : `cheaper than`.\n• Après **e** final : seulement **-r** – `large → larger`\n• Voyelle courte + consonne : consonne doublée – `big → bigger`\n• Consonne + **y** → **-ier** – `happy → happier`\n\nPas de more avec -er : `smaller`, pas ~~more smaller~~.',
+    [topic('Adjectifs courts : -er et than','Pour comparer, un adjectif court prend **-er** et **than** = que : `cheaper than` (moins cher que).\n• Après **e** final : seulement **-r** – `large → larger` (plus grand)\n• Une voyelle + une consonne à la fin : la consonne est doublée – `big → bigger` (plus grand)\n• Consonne + **y** → **-ier** – `happy → happier` (plus heureux)\n\nPas de more avec -er : `smaller` (plus petit), pas ~~more smaller~~.',
       `This bag is smaller than that bag.|Ce sac-ci est plus petit que celui-là.
 The red coat is cheaper.|Le manteau rouge est moins cher.
 This room is bigger.|Cette pièce est plus grande.`,
@@ -156,7 +156,7 @@ These shoes are ___.|cheaper|cheap|more cheap|Ces chaussures sont moins chères.
 This coat is ___ than my coat.|warmer|warm|more warm|Ce manteau est plus chaud que mon manteau.
 Her jacket is ___.|longer|long|more long|Sa veste (à elle) est plus longue.
 This phone is newer ___ my phone.|than|then|as|Ce téléphone est plus récent que mon téléphone.`),
-    topic('More, better et worse','Adjectifs longs : **more** + adjectif – `more expensive`.\n• Irréguliers : **good → better**, **bad → worse** (comme « bon → meilleur »)\n• Pas de more en plus : `better`, pas ~~more better~~\n• **too** = trop : `too big`\n• **one** remplace un nom : `the smaller one`\n• **ours** = le nôtre, sans nom après',
+    topic('More, better et worse','Adjectifs longs : **more** + adjectif – `more expensive` (plus cher).\n• Irréguliers : **good → better**, **bad → worse** (comme « bon → meilleur »)\n• Pas de more en plus : `better`, pas ~~more better~~\n\nMots utiles pour les vêtements :\n• **too** = trop : `too big` (trop grand)\n• **one** remplace un nom : `the smaller one` (le plus petit)\n• **ours** = le nôtre, sans nom après',
       `This coat is more expensive.|Ce manteau est plus cher.
 This size is better.|Cette taille est meilleure.
 I'd like the smaller one.|Je voudrais le plus petit.`,
