@@ -529,7 +529,7 @@ window.A1_COURSE_CONTENT=[
     ],
     "grammar": {
       "title": "Weg und Verkehrsmittel",
-      "explanation": "Höfliche Wegbeschreibungen verwenden die usted-Aufforderung: siga (gehen Sie weiter), gire (biegen Sie ab), tome (nehmen Sie). Unter Freunden hörst du sigue, gira, toma. Verkehrsmittel stehen mit en: en autobús, en metro; zu Fuß heißt a pie. A + el wird zu al: voy al banco.",
+      "explanation": "Fremden erklärt man den Weg höflich mit der usted-Form (Sie): **siga** recto (gehen Sie geradeaus), **gire** (biegen Sie ab), **tome** (nehmen Sie). Unter Freunden hörst du die tú-Form: sigue, gira, toma. Das Verkehrsmittel steht mit **en**: en autobús (mit dem Bus), en metro (mit der U-Bahn). Zu Fuß heißt **a pie**. Aus a + el wird **al**: voy al banco (ich gehe zur Bank).",
       "examples": [
         [
           "Voy al banco en autobús.",
@@ -539,7 +539,7 @@ window.A1_COURSE_CONTENT=[
     },
     "pronunciation": {
       "focus": "r in recto und calle",
-      "explanation": "R am Wortanfang wird gewöhnlich stärker gerollt. Ll in calle kann wie j klingen. Übe Richtungswörter zuerst einzeln und dann als Wegbeschreibung.",
+      "explanation": "R am Wortanfang wird kräftig gerollt wie rr, etwa in recto (geradeaus). Ll in calle (Straße) klingt meist wie das deutsche j. Übe Richtungswörter zuerst einzeln und dann als Wegbeschreibung.",
       "samples": [
         "recto",
         "calle"
@@ -571,7 +571,7 @@ window.A1_COURSE_CONTENT=[
       "Ich unterscheide Ziel und Standort.",
       "Ich verstehe rechts und links."
     ],
-    "tip": "a + el wird al: voy al banco."
+    "tip": "Die höfliche Aufforderung erkennst du am Vokal: Aus -ar wird **-e** (girar → gire), aus -er und -ir wird **-a** (seguir → siga)."
   },
   {
     "id": 12,

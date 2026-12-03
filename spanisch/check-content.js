@@ -144,7 +144,7 @@ window.ES_A1_CHECK_CONTENT={
 ['t','Ich suche eine Wohnung.','___ un piso.',['Busco'],'Buscar: yo busco.']
 ],
 11:[
-['c','Du fragst höflich einen Passanten nach dem Bahnhof.','Perdone, ¿dónde está la estación?',['Perdone, ¿dónde hay la estación?','Perdone, ¿cuándo está la estación?'],'=','Ein bestimmter Bahnhof: dónde está la estación.'],
+['c','Du fragst höflich einen Passanten nach dem Bahnhof.','Perdone, ¿dónde está la estación?',['Perdone, ¿dónde hay la estación?','Perdone, ¿cuándo está la estación?'],'=','Perdone = Entschuldigen Sie. Ein bestimmter Bahnhof: dónde está la estación.'],
 ['c','Jemand sagt: „Gire a la izquierda.“ Was tust du?','Ich biege links ab.',['Ich biege rechts ab.','Ich gehe geradeaus.'],'Gire a la izquierda.','Izquierda = links, derecha = rechts.'],
 ['c','Du fährst jeden Tag mit dem Bus zur Arbeit.','Voy al trabajo en autobús.',['Voy al trabajo con autobús.','Voy a el trabajo en autobús.'],'=','Verkehrsmittel mit en; a + el = al.'],
 ['c','Du erklärst einer Freundin (tú) den Weg: geradeaus, dann rechts.','Sigue recto y gira a la derecha.',['Siga recto y gire a la derecha.','Sigue recto y gira a la izquierda.'],'=','Mit tú: sigue, gira. Siga und gire sind die usted-Formen.'],

@@ -77,7 +77,7 @@ Mit **hay** nennst du, was es in der Wohnung gibt: hay un balcón (es gibt einen
 - Ich kann nach einem Weg fragen und Richtungen verstehen.
 - Ich kann ein Verkehrsmittel nennen.
 
-Höfliche Wegbeschreibungen verwenden die usted-Aufforderung: siga (gehen Sie weiter), gire (biegen Sie ab), tome (nehmen Sie). Unter Freunden hörst du sigue, gira, toma. Verkehrsmittel stehen mit en: en autobús, en metro; zu Fuß heißt a pie. A + el wird zu al: voy al banco.
+Fremden erklärt man den Weg höflich mit der usted-Form (Sie): **siga** recto (gehen Sie geradeaus), **gire** (biegen Sie ab), **tome** (nehmen Sie). Unter Freunden hörst du die tú-Form: sigue, gira, toma. Das Verkehrsmittel steht mit **en**: en autobús (mit dem Bus), en metro (mit der U-Bahn). Zu Fuß heißt **a pie**. Aus a + el wird **al**: voy al banco (ich gehe zur Bank).
 
 ## 12. Beruf, Studium und Arbeitsort
 

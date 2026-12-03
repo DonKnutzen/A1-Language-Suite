@@ -162,14 +162,14 @@ tasks:[['¿Cuánto cuesta ___ mes?','al',['a el','en el'],'Wie viel kostet sie i
 ['El piso está ___ del centro.','cerca',['cerca de','al lado'],'Die Wohnung liegt nahe am Zentrum.','Cerca del centro = cerca + de + el.']]}
 ],
 11:[
-{title:'Wegbeschreibung: usted und tú',rule:'Höflich: siga, gire, tome, cruce. Unter Freunden: sigue, gira, toma, cruza. Ordnungszahlen passen sich an: la segunda calle, el primer semáforo.',
+{title:'Wegbeschreibung: usted und tú',rule:'Fremde sprichst du mit usted an, Freunde mit tú:\nBedeutung | usted (Sie) | tú (du)\ngeradeaus gehen | **siga** recto | **sigue** recto\nabbiegen | **gire** | **gira**\nnehmen | **tome** | **toma**\nüberqueren | **cruce** | **cruza**\nOrdnungszahlen passen sich an: la segunda calle (die zweite Straße). Vor einem männlichen Wort wird primero zu **primer**: el primer semáforo (die erste Ampel).',
 pairs:[['Siga recto y gire a la izquierda.','Gehen Sie geradeaus und biegen Sie links ab.'],['Toma la segunda calle a la derecha.','Nimm die zweite Straße rechts.'],['Cruce la plaza.','Überqueren Sie den Platz.']],
 tasks:[['___ todo recto, por favor.','Siga',['Sigue','Sigo'],'Gehen Sie bitte geradeaus.','Usted-Aufforderung: siga.'],
 ['Gira a la ___.','izquierda',['derecha','recta'],'Bieg links ab.','Izquierda = links, derecha = rechts.'],
 ['___ el autobús número cinco.','Tome',['Tomo','Tomar'],'Nehmen Sie den Bus Nummer fünf.','Usted-Aufforderung: tome.'],
 ['Es la ___ calle a la derecha.','segunda',['segundo','dos'],'Es ist die zweite Straße rechts.','Calle ist feminin: segunda.'],
 ['___ la plaza y siga recto.','Cruce',['Cruzo','Cruzar'],'Überqueren Sie den Platz und gehen Sie geradeaus.','Höflich wie siga: cruce.']]},
-{title:'Verkehrsmittel und Ziele',rule:'Verkehrsmittel stehen mit en: en autobús, en tren, en metro, en bicicleta. Zu Fuß heißt a pie. Ziel: ir a + Ort, a + el = al (voy al centro, voy a la estación).',
+{title:'Verkehrsmittel und Ziele',rule:'Verkehrsmittel stehen mit **en**: en autobús, en tren, en metro, en bicicleta. Zu Fuß heißt **a pie**. Das Ziel nennst du mit ir a (gehen, fahren nach). Ir ist unregelmäßig:\nPerson | ir\nyo (ich) | **voy**\ntú (du) | **vas**\nél, ella, usted | **va**\nnosotros (wir) | **vamos**\nellos, ellas, ustedes | **van**\nAus a + el wird **al**: voy al centro, aber voy a la estación.',
 pairs:[['Voy al trabajo en metro.','Ich fahre mit der U-Bahn zur Arbeit.'],['Voy a la estación a pie.','Ich gehe zu Fuß zum Bahnhof.'],['¿Dónde está la parada del autobús?','Wo ist die Bushaltestelle?']],
 tasks:[['Voy a la universidad ___ bicicleta.','en',['con','de'],'Ich fahre mit dem Fahrrad zur Uni.','Verkehrsmittel: en.'],
 ['Voy al centro ___ pie.','a',['en','con'],'Ich gehe zu Fuß ins Zentrum.','A pie = zu Fuß.'],
