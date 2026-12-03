@@ -319,7 +319,7 @@ Can I use your phone?|Je peux utiliser ton téléphone ?|Tu peux utiliser mon t�
 Yes, of course.|Oui, bien sûr.|Non, malheureusement pas.|Oui, parfois.
 Sorry, I can't.|Désolé, je ne peux pas.|Désolé, je ne sais pas.|Désolé, je peux.
 Can you carry this bag?|Tu peux porter ce sac ?|Tu peux porter cette valise ?|Je peux porter ce sac ?`,
-    [topic('Can : la même forme pour tous','**can** = pouvoir **et** savoir (capacité apprise) : `I can swim.` = je sais nager.\n• Même forme pour toutes les personnes, sans -s : `She can drive.`\n• Ensuite la forme de base sans to : `can swim`, pas ~~can to swim~~\n• Négation : **cannot / can\'t** – `He can\'t dance.`\n\nSelon la situation, can\'t = « ne peut pas », « ne sait pas » ou « n’a pas le droit ».',
+    [topic('Can : la même forme pour tous','**can** = pouvoir **et** savoir (capacité apprise) : `I can swim.` = je sais nager.\n• Même forme pour toutes les personnes, sans -s : `She can drive.` (elle sait conduire)\n• Ensuite la forme de base sans to : `can swim`, pas ~~can to swim~~\n• Négation : **cannot / can\'t** – `He can\'t dance.` (il ne sait pas danser)\n\nSelon la situation, can\'t = « ne peut pas », « ne sait pas » ou « n’a pas le droit ».',
       `I can swim. She can swim.|Je sais nager. Elle sait nager.
 He cannot drive.|Il ne sait pas conduire.
 We can speak English.|Nous savons parler anglais.`,
@@ -339,7 +339,7 @@ Our parents can ___ English.|speak|speaks|to speak|Nos parents savent parler ang
 I ___ drive.|can't|don't can|am not can|Je ne sais pas conduire.
 He can ___ the window.|open|opens|to open|Il peut ouvrir la fenêtre.
 They can ___ here.|sit|sits|to sit|Ils peuvent s’asseoir ici.`),
-    topic('Questions et demandes avec can','Dans une question, **can** se place devant le sujet – sans do/does : `Can you help me?`\n• **Can I …?** = demander la permission : `Can I use your phone?`\n• **Can you …?** = demander un service : `Can you close the door, please?`\n• **please** rend la demande plus polie\n• Réponses courtes : `Yes, I can.` / `No, I can\'t.`',
+    topic('Questions et demandes avec can','Dans une question, **can** se place devant le sujet – sans do/does : `Can you help me?` (tu peux m’aider ?)\n• **Can I …?** = demander la permission : `Can I use your phone?` (je peux utiliser ton téléphone ?)\n• **Can you …?** = demander un service : `Can you close the door, please?` (tu peux fermer la porte, s’il te plaît ?)\n• **please** rend la demande plus polie\n• Réponses courtes : `Yes, I can.` (oui) / `No, I can\'t.` (non)',
       `Can I use your phone?|Je peux utiliser ton téléphone ?
 Can you open the door, please?|Tu peux ouvrir la porte, s’il te plaît ?
 Can she swim? Yes, she can.|Elle sait nager ? Oui.`,
