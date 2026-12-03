@@ -14,7 +14,7 @@ There is some cheese.|Il y a du fromage.|Il n’y a pas de fromage.|Il y a de la
 There are some tomatoes.|Il y a quelques tomates.|Il y a quelques pommes de terre.|Il n’y a pas de tomates.
 A cup of tea.|Une tasse de thé.|Un verre de thé.|Une tasse de café.
 I don't eat meat.|Je ne mange pas de viande.|Je ne mange pas de poisson.|Je n’achète pas de viande.`,
-    [topic('Dénombrable ou indénombrable','Les noms **dénombrables** ont un pluriel : `an egg, two eggs`.\nLes noms **indénombrables** n’en ont pas : **milk, water, rice, bread**.\n• Pas de ~~a milk~~ ni de ~~two rices~~ – on dit `some milk`, `some rice`\n• Pour compter, une unité : `a bottle of milk`, `two cups of tea`\n• `some milk is` – `some eggs are`\n• **no** devant un nom = pas de : `no rice`',
+    [topic('Dénombrable ou indénombrable','Les noms **dénombrables** ont un pluriel : `an egg, two eggs` (un œuf, deux œufs).\nLes noms **indénombrables** n’en ont pas : **milk, water, rice, bread** (lait, eau, riz, pain).\n• Pas de ~~a milk~~ ni de ~~two rices~~ – on dit `some milk` (du lait), `some rice` (du riz)\n• Pour compter, une unité : `a bottle of milk` (une bouteille de lait), `two cups of tea` (deux tasses de thé)\n• Accord : `some milk is` – `some eggs are`\n• **no** devant un nom = pas de : `no rice` (pas de riz)',
       `an egg / two eggs|un œuf / deux œufs
 some rice|du riz
 two bottles of water|deux bouteilles d’eau`,
@@ -34,8 +34,8 @@ Four glasses ___ water.|of|at|on|Quatre verres d’eau.
 We buy two ___.|tomatoes|a tomato|tomato|Nous achetons deux tomates.
 I need a bottle ___ milk.|of|in|on|J’ai besoin d’une bouteille de lait.
 She eats some ___.|bread|breads|a bread|Elle mange du pain.`),
-    topic('Some et any','**some** et **any** = du, de la, des.\n• Phrase affirmative : **some** – `I need some milk.`\n• Question neutre : **any** – `Do you have any eggs?`\n• Négation : **any** – `We don\'t have any rice.`\n\nValable pour les indénombrables et le pluriel. Dans les offres polies, on dit some : `Would you like some tea?` (leçon suivante).',
-      `We have some eggs.|Nous avons quelques œufs.
+    topic('Some et any','**some** et **any** = du, de la, des.\n• Phrase affirmative : **some** – `I need some milk.` (j’ai besoin de lait)\n• Question neutre : **any** – `Do you have any eggs?` (tu as des œufs ?)\n• Négation : **any** – `We don\'t have any rice.` (nous n’avons pas de riz)\n\nValable pour les indénombrables et le pluriel. Dans les offres polies, on dit some : `Would you like some tea?` (tu veux du thé ? – leçon suivante).',
+      `We have some eggs.|Nous avons des œufs.
 Do you have any milk?|Tu as du lait ?
 We don't have any rice.|Nous n’avons pas de riz.`,
       `We have ___ milk.|some|any|an|Nous avons du lait. Phrase affirmative sur nos provisions.
