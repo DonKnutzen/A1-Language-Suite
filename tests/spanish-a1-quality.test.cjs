@@ -125,7 +125,7 @@ test('Spanish lessons are split into four steps like Français A1',()=>{
   const flow=read('shared/lesson-flow.js');
   assert(flow.includes("const STEPS=[['listen','Hören & Verstehen'],['grammar','Vertiefung'],['check','Lektions-Check'],['apply',finale?'Finale & Arcade':'Sprechen & Schreiben']]"));
   assert(flow.includes('function drawOverview(){if(practice)drawSteps();else drawClassicOverview();}'));
-  assert(flow.includes('PHRASES_PER_PAGE=5'),'audio examples are paged');
+  assert(flow.includes('PHRASES_PER_PAGE=1000'),'all audio examples on one page');
   const css=read('spanisch/styles.css');
   for(const c of ['.lesson-step-nav','.lesson-grammar-progress','.es-apply-tabs','.lesson-audio-pager'])assert(css.includes(c),c);
 });
