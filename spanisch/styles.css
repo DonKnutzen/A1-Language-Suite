@@ -875,3 +875,6 @@ html.dark-mode .select-input:focus{
 .es-rule .es-rule-table{min-width:0}
 .es-rule .es-rule-table th,.es-rule .es-rule-table td{white-space:normal}
 .es-rule .es-rule-note{margin:6px 0 10px;padding:10px 12px;border-radius:10px}
+
+/* Compact mobile header as in Français A1. */
+@media(max-width:600px){.topbar .eyebrow{display:none}}

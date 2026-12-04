@@ -10,7 +10,9 @@ const defaultState={
   writingDone:[],
   speakingDone:[],
   bestMock:0,
-  examScores:{}
+  examScores:{},
+  reviewPractice:{},
+  vocabularyTrainer:{version:2,items:{},settings:{},session:null}
 };
 
 const stateKey=A1Profile.namespacedKey('spanischA1DeleState_v1');
@@ -30,7 +32,7 @@ function save(completed=false){if(completed)A1Streak.completeExercise();
 let audioEnabled=localStorage.getItem('esA1AudioEnabled')!=='false';
 let currentRoute='home';
 let cloudStatePending=false;
-window.A1ApplyCloudProgress=()=>{cloudStatePending=true;if(currentRoute==='home'){state=loadState();cloudStatePending=false;renderHome();}};
+window.A1ApplyCloudProgress=()=>{cloudStatePending=true;if(currentRoute==='home'&&view.querySelector('.home-continue-card')){state=loadState();cloudStatePending=false;renderHome();}};
 const view=document.getElementById('view');
 const audioToggle=document.getElementById('audioToggle');
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -59,47 +61,76 @@ function updateAudioButton(){
   audioToggle.classList.toggle('audio-off',!audioEnabled);
 }
 
-function skillPct(kind){
-  if(kind==='Hören')return Math.round(clamp(state.masteredListening.length/Math.max(totalListening(),1)*100,0,100));
-  if(kind==='Lesen')return Math.round(clamp(state.masteredReading.length/Math.max(totalReading(),1)*100,0,100));
-  if(kind==='Schreiben')return Math.round(clamp(state.writingDone.length/Math.max(D.forms.length+D.writing.length,1)*100,0,100));
-  if(kind==='Sprechen')return Math.round(clamp(state.speakingDone.length/Math.max(D.interview.length+D.infoCards.length+D.roleplays.length,1)*100,0,100));
-  return 0;
-}
-function skillBar(name){
-  const p=skillPct(name);
-  return `<div class="skill-row"><strong>${name}</strong><div class="progress"><div style="width:${p}%"></div></div><span>${p}%</span></div>`;
-}
-
 function setRoute(route){
   if(cloudStatePending){state=loadState();cloudStatePending=false;}
+  stopHomeMotion();
   currentRoute=route;
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.route===route));
-  ({home:renderHome,learn:renderLearn,practice:renderPractice,exam:renderExam}[route]||renderHome)();
+  ({home:renderHome,learn:renderLearn,practice:renderVocab,exam:renderExam,recap:renderRecap}[route]||renderHome)();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setRoute(b.dataset.route));
 
+// Home as in Français A1: continue card, daily review (mistakes, recap) and the learning tree.
+let homeOakCleanup=null,homeDailyCleanup=null;
+function stopHomeMotion(){
+  homeOakCleanup?.();homeOakCleanup=null;
+  homeDailyCleanup?.();homeDailyCleanup=null;
+}
 function renderHome(){
+  if(cloudStatePending){state=loadState();cloudStatePending=false;}
+  stopHomeMotion();
+  if(!state.reviewPractice?.imported){ES_A1_REVIEW.seed(state);save();}
   const next=lessons.find(l=>!state.doneLessons.includes(l.id))||lessons[lessons.length-1];
+  const completed=lessons.filter(l=>state.doneLessons.includes(l.id));
+  const allDone=completed.length===lessons.length;
+  const goal=window.A1_COURSE_CONTENT.find(x=>x.id===next.id)?.canDo?.[0]||next.topic;
+  const pending=ES_A1_REVIEW.pending(state).length;
   view.innerHTML=`
-    <section class="card hero" data-streak-anchor>
-      <div class="eyebrow">KURSFORTSCHRITT</div>
-      <h2 style="margin-top:12px">Spanisch A1 🇪🇸</h2>
-      <p class="muted">${state.doneLessons.length}/${lessons.length} Lektionen abgeschlossen</p>
-      <div class="progress"><div style="width:${lessonPct()}%"></div></div>
-      <div class="between" style="margin-top:10px"><small>DEUTSCH → SPANISCH · DELE A1</small><strong>${lessonPct()}%</strong></div>
-    ${A1Streak.render('de')}</section>
-    <section class="card">
-      <div class="between"><div><div class="eyebrow">WEITERLERNEN</div><h3>${esc(next.title)}</h3></div><span class="pill gray">Lektion ${next.id}</span></div>
-      <p class="muted">${esc(next.topic)} · ${next.skills.join(' · ')}</p>
-      <button class="primary-btn" id="continueLesson">Fortsetzen</button>
+    <section class="card home-continue-card" aria-labelledby="continueTitle">
+      <div class="between"><span class="eyebrow">${allDone?'WIEDERHOLEN':'WEITERLERNEN'}</span><span class="pill">Lektion ${next.id}</span></div>
+      <h2 id="continueTitle">${esc(next.title)}</h2>
+      <div class="home-learning-goal"><span class="home-detail-label">Dein Lernziel</span><p>${esc(goal)}</p></div>
+      <button class="primary-btn home-continue-btn" id="continueLesson"><span>${allDone?'Weiter üben':'Fortsetzen'}</span><span class="home-continue-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
     </section>
-    <section class="card">
-      <div class="between"><h3>Prüfungsreife</h3><span class="pill gray">${state.bestMock}% bester Schnelltest</span></div>
-      ${['Hören','Lesen','Schreiben','Sprechen'].map(skillBar).join('')}
+    ${A1DailyReview.html(state,{lang:'de',available:completed.length>0||pending>0,mistakes:pending,recap:completed.length})}
+    <section class="card course-progress-card" data-streak-anchor>
+      <h2>Dein Baum</h2>
+      <p class="course-progress-caption oak-explanation">Wächst mit jeder abgeschlossenen Lektion.</p>
+      ${A1LearningOak.render({percent:lessonPct(),lang:'de',course:'spanisch-a1'})}
+      ${A1Streak.render('de',{showEmpty:true})}
     </section>`;
   document.getElementById('continueLesson').onclick=()=>renderLesson(next.id);
+  document.getElementById('homeRecap')?.addEventListener('click',()=>setRoute('recap'));
+  const openReview=initialMode=>{stopHomeMotion();ES_A1_REVIEW.render({view,lessons,state,save,onBack:()=>setRoute('home'),speak,initialMode});};
+  document.getElementById('homeReview')?.addEventListener('click',()=>openReview(completed.length?'mixed':'mistakes'));
+  document.getElementById('homeMistakes')?.addEventListener('click',()=>openReview('mistakes'));
+  homeOakCleanup=A1LearningOak.mount(view.querySelector('[data-learning-oak]'));
+  homeDailyCleanup=A1DailyReview.mount(view.querySelector('[data-daily-review]'),{onDayChange:renderHome});
+}
+
+// „Gelerntes auf einen Blick“: rules from the lesson grammar and deepening topics, the lesson's
+// core phrases as words and the dialogue and topic examples as sentences.
+const recapMarkup=window.ES_A1_PRACTICE._markup;
+function recapRules(){
+  const out={};
+  for(const l of lessons){
+    const c=window.A1_COURSE_CONTENT.find(x=>x.id===l.id);
+    const rules=[];
+    if(c?.grammar)rules.push({t:esc(c.grammar.title),p:recapMarkup.inline(c.grammar.explanation),ex:(c.grammar.examples||[]).map(([a,b])=>[esc(a),esc(b)])});
+    for(const t of ES_A1_PRACTICE.deepeningTopics(l.id))rules.push({t:esc(t.title),html:recapMarkup.rich(t.rule)});
+    if(c?.tip)rules.push({t:'Merke',p:recapMarkup.inline(c.tip)});
+    out[l.id]=rules;
+  }
+  return out;
+}
+function renderRecap(){
+  stopHomeMotion();
+  A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'es',ui:'de',rules:recapRules(),speak,
+    searchHint:'Suchen, z. B. „estar“ oder „Uhr“',
+    words:l=>l.phrases.map(([t,n])=>({t,n,pl:''})),
+    phrases:l=>{const c=window.A1_COURSE_CONTENT.find(x=>x.id===l.id);return [...(c?.dialogue||[]),...ES_A1_PRACTICE.deepeningTopics(l.id).flatMap(t=>t.pairs)];},
+    onBack:()=>setRoute('home')});
 }
 
 function renderLearn(){
@@ -167,7 +198,8 @@ function renderLesson(id){
 
 function renderPractice(){
   view.innerHTML=`
-    <section class="card hero"><h2>Üben</h2><p class="muted">Alle Kernbereiche des Spanisch-A1-Kurses mit Audio und zufälligen Aufgaben.</p></section>
+    <div class="between"><button class="tiny-btn" id="backVocab">← Vokabeln</button><span class="pill">WEITERE ÜBUNGEN</span></div>
+    <section class="card hero" style="margin-top:12px"><h2>Üben</h2><p class="muted">Alle Kernbereiche des Spanisch-A1-Kurses mit Audio und zufälligen Aufgaben.</p></section>
     <div class="grid">
       <button class="practice-card" id="pVocab"><span class="icon">🧠</span><strong>Vokabeln</strong><small>${lessons.reduce((s,l)=>s+l.phrases.length,0)} Kernphrasen mit Audio</small></button>
       <button class="practice-card" id="pGrammar"><span class="icon">🧩</span><strong>Grammatik & Sprachbausteine</strong><small>${D.grammarSets.length} Sets · ${D.grammarSets.reduce((s,x)=>s+x.questions.length,0)} Fragen</small></button>
@@ -176,7 +208,8 @@ function renderPractice(){
       <button class="practice-card" id="pWrite"><span class="icon">✍️</span><strong>Schreiben</strong><small>${D.forms.length} Formulare + ${D.writing.length} Texte</small></button>
       <button class="practice-card" id="pSpeak"><span class="icon">🎤</span><strong>Sprechen</strong><small>Präsentation · Thema · Gespräch</small></button>
     </div>`;
-  document.getElementById('pVocab').onclick=renderVocab;
+  document.getElementById('pVocab').onclick=()=>renderVocab();
+  document.getElementById('backVocab').onclick=()=>renderVocab();
   document.getElementById('pGrammar').onclick=renderGrammarMenu;
   document.getElementById('pListen').onclick=renderListeningMenu;
   document.getElementById('pRead').onclick=renderReadingMenu;
@@ -184,20 +217,14 @@ function renderPractice(){
   document.getElementById('pSpeak').onclick=renderSpeakingMenu;
 }
 
-function renderVocab(){
-  const cards=lessons.flatMap(l=>l.phrases.map(([es,de])=>({es,de,lesson:l.id})));
-  const key=A1Profile.namespacedKey('esA1VocabIndex');
-  let idx=+localStorage.getItem(key)||0,reveal=false;
-  function draw(){
-    const c=cards[idx%cards.length];
-    view.innerHTML=`<div class="between"><button class="tiny-btn" id="backPractice">← Üben</button><span class="pill">${idx%cards.length+1}/${cards.length}</span></div><section class="card center" style="margin-top:12px"><div class="eyebrow">LEKTION ${c.lesson}</div><div style="display:flex;justify-content:center;align-items:center;gap:12px;margin:25px 0 8px"><div style="font-size:31px;font-weight:900">${esc(c.es)}</div>${speakBtn(c.es)}</div>${reveal?`<div style="font-size:19px;margin-bottom:18px">${esc(c.de)}</div>`:'<p class="muted">Was bedeutet das auf Deutsch?</p>'}${!reveal?'<button class="primary-btn" id="reveal">Antwort zeigen</button>':'<div class="button-row"><button class="secondary-btn" id="again">Noch üben</button><button class="primary-btn" id="known">Gewusst ✓</button></div>'}</section>`;
-    wireSpeakButtons();
-    document.getElementById('backPractice').onclick=renderPractice;
-    if(!reveal)document.getElementById('reveal').onclick=()=>{reveal=true;draw();};
-    else{const next=()=>{A1Streak.completeExercise();idx=(idx+1)%cards.length;reveal=false;localStorage.setItem(key,idx);draw();};document.getElementById('again').onclick=next;document.getElementById('known').onclick=next;}
-    if(audioEnabled)setTimeout(()=>speak(c.es),180);
-  }
-  draw();
+function vocabularyUnits(){
+  const units={};
+  for(const l of lessons)units[l.id]=[{vocabulary:[...l.phrases,...ES_A1_PRACTICE.deepeningTopics(l.id).flatMap(t=>t.pairs)]}];
+  return units;
+}
+function renderVocab(initialLesson=null,onBack=null){
+  stopHomeMotion();
+  A1Vocabulary.render({view,state,save,lessons,speak,course:'es',units:vocabularyUnits(),initialLesson:typeof initialLesson==='number'?initialLesson:undefined,onBack,onExercises:renderPractice});
 }
 
 const GRAMMAR_GUIDES={"g1":"<p><strong>ser</strong>, <strong>estar</strong> und <strong>hay</strong> können im Deutschen alle mit „sein/es gibt“ zusammenhängen, werden im Spanischen aber unterschiedlich verwendet.</p><ul class=\"grammar-points\"><li><strong>ser</strong>: Identität, Herkunft, Beruf und eher dauerhafte Eigenschaften.</li><li><strong>estar</strong>: Ort, Zustand und vorübergehende Eigenschaften.</li><li><strong>hay</strong>: „es gibt / es befindet sich“ bei einer noch nicht bestimmten Sache; die Form bleibt unverändert.</li></ul><h3>Beispiele</h3><div class=\"phrase-row\"><div><strong>Yo soy estudiante.</strong><small>Ich bin Student/in.</small></div></div><div class=\"phrase-row\"><div><strong>Madrid está en España.</strong><small>Madrid liegt in Spanien.</small></div></div><div class=\"phrase-row\"><div><strong>Hay un supermercado cerca.</strong><small>Es gibt einen Supermarkt in der Nähe.</small></div></div><details class=\"grammar-detail\"><summary>ser – Präsens</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>yo</th><th>tú</th><th>él/ella/usted</th><th>nosotros/as</th><th>vosotros/as</th><th>ellos/ellas/ustedes</th></tr></thead><tbody><tr><td>soy</td><td>eres</td><td>es</td><td>somos</td><td>sois</td><td>son</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>estar – Präsens</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>yo</th><th>tú</th><th>él/ella/usted</th><th>nosotros/as</th><th>vosotros/as</th><th>ellos/ellas/ustedes</th></tr></thead><tbody><tr><td>estoy</td><td>estás</td><td>está</td><td>estamos</td><td>estáis</td><td>están</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>hay – wann benutze ich es?</summary><div class=\"grammar-detail-body\"><p><strong>hay</strong> bedeutet „es gibt“. Es ändert sich nicht: <em>Hay un banco. Hay dos bancos. No hay bancos aquí.</em></p><p>Für den Ort einer bestimmten Sache benutzt du dagegen <strong>estar</strong>: <em>El banco está aquí.</em></p></div></details>","g2":"<p>Spanische Nomen haben ein grammatisches Geschlecht. Artikel und Adjektive passen sich meist an Geschlecht und Zahl an.</p><ul class=\"grammar-points\"><li><strong>el / un</strong> meist maskulin, <strong>la / una</strong> meist feminin.</li><li>Im Plural: <strong>los/las</strong> und <strong>unos/unas</strong>.</li><li>Adjektive auf <strong>-o</strong> wechseln oft zu <strong>-a</strong>; im Plural kommt <strong>-s</strong> hinzu.</li></ul><h3>Beispiele</h3><div class=\"phrase-row\"><div><strong>la casa blanca</strong><small>das weiße Haus</small></div></div><div class=\"phrase-row\"><div><strong>los coches rojos</strong><small>die roten Autos</small></div></div><div class=\"phrase-row\"><div><strong>las ciudades</strong><small>die Städte</small></div></div><details class=\"grammar-detail\"><summary>Artikelübersicht</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th></th><th>maskulin</th><th>feminin</th></tr></thead><tbody><tr><td>bestimmt Singular</td><td>el</td><td>la</td></tr><tr><td>unbestimmt Singular</td><td>un</td><td>una</td></tr><tr><td>bestimmt Plural</td><td>los</td><td>las</td></tr><tr><td>unbestimmt Plural</td><td>unos</td><td>unas</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>Pluralbildung</summary><div class=\"grammar-detail-body\"><p>Nach Vokal meist <strong>-s</strong>: <em>casa → casas, coche → coches</em>. Nach Konsonant meist <strong>-es</strong>: <em>hotel → hoteles, ciudad → ciudades</em>.</p></div></details><details class=\"grammar-detail\"><summary>Adjektive anpassen</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Singular</th><th>Plural</th></tr></thead><tbody><tr><td>casa pequeña</td><td>casas pequeñas</td></tr><tr><td>coche rojo</td><td>coches rojos</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>Wichtige Genus-Ausnahmen</summary><div class=\"grammar-detail-body\"><p>Nicht nur auf die Endung verlassen: <strong>el problema</strong> ist maskulin, <strong>la mano</strong> feminin. Lerne Nomen am besten mit Artikel.</p></div></details>","g3":"<p>Regelmäßige Verben werden nach ihrer Infinitivendung in <strong>-ar, -er, -ir</strong> eingeteilt. Du entfernst die Endung und setzt die Personenendung ein.</p><ul class=\"grammar-points\"><li>Die Person ist oft schon an der Verbendung erkennbar.</li><li>Die Endungen für <strong>nosotros</strong> und <strong>vosotros</strong> sind besonders markant.</li><li>Diese Tabelle deckt alle Formen ab, die im Quiz vorkommen.</li></ul><h3>Beispiele</h3><div class=\"phrase-row\"><div><strong>Yo hablo español.</strong><small>Ich spreche Spanisch.</small></div></div><div class=\"phrase-row\"><div><strong>Nosotros comemos en casa.</strong><small>Wir essen zu Hause.</small></div></div><div class=\"phrase-row\"><div><strong>Ellas viven en Madrid.</strong><small>Sie wohnen in Madrid.</small></div></div><details class=\"grammar-detail\"><summary>Endungen im Präsens</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Person</th><th>-ar: hablar</th><th>-er: comer</th><th>-ir: vivir</th></tr></thead><tbody><tr><td>yo</td><td>hablo</td><td>como</td><td>vivo</td></tr><tr><td>tú</td><td>hablas</td><td>comes</td><td>vives</td></tr><tr><td>él/ella/usted</td><td>habla</td><td>come</td><td>vive</td></tr><tr><td>nosotros/as</td><td>hablamos</td><td>comemos</td><td>vivimos</td></tr><tr><td>vosotros/as</td><td>habláis</td><td>coméis</td><td>vivís</td></tr><tr><td>ellos/ellas/ustedes</td><td>hablan</td><td>comen</td><td>viven</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>Weitere Verben aus den Übungen</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Verb</th><th>Konjugationsmuster</th></tr></thead><tbody><tr><td>trabajar</td><td>wie hablar</td></tr><tr><td>estudiar</td><td>wie hablar</td></tr><tr><td>tomar</td><td>wie hablar</td></tr><tr><td>beber</td><td>wie comer</td></tr><tr><td>escribir</td><td>wie vivir</td></tr><tr><td>abrir</td><td>wie vivir</td></tr></tbody></table></div></div></details>","g4":"<p>Diese vier sehr häufigen Verben sind unregelmäßig und sollten als Formen gelernt werden.</p><ul class=\"grammar-points\"><li><strong>tener</strong> = haben; Alter wird mit tener ausgedrückt.</li><li><strong>ir</strong> = gehen/fahren; <strong>hacer</strong> = machen; <strong>poder</strong> = können.</li><li>Bei <strong>poder</strong> verändert sich der Stamm in mehreren Formen: o → ue.</li></ul><h3>Beispiele</h3><div class=\"phrase-row\"><div><strong>Tengo treinta años.</strong><small>Ich bin 30 Jahre alt.</small></div></div><div class=\"phrase-row\"><div><strong>Vamos al centro.</strong><small>Wir fahren ins Zentrum.</small></div></div><div class=\"phrase-row\"><div><strong>¿Puedo pagar con tarjeta?</strong><small>Kann ich mit Karte bezahlen?</small></div></div><details class=\"grammar-detail\"><summary>tener – Präsens</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>yo</th><th>tú</th><th>él/ella</th><th>nosotros</th><th>vosotros</th><th>ellos</th></tr></thead><tbody><tr><td>tengo</td><td>tienes</td><td>tiene</td><td>tenemos</td><td>tenéis</td><td>tienen</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>ir – Präsens</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>yo</th><th>tú</th><th>él/ella</th><th>nosotros</th><th>vosotros</th><th>ellos</th></tr></thead><tbody><tr><td>voy</td><td>vas</td><td>va</td><td>vamos</td><td>vais</td><td>van</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>hacer – Präsens</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>yo</th><th>tú</th><th>él/ella</th><th>nosotros</th><th>vosotros</th><th>ellos</th></tr></thead><tbody><tr><td>hago</td><td>haces</td><td>hace</td><td>hacemos</td><td>hacéis</td><td>hacen</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>poder – Präsens</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>yo</th><th>tú</th><th>él/ella</th><th>nosotros</th><th>vosotros</th><th>ellos</th></tr></thead><tbody><tr><td>puedo</td><td>puedes</td><td>puede</td><td>podemos</td><td>podéis</td><td>pueden</td></tr></tbody></table></div></div></details>","g5":"<p><strong>gustar</strong> funktioniert anders als das deutsche „mögen“: Grammatisch ist die gemochte Sache das Subjekt.</p><ul class=\"grammar-points\"><li><strong>gusta</strong> vor einem Singular oder Infinitiv.</li><li><strong>gustan</strong> vor einem Plural.</li><li>Davor stehen Pronomen wie <strong>me, te, le, nos, os, les</strong>.</li></ul><h3>Beispiele</h3><div class=\"phrase-row\"><div><strong>Me gusta el café.</strong><small>Ich mag Kaffee.</small></div></div><div class=\"phrase-row\"><div><strong>Me gustan las películas.</strong><small>Ich mag Filme.</small></div></div><div class=\"phrase-row\"><div><strong>Nos gusta viajar.</strong><small>Wir reisen gern.</small></div></div><details class=\"grammar-detail\"><summary>Pronomen bei gustar</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Person</th><th>Pronomen</th><th>Beispiel</th></tr></thead><tbody><tr><td>ich</td><td>me</td><td>Me gusta.</td></tr><tr><td>du</td><td>te</td><td>Te gusta.</td></tr><tr><td>er/sie/Sie</td><td>le</td><td>Le gusta.</td></tr><tr><td>wir</td><td>nos</td><td>Nos gusta.</td></tr><tr><td>ihr</td><td>os</td><td>Os gusta.</td></tr><tr><td>sie/Sie</td><td>les</td><td>Les gusta.</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>gusta oder gustan?</summary><div class=\"grammar-detail-body\"><p><strong>gusta</strong> + Singular/Infinitiv: <em>Me gusta la carne. Nos gusta viajar.</em><br><strong>gustan</strong> + Plural: <em>Te gustan los deportes.</em></p></div></details><details class=\"grammar-detail\"><summary>preferir – bevorzugen</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>yo</th><th>tú</th><th>él/ella</th><th>nosotros</th><th>vosotros</th><th>ellos</th></tr></thead><tbody><tr><td>prefiero</td><td>prefieres</td><td>prefiere</td><td>preferimos</td><td>preferís</td><td>prefieren</td></tr></tbody></table></div><p><em>Preferimos el tren.</em></p></div></details><details class=\"grammar-detail\"><summary>Zustimmen und vergleichen</summary><div class=\"grammar-detail-body\"><p><strong>A mí también.</strong> = Mir auch.<br><strong>más … que</strong> = mehr … als: <em>Me gusta más el té que el café.</em></p></div></details>","g6":"<p>Fragewörter stehen im Spanischen mit Akzent, wenn sie als Frage verwendet werden. Sie leiten direkte Informationsfragen ein.</p><h3>Beispiele</h3><div class=\"phrase-row\"><div><strong>¿Dónde vives?</strong><small>Wo wohnst du?</small></div></div><div class=\"phrase-row\"><div><strong>¿Cuánto cuesta?</strong><small>Wie viel kostet es?</small></div></div><div class=\"phrase-row\"><div><strong>¿Por qué estudias español?</strong><small>Warum lernst du Spanisch?</small></div></div><details class=\"grammar-detail\"><summary>Fragewörter – Übersicht</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Spanisch</th><th>Deutsch</th></tr></thead><tbody><tr><td>qué</td><td>was</td></tr><tr><td>quién / quiénes</td><td>wer</td></tr><tr><td>dónde</td><td>wo</td></tr><tr><td>cuándo</td><td>wann</td></tr><tr><td>cómo</td><td>wie</td></tr><tr><td>cuánto/a/os/as</td><td>wie viel / wie viele</td></tr><tr><td>por qué</td><td>warum</td></tr><tr><td>cuál / cuáles</td><td>welcher / welche</td></tr><tr><td>con quién</td><td>mit wem</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>Cuánto passt sich an</summary><div class=\"grammar-detail-body\"><p>Vor einem Nomen passt sich <strong>cuánto</strong> an Geschlecht und Zahl an: <em>¿Cuántos años tienes?</em></p></div></details><details class=\"grammar-detail\"><summary>Fragezeichen</summary><div class=\"grammar-detail-body\"><p>Direkte Fragen werden mit <strong>¿</strong> geöffnet und mit <strong>?</strong> geschlossen: <em>¿Cómo te llamas?</em></p></div></details>","g7":"<p>Präpositionen zeigen Ziel, Herkunft, Ort und Lage. Einige Verbindungen werden im Spanischen zusammengezogen.</p><ul class=\"grammar-points\"><li><strong>a</strong> = zu/nach, <strong>de</strong> = von/aus, <strong>en</strong> = in/an/mit (Verkehrsmittel).</li><li><strong>a + el = al</strong> und <strong>de + el = del</strong>.</li><li>Lageausdrücke wie <strong>al lado de</strong>, <strong>delante de</strong> und <strong>cerca de</strong> werden als feste Blöcke gelernt.</li></ul><h3>Beispiele</h3><div class=\"phrase-row\"><div><strong>Voy a Madrid.</strong><small>Ich fahre nach Madrid.</small></div></div><div class=\"phrase-row\"><div><strong>Vengo de Alemania.</strong><small>Ich komme aus Deutschland.</small></div></div><div class=\"phrase-row\"><div><strong>Voy en autobús.</strong><small>Ich fahre mit dem Bus.</small></div></div><details class=\"grammar-detail\"><summary>a / de / en</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Präposition</th><th>Funktion</th><th>Beispiel</th></tr></thead><tbody><tr><td>a</td><td>Ziel</td><td>Voy a Madrid.</td></tr><tr><td>de</td><td>Herkunft / Ausgangspunkt</td><td>Vengo de Alemania. / Salgo de casa.</td></tr><tr><td>en</td><td>Ort / Verkehrsmittel</td><td>Trabajo en una oficina. / Voy en autobús.</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>al und del</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Zusammenziehung</th><th>Beispiel</th></tr></thead><tbody><tr><td>a + el → al</td><td>Vamos al cine.</td></tr><tr><td>de + el → del</td><td>al lado del hotel</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>Lagewörter</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Spanisch</th><th>Deutsch</th></tr></thead><tbody><tr><td>al lado de</td><td>neben</td></tr><tr><td>delante de</td><td>vor</td></tr><tr><td>sobre</td><td>auf</td></tr><tr><td>cerca de</td><td>in der Nähe von</td></tr></tbody></table></div></div></details>","g8":"<p>Hier lernst du kurze feste Wendungen, die in typischen A1-Situationen und in Prüfungsaufgaben häufig vorkommen.</p><ul class=\"grammar-points\"><li>Lerne diese Wendungen am besten als komplette Sprachbausteine.</li><li>Achte auf Höflichkeitsformen wie <strong>por favor</strong> und <strong>perdón</strong>.</li><li>Für Prüfungsanweisungen reicht es, zentrale Verben wie <strong>marque</strong> zu erkennen.</li></ul><h3>Beispiele</h3><div class=\"phrase-row\"><div><strong>La cuenta, por favor.</strong><small>Die Rechnung, bitte.</small></div></div><div class=\"phrase-row\"><div><strong>¿Puede repetirlo?</strong><small>Können Sie das wiederholen?</small></div></div><div class=\"phrase-row\"><div><strong>¿Cómo llego a la estación?</strong><small>Wie komme ich zum Bahnhof?</small></div></div><details class=\"grammar-detail\"><summary>Restaurant & Einkaufen</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Spanisch</th><th>Deutsch</th></tr></thead><tbody><tr><td>La cuenta, por favor.</td><td>Die Rechnung, bitte.</td></tr><tr><td>Quiero comprar esto.</td><td>Ich möchte das kaufen.</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>Verstehen & Weg fragen</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Spanisch</th><th>Deutsch</th></tr></thead><tbody><tr><td>¿Puede repetirlo?</td><td>Können Sie das wiederholen?</td></tr><tr><td>¿Cómo llego a la estación?</td><td>Wie komme ich zum Bahnhof?</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>Termin, Verspätung & Höflichkeit</summary><div class=\"grammar-detail-body\"><div class=\"grammar-table-wrap\"><table class=\"grammar-table\"><thead><tr><th>Spanisch</th><th>Deutsch</th></tr></thead><tbody><tr><td>Necesito una cita.</td><td>Ich brauche einen Termin.</td></tr><tr><td>Llego un poco tarde.</td><td>Ich komme etwas zu spät.</td></tr><tr><td>Por favor.</td><td>Bitte.</td></tr><tr><td>Perdón.</td><td>Entschuldigung.</td></tr><tr><td>De nada.</td><td>Gern geschehen.</td></tr></tbody></table></div></div></details><details class=\"grammar-detail\"><summary>Typische Prüfungsanweisung</summary><div class=\"grammar-detail-body\"><p><strong>Marque la opción correcta.</strong> = Markieren Sie die richtige Antwort.</p></div></details>"};

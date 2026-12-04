@@ -84,7 +84,7 @@
   }
 
   // A resumable sequence of tasks. store keeps {session,best,last,done}.
-  function runSequence(stage,tasks,{store,save,speak,charBar,wireChars,onFinish,label}){
+  function runSequence(stage,tasks,{store,save,speak,charBar,wireChars,onFinish,label,state}){
     const s=store.session&&store.session.version===VERSION&&Array.isArray(store.session.ids)&&store.session.i<store.session.ids.length?store.session:null;
     const byId=new Map(tasks.map(t=>[t.id,t]));
     let ids=s?s.ids.filter(x=>byId.has(x)):shuffle(tasks).map(t=>t.id),i=s?Math.min(s.i,ids.length):0,score=s?s.score:0,wrong=s?s.wrong:[],response=s?s.response:null;
@@ -94,7 +94,7 @@
       if(i>=ids.length){delete store.session;return onFinish(score,ids.length,wrong.map(x=>byId.get(x)).filter(Boolean));}
       persist();delete stage.dataset.answered;
       const task=byId.get(ids[i]);
-      drawTask(stage,task,{speak,charBar,wireChars,restore:response?.value??null,header:`<small class="muted">${esc(label)} · ${i+1} / ${ids.length}</small>`,nextLabel:i<ids.length-1?'Weiter':'Ergebnis',onNext:next,onAnswer:(ok,value)=>{if(ok)score++;else wrong.push(task.id);response={value};persist();}});
+      drawTask(stage,task,{speak,charBar,wireChars,restore:response?.value??null,header:`<small class="muted">${esc(label)} · ${i+1} / ${ids.length}</small>`,nextLabel:i<ids.length-1?'Weiter':'Ergebnis',onNext:next,onAnswer:(ok,value)=>{if(ok)score++;else wrong.push(task.id);if(state)window.ES_A1_REVIEW?.recordPractice(state,task,ok);response={value};persist();}});
     }
     draw();
   }
@@ -134,7 +134,7 @@
       start.onclick=()=>{
         const w=work(state,lesson.id);w.deepening||={};const store=w.deepening[topic.key]||={};
         start.hidden=true;
-        runSequence(stage,topic.tasks,{store,save,speak,charBar,wireChars,label:topic.title,onFinish:(score,total,wrong)=>{
+        runSequence(stage,topic.tasks,{store,save,speak,charBar,wireChars,state,label:topic.title,onFinish:(score,total,wrong)=>{
           Object.assign(store,{done:true,last:score,best:Math.max(store.best||0,score),total});save(true);onUpdate?.();
           section.querySelector('.es-topic-status').textContent=`✓ geübt · bestes Ergebnis ${store.best}/${total}`;
           stage.innerHTML=`<div class="deepening-result"><strong>${score} / ${total} richtig</strong>${wrong.length?`<p class="muted">Wiederhole diese Formen:</p>${wrong.map(t=>`<p>${esc(t.audio)}</p>`).join('')}`:'<p class="muted">Gut vorbereitet für die Übungen.</p>'}</div>`;
@@ -157,7 +157,7 @@
       view.innerHTML=`<div class="between"><button class="tiny-btn" id="esCheckBack">← Lektionscheck</button><span class="pill">LEKTIONSCHECK</span></div><section class="card lesson-flow es-check" style="margin-top:12px"><div class="es-check-stage"></div></section>`;
       document.getElementById('esCheckBack').onclick=direct?onBack:intro;
       const stage=view.querySelector('.es-check-stage');
-      runSequence(stage,tasks,{store,save,speak,charBar,wireChars,label:'Lektionscheck',onFinish:(score,total,wrong)=>{
+      runSequence(stage,tasks,{store,save,speak,charBar,wireChars,state,label:'Lektionscheck',onFinish:(score,total,wrong)=>{
         const pct=total?Math.round(score/total*100):0;
         Object.assign(store,{last:pct,best:Math.max(Number(store.best||0),pct),done:true});save(true);
         const passed=pct>=PASS;
