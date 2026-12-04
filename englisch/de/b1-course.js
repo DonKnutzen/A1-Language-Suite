@@ -181,7 +181,7 @@
   You ought ___ compare prices.|to|for|at|Du solltest Preise vergleichen.
   We'd better ___ now or the bank will close.|leave|to leave|leaving|Wir sollten jetzt gehen, sonst schließt die Bank.
   Can I borrow some money ___ you?|from|to|at|Kann ich von dir Geld leihen?
-  I lent twenty pounds ___ my brother.|to|from|at|Ich lieh meinem Bruder zwanzig Pfund.
+  I lent twenty pounds ___ my brother.|to|from|at|Ich lieh meinem Bruder zwanzig Pfund.|lend something to somebody = jemandem etwas leihen. Nach lend steht to vor der Person.
   She spends too much money ___ clothes.|on|for|to|Sie gibt zu viel Geld für Kleidung aus.
   You shouldn't ___ more than you can afford.|spend|to spend|spent|Du solltest nicht mehr ausgeben, als du dir leisten kannst.
   He is saving up ___ a bicycle.|for|on|from|Er spart auf ein Fahrrad.
@@ -201,7 +201,7 @@
   The class is too expensive for me.|Der Kurs ist zu teuer für mich.
   I'd rather walk than take the bus.|Ich würde lieber gehen als den Bus nehmen.
   I prefer swimming to running.|Ich ziehe Schwimmen dem Laufen vor.`,
-  [topic('Vergleiche und ihre Abstufung',`Kurze Adjektive bekommen **-er / -est**, lange **more / most**.\n• \`cheap – cheaper – the cheapest\`, \`convenient – more convenient – the most convenient\`\n• Unregelmäßig: **good – better – best**, **bad – worse – worst**\n• Unterschied: **than** – \`Walking is healthier than driving.\`\n• Gleich: **as … as** – \`I'm as fit as my brother.\` Weniger: **not as … as**\n• Verstärken: **much / far / a lot** + Komparativ. Abschwächen: **slightly / a little**\n\nNie **very** vor einem Komparativ: \`much cheaper\`, nicht ~~very cheaper~~.`,
+  [topic('Vergleiche und ihre Abstufung',`Kurze Adjektive bekommen **-er / -est**, lange **more / most**.\n• \`cheap – cheaper – the cheapest\`, \`convenient – more convenient – the most convenient\`\n• Unregelmäßig: **good – better – best**, **bad – worse – worst**\n• Unterschied: **than** – \`Walking is healthier than driving.\`\n• Gleich: **as … as** – \`I'm as fit as my brother.\` Weniger: **not as … as**\n• Weniger: **less** + Adjektiv + than – \`Cycling is less expensive than taking taxis.\` Am wenigsten: **the least** – \`the least crowded time\`\n• Verstärken: **much / far / a lot** + Komparativ. Abschwächen: **slightly / a little**\n\nNie **very** vor einem Komparativ: \`much cheaper\`, nicht ~~very cheaper~~.`,
   `Walking is much ___ than driving.|healthier|healthy|healthiest|Gehen ist viel gesünder als Autofahren.
   This is the ___ expensive membership.|most|more|much|Das ist die teuerste Mitgliedschaft.
   The pool isn't as busy ___ the gym.|as|than|to|Das Schwimmbad ist nicht so voll wie das Studio.

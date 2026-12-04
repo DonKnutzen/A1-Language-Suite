@@ -944,10 +944,10 @@ window.ES_A1_HARD_CONTENT={
      {
       "speaker": "A",
       "gender": "female",
-      "text": "Hola, soy Clara. Estoy casada y tengo dos hijos. Mi marido se llama Diego. Nuestros hijos tienen cinco y ocho años."
+      "text": "Hola, soy Clara. Estoy casada y tengo dos hijos. Mi marido se llama Diego. Mis hijos tienen cinco y ocho años."
      }
     ],
-    "text": "Hola, soy Clara. Estoy casada y tengo dos hijos. Mi marido se llama Diego. Nuestros hijos tienen cinco y ocho años.",
+    "text": "Hola, soy Clara. Estoy casada y tengo dos hijos. Mi marido se llama Diego. Mis hijos tienen cinco y ocho años.",
     "questions": [
      {
       "q": "Ist Clara verheiratet?",
@@ -1550,10 +1550,10 @@ window.ES_A1_HARD_CONTENT={
      {
       "speaker": "A",
       "gender": "female",
-      "text": "Me gusta mucho la fruta, sobre todo las manzanas. No me gusta la carne. Prefiero el pescado."
+      "text": "Me gusta la fruta y me gustan mucho las manzanas. No me gusta la carne. Prefiero el pescado."
      }
     ],
-    "text": "Me gusta mucho la fruta, sobre todo las manzanas. No me gusta la carne. Prefiero el pescado.",
+    "text": "Me gusta la fruta y me gustan mucho las manzanas. No me gusta la carne. Prefiero el pescado.",
     "questions": [
      {
       "q": "Welches Obst mag die Frau besonders?",
@@ -2224,7 +2224,7 @@ window.ES_A1_HARD_CONTENT={
     "Nenne ein Verkehrsmittel oder sag, dass man zu Fuß geht.",
     "Sag, neben was dein Haus liegt."
    ],
-   "model": "Siga todo recto por la calle Mayor. Después gire a la derecha. Tome el autobús número cinco o vaya a pie. Mi casa está al lado de la farmacia.",
+   "model": "Siga todo recto por la calle Mayor. Después gire a la derecha. Tome el autobús número cinco o puede ir a pie. Mi casa está al lado de la farmacia.",
    "minWords": 18,
    "targetWords": 25
   },
@@ -4340,9 +4340,10 @@ window.ES_A1_HARD_CONTENT={
    },
    {
     "answers": [
-     "A dónde"
+     "A dónde",
+     "Adónde"
     ],
-    "hint": "wohin",
+    "hint": "wohin (auch: adónde)",
     "objective": "grammar",
     "strictAccents": true
    },
@@ -4568,7 +4569,7 @@ window.ES_A1_HARD_CONTENT={
     "answers": [
      "Se"
     ],
-    "hint": "zu (vermieten)",
+    "hint": "Se alquila = zu vermieten (1 Wort)",
     "objective": "grammar",
     "strictAccents": true
    },

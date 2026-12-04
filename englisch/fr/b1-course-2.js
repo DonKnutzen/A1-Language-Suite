@@ -27,7 +27,7 @@
   I'll call you when I ___.|arrive|will arrive|arrived|Je t’appellerai quand je serai arrivé.
   If the shop is open, we ___ buy tickets there.|can|will can|had|Si le magasin est ouvert, nous pourrons y acheter les billets.
   We won't leave until she ___.|gets here|will get here|got here|Nous ne partirons pas avant qu’elle soit là.
-  If you ___ the map, you'll find the square.|follow|will follow|followed|Si tu suis le plan, tu trouveras la place.
+  If you ___ the map, you'll find the square.|follow|will follow|followed|Si tu suis le plan, tu trouveras la place.|Dans la partie avec if : present simple, pas will : If you follow …, you'll find …
   As soon as the rain ___, we'll set off.|stops|will stop|stopped|Dès que la pluie s’arrêtera, nous partirons.
   You can join as long as you ___ in advance.|book|will book|booked|Tu peux participer à condition de réserver à l’avance.
   We will walk unless it ___.|rains|will rain|doesn't rain|Nous irons à pied, sauf s’il pleut.`)],
@@ -122,9 +122,9 @@
   According to the timetable, the train ___ at six.|leaves|leave|left|Selon l’horaire, le train part à six heures.
   We ___ meeting Jo at eight; it's confirmed.|are|do|have|Nous voyons Jo à huit heures, c’est confirmé.
   She's going ___ apply for a visa.|to|for|at|Elle a l’intention de demander un visa.
-  I promise I ___ forget your ticket.|won't|am not going to|don't|Je promets de ne pas oublier ton billet.
+  I promise I ___ forget your ticket.|won't|am not going to|don't|Je promets de ne pas oublier ton billet.|Promesse ou décision spontanée : will / won't + base verbale – I won't forget.
   ___ you going to stay with friends?|Are|Do|Have|Tu as l’intention de loger chez des amis ?
-  The flight ___ at 10:40, according to the schedule.|arrives|arrive|arrived|Selon l’horaire, le vol arrive à 10 h 40.
+  The flight ___ at 10:40, according to the schedule.|arrives|arrive|arrived|Selon l’horaire, le vol arrive à 10 h 40.|Horaires et programmes fixes : present simple – The flight arrives at 10:40.
   We are ___ the guide tomorrow at the station.|meeting|meet|met|Nous retrouvons le guide demain à la gare.
   I've decided: I'm going ___ travel by train.|to|for|at|J’ai décidé : je vais voyager en train.
   The phone is ringing. I ___ answer it! (spontané)|will|am going to|do|Le téléphone sonne. Je réponds !`),
@@ -136,7 +136,7 @@
   We talked ___ the journey.|during|while|by|Nous avons discuté pendant le trajet.
   Let's walk instead of ___ a taxi.|taking|take|to take|Allons-y à pied au lieu de prendre un taxi.
   I'll read ___ you are checking in.|while|during|by|Je vais lire pendant que tu t’enregistres.
-  Could you ___ whether breakfast is included?|confirm|confirming|to confirm|Pourriez-vous confirmer si le petit-déjeuner est compris ?
+  Could you ___ whether breakfast is included?|confirm|confirming|to confirm|Pourriez-vous confirmer si le petit-déjeuner est compris ?|Demande polie : Could you + base verbale (sans to) – Could you confirm …?
   You must check out ___ eleven at the latest.|by|until|during|Tu dois libérer la chambre à onze heures au plus tard.
   Instead ___ cancelling, can we change the date?|of|to|for|Au lieu d’annuler, pouvons-nous changer la date ?`)],
   `Tu veux reporter un rendez-vous et proposer une alternative.|Could we meet on Friday instead of Thursday?|Could we meet on Friday instead Thursday?|Could we meeting on Friday instead of Thursday?
@@ -192,14 +192,14 @@
   [topic('Verbe + infinitif ou gérondif',`Certains verbes veulent **to + base verbale**, d’autres **-ing**. Apprends-les par groupes.\n• **to** + base verbale : decide (décider de), hope (espérer), plan (prévoir de), manage (réussir à), offer (proposer de), promise (promettre de), refuse (refuser de) – \`She hopes to become a doctor.\`\n• **-ing** : enjoy (aimer), avoid (éviter de), consider (envisager de), finish (finir de), mind (voir un inconvénient à) – \`I enjoy learning.\`\n• Après une préposition, toujours **-ing** : \`I look forward to meeting you.\` (avoir hâte de)\n\nLe sens change :\n• \`He stopped smoking.\` = il a arrêté – \`We stopped to take a photo.\` = on s’est arrêtés pour …\n• \`Remember to lock the door.\` = n’oublie pas – \`I remember locking it.\` = je me souviens de l’avoir fait`,
   `She hopes ___ a doctor.|to become|becoming|become|Elle espère devenir médecin.
   I enjoy ___ about different cultures.|learning|to learn|learn|J’aime découvrir d’autres cultures.
-  He avoided ___ during the presentation.|interrupting|to interrupt|interrupt|Il a évité d’interrompre pendant la présentation.
-  We managed ___ the last train.|to catch|catching|catch|Nous avons réussi à prendre le dernier train.
+  He avoided ___ during the presentation.|interrupting|to interrupt|interrupt|Il a évité d’interrompre pendant la présentation.|avoid fait partie du groupe -ing (comme enjoy, consider, finish, mind) : avoid interrupting.
+  We managed ___ the last train.|to catch|catching|catch|Nous avons réussi à prendre le dernier train.|manage fait partie du groupe to + base verbale (comme decide, hope, plan, promise) : manage to catch.
   I look forward to ___ you.|meeting|meet|to meet|J’ai hâte de te rencontrer.
   Remember ___ the door before you leave.|to lock|locking|lock|Pense à fermer la porte à clé avant de partir.
-  They considered ___ to a smaller town.|moving|to move|move|Ils ont envisagé de s’installer dans une ville plus petite.
+  They considered ___ to a smaller town.|moving|to move|move|Ils ont envisagé de s’installer dans une ville plus petite.|consider fait partie du groupe -ing (comme enjoy, avoid, finish, mind) : consider moving.
   He stopped ___ because it was unhealthy.|smoking|to smoke|smoke|Il a arrêté de fumer parce que c’était mauvais pour la santé.
   We stopped ___ a photo on our way.|to take|taking|take|Nous nous sommes arrêtés en chemin pour prendre une photo.
-  She promised ___ me the details.|to send|sending|send|Elle a promis de m’envoyer les détails.`),
+  She promised ___ me the details.|to send|sending|send|Elle a promis de m’envoyer les détails.|promise fait partie du groupe to + base verbale (comme decide, hope, plan, manage) : promise to send.`),
   topic('Le but et les descriptions précises',`Exprimer le but (pour / pour que) :\n• **to** / **in order to** + base verbale : \`I moved abroad to improve my English.\` (pas ~~for improve~~)\n• **so that** + sujet + **can/could** : \`She spoke slowly so that everyone could understand.\`\n• **for** + -ing pour un objet : \`This app is for practising vocabulary.\`\n\nDécrire :\n• **be famous for** : \`famous for its music\`\n• Relatives avec **who, which, where, whose** : \`an athlete whose achievements inspire me\``,
   `I moved abroad ___ improve my English.|to|for|because|Je suis parti à l’étranger pour améliorer mon anglais.
   She spoke slowly so that everyone ___ understand.|could|to|for|Elle a parlé lentement pour que tout le monde puisse comprendre.
@@ -209,7 +209,7 @@
   This app is for ___ vocabulary.|practising|practise|to practise|Cette application sert à réviser le vocabulaire.
   We saved money in order ___ travel.|to|for|that|Nous avons économisé afin de voyager.
   She's an athlete ___ achievements inspire me.|whose|who's|which|C’est une athlète dont les exploits m’inspirent.
-  I wrote it down so that I ___ forget.|wouldn't|to not|not to|Je l’ai noté pour ne pas l’oublier.
+  I wrote it down so that I ___ forget.|wouldn't|to not|not to|Je l’ai noté pour ne pas l’oublier.|so that + sujet + could / would (not) : so that I wouldn't forget = pour ne pas oublier.
   It's a region ___ attracts walkers.|which|where|who|C’est une région qui attire les randonneurs.`)],
   `Tu décris le but de ton déménagement.|I moved to Bristol to study engineering.|I moved to Bristol for studying engineering.|I moved to Bristol for study engineering.
   Tu demandes un objectif futur.|What do you hope to achieve?|What do you hope achieving?|What do you hope achieve?

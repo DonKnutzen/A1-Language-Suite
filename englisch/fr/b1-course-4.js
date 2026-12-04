@@ -63,8 +63,8 @@
   I apologise for ___ you waiting.|keeping|keep|to keep|Je m’excuse de vous avoir fait attendre.
   Who can deal ___ this complaint?|with|of|to|Qui peut traiter cette réclamation ?
   Could you let me ___ the next step?|know|knowing|to know|Pourriez-vous m’indiquer la prochaine étape ?
-  I'd be grateful if you could ___ this.|check|checking|to check|Je vous serais reconnaissant de vérifier cela.
-  The item arrived ___, with a broken handle.|damaged|damage|damaging|L’article est arrivé abîmé, avec une poignée cassée.
+  I'd be grateful if you could ___ this.|check|checking|to check|Je vous serais reconnaissant de vérifier cela.|could + base verbale (sans to) : if you could check this.
+  The item arrived ___, with a broken handle.|damaged|damage|damaging|L’article est arrivé abîmé, avec une poignée cassée.|damaged est ici un adjectif (abîmé) : The item arrived damaged.
   Please could you sort it ___?|out|after|of|Pourriez-vous régler ça, s’il vous plaît ?
   I'm sorry ___ the delay.|about|of|at|Je suis désolé pour le retard.`)],
   `Tu emportes le reçu par précaution.|I'll bring it in case you need it.|I'll bring it unless you need it.|I'll bring it if you will need it.
@@ -91,7 +91,7 @@
   The library lends books. ___ also provides internet access.|It|They|He|La bibliothèque prête des livres. Elle propose aussi un accès internet.
   We wanted to walk. ___, the rain changed our plans.|However|Therefore|Because of|Nous voulions marcher. Cependant, la pluie a changé nos projets.
   This route is shorter. ___ a result, it saves time.|As|In|For|Cet itinéraire est plus court. Par conséquent, il fait gagner du temps.
-  The offer meets all three ___.|requirements|require|requiring|L’offre répond aux trois critères.`),
+  The offer meets all three ___.|requirements|require|requiring|L’offre répond aux trois critères.|Après all three, le nom est au pluriel : three requirements (exigences).`),
   topic('Collocations et un mot par trou',`Beaucoup de noms vont avec un verbe fixe. Ne traduis pas mot à mot depuis le français.\n• **make** a decision = prendre une décision\n• **make** progress = faire des progrès\n• **pay** attention = faire attention\n• **take** place = avoir lieu\n• **do** research = faire des recherches\n\nPrépositions fixes :\n• **in** advance = à l’avance, **in** time = à temps\n• **look forward to** = avoir hâte de, **depend on** = dépendre de, **succeed in** = réussir à\n\n**progress** et **advice** n’ont pas de pluriel.\nFaux amis : **library** = bibliothèque (pas librairie), **actually** = en fait (pas actuellement).`,
   `We need to ___ a decision today.|make|do|have|Nous devons prendre une décision aujourd’hui.
   Please ___ attention to the notice.|pay|spend|cost|Merci de faire attention à l’avis.
@@ -117,7 +117,7 @@
   I couldn't believe what happened next.|Je n’en revenais pas de ce qui s’est passé ensuite.
   I look forward to hearing from you.|Dans l’attente de ta réponse.
   Let me know what you think.|Dis-moi ce que tu en penses.`,
-  [topic('E-mail : but, ton et réponse complète',`Un bon e-mail répond à **tous** les points de la consigne, en 100 mots environ.\n• Amis : **Hi …** / **Best wishes** – formel : **Dear …** / **Kind regards**\n• Début : \`Thanks for your email.\` – \`I'm writing to ask about …\`\n• Demandes : \`Could you send me …?\` – \`Let me know what you think.\`\n• Fin : **I look forward to hearing from you.** (-ing après to, car to est ici une préposition)\n• \`I'd be grateful for a reply.\` – **accept** an invitation (pas except)`,
+  [topic('E-mail : but, ton et réponse complète',`Un bon e-mail répond à **tous** les points de la consigne, en 100 mots environ.\n• Amis : **Hi …** / **Best wishes** – formel : **Dear …** / **Kind regards**\n• Début : \`Thanks for your email.\` – \`I'm writing to ask about …\`\n• Demandes : \`Could you send me …?\` – \`Let me know what you think.\`\n• Proposition : **How about** + -ing – \`How about meeting on Saturday?\`\n• si (indirect) : **whether** – \`Let me know whether breakfast is included.\`\n• Fin : **I look forward to hearing from you.** (-ing après to, car to est ici une préposition)\n• \`I'd be grateful for a reply.\` – **accept** an invitation (pas except)`,
   `Thanks ___ your email.|for|to|at|Merci pour ton e-mail.
   I'm writing ___ ask about the course.|to|for|because|Je t’écris pour me renseigner sur le cours.
   I look forward to ___ from you.|hearing|hear|heard|Dans l’attente de ta réponse.
@@ -130,7 +130,7 @@
   I would be grateful ___ a reply by Friday.|for|to|at|Je vous serais reconnaissant de me répondre d’ici vendredi.`),
   topic('Article et histoire : une structure claire',`Un **article** s’adresse au lecteur, donne un avis et des exemples.\n• Début avec une question : \`Have you ever tried a new hobby?\`\n• Justifier : \`One reason why I recommend it is …\` – ajouter : **In addition**\n• Conclusion : **To sum up**, …\n\nUne **histoire** a un déroulement et une fin.\n• Décor : **past continuous** – \`I was walking home …\`\n• Événement : **past simple** – \`… when someone called my name.\`\n• Antérieur : **past perfect** – \`I had already lost my ticket.\`\n• Fin : **In the end**, …`,
   `Have you ever ___ a new hobby?|tried|try|trying|As-tu déjà essayé un nouveau loisir ?
-  In my opinion, everyone should ___ it.|try|trying|to try|À mon avis, tout le monde devrait essayer.
+  In my opinion, everyone should ___ it.|try|trying|to try|À mon avis, tout le monde devrait essayer.|should + base verbale (sans to) : everyone should try it.
   One reason ___ I recommend it is the friendly group.|why|what|where|Une des raisons pour lesquelles je le recommande, c’est le groupe sympathique.
   I was waiting when someone ___ my name.|called|calling|call|J’attendais quand quelqu’un a appelé mon nom.
   By then, I had already ___ my ticket.|lost|lose|losing|À ce moment-là, j’avais déjà perdu mon billet.
@@ -160,11 +160,11 @@
   They seem ___ be working together.|to|for|at|Ils ont l’air de travailler ensemble.
   The man ___ be a teacher, but I'm not sure.|might|must|can't|L’homme est peut-être professeur, mais je n’en suis pas sûr.
   In the ___, I can see a cup close to the camera.|foreground|background|distance|Au premier plan, je vois une tasse près de l’objectif.
-  She is ___ something on a sheet of paper.|writing|write|wrote|Elle écrit quelque chose sur une feuille.
+  She is ___ something on a sheet of paper.|writing|write|wrote|Elle écrit quelque chose sur une feuille.|Ce qui se passe sur la photo : present continuous – She is writing.
   There ___ several bags under the table.|are|is|was|Il y a plusieurs sacs sous la table.
   The people look ___.|relaxed|relaxing|relax|Les gens ont l’air détendus.
   Perhaps they ___ preparing for an event.|are|is|be|Ils préparent peut-être un événement.`),
-  topic('Décider ensemble et développer ses réponses',`Dans une discussion, tu proposes, tu réagis et vous décidez ensemble.\n• **suggest / recommend** + -ing : \`I suggest choosing the cheaper option.\`\n• **Why don't we / Shall we** + base verbale : \`Why don't we compare them?\`\n• Demander l’avis : **What do you think of …?**\n• Être d’accord : **agree with** somebody, **agree on** something\n• Faire préciser : \`Could you explain what you mean?\`\n\nNe réponds pas seulement yes ou no : donne une raison.`,
+  topic('Décider ensemble et développer ses réponses',`Dans une discussion, tu proposes, tu réagis et vous décidez ensemble.\n• **suggest / recommend** + -ing : \`I suggest choosing the cheaper option.\`\n• **Why don't we / Shall we** + base verbale : \`Why don't we compare them?\`\n• Demander l’avis : **What do you think of …?**\n• Être d’accord : **agree with** somebody, **agree on** something\n• Faire préciser : \`Could you explain what you mean?\`\n• Après **sound, look, seem**, on met un adjectif : \`That sounds reasonable.\`, pas ~~sounds reasonably~~\n• **consider** + -ing : \`We should consider going by bus.\`\n\nNe réponds pas seulement yes ou no : donne une raison.`,
   `I suggest ___ the cheaper option.|choosing|choose|to choose|Je propose de choisir l’option la moins chère.
   Why don't we ___ the two ideas?|compare|comparing|to compare|Pourquoi ne pas comparer les deux idées ?
   What do you think ___ this one?|of|for|at|Que penses-tu de celle-ci ?
@@ -174,7 +174,7 @@
   That sounds ___.|reasonable|reasonably|reason|Ça semble raisonnable.
   I'd rather ___ something indoors.|do|doing|to do|Je préférerais faire quelque chose à l’intérieur.
   We should consider ___ there by bus.|going|go|to go|Nous devrions envisager d’y aller en bus.
-  Let's choose this one because it ___ both of us.|suits|suit|suiting|Choisissons celle-ci, car elle nous convient à tous les deux.`)],
+  Let's choose this one because it ___ both of us.|suits|suit|suiting|Choisissons celle-ci, car elle nous convient à tous les deux.|suit somebody = convenir à quelqu’un. it + verbe avec -s : it suits both of us.`)],
   `Tu fais une supposition sur une relation dans une photo.|They might be colleagues.|They must be colleagues.|They are colleagues.
   Tu fais participer l’autre personne.|What do you think about the cheaper option?|What do you think for the cheaper option?|How do you think about the cheaper option?
   Tu ne comprends pas une question.|Could you explain what you mean?|Could you explain what do you mean?|Could you explain what you meaning?`,
@@ -192,14 +192,14 @@
   [topic('Relier temps, expérience et condition',`Révision : clarifie d’abord le sens, puis choisis la forme.\n• Expérience / durée jusqu’à maintenant : **present perfect** – \`I've studied English for two years.\`\n• Terminé avec un moment précis : **past simple** – \`Last year I joined a course.\`\n• Action interrompue : **was/were + -ing** + past simple\n• Antériorité : **had + participe**\n• Condition : réelle **will**, imaginaire **would**\n• Passif : **be + participe** – \`My presentation will be recorded.\``,
   `I've ___ English for two years.|studied|study|studying|J’apprends l’anglais depuis deux ans.
   Last year I ___ an evening course.|joined|have joined|joining|L’année dernière, je me suis inscrit à un cours du soir.
-  I was speaking when the connection ___.|failed|failing|fails|J’étais en train de parler quand la connexion a coupé.
+  I was speaking when the connection ___.|failed|failing|fails|J’étais en train de parler quand la connexion a coupé.|Action interrompue : was/were + -ing, l’événement qui arrive au past simple : the connection failed.
   If I practise, I ___ improve. (futur réaliste)|will|would|am|Si je m’entraîne, je vais progresser.
   If I had more time, I ___ read more.|would|will|have|Si j’avais plus de temps, je lirais davantage.
-  The course was ___ by a local teacher.|designed|design|designing|Le cours a été conçu par un enseignant local.
+  The course was ___ by a local teacher.|designed|design|designing|Le cours a été conçu par un enseignant local.|Passif : be + participe – The course was designed by …
   By the time we met, she ___ finished the book.|had|has|was|Quand nous nous sommes vus, elle avait fini le livre.
-  I didn't use ___ speak much in class.|to|for|at|Avant, je ne parlais pas beaucoup en cours.
+  I didn't use ___ speak much in class.|to|for|at|Avant, je ne parlais pas beaucoup en cours.|Négation : didn't use to + base verbale (sans -d) : I didn't use to speak much.
   My next presentation will ___ recorded.|be|is|was|Ma prochaine présentation sera enregistrée.
-  Unless we ___, we won't improve.|practise|will practise|don't practise|Si nous ne nous entraînons pas, nous ne progresserons pas.`),
+  Unless we ___, we won't improve.|practise|will practise|don't practise|Si nous ne nous entraînons pas, nous ne progresserons pas.|unless = si … ne … pas. Ensuite present simple, sans not en plus : Unless we practise, …`),
   topic('Vérifier la clarté et la précision',`Révision : les erreurs fréquentes à repérer en se relisant.\n• **advice, information** sans -s et sans a : \`some useful information\`\n• Questions indirectes sans inversion : \`Could you tell me where the room is?\`\n• **say** sans personne, **tell** avec personne : \`She told me that …\`\n• Après une préposition, **-ing** : \`look forward to practising\`\n• **although** + phrase, **despite** + nom\n• **ask** somebody **to** + base verbale : \`She asked me to explain.\``,
   `Could you tell me where the classroom ___?|is|does|be|Tu pourrais me dire où est la salle ?
   She ___ me that I had improved.|told|said|spoke|Elle m’a dit que j’avais progressé.
@@ -210,7 +210,7 @@
   She asked me ___ my answer.|to explain|explaining|explain|Elle m’a demandé d’expliquer ma réponse.
   This is the area ___ I need more practice.|where|who|whose|C’est le domaine où j’ai besoin de plus d’entraînement.
   He gave me some useful ___.|information|informations|an information|Il m’a donné des informations utiles.
-  I enjoy ___ with other learners.|working|to work|work|J’aime travailler avec d’autres apprenants.`)],
+  I enjoy ___ with other learners.|working|to work|work|J’aime travailler avec d’autres apprenants.|enjoy + -ing : I enjoy working with other learners.`)],
   `Tu demandes un retour.|Could you give me some feedback?|Could you give me some feedbacks?|Could you give me a feedback?
   Tu décris une ancienne habitude qui a changé.|I used to avoid speaking, but now I enjoy it.|I was used to avoid speaking, but now I enjoy it.|I used to avoiding speaking, but now I enjoy it.
   Tu indiques ton objectif.|My goal is to communicate more clearly.|My goal is communicate more clearly.|My goal is to communicating more clearly.`,

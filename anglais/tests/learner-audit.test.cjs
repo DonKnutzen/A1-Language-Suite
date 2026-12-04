@@ -49,3 +49,10 @@ test('explanations, goals, contexts and quiz texts contain no sentence in the wr
     assert.deepEqual(bad,[]);
   }finally{f.close();}
 });
+
+test('Kursaudit 2026-12-04: every reading text, listening scene and Hard Mode recording has a French translation',()=>{
+  const f=load();try{const w=f.w,FR=w.EN_A1_FR,C=w.eval('A1_COMPREHENSION_CONTENT'),H=w.EN_A1_HARD_CONTENT;
+  for(const r of w.EN_A1_READING)assert(FR.reading[r.id],`reading ${r.id}`);
+  for(const id of Object.keys(C))assert(FR.listening[id],`listening ${id}`);
+  for(const id of Object.keys(H))H[id].listening.forEach((_,b)=>assert(FR.hard[id]?.[b],`hard ${id}/${b}`));
+  }finally{f.close();}});

@@ -118,6 +118,61 @@ Geprüft und in Ordnung:
 - **Hörszenen.** 72 Szenen mit je 4 Fragen. Die Geschlechter der Sprecher passen zu den Pronomen in den Fragen. Die Ablenker kommen aus derselben Situation.
 - **Prüfungspakete.** Reading 1–6 und Listening 1, 3 und 4 haben passende, kurze Begründungen in beiden Sprachen.
 
+## Umsetzung (2026-12-04)
+
+Alle 39 Befunde sind behoben. Neue Tests sichern die Änderungen ab.
+
+### Spanisch A1
+
+| ID | Umsetzung |
+|---|---|
+| ES-01 | Das Finale (`shared/game-hard-mode.js`, Konfiguration `es` mit `reasons:true`) zeigt nach dem Prüfen unter jeder Aufgabe einen Grund: den gesuchten Hinweis, die deutsche Bedeutung des Satzes und bei Höraufgaben den Schlüsselsatz. `answer-explain.js` wird nicht geladen, weil es für Spanisch keine Regeln hat. |
+| ES-02 | „Satz bauen“ zeigt die deutsche Bedeutung des Satzes („💬 Bedeutung“). |
+| ES-03 | Neue Datei `spanisch/exam-translations.js`: Alle 114 Hör- und Leseaufgaben haben eine deutsche Frage. Nach der Antwort steht der Text auf Deutsch (`spanisch/app.js`). |
+| ES-04 | Neue Datei `spanisch/hard-mode-translations.js`: Jeder Satz, jeder Hörtext und jeder Mustertext der 24 Lektionen hat eine deutsche Bedeutung. Sie erscheint im Finale und nach dem Abgeben im Hard Mode. |
+| ES-05 | Lücke L22: „A dónde“ und „Adónde“ zählen beide. Der Hinweis nennt beide Formen. |
+| ES-06 | L8-Aufnahme: „Me gusta la fruta y me gustan mucho las manzanas.“ |
+| ES-07 | „Besitzwörter“ statt „Possessivbegleiter“. |
+| ES-08 | „Está muy rica.“ |
+| ES-09 | Hinweis: „Se alquila = zu vermieten (1 Wort)“. |
+| ES-10 | Mustertext L11: „… o puede ir a pie.“ |
+| ES-11 | L5: „Mis hijos tienen cinco y ocho años.“ |
+| ES-12 | „nicht mit el oder la (der/die/das)“ statt „bestimmter Artikel“. |
+| ES-13 | Die Ballon-Regel erklärt gleich klingende Buchstaben (b/v, ll/y, h). |
+| ES-14 | Wurf-Regel: „triff das Wort, das in die Lücke passt“. |
+| ES-15 | Die L13-Paare sind jetzt eindeutig: jugar al fútbol, hacer yoga, escuchar música, leer un libro, ver una película, ir a la piscina. |
+
+### Englisch A1 (anglais)
+
+| ID | Umsetzung |
+|---|---|
+| AN-01 | Lese-Training und Abschlusstest zeigen nach der Antwort den Satz mit der Lösung („La réponse est dans : …“) und den Text auf Französisch (`anglais/comprehension-fr.js`). |
+| AN-02 | Hör-Training: „On entend : …“ und die französische Übersetzung. |
+| AN-03 | Das Transkript im Hard Mode enthält die französische Übersetzung. |
+| AN-04 | „Il y a des bananes.“ |
+| AN-05 | „Notre fille est en train d’écrire un e-mail.“ |
+
+### Englisch B1
+
+| ID | Umsetzung |
+|---|---|
+| EN-01 | `ruleLine` in `englisch/b1-runtime.js` wählt die Regelzeile, die zur Antwort und zur Aufgabe passt, statt der ersten. Endet die Zeile mit einem Doppelpunkt, kommt die nächste Zeile dazu. Aufgaben können eine eigene Erklärung haben (6. Feld). |
+| EN-02 – EN-07, EN-11 – EN-15 | Eigene Erklärungen für die genannten Aufgaben (de und fr), zum Beispiel „be used to + -ing“, „thank you for + -ing“, „avoid gehört zur Gruppe -ing“, „despite + Nomen oder -ing“, „unless = wenn nicht“. Wo Regelzeilen schon passen, wählt `ruleLine` sie jetzt richtig aus. |
+| EN-08 | Regel L6 ergänzt: „less + Adjektiv + than“ und „the least“ (de und fr). |
+| EN-09 | Regel L22 ergänzt: „How about + -ing“ und „whether“ (de und fr). |
+| EN-10 | Regel L23 ergänzt: „sound/look/seem + Adjektiv“ und „consider + -ing“ (de und fr). |
+| EN-16 | Listening 2 erklärt jede der sechs Fragen mit dem Schlüsselsatz aus dem Hörtext und seiner Übersetzung. |
+| EN-17 | Reading 1, Frage 4: „Guided tours must be booked separately“ = Führungen muss man extra buchen. |
+| EN-18 | `de/`: Warnung „nicht for improve oder for to improve“. |
+| EN-19 | `de/`: Bedeutungen für hope (hoffen), plan (planen) und finish (beenden). |
+
+Die Cache-Versionen sind angehoben: Spanisch `es-audit-1`, Anglais `learner-audit-2`, Englisch `audit-1`.
+
+Neue oder erweiterte Tests:
+- `tests/spanish-beginner-help.test.cjs`
+- `anglais/tests/learner-audit.test.cjs` (prüft, dass alle Texte übersetzt sind)
+- `englisch/tests/b1-suite.cjs` (prüft Listening 2 und Reading 1)
+
 ## Automatische Prüfungen und Ansicht bei 390 px
 
 - **Falsche Erklärsprache.** Geprüft wurden Regeln, Vokabeln, Aufgabenbedeutungen und Hinweise in allen vier Kursvarianten. Ergebnis: kein Fund.

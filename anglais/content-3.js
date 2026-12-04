@@ -29,7 +29,7 @@ Two ___ of milk.|litres|litre|milks|Deux litres de lait.
 I need ___ egg.|an|a|the|J’ai besoin d’un œuf.
 Three ___ of tea.|cups|cup|cup of tea|Trois tasses de thé.
 There ___ some cheese.|is|are|am|Il y a du fromage.
-There ___ some bananas.|are|is|am|Il y a quelques bananes.
+There ___ some bananas.|are|is|am|Il y a des bananes.
 Four glasses ___ water.|of|at|on|Quatre verres d’eau.
 We buy two ___.|tomatoes|a tomato|tomato|Nous achetons deux tomates.
 I need a bottle ___ milk.|of|in|on|J’ai besoin d’une bouteille de lait.
@@ -336,7 +336,7 @@ We ___ television at the moment.|are watching|watch|watches|Nous sommes en train
 Mia ___ in a shop every Saturday.|works|is working|work|C’est le travail régulier de Mia le samedi.
 Leo ___ dinner right now.|is making|makes|make|Leo est en train de préparer le dîner.
 My parents usually ___ tea.|drink|are drinking|drinks|C’est leur habitude normale.
-Our daughter ___ an email now.|is writing|writes|write|Elle est en train d’écrire, à l’instant même.
+Our daughter ___ an email now.|is writing|writes|write|Notre fille est en train d’écrire un e-mail.
 Ben often ___ his friends.|visits|is visiting|visit|Ben rend régulièrement visite à ses amis.
 Anna ___ for the train at the moment.|is waiting|waits|wait|Anna est en train d’attendre le train.`),
     topic('États : like, know, want et need','Les verbes d’**état** restent au présent simple, même pour maintenant :\n• **like** (aimer), **know** (savoir, connaître), **want** (vouloir), **need** (avoir besoin de) – `I need help.` (j’ai besoin d’aide), pas ~~I am needing help~~\n• he/she/it avec **-s** : `She wants water.` (elle veut de l’eau)\n• Questions et négations avec do/does : `Do you know?` (tu sais ?)\n\n**him** = le/lui : `help him` (l’aider). **need help** = avoir besoin d’aide ; **need to help** = devoir aider.',

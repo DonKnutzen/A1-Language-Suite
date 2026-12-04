@@ -10,13 +10,13 @@
   She said she was busy.|Sie sagte, sie sei beschäftigt.
   Please ask him to call me back.|Bitte ihn bitte, mich zurückzurufen.`,
   [topic('Used to und vergangene Gewohnheiten',`**used to** + Grundform = früher war es so, heute nicht mehr.\n• \`We used to own a landline.\`\n• Frage und Verneinung mit **did … use to** (ohne -d): \`Did you use to play outside?\` \`I didn't use to have a computer.\`\n• **would** + Grundform nur für wiederholte Handlungen: \`We would visit Grandma every Sunday.\`\n• Einmaliges Ereignis: **past simple** – \`Last Tuesday I bought a phone.\`\n\nNicht verwechseln: **be used to** + -ing = an etwas gewöhnt sein – \`I'm used to getting up early.\``,
-  `We ___ own a landline, but now we don't.|used to|are used to|use to|Früher hatten wir einen Festnetzanschluss, jetzt nicht mehr.
+  `We ___ own a landline, but now we don't.|used to|are used to|use to|Früher hatten wir einen Festnetzanschluss, jetzt nicht mehr.|used to + Grundform = früher war es so, heute nicht mehr: We used to own a landline.
   Did you ___ play outside after school?|use to|used to|using to|Hast du früher nach der Schule draußen gespielt?
   I didn't ___ have a computer.|use to|used to|using to|Früher hatte ich keinen Computer.
-  I'm used to ___ on a small screen now.|reading|read|to read|Ich bin jetzt ans Lesen auf einem kleinen Bildschirm gewöhnt.
+  I'm used to ___ on a small screen now.|reading|read|to read|Ich bin jetzt ans Lesen auf einem kleinen Bildschirm gewöhnt.|be used to + -ing = an etwas gewöhnt sein: I'm used to reading. Nicht verwechseln mit used to + Grundform (früher).
   Last Tuesday I ___ a new phone.|bought|used to buy|would buy|Letzten Dienstag kaufte ich ein neues Telefon.
   When we were young, we ___ visit Grandma every Sunday.|would|used|were|Als wir jung waren, besuchten wir Oma jeden Sonntag.
-  She ___ live in a village, but now she's in a city.|used to|is used to|use to|Sie wohnte früher in einem Dorf, jetzt in einer Stadt.
+  She ___ live in a village, but now she's in a city.|used to|is used to|use to|Sie wohnte früher in einem Dorf, jetzt in einer Stadt.|used to + Grundform = früher war es so, heute nicht mehr: She used to live in a village.
   Did he use ___ send postcards?|to|for|at|Hat er früher Postkarten geschickt?
   We didn't use to ___ online.|shop|shopping|shopped|Früher kauften wir nicht online ein.
   I'm not used to ___ so early.|getting up|get up|got up|Ich bin nicht daran gewöhnt, so früh aufzustehen.`),
@@ -49,16 +49,16 @@
   `If we recycle more, we ___ reduce waste. (reale Prognose)|will|would|did|Wenn wir mehr recyceln, verringern wir Abfall.
   If I owned a car, I ___ drive less. (hypothetisch)|would|will|have|Wenn ich ein Auto besäße, würde ich weniger fahren.
   Unless we act, the problem ___ get worse. (reale Warnung)|will|would|is|Wenn wir nicht handeln, wird das Problem schlimmer.
-  If I ___ the mayor, I'd improve transport.|were|will be|would be|Wenn ich Bürgermeister wäre, würde ich den Verkehr verbessern.
-  We will agree if the price ___ fair.|is|will be|would be|Wir stimmen zu, wenn der Preis fair ist.
-  What would happen if everyone ___ at home?|worked|will work|would work|Was würde passieren, wenn alle zu Hause arbeiteten?
-  If the plan succeeds, we ___ expand it. (real)|can|will can|had|Wenn der Plan gelingt, können wir ihn ausweiten.
+  If I ___ the mayor, I'd improve transport.|were|will be|would be|Wenn ich Bürgermeister wäre, würde ich den Verkehr verbessern.|Gedacht: if + past simple, would + Grundform. Bei be steht oft were für alle Personen: If I were …
+  We will agree if the price ___ fair.|is|will be|would be|Wir stimmen zu, wenn der Preis fair ist.|Realistisch: Im if-Teil steht das present simple, kein will: if the price is fair.
+  What would happen if everyone ___ at home?|worked|will work|would work|Was würde passieren, wenn alle zu Hause arbeiteten?|Gedacht: would im einen Teil, past simple im if-Teil: if everyone worked …
+  If the plan succeeds, we ___ expand it. (real)|can|will can|had|Wenn der Plan gelingt, können wir ihn ausweiten.|Realistisch: if + present simple, im anderen Teil will oder can + Grundform. Nie will can.
   I would support it if I ___ more information.|had|will have|would have|Ich würde es unterstützen, wenn ich mehr Informationen hätte.
-  If she ___ today, we'll discuss it tomorrow.|replies|will reply|would reply|Wenn sie heute antwortet, besprechen wir es morgen.
+  If she ___ today, we'll discuss it tomorrow.|replies|will reply|would reply|Wenn sie heute antwortet, besprechen wir es morgen.|Realistisch: Im if-Teil steht das present simple, kein will: If she replies today, …
   If I didn't need a car, I ___ sell it.|would|will|did|Wenn ich kein Auto bräuchte, würde ich es verkaufen.`),
   topic('Argumente klar verknüpfen',`Verbindungswörter machen Argumente klar.\n• Gegensatz: **although** + Satz, **despite** + Nomen/-ing – \`Despite the rain, the event continued.\`\n• Zwei Fakten gegenüberstellen: **whereas** (während, wohingegen)\n• Neuer Satz mit Gegensatz: **However,** – Folge: **Therefore,** (deshalb)\n• Meinung: **In my view / In my opinion**\n• Beispiel: **for example / for instance**\n• Höflich widersprechen: **I see your point, but …**\n• Berücksichtigen: **take something into account**`,
   `___ it costs more, it lasts longer.|Although|Despite|Because of|Obwohl es mehr kostet, hält es länger.
-  Despite ___ expensive, it sells well.|being|it is|be|Obwohl es teuer ist, verkauft es sich gut.
+  Despite ___ expensive, it sells well.|being|it is|be|Obwohl es teuer ist, verkauft es sich gut.|despite + Nomen oder -ing: Despite being expensive …, nicht despite it is.
   Cars are convenient, ___ buses use less space.|whereas|because of|despite|Autos sind praktisch, während Busse weniger Platz brauchen.
   In my ___, we should try it.|view|meaning|sight|Meiner Ansicht nach sollten wir es versuchen.
   We can't afford it. ___, we need another plan.|Therefore|Although|Despite|Wir können es uns nicht leisten. Deshalb brauchen wir einen anderen Plan.
@@ -86,10 +86,10 @@
   I've had this cough ___ three days.|for|since|ago|Ich habe seit drei Tagen diesen Husten.
   She's felt dizzy ___ this morning.|since|for|during|Ihr ist seit heute Morgen schwindelig.
   You had better ___ the clinic before it closes.|call|to call|calling|Du solltest besser vor Praxisschluss anrufen.
-  You shouldn't ___ the instructions.|ignore|to ignore|ignoring|Du solltest die Anweisungen nicht ignorieren.
+  You shouldn't ___ the instructions.|ignore|to ignore|ignoring|Du solltest die Anweisungen nicht ignorieren.|should / shouldn't + Grundform (ohne to): You shouldn't ignore …
   We could ___ for a later appointment.|ask|to ask|asking|Wir könnten nach einem späteren Termin fragen.
   How long ___ you had these symptoms?|have|did|are|Wie lange hast du diese Symptome schon?
-  He'd better ___ drive while he feels dizzy.|not|don't|to not|Er sollte besser nicht fahren, solange ihm schwindelig ist.
+  He'd better ___ drive while he feels dizzy.|not|don't|to not|Er sollte besser nicht fahren, solange ihm schwindelig ist.|had better not + Grundform (ohne to): He'd better not drive.
   I've ___ unwell since yesterday.|felt|feel|feeling|Ich fühle mich seit gestern unwohl.
   You should ask ___ help if you need it.|for|to|at|Du solltest um Hilfe bitten, wenn du sie brauchst.`),
   topic(`Must, might und can't als Vermutung`,`Bei Vermutungen zeigt das Modalverb, wie sicher du bist.\n• Fast sicher ja: **must** – \`She's worked all night. She must be tired.\`\n• Möglich: **might / may / could** – \`He might be at the clinic.\`\n• Fast sicher nein: **can't** – \`That can't be Mia; she's abroad.\`\n\nAchtung: **mustn't** ist ein Verbot, keine Vermutung: \`You mustn't smoke here.\``,
@@ -121,13 +121,13 @@
   `Could you tell me where the station ___?|is|does|be|Könnten Sie mir sagen, wo der Bahnhof ist?
   Do you know what time the train ___?|leaves|does it leave|leave|Wissen Sie, wann der Zug fährt?
   Could you tell me ___ this bus stops at the airport?|if|what|which|Könnten Sie mir sagen, ob dieser Bus am Flughafen hält?
-  I wonder how much the ticket ___.|costs|does it cost|cost|Ich frage mich, wie viel die Karte kostet.
-  Do you know where I ___ change trains?|should|do should|should I|Wissen Sie, wo ich umsteigen sollte?
+  I wonder how much the ticket ___.|costs|does it cost|cost|Ich frage mich, wie viel die Karte kostet.|Nach I wonder steht Subjekt vor Verb, ohne does: how much the ticket costs.
+  Do you know where I ___ change trains?|should|do should|should I|Wissen Sie, wo ich umsteigen sollte?|Nach Do you know …? steht Subjekt vor Verb: where I should change, nicht where should I.
   Could you explain why the flight ___ cancelled?|was|did|were|Könnten Sie erklären, warum der Flug gestrichen wurde?
   Do you know ___ the museum is open today?|whether|what|that|Wissen Sie, ob das Museum heute offen ist?
-  Could you tell me how long the journey ___?|takes|does it take|take|Könnten Sie mir sagen, wie lange die Fahrt dauert?
-  I wonder where she ___ the bag yesterday.|left|did she leave|leave|Ich frage mich, wo sie gestern die Tasche ließ.
-  Do you know when we ___ arrive?|will|will we|are|Wissen Sie, wann wir ankommen werden?`),
+  Could you tell me how long the journey ___?|takes|does it take|take|Könnten Sie mir sagen, wie lange die Fahrt dauert?|Nach Could you tell me …? steht Subjekt vor Verb, ohne does: how long the journey takes.
+  I wonder where she ___ the bag yesterday.|left|did she leave|leave|Ich frage mich, wo sie gestern die Tasche ließ.|Nach I wonder steht Subjekt vor Verb, ohne did: where she left the bag.
+  Do you know when we ___ arrive?|will|will we|are|Wissen Sie, wann wir ankommen werden?|Nach Do you know …? steht Subjekt vor Verb: when we will arrive, nicht when will we.`),
   topic('Question tags und Klärung',`Ein question tag (… oder? / … nicht wahr?) wiederholt das Hilfsverb mit umgekehrter Verneinung.\n• Positiv → negativer Tag: \`The train is late, isn't it?\`\n• Negativ → positiver Tag: \`You haven't booked, have you?\`\n• Ohne Hilfsverb **do/does/did**: \`She works here, doesn't she?\`\n• Sonderfälle: \`I'm right, aren't I?\` – \`Let's go, shall we?\`\n\nNicht verstanden? Frag nach: \`Could you repeat the platform number, please?\``,
   `The train is late, ___?|isn't it|doesn't it|is it|Der Zug ist verspätet, nicht wahr?
   You haven't booked, ___?|have you|haven't you|do you|Du hast nicht gebucht, oder?
@@ -159,7 +159,7 @@
   By the time we got there, the shop ___ closed.|had|has|is|Als wir ankamen, hatte der Laden geschlossen.
   I recognised him because I ___ met him before.|had|have|am|Ich erkannte ihn, weil ich ihn schon getroffen hatte.
   They hadn't ___ the news before our call.|heard|hear|hearing|Vor unserem Anruf hatten sie die Neuigkeit nicht gehört.
-  Had you ___ the report before the meeting?|read|reading|reads|Hattest du den Bericht vor der Sitzung gelesen?
+  Had you ___ the report before the meeting?|read|reading|reads|Hattest du den Bericht vor der Sitzung gelesen?|Frage im past perfect: Had + Subjekt + Partizip: Had you read …?
   I couldn't pay because I ___ forgotten my wallet.|had|have|was|Ich konnte nicht bezahlen, weil ich mein Portemonnaie vergessen hatte.
   When she called, we had already ___ home.|gone|went|go|Als sie anrief, waren wir schon nach Hause gegangen.
   He ___ never flown before that trip. (Vorvergangenheit)|had|has|was|Vor dieser Reise war er noch nie geflogen.
@@ -174,7 +174,7 @@
   The guard told them ___ the building.|to leave|leaving|leave|Die Wache wies sie an, das Gebäude zu verlassen.
   He asked us not ___ late.|to be|being|be|Er bat uns, nicht zu spät zu sein.
   She reminded ___ to send the form.|him|to him|he|Sie erinnerte ihn daran, das Formular zu senden.
-  They said ___ the road was closed.|that|to|me|Sie sagten, die Straße sei gesperrt.`)],
+  They said ___ the road was closed.|that|to|me|Sie sagten, die Straße sei gesperrt.|say (that) + Satz, ohne Person danach: They said that the road was closed. Mit Person: tell somebody.`)],
   `Der Zug war vor deiner Ankunft weg. Welche Reihenfolge stimmt?|The train had left when I arrived.|The train left when I had arrived.|The train was leaving when I arrived.
   Du gibst eine verneinte Anweisung weiter.|She told us not to enter.|She said us not to enter.|She told us don't enter.
   Du nennst ausdrücklich die Informationsquelle.|According to the local newspaper, the road is closed.|As the local newspaper, the road is closed.|According the local newspaper, the road is closed.`,

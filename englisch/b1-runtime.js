@@ -36,16 +36,23 @@
   // Feedback after an answer: the rule line that names the chosen form, not always the rule's first sentence.
   const words=s=>s.toLowerCase().replace(/[’]/g,"'").split(/[^a-z']+/).filter(Boolean);
   const contains=(hay,needle)=>{const h=words(hay),n=words(needle);if(!n.length)return false;for(let i=0;i+n.length<=h.length;i++)if(n.every((w,k)=>h[i+k]===w))return true;return false;};
-  const ruleLine=(rule,answer)=>{
-    const lines=rule.split('\n').filter(x=>x.trim());let best=lines[0],score=0;
-    for(const line of lines){const bold=(line.match(/\*\*[^*]+\*\*/g)||[]).join(' '),ex=(line.match(/`[^`]+`/g)||[]).join(' ');const s=contains(bold,answer)?2:contains(ex,answer)?1:0;if(s>score){score=s;best=line;}}
-    return plain(best);
+  // Words of the task itself (avoid, thank you for, each …) point to the right rule line when the answer alone does not.
+  const STOP=new Set("the a an i you he she it we they me us him her them my your our their his its this that these those to of in on at for from with by and or but so not no is are was were be been am do does did have has had will would can could should may might must there here what when where who which how why than as if very".split(' '));
+  const ruleLine=(rule,answer,prompt='')=>{
+    const lines=rule.split('\n').filter(x=>x.trim()),keys=[...new Set(words(String(prompt).replace(/___/g,' ')).filter(w=>w.length>2&&!STOP.has(w)))];
+    let best=0,score=0;
+    lines.forEach((line,n)=>{const bold=(line.match(/\*\*[^*]+\*\*/g)||[]).join(' '),ex=(line.match(/`[^`]+`/g)||[]).join(' '),bw=words(bold),ew=words(ex);
+      const s=(contains(bold,answer)?4:0)+(contains(ex,answer)?2:0)+keys.filter(k=>bw.includes(k)).length*3+keys.filter(k=>ew.includes(k)).length;
+      if(s>score){score=s;best=n;}});
+    // A heading such as "Rat geben:" says nothing on its own: show the line below with it.
+    let text=lines[best];if(/:\s*$/.test(text)&&lines[best+1])text+=' '+lines[best+1];
+    return plain(text);
   };
   const task=(r,l,t,i)=>{
-    const [prompt,answer,b,c,meaning]=r,audio=prompt.replace('___',answer);
+    const [prompt,answer,b,c,meaning,why]=r,audio=prompt.replace('___',answer);
     return {type:'choice',kind:'form',q:byLang('Ergänze: ','Complète : ')+prompt,prompt,answer,o:[answer,b,c],a:0,context:meaning,meaning,audio,hint:plain(t.rule.split('\n')[0]),answerLang:'en',
       accept:[...variants(answer),...(equivalents[`${l.id}-${t.key}-${i}`]||[]),...((l.id===8||l.id===12)&&['who','which','that'].includes(answer)?(answer==='who'?['that']:answer==='which'?['that']:['which']):[])],
-      family:`b1-${l.id}-${t.key}`,checkKey:`b1-${l.id}-${t.key}-${i}`,explanation:`${audio} = ${meaning} ${ruleLine(t.rule,answer)}`};
+      family:`b1-${l.id}-${t.key}`,checkKey:`b1-${l.id}-${t.key}-${i}`,explanation:`${audio} = ${meaning} ${why||ruleLine(t.rule,answer,prompt)}`};
   };
   // Nearby meanings from the same situation, rather than unrelated joke answers.
   const listeningAlternatives={

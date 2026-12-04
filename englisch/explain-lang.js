@@ -8,7 +8,7 @@
   'use strict';
   const KEY='a1suite.englishB1.explanation';
   const LANGS=['de','fr'];
-  const PACK_VERSION='expl-1';
+  const PACK_VERSION='audit-1';
   const fromUrl=new URLSearchParams(location.search).get('expl');
   let stored=null;try{stored=localStorage.getItem(KEY);}catch{}
   const suite=()=>{try{const p=JSON.parse(localStorage.getItem('a1suite.currentProfile')||'null');return p?.uiLang||localStorage.getItem('a1suite.uiLang');}catch{return null;}};

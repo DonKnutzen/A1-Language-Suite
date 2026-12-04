@@ -76,8 +76,8 @@
     view.querySelector('#skillTraining').onclick=renderTraining;
     view.querySelector('#finalMock').onclick=()=>{
       const grammar=lessons.map(l=>{const t=l.topics[(l.id-1)%2];return {...t.transfer[(l.id-1)%t.transfer.length],lessonId:l.id,tag:`L${l.id}`};});
-      const reading=A1Learning.shuffle(EN_A1_READING).slice(0,4).map(r=>{const f=r.fields[0];return{type:'choice',q:r.text+'\n\n'+f.q,answer:f.answer,o:f.o,a:0};});
-      const listening=A1Learning.shuffle(lessons.filter(l=>l.id>=7)).slice(0,4).map(l=>{const d=A1_COMPREHENSION_CONTENT[l.id],f=d.fields[0];return{type:'listening',q:f.label,answer:f.answer,o:f.options,a:0,audio:d.turns.map(t=>t.text).join(' '),speech:d.turns.map(t=>t.text).join(' '),turns:d.turns};});
+      const reading=A1Learning.shuffle(EN_A1_READING).slice(0,4).map(r=>{const f=r.fields[0];return{type:'choice',q:r.text+'\n\n'+f.q,answer:f.answer,o:f.o,a:0,explanation:readingWhy(r,f)};});
+      const listening=A1Learning.shuffle(lessons.filter(l=>l.id>=7)).slice(0,4).map(l=>{const d=A1_COMPREHENSION_CONTENT[l.id],f=d.fields[0];return{type:'listening',q:f.label,answer:f.answer,o:f.options,a:0,explanation:listeningWhy(l.id,d,f),audio:d.turns.map(t=>t.text).join(' '),speech:d.turns.map(t=>t.text).join(' '),turns:d.turns};});
       runRound('final','Bilan A1 mixte',A1Learning.shuffle([...grammar,...reading,...listening]),renderExam);
     };
   }
@@ -92,12 +92,16 @@
       if(b.dataset.skill==='form')return renderForm();
       if(b.dataset.skill==='listening'){
         const d=A1_COMPREHENSION_CONTENT[id];
-        return runRound('listen-'+id,'Écoute · '+l.title,d.fields.map(f=>({type:'listening',q:f.label,answer:f.answer,o:f.options,a:0,audio:d.turns.map(t=>t.text).join(' '),speech:d.turns.map(t=>t.text).join(' '),turns:d.turns})),renderTraining);
+        return runRound('listen-'+id,'Écoute · '+l.title,d.fields.map(f=>({type:'listening',q:f.label,answer:f.answer,o:f.options,a:0,explanation:listeningWhy(id,d,f),audio:d.turns.map(t=>t.text).join(' '),speech:d.turns.map(t=>t.text).join(' '),turns:d.turns})),renderTraining);
       }
       const r=EN_A1_READING[id-1];
-      runRound('read-'+id,'Lecture · '+l.title,r.fields.map(f=>({type:'choice',q:r.text+'\n\n'+f.q,answer:f.answer,o:f.o,a:0})),renderTraining);
+      runRound('read-'+id,'Lecture · '+l.title,r.fields.map(f=>({type:'choice',q:r.text+'\n\n'+f.q,answer:f.answer,o:f.o,a:0,explanation:readingWhy(r,f)})),renderTraining);
     });
   }
+  // After an answer: the sentence that holds the answer and the whole text in French (comprehension-fr.js).
+  function keySentence(text,answer){const n=x=>String(x).toLowerCase();return String(text).split(/(?<=[.!?])\s+/).find(s=>n(s).includes(n(answer)))||'';}
+  function readingWhy(r,f){const key=keySentence(r.text,f.answer),fr=window.EN_A1_FR?.reading?.[r.id];return [key?`La réponse est dans : \`${key}\``:'',fr?`En français : ${fr}`:''].filter(Boolean).join('\n');}
+  function listeningWhy(id,d,f){const text=d.turns.map(t=>t.text).join(' '),key=keySentence(text,f.answer),fr=window.EN_A1_FR?.listening?.[id];return [key?`On entend : \`${key}\``:'',fr?`En français : ${fr}`:''].filter(Boolean).join('\n');}
   function runRound(key,title,tasks,onBack){
     cleanup();const p=(state.training[key]||={});
     for(const q of p.session?.ex||[])if(q.type==='listening'&&!q.turns){const d=Object.values(A1_COMPREHENSION_CONTENT).find(d=>d.turns.map(t=>t.text).join(' ')===q.audio);if(d)q.turns=d.turns;}

@@ -10,13 +10,13 @@
   She said she was busy.|Elle a dit qu’elle était occupée.
   Please ask him to call me back.|Demande-lui de me rappeler, s’il te plaît.`,
   [topic('Used to et les habitudes passées',`**used to** + base verbale = c’était comme ça avant, plus maintenant (souvent l’imparfait en français).\n• \`We used to own a landline.\`\n• Question et négation avec **did … use to** (sans -d) : \`Did you use to play outside?\` \`I didn't use to have a computer.\`\n• **would** + base verbale seulement pour des actions répétées : \`We would visit Grandma every Sunday.\`\n• Événement unique : **past simple** – \`Last Tuesday I bought a phone.\`\n\nÀ ne pas confondre : **be used to** + -ing = être habitué à – \`I'm used to getting up early.\``,
-  `We ___ own a landline, but now we don't.|used to|are used to|use to|Avant, nous avions une ligne fixe, mais plus maintenant.
+  `We ___ own a landline, but now we don't.|used to|are used to|use to|Avant, nous avions une ligne fixe, mais plus maintenant.|used to + base verbale = c’était comme ça avant, plus maintenant : We used to own a landline.
   Did you ___ play outside after school?|use to|used to|using to|Tu jouais dehors après l’école, avant ?
   I didn't ___ have a computer.|use to|used to|using to|Avant, je n’avais pas d’ordinateur.
-  I'm used to ___ on a small screen now.|reading|read|to read|Maintenant, je suis habitué à lire sur un petit écran.
+  I'm used to ___ on a small screen now.|reading|read|to read|Maintenant, je suis habitué à lire sur un petit écran.|be used to + -ing = être habitué à : I'm used to reading. À ne pas confondre avec used to + base verbale (avant).
   Last Tuesday I ___ a new phone.|bought|used to buy|would buy|Mardi dernier, j’ai acheté un nouveau téléphone.
   When we were young, we ___ visit Grandma every Sunday.|would|used|were|Quand nous étions petits, nous allions voir mamie tous les dimanches.
-  She ___ live in a village, but now she's in a city.|used to|is used to|use to|Avant, elle habitait dans un village ; maintenant, elle est en ville.
+  She ___ live in a village, but now she's in a city.|used to|is used to|use to|Avant, elle habitait dans un village ; maintenant, elle est en ville.|used to + base verbale = c’était comme ça avant, plus maintenant : She used to live in a village.
   Did he use ___ send postcards?|to|for|at|Il envoyait des cartes postales, avant ?
   We didn't use to ___ online.|shop|shopping|shopped|Avant, nous ne faisions pas d’achats en ligne.
   I'm not used to ___ so early.|getting up|get up|got up|Je n’ai pas l’habitude de me lever si tôt.`),
@@ -49,16 +49,16 @@
   `If we recycle more, we ___ reduce waste. (prévision réelle)|will|would|did|Si nous recyclons davantage, nous réduirons les déchets.
   If I owned a car, I ___ drive less. (hypothétique)|would|will|have|Si j’avais une voiture, je conduirais moins.
   Unless we act, the problem ___ get worse. (avertissement réel)|will|would|is|Si nous n’agissons pas, le problème va s’aggraver.
-  If I ___ the mayor, I'd improve transport.|were|will be|would be|Si j’étais maire, j’améliorerais les transports.
-  We will agree if the price ___ fair.|is|will be|would be|Nous accepterons si le prix est juste.
-  What would happen if everyone ___ at home?|worked|will work|would work|Que se passerait-il si tout le monde travaillait à la maison ?
-  If the plan succeeds, we ___ expand it. (réel)|can|will can|had|Si le projet réussit, nous pourrons l’étendre.
+  If I ___ the mayor, I'd improve transport.|were|will be|would be|Si j’étais maire, j’améliorerais les transports.|Situation imaginaire : if + past simple, would + base verbale. Avec be, on dit souvent were pour toutes les personnes : If I were …
+  We will agree if the price ___ fair.|is|will be|would be|Nous accepterons si le prix est juste.|Situation réelle : dans la partie avec if, present simple, pas will : if the price is fair.
+  What would happen if everyone ___ at home?|worked|will work|would work|Que se passerait-il si tout le monde travaillait à la maison ?|Situation imaginaire : would dans une partie, past simple après if : if everyone worked …
+  If the plan succeeds, we ___ expand it. (réel)|can|will can|had|Si le projet réussit, nous pourrons l’étendre.|Situation réelle : if + present simple, dans l’autre partie will ou can + base verbale. Jamais will can.
   I would support it if I ___ more information.|had|will have|would have|Je le soutiendrais si j’avais plus d’informations.
-  If she ___ today, we'll discuss it tomorrow.|replies|will reply|would reply|Si elle répond aujourd’hui, nous en parlerons demain.
+  If she ___ today, we'll discuss it tomorrow.|replies|will reply|would reply|Si elle répond aujourd’hui, nous en parlerons demain.|Situation réelle : dans la partie avec if, present simple, pas will : If she replies today, …
   If I didn't need a car, I ___ sell it.|would|will|did|Si je n’avais pas besoin d’une voiture, je la vendrais.`),
   topic('Relier clairement ses arguments',`Les connecteurs rendent les arguments clairs.\n• Opposition : **although** + phrase, **despite** + nom/-ing – \`Despite the rain, the event continued.\`\n• Comparer deux faits : **whereas** (alors que)\n• Nouvelle phrase d’opposition : **However,** – conséquence : **Therefore,** (donc, par conséquent)\n• Opinion : **In my view / In my opinion**\n• Exemple : **for example / for instance**\n• Contredire poliment : **I see your point, but …**\n• Tenir compte de : **take something into account**`,
   `___ it costs more, it lasts longer.|Although|Despite|Because of|Bien que ce soit plus cher, ça dure plus longtemps.
-  Despite ___ expensive, it sells well.|being|it is|be|Bien que ce soit cher, ça se vend bien.
+  Despite ___ expensive, it sells well.|being|it is|be|Bien que ce soit cher, ça se vend bien.|despite + nom ou -ing : Despite being expensive …, pas despite it is.
   Cars are convenient, ___ buses use less space.|whereas|because of|despite|Les voitures sont pratiques, alors que les bus prennent moins de place.
   In my ___, we should try it.|view|meaning|sight|À mon avis, nous devrions essayer.
   We can't afford it. ___, we need another plan.|Therefore|Although|Despite|Nous n’en avons pas les moyens. Par conséquent, il nous faut un autre plan.
@@ -86,10 +86,10 @@
   I've had this cough ___ three days.|for|since|ago|Je tousse depuis trois jours.
   She's felt dizzy ___ this morning.|since|for|during|Elle a des vertiges depuis ce matin.
   You had better ___ the clinic before it closes.|call|to call|calling|Tu ferais mieux d’appeler le cabinet avant qu’il ferme.
-  You shouldn't ___ the instructions.|ignore|to ignore|ignoring|Tu ne devrais pas ignorer les instructions.
+  You shouldn't ___ the instructions.|ignore|to ignore|ignoring|Tu ne devrais pas ignorer les instructions.|should / shouldn't + base verbale (sans to) : You shouldn't ignore …
   We could ___ for a later appointment.|ask|to ask|asking|Nous pourrions demander un rendez-vous plus tard.
   How long ___ you had these symptoms?|have|did|are|Depuis combien de temps as-tu ces symptômes ?
-  He'd better ___ drive while he feels dizzy.|not|don't|to not|Il ferait mieux de ne pas conduire tant qu’il a des vertiges.
+  He'd better ___ drive while he feels dizzy.|not|don't|to not|Il ferait mieux de ne pas conduire tant qu’il a des vertiges.|had better not + base verbale (sans to) : He'd better not drive.
   I've ___ unwell since yesterday.|felt|feel|feeling|Je ne me sens pas bien depuis hier.
   You should ask ___ help if you need it.|for|to|at|Tu devrais demander de l’aide si tu en as besoin.`),
   topic(`Must, might et can't pour supposer`,`Pour une supposition, le modal montre ton degré de certitude.\n• Presque sûr que oui : **must** – \`She's worked all night. She must be tired.\`\n• Possible : **might / may / could** – \`He might be at the clinic.\`\n• Presque sûr que non : **can't** – \`That can't be Mia; she's abroad.\`\n\nAttention : **mustn't** exprime une interdiction, pas une supposition : \`You mustn't smoke here.\``,
@@ -121,13 +121,13 @@
   `Could you tell me where the station ___?|is|does|be|Pourriez-vous me dire où est la gare ?
   Do you know what time the train ___?|leaves|does it leave|leave|Savez-vous à quelle heure part le train ?
   Could you tell me ___ this bus stops at the airport?|if|what|which|Pourriez-vous me dire si ce bus s’arrête à l’aéroport ?
-  I wonder how much the ticket ___.|costs|does it cost|cost|Je me demande combien coûte le billet.
-  Do you know where I ___ change trains?|should|do should|should I|Savez-vous où je devrais changer de train ?
+  I wonder how much the ticket ___.|costs|does it cost|cost|Je me demande combien coûte le billet.|Après I wonder : sujet puis verbe, sans does : how much the ticket costs.
+  Do you know where I ___ change trains?|should|do should|should I|Savez-vous où je devrais changer de train ?|Après Do you know …? : sujet puis verbe : where I should change, pas where should I.
   Could you explain why the flight ___ cancelled?|was|did|were|Pourriez-vous expliquer pourquoi le vol a été annulé ?
   Do you know ___ the museum is open today?|whether|what|that|Savez-vous si le musée est ouvert aujourd’hui ?
-  Could you tell me how long the journey ___?|takes|does it take|take|Pourriez-vous me dire combien de temps dure le trajet ?
-  I wonder where she ___ the bag yesterday.|left|did she leave|leave|Je me demande où elle a laissé le sac hier.
-  Do you know when we ___ arrive?|will|will we|are|Savez-vous quand nous arriverons ?`),
+  Could you tell me how long the journey ___?|takes|does it take|take|Pourriez-vous me dire combien de temps dure le trajet ?|Après Could you tell me …? : sujet puis verbe, sans does : how long the journey takes.
+  I wonder where she ___ the bag yesterday.|left|did she leave|leave|Je me demande où elle a laissé le sac hier.|Après I wonder : sujet puis verbe, sans did : where she left the bag.
+  Do you know when we ___ arrive?|will|will we|are|Savez-vous quand nous arriverons ?|Après Do you know …? : sujet puis verbe : when we will arrive, pas when will we.`),
   topic('Question tags et vérifications',`Un question tag (« n’est-ce pas ? ») reprend l’auxiliaire avec la négation inversée.\n• Phrase positive → tag négatif : \`The train is late, isn't it?\`\n• Phrase négative → tag positif : \`You haven't booked, have you?\`\n• Sans auxiliaire : **do/does/did** : \`She works here, doesn't she?\`\n• Cas particuliers : \`I'm right, aren't I?\` – \`Let's go, shall we?\`\n\nPas compris ? Fais répéter : \`Could you repeat the platform number, please?\``,
   `The train is late, ___?|isn't it|doesn't it|is it|Le train est en retard, n’est-ce pas ?
   You haven't booked, ___?|have you|haven't you|do you|Tu n’as pas réservé, si ?
@@ -159,7 +159,7 @@
   By the time we got there, the shop ___ closed.|had|has|is|Le temps que nous arrivions, le magasin avait fermé.
   I recognised him because I ___ met him before.|had|have|am|Je l’ai reconnu parce que je l’avais déjà rencontré.
   They hadn't ___ the news before our call.|heard|hear|hearing|Avant notre appel, ils n’avaient pas appris la nouvelle.
-  Had you ___ the report before the meeting?|read|reading|reads|Avais-tu lu le rapport avant la réunion ?
+  Had you ___ the report before the meeting?|read|reading|reads|Avais-tu lu le rapport avant la réunion ?|Question au past perfect : Had + sujet + participe : Had you read …?
   I couldn't pay because I ___ forgotten my wallet.|had|have|was|Je n’ai pas pu payer parce que j’avais oublié mon portefeuille.
   When she called, we had already ___ home.|gone|went|go|Quand elle a appelé, nous étions déjà rentrés.
   He ___ never flown before that trip. (antériorité)|had|has|was|Avant ce voyage, il n’avait jamais pris l’avion.
@@ -174,7 +174,7 @@
   The guard told them ___ the building.|to leave|leaving|leave|Le gardien leur a dit de quitter le bâtiment.
   He asked us not ___ late.|to be|being|be|Il nous a demandé de ne pas être en retard.
   She reminded ___ to send the form.|him|to him|he|Elle lui a rappelé d’envoyer le formulaire.
-  They said ___ the road was closed.|that|to|me|Ils ont dit que la route était fermée.`)],
+  They said ___ the road was closed.|that|to|me|Ils ont dit que la route était fermée.|say (that) + phrase, sans personne après : They said that the road was closed. Avec une personne : tell somebody.`)],
   `Le train était parti avant ton arrivée. Quel ordre est juste ?|The train had left when I arrived.|The train left when I had arrived.|The train was leaving when I arrived.
   Tu rapportes une consigne négative.|She told us not to enter.|She said us not to enter.|She told us don't enter.
   Tu cites explicitement la source de l’information.|According to the local newspaper, the road is closed.|As the local newspaper, the road is closed.|According the local newspaper, the road is closed.`,

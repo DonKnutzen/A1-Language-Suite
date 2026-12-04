@@ -181,7 +181,7 @@
   You ought ___ compare prices.|to|for|at|Tu devrais comparer les prix.
   We'd better ___ now or the bank will close.|leave|to leave|leaving|Nous ferions mieux de partir maintenant, sinon la banque va fermer.
   Can I borrow some money ___ you?|from|to|at|Je peux t’emprunter de l’argent ?
-  I lent twenty pounds ___ my brother.|to|from|at|J’ai prêté vingt livres à mon frère.
+  I lent twenty pounds ___ my brother.|to|from|at|J’ai prêté vingt livres à mon frère.|lend something to somebody = prêter quelque chose à quelqu’un. Après lend, on met to devant la personne.
   She spends too much money ___ clothes.|on|for|to|Elle dépense trop d’argent en vêtements.
   You shouldn't ___ more than you can afford.|spend|to spend|spent|Tu ne devrais pas dépenser plus que tes moyens.
   He is saving up ___ a bicycle.|for|on|from|Il économise pour un vélo.
@@ -201,7 +201,7 @@
   The class is too expensive for me.|Le cours est trop cher pour moi.
   I'd rather walk than take the bus.|Je préférerais marcher plutôt que prendre le bus.
   I prefer swimming to running.|Je préfère la natation à la course.`,
-  [topic('Les comparaisons et leurs nuances',`Les adjectifs courts prennent **-er / -est**, les longs **more / most**.\n• \`cheap – cheaper – the cheapest\`, \`convenient – more convenient – the most convenient\`\n• Irréguliers : **good – better – best**, **bad – worse – worst**\n• Différence : **than** – \`Walking is healthier than driving.\`\n• Égalité : **as … as** – \`I'm as fit as my brother.\` Moins : **not as … as**\n• Renforcer : **much / far / a lot** + comparatif. Atténuer : **slightly / a little**\n\nJamais **very** devant un comparatif : \`much cheaper\`, pas ~~very cheaper~~.`,
+  [topic('Les comparaisons et leurs nuances',`Les adjectifs courts prennent **-er / -est**, les longs **more / most**.\n• \`cheap – cheaper – the cheapest\`, \`convenient – more convenient – the most convenient\`\n• Irréguliers : **good – better – best**, **bad – worse – worst**\n• Différence : **than** – \`Walking is healthier than driving.\`\n• Égalité : **as … as** – \`I'm as fit as my brother.\` Moins : **not as … as**\n• Moins : **less** + adjectif + than – \`Cycling is less expensive than taking taxis.\` Le moins : **the least** – \`the least crowded time\`\n• Renforcer : **much / far / a lot** + comparatif. Atténuer : **slightly / a little**\n\nJamais **very** devant un comparatif : \`much cheaper\`, pas ~~very cheaper~~.`,
   `Walking is much ___ than driving.|healthier|healthy|healthiest|Marcher est beaucoup plus sain que conduire.
   This is the ___ expensive membership.|most|more|much|C’est l’abonnement le plus cher.
   The pool isn't as busy ___ the gym.|as|than|to|La piscine n’est pas aussi fréquentée que la salle de sport.

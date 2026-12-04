@@ -608,7 +608,7 @@ window.ES_A1_DATA = {
           ],
           "a": 2,
           "audio": "¿Dónde está el hotel?",
-          "explanation": "Nach dem Ort einer bestimmten Sache fragt man mit estar: ¿Dónde está…? Hay steht nicht mit dem bestimmten Artikel el."
+          "explanation": "Nach dem Ort einer bestimmten Sache fragt man mit estar: ¿Dónde está…? Hay steht nicht mit el oder la (der/die/das)."
         },
         {
           "q": "Wie sagst du „Es gibt keine Apotheke in der Nähe.“ auf Spanisch?",
@@ -619,7 +619,7 @@ window.ES_A1_DATA = {
           ],
           "a": 1,
           "audio": "No hay farmacia cerca.",
-          "explanation": "„Es gibt (keine)“ heißt (no) hay. Hay bleibt unverändert und steht ohne bestimmten Artikel."
+          "explanation": "„Es gibt (keine)“ heißt (no) hay. Hay bleibt unverändert und steht nicht mit el oder la (der/die/das)."
         },
         {
           "q": "Wie sagst du „Ich bin Student/in.“ auf Spanisch?",

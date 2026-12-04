@@ -66,6 +66,12 @@ test('A1 progress is not loaded as B1; B1 drafts resume with identical questions
  const before=JSON.stringify(w.EN_A1_APP.state.b1Formats.attempts.r1);const f2=open(f.snapshot());f2.w.EN_A1_APP.renderExam();f2.view.querySelector('#b1ExamFormats').click();f2.view.querySelector('[data-pack="r1"]').click();
  assert.equal(JSON.stringify(f2.w.EN_A1_APP.state.b1Formats.attempts.r1),before);assert(f.saved.length&&f.saved.every(x=>x[0]===META.course));assert.equal(f2.w.localStorage.getItem('englischA1State_v1::profile:test'),old['englischA1State_v1::profile:test']);
 });
+test('listening 2 and the guided-tour notice explain the answer with the key sentence',()=>{
+ const {w}=open(),P=w.EN_B1_EXAM.packs,l2=P.find(p=>p.id==='l2'),r1=P.find(p=>p.id==='r1');
+ const keys=['library to send emails','safer','since the rota changed','North Station','updated email','Both parks'];
+ l2.questions.forEach((q,i)=>assert(q.why.includes(keys[i]),q.why));assert.equal(new Set(l2.questions.map(q=>q.why)).size,6);
+ assert(r1.questions[3].why.includes('Guided tours must be booked separately'),r1.questions[3].why);
+});
 test('six reading parts and four listening parts grade complete attempts and lock submitted answers',()=>{
  const {w,view}=open();assert.deepEqual([...w.EN_B1_EXAM.packs.slice(0,6)].map(p=>p.questions.length),[5,5,5,5,6,6]);assert.equal(w.EN_B1_EXAM.packs.slice(6).reduce((n,p)=>n+p.questions.length,0),25);
  for(const p of w.EN_B1_EXAM.packs){
@@ -105,7 +111,7 @@ test('entry assets exist, new offline cache is complete and B1 cloud mapping is 
  const html=fs.readFileSync(path.join(root,'englisch/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'englisch/service-worker.js'),'utf8');
  for(const [,asset]of html.matchAll(/(?:src|href)="([^"#]+\.(?:css|js)(?:\?[^"]*)?)"/g)){assert(fs.existsSync(path.resolve(root,'englisch',asset.split('?')[0])),asset);assert(sw.includes(asset),asset+' not cached');}
  assert(sw.includes('images/speaking-garden.png'));assert(sw.includes("const PREFIX='englisch-'"));const profile=fs.readFileSync(path.join(root,'shared/profile.js'),'utf8');assert(profile.includes(`course === '${META.course}') return '${META.code}'`));
- for(const l of ['de','fr'])for(const n of ['b1-quiz-distractors','b1-course','b1-course-2','b1-course-3','b1-course-4','b1-skills','b1-skills-2','b1-skills-3','b1-skills-4','b1-exam-content']){const a=`${l}/${n}.js?v=expl-1`;assert(fs.existsSync(path.join(root,'englisch',l,n+'.js')),a);assert(sw.includes(a),a+' not cached');}
+ for(const l of ['de','fr'])for(const n of ['b1-quiz-distractors','b1-course','b1-course-2','b1-course-3','b1-course-4','b1-skills','b1-skills-2','b1-skills-3','b1-skills-4','b1-exam-content']){const a=`${l}/${n}.js?v=audit-1`;assert(fs.existsSync(path.join(root,'englisch',l,n+'.js')),a);assert(sw.includes(a),a+' not cached');}
 });
 test('listening shuffles fresh choices and keeps their order across reloads',()=>{
  const f=open(),{w,view}=f;w.A1Learning.shuffle=xs=>[...xs].reverse();
