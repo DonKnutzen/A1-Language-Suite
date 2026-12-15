@@ -279,7 +279,8 @@ applyTheme();
 };
 
   function normName(v){ return (v || '').trim().normalize('NFKC').toLowerCase(); }
-  function browserLang(){ const l=(navigator.language||'de').toLowerCase(); return l.startsWith('tr') ? 'tr' : l.startsWith('fr') ? 'fr' : l.startsWith('en') ? 'en' : 'de'; }
+  // Without a stored choice the menu starts in English; visitors switch it on the start page.
+  const DEFAULT_UI_LANG = 'en';
   function cleanLang(v){ return v === 'tr' ? 'tr' : v === 'fr' ? 'fr' : v === 'en' ? 'en' : 'de'; }
   function getCurrent(){ try{return JSON.parse(localStorage.getItem(CURRENT_KEY) || 'null');}catch{return null;} }
   function setCurrent(p){ localStorage.setItem(CURRENT_KEY, JSON.stringify(p)); }
@@ -293,7 +294,7 @@ applyTheme();
     // Français A2 is explained in German only until an English layer exists.
     if(META.course==='francais-a2')return 'de';
     const p = getCurrent();
-    return cleanLang(p?.uiLang || localStorage.getItem(UI_LANG_KEY) || browserLang());
+    return cleanLang(p?.uiLang || localStorage.getItem(UI_LANG_KEY) || DEFAULT_UI_LANG);
   }
   function tr(k, lang=getUiLang()){ return T[cleanLang(lang)]?.[k] || T.de[k] || k; }
 
@@ -1001,6 +1002,10 @@ applyTheme();
       .profile-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
       .profile-tabs button,.profile-lang button{padding:11px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:800}
       .profile-tabs button.active,.profile-lang button.active{background:#0f172a;color:#fff}
+      .profile-lang button{cursor:pointer;border-width:2px}
+      .profile-lang button:hover{border-color:#93c5fd}
+      .profile-lang button.active{background:#1e3a8a;border-color:#1e3a8a;color:#fff;box-shadow:0 3px 10px rgba(30,58,138,.35)}
+      .profile-lang button.active::before{content:"✓ "}
       .profile-lang{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
       .profile-lang-label{font-size:12px;color:#64748b;font-weight:800}
       .profile-lang-buttons{display:flex;gap:6px;flex-wrap:wrap}
@@ -1067,6 +1072,12 @@ applyTheme();
         color:#0f172a;
       }
 
+      html.dark-mode .profile-lang button.active{
+        background:#3b82f6;
+        border-color:#3b82f6;
+        color:#fff;
+      }
+
       html.dark-mode .profile-field input{
         background:#0f172a;
         color:#f8fafc;
@@ -1111,12 +1122,9 @@ applyTheme();
 
   function languageSelector(lang){
     return `<div class="profile-lang">
-      <span class="profile-lang-label">${tr('displayLanguage',lang)}</span>
+      <span class="profile-lang-label"><span aria-hidden="true">🌐</span> ${tr('displayLanguage',lang)}</span>
       <div class="profile-lang-buttons">
-        <button type="button" data-plang="de" class="${lang==='de'?'active':''}">Deutsch</button>
-        <button type="button" data-plang="fr" class="${lang==='fr'?'active':''}">Français</button>
-        <button type="button" data-plang="en" class="${lang==='en'?'active':''}">English</button>
-        <button type="button" data-plang="tr" class="${lang==='tr'?'active':''}">Türkçe</button>
+        ${[['en','English'],['de','Deutsch'],['fr','Français'],['tr','Türkçe']].map(([k,name])=>`<button type="button" data-plang="${k}" lang="${k}" class="${lang===k?'active':''}" aria-pressed="${lang===k}">${name}</button>`).join('')}
       </div>
     </div>`;
   }

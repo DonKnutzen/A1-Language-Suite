@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sprachtrainer</title>
+<title>Language trainer</title>
 <script>
 /* A signed-in profile that opens the suite from outside (bookmark, home-screen app,
    typed address) goes straight to the course it used last on this device. Coming back
@@ -23,10 +23,14 @@
 .shell{max-width:980px;margin:auto;padding:24px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .header-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.lang-toggle{order:-1}
-.lang-toggle{display:flex;gap:4px;background:#e2e8f0;padding:4px;border-radius:14px}
-.lang-toggle button{border:0;background:transparent;border-radius:10px;padding:7px 9px;font-weight:900;color:#475569;cursor:pointer}
-.lang-toggle button.active{background:#fff;color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.lang-switch{order:-1;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.lang-caption{font-size:12px;font-weight:800;letter-spacing:.04em;color:#64748b}
+.lang-toggle{display:flex;gap:4px;background:#e2e8f0;padding:4px;border-radius:14px;border:1px solid #cbd5e1}
+.lang-toggle button{border:2px solid transparent;background:transparent;border-radius:10px;padding:7px 11px;font-weight:900;color:#475569;cursor:pointer;transition:background .15s,color .15s}
+.lang-toggle button:hover{background:#fff;color:#1e3a8a}
+.lang-toggle button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}
+.lang-toggle button.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a;box-shadow:0 3px 10px rgba(30,58,138,.35)}
+.lang-toggle button.active::before{content:"✓ "}
 .hero{margin:28px 0 16px;padding:22px 24px;border-radius:24px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;box-shadow:0 20px 60px rgba(15,23,42,.16)}
 .hero h2{margin:0 0 6px;font-size:22px}
 .hero p{color:#cbd5e1;line-height:1.55;margin:0}
@@ -68,7 +72,7 @@
   .shell{padding:16px}
   .top{align-items:flex-start;flex-wrap:wrap}
   .header-actions{margin-left:auto;display:grid;grid-template-columns:1fr;align-items:center;justify-items:end}
-  .lang-toggle{grid-column:1 / -1}
+  .lang-switch{grid-column:1 / -1}
 }
 
 /* ===== DARK MODE STARTSEITE ===== */
@@ -108,10 +112,24 @@ html.dark-mode .lang-toggle button{
   color:#94a3b8;
 }
 
-html.dark-mode .lang-toggle button.active{
+html.dark-mode .lang-toggle button:hover{
   background:#334155;
   color:#f8fafc;
-  box-shadow:none;
+}
+
+html.dark-mode .lang-toggle button.active{
+  background:#3b82f6;
+  border-color:#3b82f6;
+  color:#fff;
+  box-shadow:0 3px 10px rgba(59,130,246,.35);
+}
+
+html.dark-mode .lang-toggle{
+  border-color:#334155;
+}
+
+html.dark-mode .lang-caption{
+  color:#94a3b8;
 }
 
 html.dark-mode #pageTitle{
@@ -138,8 +156,8 @@ html.dark-mode .theme-toggle{
 <body>
 <div class="shell">
   <div class="top">
-    <div><small style="font-weight:800;letter-spacing:.08em;color:#64748b">LANGUAGE SUITE</small><h1 id="pageTitle" style="margin:4px 0">Sprachtrainer</h1></div>
-    <div class="header-actions"><div class="lang-toggle" aria-label="Display language"><button type="button" data-lang="de">DE</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="tr">TR</button></div></div>
+    <div><small style="font-weight:800;letter-spacing:.08em;color:#64748b">LANGUAGE SUITE</small><h1 id="pageTitle" style="margin:4px 0">Language trainer</h1></div>
+    <div class="header-actions"><div class="lang-switch"><span class="lang-caption" id="langCaption"><span aria-hidden="true">🌐</span> <span id="langCaptionText">Menu language</span></span><div class="lang-toggle" role="group" aria-labelledby="langCaptionText"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="de" lang="de" title="Deutsch">DE</button><button type="button" data-lang="fr" lang="fr" title="Français">FR</button><button type="button" data-lang="tr" lang="tr" title="Türkçe">TR</button></div></div></div>
   </div>
 
   <div class="hero">
@@ -186,7 +204,7 @@ html.dark-mode .theme-toggle{
 
 <script>window.A1_APP_META={};</script>
 <script src="shared/config.js"></script><script src="shared/text-size.js?v=text-size-103"></script>
-<script src="shared/profile.js?v=last-course-278"></script>
+<script src="shared/profile.js?v=ui-lang-en-279"></script>
 <script>
 const UI={
   en:{
@@ -245,7 +263,7 @@ const UI={
 };
 
 function currentLang(){
-  const l=(navigator.language||'de').toLowerCase(); return window.A1Profile?.getUiLang?.()||(l.startsWith('tr')?'tr':l.startsWith('fr')?'fr':l.startsWith('en')?'en':'de');
+  return window.A1Profile?.getUiLang?.()||'en';
 }
 
 function renderUi(){
@@ -276,7 +294,8 @@ function renderUi(){
   });
   applyFilter();
   document.getElementById('profileNote').innerHTML=A1Profile.cloudConfigured?t.noteCloud:t.noteLocal;
-  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  document.getElementById('langCaptionText').textContent={de:'Menüsprache',en:'Menu language',fr:'Langue du menu',tr:'Menü dili'}[l];
+  document.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
 }
 
 let coursePercents=null;
