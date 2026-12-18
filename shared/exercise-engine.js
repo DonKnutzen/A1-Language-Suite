@@ -266,7 +266,7 @@
     persist();
     const play=text=>(opts.playFeedbackAudio||opts.playAudio)(text);
     function next(){i++;response=null;draft='';orderPicked=[];choicePicked=null;
-      if(i<ex.length){persist();draw();}else{if(progress){delete progress.session;opts.saveProgress?.();}opts.onFinish(score,ex.length);review?.attach(opts.view);}}
+      if(i<ex.length){persist();draw();}else{if(opts.chime&&score<ex.length)window.A1Chime?.done();if(progress){delete progress.session;opts.saveProgress?.();}opts.onFinish(score,ex.length);review?.attach(opts.view);}}
 
     function feedback(status,answer,audio,explanation,restoring=false){
       if(!explanation&&opts.selectionOnly&&ex[i].type==='listening')explanation=opts.lesson.phrases?.find(p=>norm(p[0])===norm(audio))?.[1]||'';
@@ -276,7 +276,7 @@
       if(germanAudio)audio=germanAudio.resolve(ex[i],audio,answer,opts.lesson);
       if(!audio&&!germanAudio&&!frenchAudio)audio=window.A1AnswerFeedback?.resolve(ex[i],audio,answer)||audio;
       const ok=status==='ok',near=status==='near';
-      if(!restoring){if(ok)score++;else if(near)score+=0.5;response={status,answer,audio,explanation};persist();if(audio&&ex[i].type!=='listening')play(audio);}
+      if(!restoring){if(ok)score++;else if(near)score+=0.5;if(opts.chime)window.A1Chime?.answer(ok,{perfect:ok&&i===ex.length-1&&score===ex.length});response={status,answer,audio,explanation};persist();if(audio&&ex[i].type!=='listening')play(audio);}
       const message=ok?L.correct:near?`${L.near} ${L.nearAnswer} ${esc(answer)}`:L.wrong+' '+esc(answer);
       document.getElementById('mixedFeedback').innerHTML=`<div class="feedback ${ok?'good':near?'near':'bad'}" role="status">${message}${explanation?`<p>${rich(explanation)}</p>`:''}</div><div class="spacer"></div><button class="primary-btn" id="mixedNext">${i<ex.length-1?L.next:esc(opts.finishLabel||L.result)}</button>`;
       germanAudio?.mount(document.getElementById('mixedFeedback').querySelector('.feedback'),{text:audio,autoplay:false,playAudio:play});

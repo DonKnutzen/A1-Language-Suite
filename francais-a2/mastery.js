@@ -126,9 +126,9 @@
     const ex=resume?session.ex:tasks,contentVersion=resume?(session.contentVersion||1):3,review=window.A1ExerciseReview?.create();
     let i=resume?session.i:0,score=resume?session.score:0,draft=resume?session.draft||'':'',response=resume?session.response:null;
     function persist(){if(progress){progress.session={version:101,contentVersion,ex,i,score,draft,response};saveProgress();}}
-    function finish(){if(progress){delete progress.session;saveProgress();}onFinish(score,ex.length,ex);review?.attach(view);}
+    function finish(){if(score<ex.length)window.A1Chime?.done();if(progress){delete progress.session;saveProgress();}onFinish(score,ex.length,ex);review?.attach(view);}
     function feedback(ok,task,restoring=false){
-      if(!restoring){if(ok)score++;if(reviewState)window.FR_A1_REVIEW?.record(reviewState,window.FR_A1_REVIEW.task(lessonId||task.lessonId||Number(task.tag?.match(/^L(\d+)/)?.[1]),"check","Lektionscheck",task),ok);response={ok,chosen:response?.chosen};persist();}
+      if(!restoring){if(ok)score++;window.A1Chime?.answer(ok,{perfect:ok&&i===ex.length-1&&score===ex.length});if(reviewState)window.FR_A1_REVIEW?.record(reviewState,window.FR_A1_REVIEW.task(lessonId||task.lessonId||Number(task.tag?.match(/^L(\d+)/)?.[1]),"check","Lektionscheck",task),ok);response={ok,chosen:response?.chosen};persist();}
       if(!restoring&&task.type!=='listening'&&task.audio&&speak)speak(task.audio,true,.80);
       const answer=task.answer;
       document.getElementById('masteryFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ Richtig':'✗ Richtig ist: '+esc(answer)}${task.explanation?`<p>${esc(task.explanation)}</p>`:''}</div><div class="spacer"></div><button class="primary-btn" id="masteryNext">${i<ex.length-1?'Weiter':'Ergebnis'}</button>`;
@@ -166,7 +166,7 @@
       review?.attach(view);window.scrollTo({top:0,behavior:'instant'});
     }
     if(!ex.length)return onFinish(0,0,[]);
-    persist();draw();
+    window.A1Chime?.reset();persist();draw();
   }
 
   function renderLessonTest({lesson,view,state,save,onBack,speak,onResult}){

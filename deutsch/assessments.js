@@ -24,7 +24,8 @@
     // A started check keeps its original questions and scoring rules until completion.
     if(step==='grammar'){const revision=162;window.DE_A1_STUDY.refreshSession(session,exercises,revision);}
     else if(!session.session)session.contentRevision=149;
-    A1ExerciseEngine.run({finishLabel:'Voir le résultat',answerAudioAfterResponse:true,matchesAnswer:(value,q)=>q.qualityRevision===149?window.DE_A1_QUESTIONS.matchesAnswer(value,q):undefined,lesson:{id:lessonId||0,title},view,targetLang:'de',uiLang:'fr',review:true,compact,bugStep:step,exercises,progress:session,exerciseVersion:102,saveProgress:()=>{window.DE_A1_REVIEW?.captureSession(state,lessonId,session.session,step==='grammar'?'grammar:'+(topicKey||title):step,title);save();},playAudio:t=>speak(t,true,.8),playFeedbackAudio:t=>speak(t,true,.8),onBack,onFinish});
+    if(step!=='grammar')window.A1Chime?.reset();
+    A1ExerciseEngine.run({chime:step!=='grammar',finishLabel:'Voir le résultat',answerAudioAfterResponse:true,matchesAnswer:(value,q)=>q.qualityRevision===149?window.DE_A1_QUESTIONS.matchesAnswer(value,q):undefined,lesson:{id:lessonId||0,title},view,targetLang:'de',uiLang:'fr',review:true,compact,bugStep:step,exercises,progress:session,exerciseVersion:102,saveProgress:()=>{window.DE_A1_REVIEW?.captureSession(state,lessonId,session.session,step==='grammar'?'grammar:'+(topicKey||title):step,title);save();},playAudio:t=>speak(t,true,.8),playFeedbackAudio:t=>speak(t,true,.8),onBack,onFinish});
   }
   // One practice per topic page (like the French course): the former short checks after each block
   // are part of it, so the page reads as one explanation followed by one exercise block.

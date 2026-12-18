@@ -104,11 +104,13 @@
       if(notice){root.querySelector('#challengeNotice').textContent=notice;return;}
       const ok=q.type==='writing'||window.FR_A1_HARD_MODE.matches(a.answers[i],q.answers);
       if(a.firstCorrect[i]===null){a.firstCorrect[i]=ok;a.firstAnswers[i]=a.answers[i];}
-      a.checked[i]=true;a.solved[i]=ok;cancelAudio();persist();draw();mountFeedback(q,true);root.querySelector('#challengeFeedback')?.focus({preventScroll:true});
+      a.checked[i]=true;a.solved[i]=ok;
+      const last=a.checked.every(Boolean);window.A1Chime?.answer(ok,{perfect:ok&&last&&a.firstCorrect.every(Boolean)});
+      cancelAudio();persist();draw();mountFeedback(q,true);root.querySelector('#challengeFeedback')?.focus({preventScroll:true});
     }
     function advance(direction){
       cancelAudio();notice='';audioError='';
-      if(a.cursor+direction>=a.queue.length){a.phase='round-end';if(a.solved.every(Boolean))complete();else persist();}
+      if(a.cursor+direction>=a.queue.length){if(a.phase==='running'&&!a.firstCorrect.every(Boolean))window.A1Chime?.done();a.phase='round-end';if(a.solved.every(Boolean))complete();else persist();}
       else{a.cursor=Math.max(0,a.cursor+direction);persist();}
       draw();focusHeading();
     }

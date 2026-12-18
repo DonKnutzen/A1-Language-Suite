@@ -91,10 +91,10 @@
     function persist(){store.session={version:VERSION,ids,i,score,wrong,response};save();}
     function next(){i++;response=null;draw();}
     function draw(){
-      if(i>=ids.length){delete store.session;return onFinish(score,ids.length,wrong.map(x=>byId.get(x)).filter(Boolean));}
+      if(i>=ids.length){delete store.session;if(label==='Lektionscheck'&&score<ids.length)window.A1Chime?.done();return onFinish(score,ids.length,wrong.map(x=>byId.get(x)).filter(Boolean));}
       persist();delete stage.dataset.answered;
       const task=byId.get(ids[i]);
-      drawTask(stage,task,{speak,charBar,wireChars,restore:response?.value??null,header:`<small class="muted">${esc(label)} · ${i+1} / ${ids.length}</small>`,nextLabel:i<ids.length-1?'Weiter':'Ergebnis',onNext:next,onAnswer:(ok,value)=>{if(ok)score++;else wrong.push(task.id);if(state)window.ES_A1_REVIEW?.recordPractice(state,task,ok);response={value};persist();}});
+      drawTask(stage,task,{speak,charBar,wireChars,restore:response?.value??null,header:`<small class="muted">${esc(label)} · ${i+1} / ${ids.length}</small>`,nextLabel:i<ids.length-1?'Weiter':'Ergebnis',onNext:next,onAnswer:(ok,value)=>{if(ok)score++;else wrong.push(task.id);if(label==='Lektionscheck')window.A1Chime?.answer(ok,{perfect:ok&&i===ids.length-1&&score===ids.length});if(state)window.ES_A1_REVIEW?.recordPractice(state,task,ok);response={value};persist();}});
     }
     draw();
   }
@@ -156,7 +156,7 @@
     function start(){
       view.innerHTML=`<div class="between"><button class="tiny-btn" id="esCheckBack">← Lektionscheck</button><span class="pill">LEKTIONSCHECK</span></div><section class="card lesson-flow es-check" style="margin-top:12px"><div class="es-check-stage"></div></section>`;
       document.getElementById('esCheckBack').onclick=direct?onBack:intro;
-      const stage=view.querySelector('.es-check-stage');
+      const stage=view.querySelector('.es-check-stage');window.A1Chime?.reset();
       runSequence(stage,tasks,{store,save,speak,charBar,wireChars,state,label:'Lektionscheck',onFinish:(score,total,wrong)=>{
         const pct=total?Math.round(score/total*100):0;
         Object.assign(store,{last:pct,best:Math.max(Number(store.best||0),pct),done:true});save(true);
