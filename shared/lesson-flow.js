@@ -183,7 +183,7 @@
       }
       if(activeStep==='check'){
         const ready=p.quizDone===true||best()>0;
-        body=`<section class="card lesson-step-content">${practice.checkSummaryHtml(l.id,state)}${ready?'':`<p class="notice">Bearbeite zuerst die ${esc(L.quiz)} im Schritt „Hören & Verstehen“, um den Lektions-Check zu starten.</p>`}<button class="primary-btn lesson-finale-btn" id="startCheck" ${ready?'':'disabled'}>${practice.checkStarted(state,l.id)?'Lektions-Check fortsetzen':practice.checkBest(state,l.id)?'Lektions-Check wiederholen':'Lektions-Check starten'}</button></section>`;
+        body=`<section class="card lesson-step-content">${practice.checkSummaryHtml(l.id,state)}${window.A1RecapSheet?.checkButtonHtml?.(l.id)||''}${ready?'':`<p class="notice">Bearbeite zuerst die ${esc(L.quiz)} im Schritt „Hören & Verstehen“, um den Lektions-Check zu starten.</p>`}<button class="primary-btn lesson-finale-btn" id="startCheck" ${ready?'':'disabled'}>${practice.checkStarted(state,l.id)?'Lektions-Check fortsetzen':practice.checkBest(state,l.id)?'Lektions-Check wiederholen':'Lektions-Check starten'}</button></section>`;
       }
       view.innerHTML=stepHead()+body+stepFooter();
       remember();
@@ -198,6 +198,7 @@
       view.querySelectorAll('[data-grammar-progress]').forEach(b=>b.onclick=()=>goGrammarPage(Number(b.dataset.grammarProgress)));
       document.getElementById('startQuiz')?.addEventListener('click',drawQuiz);
       document.getElementById('startCheck')?.addEventListener('click',drawCheck);
+      window.A1RecapSheet?.wireCheck?.(view,()=>goStep('check'));
       document.getElementById('audioPrev')?.addEventListener('click',()=>{audioPage--;drawSteps();});
       document.getElementById('audioNext')?.addEventListener('click',()=>{audioPage++;drawSteps();});
       if(activeStep==='grammar'&&grammarIndex>0)practice.wireDeepening(view,{lesson:l,state,save,speak:opts.speak,onUpdate:refreshStepMarks});

@@ -1851,8 +1851,10 @@ function renderHome(){
 
 function renderRecap(){
   stopHomeMotion();
-  A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'de',ui:'fr',rules:window.DE_A1_RECAP||{},speak,onBack:()=>setRoute('home')});
+  A1RecapSheet.render({...recapOptions(),view,onBack:()=>setRoute('home')});
 }
+function recapOptions(){return {lessons,done:state.doneLessons,course:'de',ui:window.A1Profile?.getUiLang?.()==='en'?'en':'fr',rules:window.DE_A1_RECAP||{},speak};}
+A1RecapSheet.setSource(recapOptions);
 
 function renderLearn(){
   view.innerHTML=`<section class="card hero"><span class="pill">${lessons.length} LEÇONS · EXERCICES + BILAN</span><h2 style="margin-top:12px">Cours d’allemand A1</h2><p class="muted">Ce cours prépare les situations et les formats du Goethe-Zertifikat A1 : écouter, lire, écrire et parler. ${DE_A1_ASSESSMENTS.passedCount(state)} / ${lessons.length} bilans effectués.</p><div class="progress"><div style="width:${lessonPct()}%"></div></div></section><div class="list">${lessons.map(l=>`<div class="lesson-entry"><button class="lesson ${state.doneLessons.includes(l.id)?'done':''} ${window.DE_A1_HARD_MODE.achievementClass(window.DE_A1_HARD_MODE.achievement(state,l.id))}" data-lesson="${l.id}"><div><span class="num">${l.id}</span><strong>${esc(l.title)}</strong></div>${window.DE_A1_HARD_MODE.achievement(state,l.id)?window.DE_A1_HARD_MODE.achievementBadge(window.DE_A1_HARD_MODE.achievement(state,l.id)):''}<p class="lesson-goal-preview">${A1LessonGuide.goal(l.id,esc)}</p><div class="lesson-meta lesson-progress-meta">${A1LessonFlow.listProgress(l,state,'fr')}</div></button>${!window.A1LessonShortcuts?'':A1LessonShortcuts.html(l,state,{course:'de',ui:'fr',grammarCheck:false})}</div>`).join('')}</div>`;

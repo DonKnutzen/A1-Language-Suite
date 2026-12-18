@@ -159,8 +159,10 @@ function renderHome(){
 
 function renderRecap(){
   stopHomeMotion();
-  A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'fr-a2',ui:'de',rules:window.FR_A1_RECAP||{},speak,onBack:()=>setRoute('home')});
+  A1RecapSheet.render({...recapOptions(),view,onBack:()=>setRoute('home')});
 }
+function recapOptions(){return {lessons,done:state.doneLessons,course:'fr-a2',ui:window.A1Profile?.getUiLang?.()==='en'?'en':'de',rules:window.FR_A1_RECAP||{},speak};}
+A1RecapSheet.setSource(recapOptions);
 
 function renderLearn(){
   view.innerHTML=`

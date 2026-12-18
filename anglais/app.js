@@ -36,11 +36,14 @@
   // lesson words and key sentences of the completed lessons.
   function renderRecap(){
     cleanup();
-    const rules={};for(const l of lessons)rules[l.id]=(l.topics||[]).map(t=>A1RecapSheet.textRule(t.title,t.rule,(t.examples||[]).slice(0,3)));
-    A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'en',ui:'fr',rules,speak,searchHint:"Chercher, p. ex. « be » ou « heure »",
-      words:l=>(window.A1_VOCABULARY_CONTENT||[]).filter(v=>(v.enLessons||[]).includes(l.id)).map(v=>({t:String(v.en).replace(/\|/g,''),n:String(v.de).replace(/\|/g,''),pl:''})),
-      onBack:()=>setRoute('home')});
+    A1RecapSheet.render({...recapOptions(),view,onBack:()=>setRoute('home')});
   }
+  function recapOptions(){
+    const rules={};for(const l of lessons)rules[l.id]=(l.topics||[]).map(t=>A1RecapSheet.textRule(t.title,t.rule,(t.examples||[]).slice(0,3)));
+    return {lessons,done:state.doneLessons,course:'en',ui:window.A1Profile?.getUiLang?.()==='en'?'en':'fr',rules,speak,searchHint:"Chercher, p. ex. « be » ou « heure »",
+      words:l=>(window.A1_VOCABULARY_CONTENT||[]).filter(v=>(v.enLessons||[]).includes(l.id)).map(v=>({t:String(v.en).replace(/\|/g,''),n:String(v.de).replace(/\|/g,''),pl:''}))};
+  }
+  A1RecapSheet.setSource(recapOptions);
   function renderLearn(){
     view.innerHTML=`<div class="between"><h2>Ton cours d’anglais A1</h2><span class="pill">${percent()} %</span></div><p class="muted">Choisis une leçon. Ta progression reste enregistrée.</p><div class="lesson-grid">${lessons.map(l=>{const award=EN_A1_HARD_MODE.achievement(state,l.id),done=state.doneLessons.includes(l.id);return `<button class="card lesson-card ${done?'done':''} ${EN_A1_HARD_MODE.achievementClass(award)}" data-lesson="${l.id}"><span class="lesson-number">${l.id}</span><h3>${esc(l.title)}</h3><p>${esc(l.goals[0])}</p>${A1LessonFlow.listProgress(l,state,'fr')}${award?EN_A1_HARD_MODE.achievementBadge(award):''}</button>`;}).join('')}</div>`;
     view.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>renderLesson(+b.dataset.lesson));

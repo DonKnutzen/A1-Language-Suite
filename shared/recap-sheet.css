@@ -41,3 +41,5 @@
 .rx-n{color:var(--muted)}
 .rx-list-phrases .rx-row{grid-template-columns:1fr;gap:2px}
 .rx-muted{margin:4px 0;color:var(--muted);font-size:.9rem}
+.rx-current{margin-left:auto;font-size:.72rem;padding:2px 8px;background:var(--accent-soft);color:var(--accent-ink)}
+.rx-check-btn{display:block;width:100%;margin:0 0 10px}

@@ -126,12 +126,15 @@ function recapRules(){
 }
 function renderRecap(){
   stopHomeMotion();
-  A1RecapSheet.render({view,lessons,done:state.doneLessons,course:'es',ui:'de',rules:recapRules(),speak,
+  A1RecapSheet.render({...recapOptions(),view,onBack:()=>setRoute('home')});
+}
+function recapOptions(){
+  return {lessons,done:state.doneLessons,course:'es',ui:window.A1Profile?.getUiLang?.()==='en'?'en':'de',rules:recapRules(),speak,
     searchHint:'Suchen, z. B. „estar“ oder „Uhr“',
     words:l=>l.phrases.map(([t,n])=>({t,n,pl:''})),
-    phrases:l=>{const c=window.A1_COURSE_CONTENT.find(x=>x.id===l.id);return [...(c?.dialogue||[]),...ES_A1_PRACTICE.deepeningTopics(l.id).flatMap(t=>t.pairs)];},
-    onBack:()=>setRoute('home')});
+    phrases:l=>{const c=window.A1_COURSE_CONTENT.find(x=>x.id===l.id);return [...(c?.dialogue||[]),...ES_A1_PRACTICE.deepeningTopics(l.id).flatMap(t=>t.pairs)];}};
 }
+A1RecapSheet.setSource(recapOptions);
 
 function renderLearn(){
   view.innerHTML=`

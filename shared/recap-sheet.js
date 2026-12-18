@@ -10,11 +10,21 @@
     de:{title:'Gelerntes auf einen Blick',sub:n=>`${n} abgeschlossene Lektion${n===1?'':'en'} · Regeln, Wörter und Sätze zum schnellen Auffrischen.`,
       back:'← Start',rules:'Regeln',words:'Vokabeln',phrases:'Sätze',search:'Suchen, z. B. „avoir“ oder „Uhr“',
       none:'Keine Treffer.',empty:'Noch keine abgeschlossene Lektion. Sobald du eine Lektion beendest, erscheint sie hier.',
-      noRules:'Keine eigene Regel – siehe Vokabeln und Sätze.',listen:'Anhören',lesson:'Lektion'},
+      noRules:'Keine eigene Regel – siehe Vokabeln und Sätze.',listen:'Anhören',lesson:'Lektion',current:'aktuell',
+      lessonSub:id=>`Alles aus Lektion ${id} auf einen Blick – frisch dein Wissen vor dem Lektions-Check auf.`,
+      toCheck:'← Zum Lektions-Check',checkBtn:'📋 Lektion auf einen Blick auffrischen'},
     fr:{title:'L’essentiel en un coup d’œil',sub:n=>`${n} leçon${n===1?'':'s'} terminée${n===1?'':'s'} · règles, mots et phrases à réviser vite.`,
       back:'← Accueil',rules:'Règles',words:'Vocabulaire',phrases:'Phrases',search:'Chercher, p. ex. « haben » ou « heure »',
       none:'Aucun résultat.',empty:'Aucune leçon terminée pour l’instant. Chaque leçon terminée apparaîtra ici.',
-      noRules:'Pas de règle propre – voir vocabulaire et phrases.',listen:'Écouter',lesson:'Leçon'}
+      noRules:'Pas de règle propre – voir vocabulaire et phrases.',listen:'Écouter',lesson:'Leçon',current:'en cours',
+      lessonSub:id=>`Toute la leçon ${id} en un coup d’œil – révise avant le test de leçon.`,
+      toCheck:'← Retour au test de leçon',checkBtn:'📋 Revoir la leçon en un coup d’œil'}
+    ,en:{title:'What you’ve learned at a glance',sub:n=>`${n} completed lesson${n===1?'':'s'} · rules, words and sentences for a quick refresher.`,
+      back:'← Home',rules:'Rules',words:'Vocabulary',phrases:'Sentences',search:'Search words, rules or sentences',
+      none:'No matches.',empty:'No completed lesson yet. Each lesson you finish will appear here.',
+      noRules:'No separate rule – see vocabulary and sentences.',listen:'Listen',lesson:'Lesson',current:'current',
+      lessonSub:id=>`Everything from lesson ${id} at a glance – refresh your knowledge before the lesson check.`,
+      toCheck:'← Back to lesson check',checkBtn:'📋 Review this lesson at a glance'}
   };
   const clean=s=>String(s??'').replace(/\|/g,'').trim();
   function words(course,id){
@@ -52,22 +62,26 @@
     </article>`;
   }
   function render(o){
-    const T=UI[o.ui]||UI.de,done=o.lessons.filter(l=>o.done.includes(l.id));
+    const T=UI[o.ui]||UI.de,doneSet=new Set(o.done||[]),only=o.only!=null;
+    // Completed lessons plus the lesson in progress (first unfinished one), or one lesson only.
+    const cur=o.current??o.lessons.find(l=>!doneSet.has(l.id))?.id;
+    const done=only?o.lessons.filter(l=>l.id===o.only):o.lessons.filter(l=>doneSet.has(l.id)||l.id===cur);
+    const doneCount=o.lessons.filter(l=>doneSet.has(l.id)).length;
     let tab='rules';try{tab=localStorage.getItem(TAB_KEY)||'rules';}catch{}
     if(!['rules','words','phrases'].includes(tab))tab='rules';
-    const head=l=>`<h3 class="rx-lesson-head"><span class="rx-num">${l.id}</span><span>${esc(l.title)}</span></h3>`;
+    const head=l=>only?'':`<h3 class="rx-lesson-head"><span class="rx-num">${l.id}</span><span>${esc(l.title)}</span>${!only&&!doneSet.has(l.id)?`<span class="pill rx-current">${T.current}</span>`:''}</h3>`;
     const sections={
       rules:done.map(l=>{const rs=(o.rules||{})[l.id]||[];return `<section class="rx-lesson" data-rx-lesson="${l.id}">${head(l)}${rs.length?`<div class="rx-rules">${rs.map(ruleHtml).join('')}</div>`:`<p class="rx-muted">${T.noRules}</p>`}</section>`;}).join(''),
       words:done.map(l=>{const ws=o.words?o.words(l):words(o.course,l.id);if(!ws.length)return '';return `<section class="rx-lesson" data-rx-lesson="${l.id}">${head(l)}<ul class="rx-list">${ws.map(w=>`<li data-rx-text="${esc(fold(w.t+' '+w.n+' '+w.pl))}"><button type="button" class="rx-row" data-rx-speak="${esc(w.t)}" aria-label="${T.listen}: ${esc(w.t)}"><span class="rx-t">${esc(w.t)}${w.pl?` <small>· ${esc(w.pl)}</small>`:''}</span><span class="rx-n">${esc(w.n)}</span></button></li>`).join('')}</ul></section>`;}).join(''),
       phrases:done.map(l=>{const ps=o.phrases?o.phrases(l):l.phrases||[];if(!ps.length)return '';return `<section class="rx-lesson" data-rx-lesson="${l.id}">${head(l)}<ul class="rx-list rx-list-phrases">${ps.map(([a,b])=>`<li data-rx-text="${esc(fold(a+' '+b))}"><button type="button" class="rx-row" data-rx-speak="${esc(a)}" aria-label="${T.listen}: ${esc(a)}"><span class="rx-t">${esc(a)}</span><span class="rx-n">${esc(b)}</span></button></li>`).join('')}</ul></section>`;}).join('')
     };
     o.view.innerHTML=`<div class="rx">
-      <div class="between"><button class="tiny-btn" id="rxBack">${T.back}</button><span class="pill">${done.length} / ${o.lessons.length}</span></div>
-      <header class="rx-header"><h2>${T.title}</h2><p>${T.sub(done.length)}</p></header>
+      <div class="between"><button class="tiny-btn" id="rxBack">${only?T.toCheck:T.back}</button><span class="pill">${only?`${T.lesson} ${o.only}`:`${doneCount} / ${o.lessons.length}`}</span></div>
+      <header class="rx-header"><h2>${only?esc(done[0]?.title||T.title):T.title}</h2><p>${only?T.lessonSub(o.only):T.sub(doneCount)}</p></header>
       ${done.length?`<div class="rx-toolbar">
         <div class="rx-tabs" role="tablist">${['rules','words','phrases'].map(k=>`<button type="button" role="tab" class="rx-tab" data-rx-tab="${k}" aria-selected="${k===tab}">${T[k]}</button>`).join('')}</div>
-        <input class="rx-search" type="search" placeholder="${esc(o.searchHint||T.search)}" aria-label="${esc(o.searchHint||T.search)}" autocomplete="off">
-        <nav class="rx-jump">${done.map(l=>`<button type="button" data-rx-jump="${l.id}" title="${T.lesson} ${l.id}">${l.id}</button>`).join('')}</nav>
+        <input class="rx-search" type="search" placeholder="${esc((o.ui!=='en'&&o.searchHint)||T.search)}" aria-label="${esc((o.ui!=='en'&&o.searchHint)||T.search)}" autocomplete="off">
+        ${only?'':`<nav class="rx-jump">${done.map(l=>`<button type="button" data-rx-jump="${l.id}" title="${T.lesson} ${l.id}">${l.id}</button>`).join('')}</nav>`}
       </div>
       ${Object.entries(sections).map(([k,html])=>`<div class="rx-pane" data-rx-pane="${k}"${k===tab?'':' hidden'}>${html}<p class="rx-muted rx-none" hidden>${T.none}</p></div>`).join('')}`
       :`<section class="card"><p>${T.empty}</p></section>`}
@@ -98,6 +112,25 @@
       if(sec){const y=sec.getBoundingClientRect().top+scrollY-(root.querySelector('.rx-toolbar')?.offsetHeight||0)-12;scrollTo({top:y,behavior:'smooth'});}
     });
     root.querySelectorAll('[data-rx-speak]').forEach(b=>b.onclick=()=>o.speak?.(b.dataset.rxSpeak,true));
+    if(only)scrollTo({top:0});
   }
-  window.A1RecapSheet={render,textRule};
+  // Each course registers how it builds its recap options; the lesson flows use this to show
+  // „Lektion auf einen Blick“ right before the lesson check.
+  let source=null;
+  function setSource(fn){source=typeof fn==='function'?fn:null;}
+  function checkButtonHtml(id){
+    if(!source)return '';
+    let ui='de';try{ui=source().ui||'de';}catch{return '';}
+    const T=UI[ui]||UI.de;
+    return `<button type="button" class="secondary-btn rx-check-btn" data-rx-lesson-recap="${esc(id)}">${T.checkBtn}</button>`;
+  }
+  function renderLesson(id,{view,onBack}){
+    if(!source)return false;
+    render({...source(),view,only:Number(id),onBack});
+    return true;
+  }
+  function wireCheck(view,onBack){
+    view.querySelectorAll('[data-rx-lesson-recap]').forEach(b=>b.onclick=()=>renderLesson(b.dataset.rxLessonRecap,{view,onBack}));
+  }
+  window.A1RecapSheet={render,textRule,setSource,checkButtonHtml,renderLesson,wireCheck};
 })();
